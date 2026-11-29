@@ -47,7 +47,7 @@ export function SettingsScreen({ engine, onBack, now = currentDate, download = d
 
   const chooseDuration = (targetMin: TargetMin) =>
     attempt(
-      () => engine.setTargetMin(targetMin),
+      () => engine.updateSettings({ targetMin }),
       `Les prochaines sessions dureront environ ${targetMin} minutes.`,
       'Impossible d’enregistrer la durée.',
     )

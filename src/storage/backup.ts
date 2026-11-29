@@ -26,6 +26,18 @@ const isString = (value: unknown): value is string => typeof value === 'string'
 const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
 const isRating = (value: unknown) => value === 1 || value === 2 || value === 3 || value === 4
 const isTargetMin = (value: unknown) => value === 10 || value === 12 || value === 15
+const isTtsRate = (value: unknown) => value === 0.7 || value === 0.9 || value === 1.1
+const isOptional = (value: unknown, isValid: (value: unknown) => boolean) => value === undefined || isValid(value)
+const isBoolean = (value: unknown) => typeof value === 'boolean'
+
+/** Réglages : les champs vocaux (M3) sont facultatifs, pour lire les sauvegardes de M2. */
+const isSettings = (value: unknown) =>
+  isObject(value) &&
+  value.id === 'settings' &&
+  isTargetMin(value.targetMin) &&
+  isOptional(value.voice, isBoolean) &&
+  isOptional(value.audio, isBoolean) &&
+  isOptional(value.ttsRate, isTtsRate)
 
 function checkRows(value: unknown, list: string, row: string, isValid: (row: Json) => boolean): void {
   if (!Array.isArray(value)) throw new BackupError(`Sauvegarde endommagée : ${list} absente.`)
@@ -55,7 +67,7 @@ export function parseBackup(text: string): Backup {
     isString(row.itemId) && isString(row.sessionId) && isString(row.at) && isRating(row.rating) && isNumber(row.ms),
   )
   checkRows(raw.sessionLogs, 'liste des sessions', 'session', (row) => isString(row.id) && isString(row.startedAt) && isTargetMin(row.targetMin))
-  if (raw.settings !== null && !(isObject(raw.settings) && raw.settings.id === 'settings' && isTargetMin(raw.settings.targetMin))) {
+  if (raw.settings !== null && !isSettings(raw.settings)) {
     throw new BackupError('Sauvegarde endommagée : réglages invalides.')
   }
   return raw as unknown as Backup

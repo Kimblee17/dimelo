@@ -15,7 +15,7 @@ import { weakTags } from '../session/weak'
 import { deduceRating, DEFAULT_MS, referenceMs } from '../srs/rating'
 import { deserializeCard, serializeCard, type Srs } from '../srs/scheduler'
 import { createBackup, type Backup } from '../storage/backup'
-import type { SessionLogRow, TargetMin } from '../storage/db'
+import type { SessionLogRow, TargetMin, TtsRate } from '../storage/db'
 import type { Repo } from '../storage/repo'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../shared/types'
 
@@ -75,8 +75,18 @@ export interface StartedSession {
 
 export interface Settings {
   targetMin: TargetMin
+  /** Répondre à voix haute, si le navigateur le permet. */
+  voice: boolean
+  /** Lire les réponses à voix haute, si une voix es-ES est disponible. */
+  audio: boolean
+  ttsRate: TtsRate
   lastBackupAt?: string
 }
+
+/** Réglages modifiables depuis l'écran des réglages. */
+export type SettingsPatch = Partial<Pick<Settings, 'targetMin' | 'voice' | 'audio' | 'ttsRate'>>
+
+export const DEFAULT_TTS_RATE: TtsRate = 0.9
 
 export interface Engine {
   readonly content: Content
@@ -88,7 +98,7 @@ export interface Engine {
   answer(input: AnswerInput, now: Date): Promise<RatingValue>
   finishSession(sessionId: string, now: Date): Promise<SessionSummary>
   getSettings(): Promise<Settings>
-  setTargetMin(targetMin: TargetMin): Promise<void>
+  updateSettings(patch: SettingsPatch): Promise<void>
   exportBackup(now: Date): Promise<Backup>
   importBackup(backup: Backup): Promise<void>
 }
@@ -132,7 +142,13 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
 
   async function getSettings(): Promise<Settings> {
     const row = await repo.getSettings()
-    return { targetMin: row?.targetMin ?? DEFAULT_TARGET_MIN, lastBackupAt: row?.lastBackupAt }
+    return {
+      targetMin: row?.targetMin ?? DEFAULT_TARGET_MIN,
+      voice: row?.voice ?? true,
+      audio: row?.audio ?? true,
+      ttsRate: row?.ttsRate ?? DEFAULT_TTS_RATE,
+      lastBackupAt: row?.lastBackupAt,
+    }
   }
 
   async function saveSettings(settings: Settings): Promise<void> {
@@ -345,8 +361,8 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
 
     getSettings,
 
-    async setTargetMin(targetMin) {
-      await saveSettings({ ...(await getSettings()), targetMin })
+    async updateSettings(patch) {
+      await saveSettings({ ...(await getSettings()), ...patch })
     },
 
     async exportBackup(now) {

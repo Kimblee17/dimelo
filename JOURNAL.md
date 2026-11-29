@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M3 : réglages vocaux
+
+- Réglages : répondre à voix haute et écouter les réponses (activés par défaut), vitesse de la voix (lente, normale, rapide). Champs facultatifs : les réglages et sauvegardes de M2 restent valides.
+- Moteur : `updateSettings` remplace `setTargetMin` ; une réponse dictée est enregistrée comme telle (`input: 'voice'`).
+
+---
+
 ## 2026-11-29 — M3 : synthèse vocale
 
 - `speech/speaker` : choix d'une voix d'Espagne (es-ES ou es_ES), de préférence installée sur l'appareil, attente du chargement des voix (2 s au plus), lecture à la vitesse demandée en coupant la lecture précédente. Sans voix d'Espagne, rien n'est lu.
