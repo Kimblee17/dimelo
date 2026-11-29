@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M1 : exercices à l'écran
+
+- Fiche de découverte, exercice « mot » et « phrase à trous » : saisie, barre d'accents (á é í ó ú ñ ü ¿ ¡), indice, « Je ne sais pas », retour immédiat avec la bonne réponse.
+- Thème « carnet de voyage » pensé pour le téléphone.
+
+---
+
 ## 2026-11-29 — M1 : moteur d'application
 
 - Assemble contenu, FSRS, paliers, composeur et stockage : démarrage d'une session, découverte, réponse notée, bilan, statistiques de l'accueil.
