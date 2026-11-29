@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-11-29 — M1 : révision espacée FSRS et note déduite automatiquement
+
+- Adaptateur ts-fsrs 6 (rétention visée 0,90) : nouvelle carte, révision, probabilité de rappel, sérialisation JSON.
+- Note déduite automatiquement de la réponse, du temps (médiane personnelle par type d'exercice) et des indices.
+
 ## 2026-11-29 — M1 : vérification des réponses
 
 - Normalisation (casse, ponctuation), tolérance aux accents et au ñ, fautes de frappe selon la longueur du mot, article obligatoire pour les noms, réponses alternatives.
