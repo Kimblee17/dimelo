@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-11-29 — M1 : initialisation du projet
+
+- Projet Vite + React + TypeScript, PWA installable (vite-plugin-pwa), icônes générées.
+- Environnement de test : Vitest, jsdom, Testing Library, IndexedDB simulé.
+
 ## 2026-11-29 — Plan d'implémentation du jalon M1
 
 - Spec relue et validée par l'utilisateur.
