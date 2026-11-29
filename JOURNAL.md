@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M2 : écran des réglages
+
+- Réglages : durée d'une session (10, 12 ou 15 min), téléchargement d'une sauvegarde datée, import avec résumé et confirmation avant de remplacer la progression ; un fichier invalide est refusé sans rien modifier.
+
+---
+
 ## 2026-11-29 — M2 : moteur adaptatif et bilan
 
 - Moteur : politique de session (rampe, allègement, dosage des nouveautés), seuils de rapidité de la rampe (durées par défaut + 50 %), palier interrogé selon la session, points faibles, budget lu dans les réglages.
