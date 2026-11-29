@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M3 : reconnaissance vocale
+
+- `speech/recognizer` : écoute en es-ES (une phrase, 3 transcriptions), erreurs traduites en raisons simples (micro refusé, pas de micro, pas de réseau, rien entendu, indisponible, abandon), arrêt au bout de 8 s sans résultat. Testé avec une fausse reconnaissance.
+
+---
+
 ## 2026-11-29 — M3 : vérification d'une réponse dictée
 
 - `checker/spoken` : chaque transcription proposée par la reconnaissance vocale passe par les règles habituelles ; la meilleure est retenue (exact, puis accent, puis article ou faute, puis faux), la première à égalité.
