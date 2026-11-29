@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M2 : politique de session
+
+- Nouveau module pur `session/policy` : rampe de démarrage (5 premières sessions, 4 nouveautés au plus), session allégée après une session sous 70 % (2 nouveautés), dosage des nouveautés selon les révisions des 3 dernières sessions (3 sous 80 %, 8 au-dessus de 90 %, 6 sinon).
+
+---
+
 ## 2026-11-29 — Plan d'implémentation du jalon M2
 
 - Plan M2 (10 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md` : politique de session (rampe, allègement, dosage des nouveautés), points faibles, paliers 3-4 en session allégée, série de jours, base v2, sauvegarde JSON, repli en mémoire, moteur, réglages, pause et reprise, message selon la note.
