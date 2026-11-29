@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M1 : déploiement
+
+- GitHub Action : tests, build sous `/<dépôt>/` et publication sur GitHub Pages à chaque push sur `main`.
+- Jalon M1 terminé : l'app est jouable sur téléphone.
+
+---
+
 ## 2026-11-29 — M1 : application jouable
 
 - Écrans accueil (étape en cours, compteurs), session (barre de progression, découvertes, exercices, réinsertion d'un exercice raté) et bilan.
