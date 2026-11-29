@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M2 : base de données v2
+
+- Schéma Dexie en version 2 : table des réglages ; les sessions gardent leurs étapes et leur position pour être reprises.
+- Accès aux données : dernières réponses toutes sessions confondues, liste des sessions, réglages, export complet et remplacement en une transaction. Les données de M1 sont conservées (test de migration).
+
+---
+
 ## 2026-11-29 — M2 : série de jours
 
 - Nouveau module pur `progression/streak` : jours consécutifs avec au moins une session, en fuseau local ; la série d'hier reste en cours tant que la journée n'est pas finie.

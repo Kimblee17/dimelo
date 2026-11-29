@@ -5,7 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M2 (`docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md`) : tâches 1 à 4 faites (politique, points faibles, paliers, série de jours)
+- [ ] Exécuter le plan du jalon M2 (`docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md`) : tâches 1 à 5 faites (politique, points faibles, paliers, série de jours, base v2)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1

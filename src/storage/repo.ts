@@ -1,5 +1,13 @@
 import type { ExerciseType } from '../shared/types'
-import type { DimeloDb, ItemStateRow, ReviewLogRow, SessionLogRow } from './db'
+import type { DimeloDb, ItemStateRow, ReviewLogRow, SessionLogRow, SettingsRow } from './db'
+
+/** Tout le contenu de la base, tel qu'il est sauvegardé (spec § 9). */
+export interface StoredData {
+  itemStates: ItemStateRow[]
+  reviewLogs: ReviewLogRow[]
+  sessionLogs: SessionLogRow[]
+  settings: SettingsRow | null
+}
 
 export interface Repo {
   allStates(): Promise<ItemStateRow[]>
@@ -8,9 +16,18 @@ export interface Repo {
   addReview(row: Omit<ReviewLogRow, 'id'>): Promise<void>
   /** Temps (ms) des dernières réponses justes à ce type d'exercice, les plus récentes en premier. */
   recentCorrectMs(exercise: ExerciseType, limit?: number): Promise<number[]>
+  /** Dernières réponses, toutes sessions confondues, les plus récentes en premier. */
+  recentReviews(limit: number): Promise<ReviewLogRow[]>
   reviewsOfSession(sessionId: string): Promise<ReviewLogRow[]>
   putSession(row: SessionLogRow): Promise<void>
   getSession(id: string): Promise<SessionLogRow | undefined>
+  /** Toutes les sessions, la plus récente en premier. */
+  allSessions(): Promise<SessionLogRow[]>
+  getSettings(): Promise<SettingsRow | undefined>
+  putSettings(row: SettingsRow): Promise<void>
+  exportAll(): Promise<StoredData>
+  /** Remplace tout le contenu de la base, en une seule transaction. */
+  replaceAll(data: StoredData): Promise<void>
 }
 
 export function createRepo(db: DimeloDb): Repo {
@@ -31,10 +48,30 @@ export function createRepo(db: DimeloDb): Repo {
         .slice(0, limit)
         .map((r) => r.ms)
     },
+    recentReviews: (limit) => db.reviewLogs.orderBy('at').reverse().limit(limit).toArray(),
     reviewsOfSession: (sessionId) => db.reviewLogs.where('sessionId').equals(sessionId).toArray(),
     putSession: async (row) => {
       await db.sessionLogs.put(row)
     },
     getSession: (id) => db.sessionLogs.get(id),
+    allSessions: () => db.sessionLogs.orderBy('startedAt').reverse().toArray(),
+    getSettings: () => db.settings.get('settings'),
+    putSettings: async (row) => {
+      await db.settings.put(row)
+    },
+    exportAll: async () => ({
+      itemStates: await db.itemStates.toArray(),
+      reviewLogs: await db.reviewLogs.toArray(),
+      sessionLogs: await db.sessionLogs.toArray(),
+      settings: (await db.settings.get('settings')) ?? null,
+    }),
+    replaceAll: (data) =>
+      db.transaction('rw', [db.itemStates, db.reviewLogs, db.sessionLogs, db.settings], async () => {
+        await Promise.all([db.itemStates.clear(), db.reviewLogs.clear(), db.sessionLogs.clear(), db.settings.clear()])
+        await db.itemStates.bulkPut(data.itemStates)
+        await db.reviewLogs.bulkPut(data.reviewLogs)
+        await db.sessionLogs.bulkPut(data.sessionLogs)
+        if (data.settings) await db.settings.put(data.settings)
+      }),
   }
 }

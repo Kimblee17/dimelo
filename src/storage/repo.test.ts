@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { openDb, type ReviewLogRow } from './db'
+import Dexie from 'dexie'
+import { openDb, type ReviewLogRow, type SessionLogRow } from './db'
 import { createRepo } from './repo'
 import { createSrs, serializeCard } from '../srs/scheduler'
 
@@ -51,5 +52,58 @@ describe('repo', () => {
     })
     expect(await repo.reviewsOfSession('a')).toHaveLength(1)
     expect((await repo.getSession('a'))?.planned).toBe(10)
+  })
+})
+
+const session = (id: string, startedAt: string): SessionLogRow => ({
+  id, startedAt, targetMin: 12, mode: 'normal', planned: 0, done: 0, success: 0, reviewSuccess: 0, newCount: 0,
+})
+
+describe('repo — M2', () => {
+  it('dernières réponses toutes sessions confondues, les plus récentes en premier', async () => {
+    const repo = freshRepo()
+    await repo.addReview(log({ itemId: 'a', at: '2026-12-01T09:00:01.000Z' }))
+    await repo.addReview(log({ itemId: 'b', at: '2026-12-01T09:00:03.000Z', sessionId: 's2' }))
+    await repo.addReview(log({ itemId: 'c', at: '2026-12-01T09:00:02.000Z' }))
+    expect((await repo.recentReviews(2)).map((r) => r.itemId)).toEqual(['b', 'c'])
+  })
+
+  it('sessions de la plus récente à la plus ancienne', async () => {
+    const repo = freshRepo()
+    await repo.putSession(session('vieille', '2026-12-01T09:00:00.000Z'))
+    await repo.putSession(session('recente', '2026-12-03T09:00:00.000Z'))
+    expect((await repo.allSessions()).map((s) => s.id)).toEqual(['recente', 'vieille'])
+  })
+
+  it('enregistre et relit les réglages', async () => {
+    const repo = freshRepo()
+    expect(await repo.getSettings()).toBeUndefined()
+    await repo.putSettings({ id: 'settings', targetMin: 15 })
+    expect(await repo.getSettings()).toEqual({ id: 'settings', targetMin: 15 })
+  })
+
+  it('exporte tout, puis remplace tout le contenu', async () => {
+    const repo = freshRepo()
+    await repo.addReview(log({ itemId: 'ancien' }))
+    await repo.putSession(session('ancienne', '2026-12-01T09:00:00.000Z'))
+    const other = freshRepo()
+    await other.addReview(log({ itemId: 'importe' }))
+    await other.putSettings({ id: 'settings', targetMin: 10 })
+    await repo.replaceAll(await other.exportAll())
+    const data = await repo.exportAll()
+    expect(data.reviewLogs.map((r) => r.itemId)).toEqual(['importe'])
+    expect(data.sessionLogs).toEqual([])
+    expect(data.settings).toEqual({ id: 'settings', targetMin: 10 })
+  })
+
+  it('la version 2 de la base garde les données de la version 1', async () => {
+    const name = `test-migration-${Date.now()}`
+    const v1 = new Dexie(name)
+    v1.version(1).stores({ itemStates: 'itemId', reviewLogs: '++id, itemId, sessionId, exercise, at', sessionLogs: 'id, startedAt' })
+    await v1.table('sessionLogs').put(session('m1', '2026-12-01T09:00:00.000Z'))
+    v1.close()
+    const repo = createRepo(openDb(name))
+    expect((await repo.allSessions()).map((s) => s.id)).toEqual(['m1'])
+    expect(await repo.getSettings()).toBeUndefined()
   })
 })
