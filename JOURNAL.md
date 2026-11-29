@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M1 : stockage local
+
+- Base IndexedDB (Dexie) : état de chaque item, journal des réponses, journal des sessions.
+- Accès aux données : temps des dernières réponses justes par type d'exercice, réponses d'une session.
+
+---
+
 ## 2026-11-29 — M1 : composeur de session, espacement dégradé documenté
 
 - Sans autre exercice pour intercaler, les rappels de découverte sont rapprochés plutôt qu'abandonnés : comportement commenté dans `compose.ts`, pinné par deux tests, et précisé dans la spec § 5.3.
