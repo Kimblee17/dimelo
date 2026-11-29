@@ -5,7 +5,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Vérifier M2 sur Chrome Android après la mise en ligne : session en rampe, indice mis en avant, pause et reprise (y compris après fermeture de l'app), réglages, téléchargement puis import d'une sauvegarde ; ouvrir aussi l'app avec des données M1 existantes (première vraie migration v1→v2)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1

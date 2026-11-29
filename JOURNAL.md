@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M2 : mise en ligne et vérification sur Android validée
+
+- M2 publié sur GitHub Pages.
+- Vérifié par l'utilisateur sur Chrome Android : mise à jour depuis M1 avec conservation des données (migration v1→v2), session en rampe, indice mis en avant, pause et reprise, réglages, téléchargement et import d'une sauvegarde.
+
+---
+
 ## 2026-11-29 — M2 : correctifs de la revue finale
 
 - « Quitter » sur la dernière carte, une fois répondue, affiche le bilan au lieu de l'accueil. Test dédié.
