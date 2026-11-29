@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M2 : sauvegarde JSON et repli en mémoire
+
+- `storage/backup` : format versionné de la sauvegarde, validation ligne par ligne avec des messages lisibles, nom de fichier daté.
+- `storage/open` : si IndexedDB refuse de s'ouvrir, repli sur une base en mémoire (`fake-indexeddb`, désormais dépendance de l'app).
+
+---
+
 ## 2026-11-29 — M2 : base de données v2
 
 - Schéma Dexie en version 2 : table des réglages ; les sessions gardent leurs étapes et leur position pour être reprises.
