@@ -1,0 +1,167 @@
+import type { ExerciseType } from '../shared/types'
+
+export const DEFAULT_TARGET_MIN = 12
+export const NEW_PER_SESSION = 6
+/** Nombre minimal d'étapes entre deux occurrences d'un nouvel item. */
+export const NEW_ITEM_GAP = 3
+/** Une découverte coûte l'équivalent de 3 exercices « mot » (fiche + 2 rappels). */
+const DISCOVERY_COST = 3
+const REVIEW_SHARE = 0.7
+const WARMUP_SHARE = 0.15
+const DAY_MS = 86_400_000
+
+export type SessionStep =
+  | { kind: 'discover'; itemId: string }
+  | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean }
+
+export type ExerciseStep = Extract<SessionStep, { kind: 'exercise' }>
+
+export interface ReviewCandidate {
+  itemId: string
+  dueAt: Date
+  retrievability: number
+  exercise: ExerciseType
+}
+
+export interface ComposeInput {
+  now: Date
+  budgetMs: number
+  /** Tous les items déjà introduits. */
+  reviews: ReviewCandidate[]
+  /** Items jamais introduits, dans l'ordre d'introduction souhaité. */
+  newItemIds: string[]
+  newPerSession: number
+  durationOf: (exercise: ExerciseType) => number
+}
+
+export interface ComposedSession {
+  steps: SessionStep[]
+  plannedMs: number
+  newCount: number
+  deferredReviews: number
+}
+
+interface PendingRecall {
+  itemId: string
+  readyAt: number
+  left: number
+}
+
+const byRetrievability = (a: ReviewCandidate, b: ReviewCandidate) => a.retrievability - b.retrievability
+const byDueDate = (a: ReviewCandidate, b: ReviewCandidate) => a.dueAt.getTime() - b.dueAt.getTime()
+
+export function composeSession(input: ComposeInput): ComposedSession {
+  const { now, budgetMs, durationOf } = input
+  const nowMs = now.getTime()
+  const selected: ReviewCandidate[] = []
+  let used = 0
+  const tryAdd = (review: ReviewCandidate, limit: number): boolean => {
+    const cost = durationOf(review.exercise)
+    if (used + cost > limit) return false
+    selected.push(review)
+    used += cost
+    return true
+  }
+
+  // 1. Révisions dues, les plus fragiles d'abord, jusqu'à 70 % du budget.
+  const due = input.reviews.filter((r) => r.dueAt.getTime() <= nowMs).sort(byRetrievability)
+  let dueIndex = 0
+  while (dueIndex < due.length && tryAdd(due[dueIndex], REVIEW_SHARE * budgetMs)) dueIndex++
+
+  // 2. Nouveautés, seulement si aucune révision due n'a été reportée.
+  const newIds: string[] = []
+  if (dueIndex === due.length) {
+    const cost = DISCOVERY_COST * durationOf('word')
+    for (const id of input.newItemIds) {
+      if (newIds.length >= input.newPerSession || used + cost > budgetMs) break
+      newIds.push(id)
+      used += cost
+    }
+  }
+
+  // 3. Remplissage : d'abord les révisions reportées, puis celles dues dans les 24 h.
+  while (dueIndex < due.length && tryAdd(due[dueIndex], budgetMs)) dueIndex++
+  const deferredReviews = due.length - dueIndex
+  if (deferredReviews === 0) {
+    const soon = input.reviews
+      .filter((r) => r.dueAt.getTime() > nowMs && r.dueAt.getTime() <= nowMs + DAY_MS)
+      .sort(byDueDate)
+    for (const review of soon) if (!tryAdd(review, budgetMs)) break
+  }
+
+  const steps = orderSteps(selected, newIds, WARMUP_SHARE * budgetMs, durationOf)
+  return { steps, plannedMs: used, newCount: newIds.length, deferredReviews }
+}
+
+function reviewStep(review: ReviewCandidate): SessionStep {
+  return { kind: 'exercise', itemId: review.itemId, exercise: review.exercise, isNew: false }
+}
+
+/** Prend la prochaine révision en évitant de répéter le type d'exercice précédent. */
+function takeNextReview(queue: ReviewCandidate[], steps: SessionStep[]): ReviewCandidate {
+  const last = steps.at(-1)
+  const lastExercise = last?.kind === 'exercise' ? last.exercise : undefined
+  const index = queue.findIndex((r) => r.exercise !== lastExercise)
+  return queue.splice(index === -1 ? 0 : index, 1)[0]
+}
+
+function earliest(pending: PendingRecall[]): PendingRecall | undefined {
+  return pending.reduce<PendingRecall | undefined>((best, p) => (!best || p.readyAt < best.readyAt ? p : best), undefined)
+}
+
+function orderSteps(
+  reviews: ReviewCandidate[],
+  newIds: string[],
+  warmupMs: number,
+  durationOf: (exercise: ExerciseType) => number,
+): SessionStep[] {
+  const steps: SessionStep[] = []
+  const queue = [...reviews]
+
+  // Échauffement : les révisions les plus fragiles.
+  let warm = 0
+  while (queue.length > 0 && warm < warmupMs) {
+    const review = queue.shift()!
+    steps.push(reviewStep(review))
+    warm += durationOf(review.exercise)
+  }
+
+  // Cœur : révisions et nouveautés mêlées, rappels espacés d'au moins NEW_ITEM_GAP étapes.
+  const fresh = [...newIds]
+  const pending: PendingRecall[] = []
+  const placeRecall = (recall: PendingRecall) => {
+    const position = steps.length
+    steps.push({ kind: 'exercise', itemId: recall.itemId, exercise: 'word', isNew: true })
+    recall.left -= 1
+    if (recall.left === 0) pending.splice(pending.indexOf(recall), 1)
+    else recall.readyAt = position + NEW_ITEM_GAP + 1
+  }
+
+  while (queue.length > 0 || fresh.length > 0 || pending.length > 0) {
+    const position = steps.length
+    const ready = earliest(pending.filter((p) => p.readyAt <= position))
+    const onlyNewLeft = queue.length === 0 && fresh.length > 0
+
+    if (ready && !onlyNewLeft) {
+      placeRecall(ready)
+    } else if (fresh.length > 0 && (queue.length === 0 || position % 2 === 0)) {
+      const itemId = fresh.shift()!
+      steps.push({ kind: 'discover', itemId })
+      pending.push({ itemId, readyAt: position + NEW_ITEM_GAP + 1, left: 2 })
+    } else if (queue.length > 0) {
+      steps.push(reviewStep(takeNextReview(queue, steps)))
+    } else {
+      // Plus rien d'autre à placer : on rapproche le rappel le plus proche.
+      placeRecall(earliest(pending)!)
+    }
+  }
+  return steps
+}
+
+/** Réinsère un exercice raté quelques étapes plus loin (spec § 4, « Je ne sais pas »). */
+export const REINSERT_GAP = 4
+
+export function reinsertLater(steps: SessionStep[], currentIndex: number, step: ExerciseStep): SessionStep[] {
+  const position = Math.min(currentIndex + REINSERT_GAP, steps.length)
+  return [...steps.slice(0, position), step, ...steps.slice(position)]
+}

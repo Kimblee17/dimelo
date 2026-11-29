@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M1 : composeur de session
+
+- Budget de 12 min : révisions dues les plus fragiles d'abord (jusqu'à 70 %), 6 nouveautés si rien n'est reporté, puis remplissage.
+- Échauffement, découvertes rappelées 2 fois et espacées d'au moins 3 étapes, alternance des types d'exercice, réinsertion d'un exercice raté.
+- Spec § 5.3 : règle de remplissage précisée.
+
 ## 2026-11-29 — M1 : paliers de maîtrise (montée, descente, plafond, maîtrisé)
 
 - Échelle de 4 paliers (mot → phrase à trous → phrase → situation), plafonnée au contenu disponible ; montée après 2 bonnes réponses, descente sur un échec.
