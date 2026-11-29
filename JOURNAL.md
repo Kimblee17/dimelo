@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-29 — Plan d'implémentation du jalon M3
+
+- Plan M3 (7 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m3-voix.md` : vérification d'une réponse dictée, reconnaissance vocale avec erreurs typées et délai de 8 s, synthèse vocale es-ES, réglages « Voix » (répondre à voix haute, écouter les réponses, vitesse), cartes à voix haute avec repli clavier, branchement dans la session.
+- Choix de conception, faute de précision dans la spec : réglage séparé pour couper le son, phrase entière acceptée dans les phrases à trous, médianes de temps communes au clavier et à la voix, voix d'Espagne uniquement.
+- Tout le code du plan a été prototypé avant rédaction : 195 tests, typage et build au vert.
+
+---
+
 ## 2026-11-29 — M2 : mise en ligne et vérification sur Android validée
 
 - M2 publié sur GitHub Pages.
