@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M1 : vérifié sur Android
+
+- L'utilisateur a validé l'app sur Chrome Android : session, installation sur l'écran d'accueil, ouverture en plein écran, fonctionnement en mode avion, clavier et touches d'accent. Le jalon M1 est clos.
+
+---
+
 ## 2026-11-29 — M1 : mise en ligne
 
 - Dépôt public https://github.com/Kimblee17/dimelo, GitHub Pages activé (déploiement par GitHub Actions) : l'app est servie sur https://kimblee17.github.io/dimelo/.
