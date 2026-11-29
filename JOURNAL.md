@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-29 — M1 : mise en ligne
+
+- Dépôt public https://github.com/Kimblee17/dimelo, GitHub Pages activé (déploiement par GitHub Actions) : l'app est servie sur https://kimblee17.github.io/dimelo/.
+- Premier déploiement réussi ; page, manifeste, service worker et icônes vérifiés sous `/dimelo/`.
+- Avant le premier envoi, l'adresse e-mail d'auteur des commits a été remplacée par l'adresse masquée de GitHub (noreply).
+
+---
+
 ## 2026-11-29 — M1 : « Quitter » fiable et test d'interface stabilisé
 
 - « Quitter » et « Retour » attendent la fin de l'enregistrement en cours puis terminent la session, au lieu d'ignorer l'appui. La fin de session ne peut plus être déclenchée deux fois.
