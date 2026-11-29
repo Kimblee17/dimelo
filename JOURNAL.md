@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-11-29 — M1 : vérification des réponses
+
+- Normalisation (casse, ponctuation), tolérance aux accents et au ñ, fautes de frappe selon la longueur du mot, article obligatoire pour les noms, réponses alternatives.
+- Indices progressifs (article puis premières lettres).
+
 ## 2026-11-29 — M1 : contenu de l'étape Madrid
 
 - Modèle de contenu, validation au chargement (items invalides ignorés et signalés).
