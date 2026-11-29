@@ -15,7 +15,8 @@ export async function openStorage(primary: () => DimeloDb, inMemory: () => Promi
   try {
     await db.open()
     return { db, persistent: true }
-  } catch {
+  } catch (cause) {
+    console.error('Stockage indisponible, repli en mémoire :', cause)
     db.close()
     const memory = await inMemory()
     await memory.open()

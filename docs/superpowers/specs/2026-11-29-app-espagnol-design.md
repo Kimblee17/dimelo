@@ -354,7 +354,7 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 - **Synthèse vocale** : sans voix es-ES disponible, l'audio est masqué.
 - **Contenu** : schémas validés au chargement (fonction de validation maison). Un item invalide est ignoré et consigné dans la console ; l'app continue.
 - **Stockage** : écriture après chaque réponse et à chaque étape. Si IndexedDB est indisponible (navigation privée), l'app se replie sur une base en mémoire et un bandeau prévient que la progression ne sera pas conservée.
-- **Sauvegarde** : rappel discret au bout de 7 jours sans export. Une sauvegarde importée est validée avant d'être appliquée.
+- **Sauvegarde** : rappel discret dès la première session terminée si aucune sauvegarde n'a été faite, puis au bout de 7 jours sans export. Une sauvegarde importée est validée avant d'être appliquée.
 - **Mise à jour de l'app** : le service worker signale une nouvelle version ; elle est appliquée au prochain lancement, jamais en pleine session.
 
 ## 13. Tests

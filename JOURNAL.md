@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-11-29 — M2 : correctifs de la revue finale
+
+- « Quitter » sur la dernière carte, une fois répondue, affiche le bilan au lieu de l'accueil. Test dédié.
+- Sauvegarde : messages d'erreur en bon français (« liste des sessions absente », « réponse n° 1 invalide »).
+- Stockage : la cause du repli en mémoire est écrite dans la console.
+- Spec § 12 : le rappel de sauvegarde apparaît dès la première session terminée si aucune sauvegarde n'existe, puis au bout de 7 jours.
+- Suivi : dette technique relevée en M2 ajoutée à `A_FAIRE.md` ; vérification Android étendue à la migration des données M1.
+
+---
+
 ## 2026-11-29 — M2 : spec à jour et fusion
 
 - Spec : « Quitter » met en pause, conditions des points faibles, rampe et allègement, budget sans défi, champs de reprise de `SessionLog`, repli en mémoire, temps d'exercice du bilan.

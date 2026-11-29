@@ -52,9 +52,9 @@ describe('sauvegarde', () => {
 
   it('signale la ligne endommagée', () => {
     expect(() => parseBackup(withChange((b) => ((b.reviewLogs as Backup['reviewLogs'])[0].rating = 9 as never)))).toThrow(
-      'Sauvegarde endommagée : réponses n° 1 invalide.',
+      'Sauvegarde endommagée : réponse n° 1 invalide.',
     )
-    expect(() => parseBackup(withChange((b) => delete b.sessionLogs))).toThrow('Sauvegarde endommagée : sessions manquants.')
+    expect(() => parseBackup(withChange((b) => delete b.sessionLogs))).toThrow('Sauvegarde endommagée : liste des sessions absente.')
     expect(() => parseBackup(withChange((b) => (b.settings = { id: 'settings', targetMin: 20 })))).toThrow('réglages invalides')
   })
 

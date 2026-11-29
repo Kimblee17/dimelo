@@ -27,10 +27,10 @@ const isNumber = (value: unknown): value is number => typeof value === 'number' 
 const isRating = (value: unknown) => value === 1 || value === 2 || value === 3 || value === 4
 const isTargetMin = (value: unknown) => value === 10 || value === 12 || value === 15
 
-function checkRows(value: unknown, what: string, isValid: (row: Json) => boolean): void {
-  if (!Array.isArray(value)) throw new BackupError(`Sauvegarde endommagée : ${what} manquants.`)
-  const index = value.findIndex((row) => !isObject(row) || !isValid(row))
-  if (index !== -1) throw new BackupError(`Sauvegarde endommagée : ${what} n° ${index + 1} invalide.`)
+function checkRows(value: unknown, list: string, row: string, isValid: (row: Json) => boolean): void {
+  if (!Array.isArray(value)) throw new BackupError(`Sauvegarde endommagée : ${list} absente.`)
+  const index = value.findIndex((entry) => !isObject(entry) || !isValid(entry))
+  if (index !== -1) throw new BackupError(`Sauvegarde endommagée : ${row} n° ${index + 1} invalide.`)
 }
 
 /** Lit et valide une sauvegarde. Lève une `BackupError` au message lisible si elle est inutilisable. */
@@ -48,13 +48,13 @@ export function parseBackup(text: string): Backup {
     throw new BackupError('Cette sauvegarde vient d’une version plus récente de Dímelo : mets l’application à jour.')
   }
   if (!isString(raw.exportedAt)) throw new BackupError('Sauvegarde endommagée : date d’export manquante.')
-  checkRows(raw.itemStates, 'états des mots', (row) =>
+  checkRows(raw.itemStates, 'liste des états', 'état', (row) =>
     isString(row.itemId) && isObject(row.card) && isString(row.card.dueAt) && isRating(row.ladder) && isString(row.introducedAt),
   )
-  checkRows(raw.reviewLogs, 'réponses', (row) =>
+  checkRows(raw.reviewLogs, 'liste des réponses', 'réponse', (row) =>
     isString(row.itemId) && isString(row.sessionId) && isString(row.at) && isRating(row.rating) && isNumber(row.ms),
   )
-  checkRows(raw.sessionLogs, 'sessions', (row) => isString(row.id) && isString(row.startedAt) && isTargetMin(row.targetMin))
+  checkRows(raw.sessionLogs, 'liste des sessions', 'session', (row) => isString(row.id) && isString(row.startedAt) && isTargetMin(row.targetMin))
   if (raw.settings !== null && !(isObject(raw.settings) && raw.settings.id === 'settings' && isTargetMin(raw.settings.targetMin))) {
     throw new BackupError('Sauvegarde endommagée : réglages invalides.')
   }

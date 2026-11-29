@@ -90,6 +90,32 @@ describe('App', () => {
     expect(await screen.findByText('Série : 1 jour d’affilée')).toBeInTheDocument()
   })
 
+  it('« Quitter » sur la dernière carte, une fois répondue, affiche le bilan', async () => {
+    const user = userEvent.setup()
+    render(<App engine={await makeEngine()} />)
+    await startFromHome(user)
+
+    const bar = () => screen.getByRole('progressbar')
+    const onLastStep = () => Number(bar().getAttribute('aria-valuenow')) === Number(bar().getAttribute('aria-valuemax')) - 1
+    for (let step = 0; step < 40; step++) {
+      const discover = screen.queryByRole('button', { name: /Je l’ai dit/ })
+      if (discover) {
+        await user.click(discover)
+      } else if (screen.queryByRole('button', { name: 'Je ne sais pas' })) {
+        await user.click(screen.getByRole('button', { name: 'Je ne sais pas' }))
+        const next = await screen.findByRole('button', { name: 'Continuer' })
+        await waitFor(() => expect(next).toBeEnabled())
+        if (onLastStep()) break
+        await user.click(next)
+      }
+      await waitFor(() => expect(screen.queryByRole('progressbar') ?? screen.queryByText('Session terminée')).toBeTruthy())
+    }
+
+    // Dernière carte répondue : il n'y a plus rien à reprendre.
+    await user.click(screen.getByRole('button', { name: 'Quitter' }))
+    expect(await screen.findByText('Session terminée')).toBeInTheDocument()
+  })
+
   it('accueil : si la progression est illisible, « Réessayer » relance la lecture', async () => {
     const user = userEvent.setup()
     const engine = await makeEngine()

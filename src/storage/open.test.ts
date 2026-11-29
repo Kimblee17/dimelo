@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { openDb, type DimeloDb } from './db'
 import { openStorage } from './open'
 
@@ -18,10 +18,13 @@ describe('openStorage', () => {
       db.open = () => Promise.reject(new Error('IndexedDB indisponible')) as never
       return db
     }
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
     const memory = openDb(name())
     const { db, persistent } = await openStorage(broken, async () => memory as DimeloDb)
     expect(persistent).toBe(false)
     expect(db).toBe(memory)
     expect(db.isOpen()).toBe(true)
+    expect(logged).toHaveBeenCalledWith('Stockage indisponible, repli en mémoire :', expect.any(Error))
+    logged.mockRestore()
   })
 })

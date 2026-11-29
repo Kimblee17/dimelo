@@ -86,10 +86,17 @@ export function SessionScreen({ engine, onFinish, onPause, now = currentDate }: 
     }
   }
 
-  /** « Quitter » : attend la fin de l'enregistrement en cours, puis revient à l'accueil. */
+  /**
+   * « Quitter » : attend la fin de l'enregistrement en cours, puis revient à l'accueil.
+   * Si la dernière carte vient d'être répondue, il n'y a rien à reprendre : on affiche le bilan.
+   */
   const quit = async () => {
     await pending.current
-    onPause()
+    if (nextSteps.current !== null && index + 1 >= nextSteps.current.length) {
+      await finish()
+    } else {
+      onPause()
+    }
   }
 
   /** Mémorise la suite de la session : après une interruption, on reprendra à l'étape suivante. */
