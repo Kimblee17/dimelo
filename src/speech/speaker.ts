@@ -23,6 +23,8 @@ interface UtteranceLike {
 }
 
 interface SynthesisLike {
+  speaking?: boolean
+  pending?: boolean
   getVoices(): VoiceLike[]
   speak(utterance: UtteranceLike): void
   cancel(): void
@@ -82,7 +84,8 @@ export function createSpeaker(host: SynthesisHost): Speaker {
     },
     speak(text, rate) {
       if (!voice) return
-      synth.cancel()
+      // Ne coupe que si une lecture est en cours : Chrome perd parfois un énoncé lancé juste après cancel().
+      if (synth.speaking || synth.pending) synth.cancel()
       const utterance = new Utterance(text)
       utterance.lang = 'es-ES'
       utterance.voice = voice

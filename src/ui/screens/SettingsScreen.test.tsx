@@ -102,5 +102,19 @@ describe('SettingsScreen', () => {
       expect(screen.getByRole('checkbox', { name: 'Écouter les réponses' })).toBeDisabled()
       expect(screen.queryByRole('group', { name: 'Vitesse de la voix' })).not.toBeInTheDocument()
     })
+
+    it('synthèse en erreur : traitée comme sans voix ; quitter l’écran coupe la lecture', async () => {
+      const engine = await makeEngine()
+      const cancel = vi.fn()
+      const speech: Speech = {
+        recognizer: { supported: true, listen: vi.fn() },
+        speaker: { ready: () => Promise.reject(new Error('audio')), speak: vi.fn(), cancel },
+      }
+      const { unmount } = render(<SettingsScreen engine={engine} speech={speech} onBack={vi.fn()} now={now} download={vi.fn()} />)
+      expect(await screen.findByText(/Aucune voix espagnole \(Espagne\)/)).toBeInTheDocument()
+      expect(cancel).not.toHaveBeenCalled()
+      unmount()
+      expect(cancel).toHaveBeenCalled()
+    })
   })
 })

@@ -245,6 +245,64 @@ describe('ExerciseCard — voix', () => {
     expect(onCheck.mock.calls[0][0].outcome).toBe('exact')
   })
 
+  it('échec : le message de repli est annoncé ; le bouton du micro expose son état', async () => {
+    const { voice } = renderVoiceCard()
+    const mic = screen.getByRole('button', { name: 'Parler' })
+    expect(mic).toHaveAttribute('aria-pressed', 'false')
+    await userEvent.click(mic)
+    expect(screen.getByRole('button', { name: /J’écoute/ })).toHaveAttribute('aria-pressed', 'true')
+    voice.fail('denied')
+    expect(await screen.findByRole('status')).toHaveTextContent('Micro non autorisé')
+  })
+
+  it('seuls les textes espagnols sont marqués en espagnol', async () => {
+    const { voice } = renderVoiceCard()
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    voice.hear('El billete')
+    const heard = await screen.findByText('El billete')
+    expect(heard).toHaveAttribute('lang', 'es')
+    expect(heard.parentElement).not.toHaveAttribute('lang')
+    const answer = screen.getByText('el billete', { selector: 'strong' })
+    expect(answer).toHaveAttribute('lang', 'es')
+    expect(answer.parentElement).not.toHaveAttribute('lang')
+  })
+
+  it('startWithKeyboard : la carte démarre au clavier, la voix reste proposée', async () => {
+    const { voice } = renderVoiceCard({ startWithKeyboard: true })
+    expect(screen.getByLabelText('Ta réponse en espagnol')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Parler' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Répondre à voix haute' }))
+    expect(screen.getByRole('button', { name: 'Parler' })).toBeInTheDocument()
+    expect(voice.listen).not.toHaveBeenCalled()
+  })
+
+  it('onVoiceFailure reçoit la raison du repli, pas un abandon', async () => {
+    const onVoiceFailure = vi.fn()
+    const denied = renderVoiceCard({ onVoiceFailure })
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    denied.voice.fail('denied')
+    await screen.findByText(/Micro non autorisé/)
+    expect(onVoiceFailure).toHaveBeenCalledExactlyOnceWith('denied')
+
+    cleanup()
+    onVoiceFailure.mockClear()
+    renderVoiceCard({ onVoiceFailure })
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Répondre au clavier' }))
+    await Promise.resolve()
+    expect(onVoiceFailure).not.toHaveBeenCalled()
+  })
+
+  it('une écoute ratée n’est pas comptée dans le temps de réponse', async () => {
+    // Montage 1 000, début d'écoute 2 000, échec 10 000, validation au clavier 13 000.
+    const times = [1000, 2000, 10000, 13000]
+    const { voice, onCheck } = renderVoiceCard({ clock: () => times.shift() ?? 99999 })
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    voice.fail('silence')
+    await userEvent.type(await screen.findByLabelText('Ta réponse en espagnol'), 'el billete{Enter}')
+    expect(onCheck.mock.calls[0][0]).toMatchObject({ outcome: 'exact', ms: 4000, input: 'keyboard' })
+  })
+
   it('« Écouter » relit la réponse ; sans audio, pas de bouton', async () => {
     const say = vi.fn()
     const { input } = renderCard({ say })

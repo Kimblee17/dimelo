@@ -49,9 +49,13 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## Dette technique relevée en M3
 
-- **checker** : les nombres dictés arrivent en chiffres (« 2 noches ») alors que le contenu les écrit en lettres : à traiter avant le contenu qui en contient (M4-M5)
+- **checker** : nombres dictés convertis de 0 à 31 et par dizaines jusqu'à 100 ; au-delà (années, prix), à compléter quand le contenu en aura
+- **checker** : tests manquants (cas accent, égalité article/faute)
 - **srs** : médianes de temps communes au clavier et à la voix ; à séparer si l'historique montre un écart
 - **speech** : sur beaucoup d'Android, la reconnaissance passe par le réseau (repli clavier hors ligne)
+- **speech** : résultat vide résolu en liste vide (géré par la carte) ; pas de test du nettoyage des minuteurs ni du retrait de l'écouteur voiceschanged ; lookUp() peut remettre la voix à null
+- **engine** : updateSettings accepte un undefined explicite ; défauts figés au premier enregistrement ; deux bascules rapides peuvent s'écraser (pas de file d'écriture)
+- **ui** : finishRef écrit pendant le rendu ; classe mic-icon sans règle ; chemins non testés (no-mic, unavailable, listen() qui lève, transcription vide, réglages illisibles, audio coupé) ; explications des réglages non liées par aria-describedby ; boucle de découverte du test App fragile ; vérifier sur appareil que TalkBack ne se fait pas transcrire et que la lecture juste après l'écoute n'est pas coupée
 
 ## Idées hors v1
 

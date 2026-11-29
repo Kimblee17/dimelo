@@ -26,4 +26,15 @@ describe('checkSpoken', () => {
     expect(checkSpoken(['  ', 'el billete'], billete)).toMatchObject({ outcome: 'exact', heard: 'el billete' })
     expect(checkSpoken([], billete)).toMatchObject({ outcome: 'wrong', correct: false, heard: '' })
   })
+
+  it('nombres dictés en chiffres : convertis en lettres, transcription d’origine affichée', () => {
+    const result = checkSpoken(['Llego al aeropuerto a las 10'], { answers: ['Llego al aeropuerto a las diez.'] })
+    expect(result.outcome).toBe('exact')
+    expect(result.heard).toContain('10')
+    expect(checkSpoken(['para 2 noches'], { answers: ['para dos noches'] })).toMatchObject({ outcome: 'exact' })
+  })
+
+  it('un nombre hors table reste tel quel', () => {
+    expect(checkSpoken(['345'], { answers: ['tres'] })).toMatchObject({ outcome: 'wrong', heard: '345' })
+  })
 })

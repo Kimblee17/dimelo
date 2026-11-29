@@ -28,6 +28,10 @@ interface Props {
   nudgeHintAfterMs?: number
   /** Démarre une écoute ; absent si la réponse à voix haute est désactivée ou impossible. */
   listen?: () => Listening
+  /** Démarre au clavier même si `listen` est fourni (la voix a échoué durablement dans la session). */
+  startWithKeyboard?: boolean
+  /** Signale chaque repli sur le clavier (hors abandon). */
+  onVoiceFailure?: (reason: SpeechFailure) => void
   /** Prononce un texte espagnol ; absent si l'audio est désactivé ou sans voix es-ES. */
   say?: (text: string) => void
   /** Phrase à trous à utiliser ; tirée au hasard si absent. */
@@ -89,6 +93,8 @@ export function ExerciseCard({
   onNext,
   nudgeHintAfterMs,
   listen,
+  startWithKeyboard = false,
+  onVoiceFailure,
   say,
   clozeIndex,
   clock = () => performance.now(),
@@ -103,6 +109,8 @@ export function ExerciseCard({
   const fullAnswer = cloze ? fillBlank(cloze.es, cloze.answer) : item.es
 
   const [startedAt] = useState(() => clock())
+  /** Temps perdu en écoutes ratées, retiré du temps de réponse. */
+  const lostMs = useRef(0)
   const inputRef = useRef<HTMLInputElement>(null)
   const caret = useRef<number | null>(null)
   const [value, setValue] = useState('')
@@ -111,7 +119,7 @@ export function ExerciseCard({
   const [rating, setRating] = useState<RatingValue | null>(null)
   const [saveFailed, setSaveFailed] = useState(false)
   const [nudge, setNudge] = useState(false)
-  const [mode, setMode] = useState<InputMode>(listen ? 'voice' : 'keyboard')
+  const [mode, setMode] = useState<InputMode>(listen && !startWithKeyboard ? 'voice' : 'keyboard')
   const [listening, setListening] = useState(false)
   const [heard, setHeard] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -140,7 +148,8 @@ export function ExerciseCard({
 
   const finish = (outcome: Outcome, input: InputMode) => {
     if (result) return
-    const answered: ExerciseResult = { outcome, ms: Math.round(clock() - startedAt), hint, input }
+    const ms = Math.max(0, Math.round(clock() - startedAt - lostMs.current))
+    const answered: ExerciseResult = { outcome, ms, hint, input }
     setResult(answered)
     say?.(fullAnswer)
     onCheck(answered).then(setRating, () => setSaveFailed(true))
@@ -159,15 +168,22 @@ export function ExerciseCard({
     if (reason === 'aborted') return
     setNotice(FALLBACK[reason])
     setMode('keyboard')
+    onVoiceFailure?.(reason)
   }
 
   const startListening = () => {
     if (!listen || listeningRef.current) return
+    const listenedAt = clock()
+    /** Une écoute ratée (hors abandon, qui n'est pas un échec subi) ne compte pas dans le temps de réponse. */
+    const failed = (reason: SpeechFailure) => {
+      if (reason !== 'aborted') lostMs.current += clock() - listenedAt
+      fallBack(reason)
+    }
     let session: Listening
     try {
       session = listen()
     } catch (error) {
-      fallBack(failureOf(error))
+      failed(failureOf(error))
       return
     }
     listeningRef.current = session
@@ -178,7 +194,7 @@ export function ExerciseCard({
         listeningRef.current = null
         setListening(false)
         const spoken = checkSpoken(alternatives, target)
-        if (spoken.heard === '') return fallBack('silence')
+        if (spoken.heard === '') return failed('silence')
         setHeard(spoken.heard)
         finishRef.current(spoken.outcome, 'voice')
       },
@@ -186,7 +202,7 @@ export function ExerciseCard({
         if (listeningRef.current !== session) return
         listeningRef.current = null
         setListening(false)
-        fallBack(failureOf(error))
+        failed(failureOf(error))
       },
     )
   }
@@ -259,11 +275,12 @@ export function ExerciseCard({
         </div>
       )}
 
-      {result === null && mode === 'voice' && (
+      {result === null && mode === 'voice' && listen && (
         <div className="stack">
           <button
             type="button"
             className={listening ? 'btn btn-block btn-mic btn-listening' : 'btn btn-primary btn-block btn-mic'}
+            aria-pressed={listening}
             autoFocus
             onClick={listening ? () => listeningRef.current?.stop() : startListening}
           >
@@ -280,7 +297,11 @@ export function ExerciseCard({
 
       {result === null && mode === 'keyboard' && (
         <form className="stack" onSubmit={submit}>
-          {notice && <p className="voice-notice">{notice}</p>}
+          {notice && (
+            <p className="voice-notice" role="status">
+              {notice}
+            </p>
+          )}
           <input
             ref={inputRef}
             className="answer-input"
@@ -315,9 +336,13 @@ export function ExerciseCard({
             {rating && <strong>{TITLES[rating]}</strong>}
             {rating && remark(result, rating) && <p>{remark(result, rating)}</p>}
             {saveFailed && <p>Réponse non enregistrée : elle ne comptera pas.</p>}
-            {heard !== null && <p lang="es">Entendu : « {heard} »</p>}
-            <p lang="es">
-              Réponse : <strong>{fullAnswer}</strong>
+            {heard !== null && (
+              <p>
+                Entendu : « <span lang="es">{heard}</span> »
+              </p>
+            )}
+            <p>
+              Réponse : <strong lang="es">{fullAnswer}</strong>
             </p>
           </div>
           <div className="row">

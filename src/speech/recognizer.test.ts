@@ -11,6 +11,8 @@ class FakeRecognition {
   onresult: ((event: { results: { transcript: string }[][] }) => void) | null = null
   onerror: ((event: { error: string }) => void) | null = null
   onend: (() => void) | null = null
+  onaudiostart: (() => void) | null = null
+  onspeechstart: (() => void) | null = null
   start = vi.fn()
   stop = vi.fn(() => this.onend?.())
   abort = vi.fn(() => {
@@ -19,6 +21,14 @@ class FakeRecognition {
   })
   constructor() {
     FakeRecognition.last = this
+  }
+  /** Le micro capte (autorisation accordée). */
+  audioStart() {
+    this.onaudiostart?.()
+  }
+  /** L'utilisateur commence à parler. */
+  speechStart() {
+    this.onspeechstart?.()
   }
   hear(...transcripts: string[]) {
     this.onresult?.({ results: [transcripts.map((transcript) => ({ transcript }))] })
@@ -71,12 +81,40 @@ describe('createRecognizer', () => {
     expect(await reasonOf(listening.result)).toBe('silence')
   })
 
-  it('rien au bout de 8 s → silence, et l’écoute est arrêtée', async () => {
+  it('le délai ne court pas avant le début de la capture (demande d’autorisation du micro)', async () => {
+    const listening = createRecognizer(host).listen()
+    let settled = false
+    void listening.result.then(
+      () => (settled = true),
+      () => (settled = true),
+    )
+    vi.advanceTimersByTime(20_000)
+    await Promise.resolve()
+    expect(settled).toBe(false)
+    expect(FakeRecognition.last.abort).not.toHaveBeenCalled()
+  })
+
+  it('aucune parole 8 s après le début de la capture → silence, et l’écoute est arrêtée', async () => {
     const listening = createRecognizer(host).listen()
     const reason = reasonOf(listening.result)
-    vi.advanceTimersByTime(SILENCE_MS)
+    FakeRecognition.last.audioStart()
+    vi.advanceTimersByTime(SILENCE_MS - 1)
+    expect(FakeRecognition.last.abort).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1)
     expect(await reason).toBe('silence')
     expect(FakeRecognition.last.abort).toHaveBeenCalled()
+  })
+
+  it('parole commencée avant 8 s : plus de délai, le résultat tardif est accepté', async () => {
+    const listening = createRecognizer(host).listen()
+    const recognition = FakeRecognition.last
+    recognition.audioStart()
+    vi.advanceTimersByTime(7_000)
+    recognition.speechStart()
+    vi.advanceTimersByTime(3_000)
+    recognition.hear('a las diez')
+    await expect(listening.result).resolves.toEqual(['a las diez'])
+    expect(recognition.abort).not.toHaveBeenCalled()
   })
 
   it('stop() demande le résultat ; cancel() abandonne avec aborted', async () => {

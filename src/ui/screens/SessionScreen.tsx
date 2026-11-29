@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Engine, SessionSummary } from '../../app/engine'
 import { reinsertLater, type SessionStep } from '../../session/compose'
-import { NO_SPEECH, type Speech } from '../../speech'
+import { NO_SPEECH, type Speech, type SpeechFailure } from '../../speech'
 import { DiscoverCard } from '../exercises/DiscoverCard'
 import { ExerciseCard, type CardExercise, type ExerciseResult } from '../exercises/ExerciseCard'
 
@@ -24,6 +24,9 @@ interface RunningSession {
 /** Délai avant de mettre l'indice en avant, en rampe et en session allégée (spec § 5.5 et 5.6). */
 export const NUDGE_MS = 5_000
 
+/** Échecs qui se reproduiraient à chaque carte ; « rien entendu » n'en fait pas partie. */
+const DURABLE_FAILURES = new Set<SpeechFailure>(['denied', 'no-mic', 'unavailable', 'network'])
+
 const currentDate = () => new Date()
 
 export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, now = currentDate }: Props) {
@@ -42,15 +45,23 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   const [voice, setVoice] = useState(false)
   /** Vitesse de lecture des réponses, ou null si l'audio est coupé ou sans voix es-ES. */
   const [audioRate, setAudioRate] = useState<number | null>(null)
+  /**
+   * La voix a échoué durablement (micro refusé, pas de micro, pas de réseau, indisponible) :
+   * les cartes suivantes démarrent au clavier. La préférence n'est pas modifiée (spec § 12) :
+   * on retente à la session suivante.
+   */
+  const [voiceBlocked, setVoiceBlocked] = useState(false)
 
   useEffect(() => {
     if (started.current) return
     started.current = true
     // Sans réglages lisibles, la session se fait au clavier et sans audio.
     const settings = engine.getSettings().catch(() => null)
-    void settings.then(async (value) => {
-      if (value?.audio && (await speech.speaker.ready())) setAudioRate(value.ttsRate)
-    })
+    void settings
+      .then(async (value) => {
+        if (value?.audio && (await speech.speaker.ready())) setAudioRate(value.ttsRate)
+      })
+      .catch(() => {}) // Une erreur d'audio ne doit jamais remonter : la session se fait sans lecture.
     Promise.all([engine.startSession(now()), settings]).then(
       ([opened, value]) => {
         setVoice(value?.voice === true && speech.recognizer.supported)
@@ -195,6 +206,9 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
         return speech.recognizer.listen()
       }
     : undefined
+  const onVoiceFailure = (reason: SpeechFailure) => {
+    if (DURABLE_FAILURES.has(reason)) setVoiceBlocked(true)
+  }
 
   return (
     <main className="screen">
@@ -217,6 +231,8 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
           onNext={() => void moveOn()}
           nudgeHintAfterMs={session.nudgeHint ? NUDGE_MS : undefined}
           listen={listen}
+          startWithKeyboard={voiceBlocked}
+          onVoiceFailure={onVoiceFailure}
           say={say}
         />
       )}

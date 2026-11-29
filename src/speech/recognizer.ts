@@ -23,7 +23,7 @@ export interface Recognizer {
   listen(): Listening
 }
 
-/** Délai sans résultat avant de basculer sur le clavier (spec § 12). */
+/** Délai sans parole après le début de la capture avant de basculer sur le clavier (spec § 12). */
 export const SILENCE_MS = 8_000
 /** Nombre de transcriptions demandées (spec § 4.1). */
 export const ALTERNATIVES = 3
@@ -36,6 +36,8 @@ interface RecognitionLike {
   onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null
   onerror: ((event: { error: string }) => void) | null
   onend: (() => void) | null
+  onaudiostart: (() => void) | null
+  onspeechstart: (() => void) | null
   start(): void
   stop(): void
   abort(): void
@@ -94,10 +96,17 @@ export function createRecognizer(host: RecognitionHost): Recognizer {
         }
         recognition.onerror = (event) => fail(ERRORS[event.error] ?? 'unavailable')
         recognition.onend = () => fail('silence')
-        timer = setTimeout(() => {
-          fail('silence')
-          recognition.abort()
-        }, SILENCE_MS)
+        // Le délai ne compte que le silence : il part quand le micro capte (autorisation accordée)
+        // et s'arrête dès que l'utilisateur parle (la reconnaissance s'arrête seule en fin de phrase).
+        recognition.onaudiostart = () => {
+          if (settled) return
+          clearTimeout(timer)
+          timer = setTimeout(() => {
+            fail('silence')
+            recognition.abort()
+          }, SILENCE_MS)
+        }
+        recognition.onspeechstart = () => clearTimeout(timer)
         try {
           recognition.start()
         } catch {

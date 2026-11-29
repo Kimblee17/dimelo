@@ -39,13 +39,21 @@ export function SettingsScreen({ engine, onBack, speech = NO_SPEECH, now = curre
 
   useEffect(() => {
     let active = true
-    void speech.speaker.ready().then((ready) => {
-      if (active) setVoiceReady(ready)
-    })
+    speech.speaker
+      .ready()
+      .then((ready) => {
+        if (active) setVoiceReady(ready)
+      })
+      .catch(() => {
+        if (active) setVoiceReady(false)
+      })
     return () => {
       active = false
     }
   }, [speech])
+
+  // En quittant l'écran, l'exemple en cours de lecture s'arrête.
+  useEffect(() => () => speech.speaker.cancel(), [speech])
 
   const reload = useCallback(
     () => engine.getSettings().then(setSettings, () => setError('Impossible de lire les réglages.')),

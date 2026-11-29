@@ -17,6 +17,7 @@ function fakeSynthesis(initial: VoiceLike[]) {
   let voices = initial
   const listeners = new Set<() => void>()
   const synth = {
+    speaking: false,
     getVoices: () => voices,
     speak: vi.fn(),
     cancel: vi.fn(),
@@ -50,13 +51,18 @@ describe('createSpeaker', () => {
     expect(() => speaker.speak('hola', 1)).not.toThrow()
   })
 
-  it('prononce en es-ES avec la voix choisie et la vitesse demandée, après avoir coupé la lecture en cours', async () => {
+  it('prononce en es-ES avec la voix choisie et la vitesse demandée, en ne coupant que la lecture en cours', async () => {
     const { synth, host } = fakeSynthesis([mexico, madridLocal])
     const speaker = createSpeaker(host)
     await expect(speaker.ready()).resolves.toBe(true)
     speaker.speak('el billete', 0.9)
-    expect(synth.cancel).toHaveBeenCalledOnce()
+    // Rien en cours : pas de coupure (Chrome perd parfois un énoncé lancé juste après cancel()).
+    expect(synth.cancel).not.toHaveBeenCalled()
     expect(synth.speak).toHaveBeenCalledWith(expect.objectContaining({ text: 'el billete', lang: 'es-ES', rate: 0.9, voice: madridLocal }))
+    synth.speaking = true
+    speaker.speak('la maleta', 0.9)
+    expect(synth.cancel).toHaveBeenCalledOnce()
+    expect(synth.speak).toHaveBeenLastCalledWith(expect.objectContaining({ text: 'la maleta' }))
   })
 
   it('attend les voix chargées après coup', async () => {

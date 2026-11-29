@@ -7,6 +7,8 @@ import { App } from './ui/App'
 import './ui/theme.css'
 
 const speech = createSpeech()
+// Précharge les voix (Chrome les charge après coup) : elles seront prêtes à la première lecture.
+void speech.speaker.ready()
 
 function Root() {
   const [start, setStart] = useState<AppStart | null>(null)

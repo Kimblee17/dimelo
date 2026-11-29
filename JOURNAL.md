@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-11-29 — M3 : correctifs de la revue finale
+
+- Reconnaissance : le délai de 8 s compte le silence après le début de la capture (plus la demande d'autorisation du micro ni la parole elle-même).
+- Nombres dictés en chiffres convertis en lettres (« a las 10 » → « a las diez »).
+- Après un échec durable (micro refusé, pas de micro, pas de réseau, indisponible), les cartes suivantes de la session démarrent au clavier ; la préférence reste activée.
+- Une écoute ratée n'est plus comptée dans le temps de réponse.
+- Accessibilité : message de repli annoncé, état du micro exposé, seuls les textes espagnols marqués en espagnol. Synthèse : coupure seulement si une lecture est en cours, voix préchargées au démarrage, lecture coupée en quittant les réglages.
+
+---
+
 ## 2026-11-29 — M3 : spec à jour et suivi
 
 - Spec : déroulé d'un exercice à voix haute (§ 4.1), relecture de l'audio en découverte (§ 3), réglages `voice`, `audio` et `ttsRate` (§ 9), synthèse vocale (§ 12), jalon M3 (§ 15).
