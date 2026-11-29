@@ -5,7 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M3 (`docs/superpowers/plans/2026-11-29-m3-voix.md`)
+- [ ] Vérifier M3 sur Chrome Android après la mise en ligne : autorisation du micro, réponse dictée juste et fausse, repli clavier (micro refusé, mode avion), lecture des réponses et du mot découvert, vitesse de la voix, réglages « Voix » ; noter si une voix es-ES est présente et si la reconnaissance marche hors ligne
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -13,7 +13,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - [x] **M1 — Socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, vérification des réponses, exercices de type mot et phrase à trous, FSRS, paliers 1-2, session simple, stockage, déploiement sur GitHub Pages
 - [x] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
   - Reporté en M5 : retrait des derniers exercices quand la session dépasse l'estimation de plus de 20 % (sert à préserver le défi)
-- [ ] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier
+- [x] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier, réglages « Voix »
 - [ ] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation
 - [ ] **M5 — Voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, Rafale, Conjugaison, Scène express, test de positionnement, jauge de niveau A1/A2
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
@@ -46,6 +46,12 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **engine** : `reviewSuccess`/`reviewCount` à 0 sans révision (contrat implicite avec `sessionPolicy`) ; `homeStats` écrit via `closeStaleSessions` ; `lastBackupAt` enregistré même si le téléchargement échoue ; assertion non nulle sans commentaire ; des étapes reprises dont l'item a disparu du contenu feraient planter l'écran (pas de garde ni d'error boundary)
 - **ui** : « mot(s) » dans le bilan alors que les items peuvent être des phrases ; `attempt()` masque un rechargement raté ; pas de test des boutons de durée, d'« Annuler » ni de l'échec d'import ; pas d'anneau de focus sur « Importer » ni de garde contre le double appui ; échec d'enregistrement d'une découverte sans message ; « Quitter » pendant la fin de session affiche l'accueil puis le bilan ; l'ensemble des items réinsérés n'est pas conservé après reprise ; `fillBlank` ne gère ni “ ” » ni plusieurs `___` ; tests manquants (câblage de l'indice mis en avant, écrans d'échec et vides, `bootstrap`) ; la boucle de 40 étapes du test App gagnerait à attendre une condition ; région `aria-live` montée avec son contenu
 - **spec** : `SessionStep` non défini au § 9
+
+## Dette technique relevée en M3
+
+- **checker** : les nombres dictés arrivent en chiffres (« 2 noches ») alors que le contenu les écrit en lettres : à traiter avant le contenu qui en contient (M4-M5)
+- **srs** : médianes de temps communes au clavier et à la voix ; à séparer si l'historique montre un écart
+- **speech** : sur beaucoup d'Android, la reconnaissance passe par le réseau (repli clavier hors ligne)
 
 ## Idées hors v1
 

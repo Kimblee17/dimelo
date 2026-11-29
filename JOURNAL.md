@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M3 : spec à jour et suivi
+
+- Spec : déroulé d'un exercice à voix haute (§ 4.1), relecture de l'audio en découverte (§ 3), réglages `voice`, `audio` et `ttsRate` (§ 9), synthèse vocale (§ 12), jalon M3 (§ 15).
+- Suivi : vérification Android de M3 et dette technique relevée en M3 ajoutées à `A_FAIRE.md`.
+
+---
+
 ## 2026-11-29 — M3 : voix dans la session et réglages
 
 - Session : réponses à voix haute si le réglage est activé et le navigateur compatible ; mot découvert et bonnes réponses lus si une voix d'Espagne est disponible ; la lecture est coupée avant chaque écoute et en quittant la session.
