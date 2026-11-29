@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-29 — M1 : « Quitter » fiable et test d'interface stabilisé
+
+- « Quitter » et « Retour » attendent la fin de l'enregistrement en cours puis terminent la session, au lieu d'ignorer l'appui. La fin de session ne peut plus être déclenchée deux fois.
+- Nouveau test : « Quitter » pendant l'enregistrement d'une découverte.
+- Test « accueil → session → bilan » : il attend désormais le passage effectif à l'étape 2 (il échouait parfois).
+- Branche `m1-socle-jouable` fusionnée dans `main`.
+
+---
+
 ## 2026-11-29 — M1 : correctifs de la revue finale
 
 - Indice : les « ¿ » / « ¡ » de tête sont conservés mais ne comptent plus comme lettre (`¿c…`) ; espaces superflus ignorés.

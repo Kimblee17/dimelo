@@ -45,7 +45,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **session** : l'alternance des types n'est pas tentée dans l'échauffement ni pour les rappels prêts ; le remplissage des items dus sous 24 h s'arrête au premier qui ne tient pas ; formulation ambiguë de l'étape 3 du § 5.3 ; contrat d'appel de `ComposeInput` non documenté (identifiants en double, NaN, durées ≤ 0)
 - **storage** : helper partagé `isCorrect(outcome)` (trois copies) ; tests pour `skipped` et pour l'écrasement par `putState` ; index `[exercise+at]` (Dexie v2)
 - **engine** : `newCount` écrasé si on quitte tôt ; `answer()` sans transaction ; `homeStats` compte les items retirés du contenu ; tests manquants (≥ 10 échantillons, `mastered` > 0, item inconnu, plafond du palier)
-- **ui** : initialisation paresseuse de `useRef(clock())` ; aria-live, role et aria-label ; le bouton Indice prend le focus et ferme le clavier mobile (à vérifier sur Android) ; tests de typo, d'article et du contrat cloze ; le test App n'atteint pas le rappel (spec § 12) ; `startSession` et `homeStats` sans `.catch` (écran bloqué, à traiter avec le bandeau IndexedDB) ; la barre de progression recule après une réinsertion ; test de la garde de « Quitter » pendant l'enregistrement d'une réponse
+- **ui** : initialisation paresseuse de `useRef(clock())` ; aria-live, role et aria-label ; le bouton Indice prend le focus et ferme le clavier mobile (à vérifier sur Android) ; tests de typo, d'article et du contrat cloze ; le test App n'atteint pas le rappel (spec § 12) ; `startSession` et `homeStats` sans `.catch` (écran bloqué, à traiter avec le bandeau IndexedDB) ; la barre de progression recule après une réinsertion
 
 ## Idées hors v1
 

@@ -30,7 +30,9 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: /continuer/ }))
 
     // Deuxième étape : une autre découverte (pas encore de révision).
-    expect(await screen.findByText('Nouveau')).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1'))
+    expect(screen.getByText('Nouveau')).toBeInTheDocument()
+    expect(screen.queryByText('hola')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Quitter' }))
     expect(await screen.findByText('Session terminée')).toBeInTheDocument()
@@ -38,6 +40,32 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
     expect(await screen.findByText('Madrid — La llegada')).toBeInTheDocument()
     // « hola » a été découvert : il compte comme mot vu.
+    await waitFor(() => expect(screen.getByText('mots vus').previousSibling).toHaveTextContent('1'))
+  })
+
+  it('« Quitter » pendant un enregistrement attend sa fin puis termine la session', async () => {
+    const user = userEvent.setup()
+    const engine = await makeEngine()
+    let release = () => {}
+    const slowEngine = {
+      ...engine,
+      discover: async (itemId: string, now: Date) => {
+        await new Promise<void>((resolve) => (release = resolve))
+        await engine.discover(itemId, now)
+      },
+    }
+    render(<App engine={slowEngine} />)
+
+    const start = await screen.findByRole('button', { name: 'Commencer la session' })
+    await waitFor(() => expect(start).toBeEnabled())
+    await user.click(start)
+    await user.click(await screen.findByRole('button', { name: /continuer/ }))
+    // La découverte est en cours d'enregistrement : « Quitter » ne doit pas être perdu.
+    await user.click(screen.getByRole('button', { name: 'Quitter' }))
+    release()
+
+    expect(await screen.findByText('Session terminée')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
     await waitFor(() => expect(screen.getByText('mots vus').previousSibling).toHaveTextContent('1'))
   })
 

@@ -19,6 +19,8 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
   const [session, setSession] = useState<RunningSession | null>(null)
   const [index, setIndex] = useState(0)
   const busy = useRef(false)
+  const finishing = useRef(false)
+  const pending = useRef<Promise<unknown>>(Promise.resolve())
   const started = useRef(false)
   const reinserted = useRef(new Set<string>())
 
@@ -36,24 +38,31 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
     )
   }
 
-  const finish = async () => onFinish(await engine.finishSession(session.id, now()))
-
-  /** « Quitter » / « Retour » : ignoré tant qu'une réponse s'enregistre ou qu'une fin est en cours. */
-  const quit = async () => {
-    if (busy.current) return
-    busy.current = true
+  /** Termine la session une seule fois, même en cas de double appui. */
+  const finish = async () => {
+    if (finishing.current) return
+    finishing.current = true
+    let summary: SessionSummary
     try {
-      await finish()
-    } finally {
-      busy.current = false
+      summary = await engine.finishSession(session.id, now())
+    } catch (error) {
+      finishing.current = false
+      throw error
     }
+    onFinish(summary)
+  }
+
+  /** « Quitter » / « Retour » : attend la fin de l'enregistrement en cours, puis termine la session. */
+  const quit = async () => {
+    await pending.current.catch(() => {})
+    await finish()
   }
 
   /** Passe à l'étape suivante, ou termine la session. Empêche les doubles clics. */
   const advance = async (work: () => Promise<SessionStep[]>) => {
-    if (busy.current) return
+    if (busy.current || finishing.current) return
     busy.current = true
-    try {
+    const run = (async () => {
       const steps = await work()
       if (index + 1 >= steps.length) {
         await finish()
@@ -61,6 +70,10 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
         setSession({ ...session, steps })
         setIndex(index + 1)
       }
+    })()
+    pending.current = run
+    try {
+      await run
     } finally {
       busy.current = false
     }
