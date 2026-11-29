@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-29 — Plan d'implémentation du jalon M2
+
+- Plan M2 (10 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md` : politique de session (rampe, allègement, dosage des nouveautés), points faibles, paliers 3-4 en session allégée, série de jours, base v2, sauvegarde JSON, repli en mémoire, moteur, réglages, pause et reprise, message selon la note.
+- Décision de l'utilisateur : « Quitter » met la session en pause ; elle se reprend le même jour.
+- Tout le code du plan a été prototypé avant rédaction : 151 tests, typage et build au vert, parcours vérifié dans le navigateur en vue téléphone. Les 9 tâches de code ont été rejouées une à une depuis `main`, chacune au vert.
+
+---
+
 ## 2026-11-29 — M1 : vérifié sur Android
 
 - L'utilisateur a validé l'app sur Chrome Android : session, installation sur l'écran d'accueil, ouverture en plein écran, fonctionnement en mode avion, clavier et touches d'accent. Le jalon M1 est clos.
