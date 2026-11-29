@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Item } from '../content/types'
-import { applyRating, exerciseForLevel, isMastered, maxLevelFor } from './ladder'
+import { applyRating, askedLevel, exerciseForLevel, isMastered, levelOfExercise, maxLevelFor } from './ladder'
 
 function makeItem(overrides: Partial<Item> = {}): Item {
   return {
@@ -67,5 +67,44 @@ describe('isMastered', () => {
     expect(isMastered({ ladder: 2, streakAtLevel: 0 }, 2, 21)).toBe(true)
     expect(isMastered({ ladder: 2, streakAtLevel: 0 }, 2, 20)).toBe(false)
     expect(isMastered({ ladder: 1, streakAtLevel: 0 }, 2, 60)).toBe(false)
+  })
+})
+
+describe('levelOfExercise', () => {
+  it('donne le palier de chaque exercice à palier', () => {
+    expect(levelOfExercise('word')).toBe(1)
+    expect(levelOfExercise('cloze')).toBe(2)
+    expect(levelOfExercise('sentence')).toBe(3)
+    expect(levelOfExercise('situation')).toBe(4)
+    expect(levelOfExercise('conjugation')).toBeUndefined()
+  })
+})
+
+describe('askedLevel', () => {
+  const normal = { ramp: false, light: false }
+  it('session normale : le palier de l’item, borné par son contenu', () => {
+    expect(askedLevel(3, 4, normal)).toBe(3)
+    expect(askedLevel(3, 2, normal)).toBe(2)
+  })
+
+  it('session allégée : les paliers 3 et 4 descendent d’un cran, pas les paliers 1 et 2', () => {
+    expect(askedLevel(4, 4, { ramp: false, light: true })).toBe(3)
+    expect(askedLevel(3, 4, { ramp: false, light: true })).toBe(2)
+    expect(askedLevel(2, 4, { ramp: false, light: true })).toBe(2)
+  })
+
+  it('rampe : jamais au-delà du palier 2', () => {
+    expect(askedLevel(4, 4, { ramp: true, light: false })).toBe(2)
+    expect(askedLevel(1, 4, { ramp: true, light: false })).toBe(1)
+  })
+})
+
+describe('applyRating sans montée', () => {
+  it('Good sous le palier : ni montée ni progression de la série', () => {
+    expect(applyRating({ ladder: 3, streakAtLevel: 1 }, 3, 4, false)).toEqual({ ladder: 3, streakAtLevel: 1 })
+  })
+
+  it('Again sous le palier : la descente s’applique quand même', () => {
+    expect(applyRating({ ladder: 3, streakAtLevel: 1 }, 1, 4, false)).toEqual({ ladder: 2, streakAtLevel: 0 })
   })
 })

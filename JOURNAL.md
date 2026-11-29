@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M2 : paliers 3 et 4 en session allégée
+
+- `ladder` : palier interrogé selon la session (allégée : paliers 3 et 4 interrogés au palier inférieur ; rampe : palier 2 au plus) ; une réponse donnée sous le palier de l'item compte pour FSRS mais ne le fait pas monter.
+
+---
+
 ## 2026-11-29 — M2 : points faibles et budget
 
 - Nouveau module pur `session/weak` : un tag est faible quand ses 30 dernières réponses (au moins 10) comptent moins de 70 % de Good ou Easy.
