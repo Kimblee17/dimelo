@@ -4,6 +4,84 @@
 
 ---
 
+## 2026-11-29 — M1 : correctifs de la revue finale
+
+- Indice : les « ¿ » / « ¡ » de tête sont conservés mais ne comptent plus comme lettre (`¿c…`) ; espaces superflus ignorés.
+- « Quitter » et « Retour » passent par la garde `busy` : plus de fin de session pendant l'enregistrement d'une réponse.
+- Demande de stockage persistant au démarrage.
+- Suivi : liste de contrôle Android, dette technique M1, précisions M2 (paliers 3-4, libellé « Correct »), note MSYS dans le plan.
+
+## 2026-11-29 — M1 : déploiement
+
+- GitHub Action : tests, build sous `/<dépôt>/` et publication sur GitHub Pages à chaque push sur `main`.
+- Jalon M1 terminé : l'app est jouable sur téléphone.
+
+---
+
+## 2026-11-29 — M1 : application jouable
+
+- Écrans accueil (étape en cours, compteurs), session (barre de progression, découvertes, exercices, réinsertion d'un exercice raté) et bilan.
+- Mise à jour de la PWA proposée sur l'accueil, jamais appliquée en pleine session.
+
+---
+
+## 2026-11-29 — M1 : exercices à l'écran
+
+- Fiche de découverte, exercice « mot » et « phrase à trous » : saisie, barre d'accents (á é í ó ú ñ ü ¿ ¡), indice, « Je ne sais pas », retour immédiat avec la bonne réponse.
+- Thème « carnet de voyage » pensé pour le téléphone.
+
+---
+
+## 2026-11-29 — M1 : moteur d'application
+
+- Assemble contenu, FSRS, paliers, composeur et stockage : démarrage d'une session, découverte, réponse notée, bilan, statistiques de l'accueil.
+- `createAppEngine()` (`src/app/bootstrap.ts`) : point d'entrée unique pour l'interface.
+
+---
+
+## 2026-11-29 — M1 : stockage local
+
+- Base IndexedDB (Dexie) : état de chaque item, journal des réponses, journal des sessions.
+- Accès aux données : temps des dernières réponses justes par type d'exercice, réponses d'une session.
+
+---
+
+## 2026-11-29 — M1 : composeur de session, espacement dégradé documenté
+
+- Sans autre exercice pour intercaler, les rappels de découverte sont rapprochés plutôt qu'abandonnés : comportement commenté dans `compose.ts`, pinné par deux tests, et précisé dans la spec § 5.3.
+
+## 2026-11-29 — M1 : composeur de session
+
+- Budget de 12 min : révisions dues les plus fragiles d'abord (jusqu'à 70 %), 6 nouveautés si rien n'est reporté, puis remplissage.
+- Échauffement, découvertes rappelées 2 fois et espacées d'au moins 3 étapes, alternance des types d'exercice, réinsertion d'un exercice raté.
+- Spec § 5.3 : règle de remplissage précisée.
+
+## 2026-11-29 — M1 : paliers de maîtrise (montée, descente, plafond, maîtrisé)
+
+- Échelle de 4 paliers (mot → phrase à trous → phrase → situation), plafonnée au contenu disponible ; montée après 2 bonnes réponses, descente sur un échec.
+- Les paliers passent de M2 à M1, car ils servent à choisir l'exercice (spec § 15 mise à jour).
+
+## 2026-11-29 — M1 : révision espacée FSRS et note déduite automatiquement
+
+- Adaptateur ts-fsrs 6 (rétention visée 0,90) : nouvelle carte, révision, probabilité de rappel, sérialisation JSON.
+- Note déduite automatiquement de la réponse, du temps (médiane personnelle par type d'exercice) et des indices.
+
+## 2026-11-29 — M1 : vérification des réponses
+
+- Normalisation (casse, ponctuation), tolérance aux accents et au ñ, fautes de frappe selon la longueur du mot, article obligatoire pour les noms, réponses alternatives.
+- Indices progressifs (article puis premières lettres).
+
+## 2026-11-29 — M1 : contenu de l'étape Madrid
+
+- Modèle de contenu, validation au chargement (items invalides ignorés et signalés).
+- Étape Madrid : 45 items A1 (salutations, présentations, aéroport, hôtel), chacun avec une phrase à trous.
+- Spec § 9 : une phrase à trous peut accepter plusieurs réponses (`accept`).
+
+## 2026-11-29 — M1 : initialisation du projet
+
+- Projet Vite + React + TypeScript, PWA installable (vite-plugin-pwa), icônes générées.
+- Environnement de test : Vitest, jsdom, Testing Library, IndexedDB simulé.
+
 ## 2026-11-29 — Plan d'implémentation du jalon M1
 
 - Spec relue et validée par l'utilisateur.

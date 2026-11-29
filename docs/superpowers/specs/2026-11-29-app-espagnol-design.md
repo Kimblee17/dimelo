@@ -128,7 +128,7 @@ Les règles s'appliquent dans cet ordre :
 Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du jour.
 
 1. **Budget** : durée cible moins le défi (~2,5 min) et le bilan. La durée de chaque exercice est estimée par la médiane du § 5.1, ou par défaut au § 4.
-2. **Révisions dues** : items dont l'échéance FSRS est passée, triés par probabilité de rappel croissante, ajoutés jusqu'à **70 % du budget** au maximum. Les révisions qui ne rentrent pas sont reportées : en cas de retard (jours manqués), la charge est ainsi lissée sur plusieurs jours.
+2. **Révisions dues** : items dont l'échéance FSRS est passée, triés par probabilité de rappel croissante, ajoutés jusqu'à **70 % du budget** au maximum. S'il en reste, elles reprennent le temps libre à l'étape 5 ; celles qui ne rentrent toujours pas sont reportées. En cas de retard (jours manqués), la charge est ainsi lissée sur plusieurs jours.
 3. **Nouveautés** (une découverte compte pour 3 exercices) :
    - pendant la rampe de démarrage (§ 5.5) : 4 au maximum ;
    - après une session à moins de 70 % de réussite : 2 (session allégée, § 5.6) ;
@@ -139,8 +139,8 @@ Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du j
    - Ordre de choix : items de l'étape courante du voyage, d'abord ceux issus d'Anki (déjà connus en reconnaissance), puis ceux du socle ; ensuite « Mon carnet ». L'étape courante est la première étape non validée (scène non réussie et pas validée par le test de positionnement). Les items non testés des étapes validées par le test sont introduits en **rappel direct** (§ 5.4).
    - Les items Anki démarrent au palier 1 comme les autres : les reconnaître ne garantit pas de savoir les produire.
 4. **Points faibles** : un tag (thème ou point de grammaire, par exemple `indefinido-irregular` ou `transports`) dont le taux de réussite sur ses 30 dernières réponses est inférieur à 70 % reçoit des items supplémentaires, même non dus (les moins stables d'abord), jusqu'à 15 % du budget.
-5. **Remplissage** : s'il reste du temps, on ajoute des items dus demain.
-6. **Ordonnancement** : échauffement d'abord, puis le cœur mélangé : jamais deux fois de suite le même type d'exercice si on peut l'éviter, et les rappels de découverte espacés d'au moins 3 exercices. Le défi vient en dernier.
+5. **Remplissage** : s'il reste du temps, on ajoute d'abord les révisions dues encore en attente, puis les items dus dans les 24 h.
+6. **Ordonnancement** : échauffement d'abord, puis le cœur mélangé : jamais deux fois de suite le même type d'exercice si on peut l'éviter, et les rappels de découverte espacés d'au moins 3 exercices ; s'il n'y a pas assez d'autres exercices pour les intercaler, les rappels sont rapprochés plutôt qu'abandonnés. Le défi vient en dernier.
 7. **Pendant la session** : si le temps réel dépasse l'estimation de plus de 20 %, les derniers exercices du cœur (les moins urgents) sont retirés pour préserver le défi.
 8. **Défi indisponible** : si aucun défi ne remplit ses conditions (§ 7), son temps est rendu au cœur.
 
@@ -279,7 +279,7 @@ interface Item {                           // contenu (JSON versionné)
   level: 'A1' | 'A2';
   stageId: StageId;
   tags: string[];                          // thème et grammaire
-  cloze?: { es: string; fr: string; answer: string }[];   // es contient "___"
+  cloze?: { es: string; fr: string; answer: string; accept?: string[] }[];   // es contient "___"
   sentences?: { fr: string; es: string; accept: string[] }[];
   situations?: { promptEs: string; promptFr: string; keywords: string[][]; modelEs: string }[];
   source: 'core' | 'anki' | 'pdf' | 'user';
@@ -379,8 +379,8 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 
 ## 15. Jalons de livraison
 
-1. **M1, socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, `checker`, exercices de type mot et phrase à trous, FSRS, session simple, stockage, déploiement sur GitHub Pages. Utilisable sur le téléphone.
-2. **M2, adaptatif complet** : paliers, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON.
+1. **M1, socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, `checker`, exercices de type mot et phrase à trous, FSRS, paliers (1 et 2), session simple, stockage, déploiement sur GitHub Pages. Utilisable sur le téléphone.
+2. **M2, adaptatif complet** : paliers 3-4, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON.
 3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier.
 4. **M4, conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés.
 5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records, test de positionnement (§ 5.4), jauge de niveau A1/A2 (§ 5.7).

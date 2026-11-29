@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'vitest'
+import { DEFAULT_MS } from '../srs/rating'
+import type { ExerciseType } from '../shared/types'
+import {
+  composeSession,
+  NEW_ITEM_GAP,
+  reinsertLater,
+  type ComposeInput,
+  type ReviewCandidate,
+  type SessionStep,
+} from './compose'
+
+const now = new Date('2026-12-01T09:00:00Z')
+const minutes = (n: number) => n * 60_000
+const durationOf = (exercise: ExerciseType) => DEFAULT_MS[exercise]
+
+function review(itemId: string, overrides: Partial<ReviewCandidate> = {}): ReviewCandidate {
+  return { itemId, dueAt: new Date(now.getTime() - 1000), retrievability: 0.5, exercise: 'word', ...overrides }
+}
+
+function input(overrides: Partial<ComposeInput> = {}): ComposeInput {
+  return { now, budgetMs: minutes(12), reviews: [], newItemIds: [], newPerSession: 6, durationOf, ...overrides }
+}
+
+const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i}`)
+
+/** Positions de toutes les étapes concernant un item. */
+function positionsOf(steps: SessionStep[], itemId: string): number[] {
+  return steps.flatMap((s, i) => (s.itemId === itemId ? [i] : []))
+}
+
+function expectNewItemsSpaced(steps: SessionStep[]) {
+  const discovered = steps.filter((s) => s.kind === 'discover').map((s) => s.itemId)
+  for (const id of discovered) {
+    const positions = positionsOf(steps, id)
+    expect(positions).toHaveLength(3)
+    expect(steps[positions[0]].kind).toBe('discover')
+    for (let i = 1; i < positions.length; i++) {
+      expect(positions[i] - positions[i - 1]).toBeGreaterThan(NEW_ITEM_GAP)
+    }
+  }
+}
+
+describe('composeSession', () => {
+  it('sans historique : 6 découvertes, chacune rappelée 2 fois et bien espacée', () => {
+    const { steps, newCount, deferredReviews } = composeSession(input({ newItemIds: ids('n', 10) }))
+    expect(newCount).toBe(6)
+    expect(deferredReviews).toBe(0)
+    expect(steps.filter((s) => s.kind === 'discover')).toHaveLength(6)
+    expectNewItemsSpaced(steps)
+  })
+
+  it("commence par les révisions les plus fragiles (échauffement)", () => {
+    const reviews = [
+      review('solide', { retrievability: 0.95 }),
+      review('fragile', { retrievability: 0.2 }),
+      review('moyen', { retrievability: 0.6 }),
+    ]
+    const { steps } = composeSession(input({ reviews }))
+    expect(steps.map((s) => s.itemId)).toEqual(['fragile', 'moyen', 'solide'])
+  })
+
+  it('mêle révisions et nouveautés en gardant les rappels espacés', () => {
+    const reviews = ids('r', 40).map((id) => review(id))
+    const { steps, newCount } = composeSession(input({ reviews, newItemIds: ids('n', 10) }))
+    expect(newCount).toBe(6)
+    expect(steps.filter((s) => s.kind === 'exercise' && !s.isNew)).toHaveLength(40)
+    expectNewItemsSpaced(steps)
+  })
+
+  it('trop de révisions dues : aucune nouveauté, le reste est reporté, le budget est tenu', () => {
+    const reviews = ids('r', 120).map((id) => review(id))
+    const result = composeSession(input({ reviews, newItemIds: ids('n', 10) }))
+    expect(result.newCount).toBe(0)
+    expect(result.steps).toHaveLength(90) // 12 min / 8 s
+    expect(result.deferredReviews).toBe(30)
+    expect(result.plannedMs).toBeLessThanOrEqual(minutes(12))
+  })
+
+  it('complète avec les items dus dans les 24 h, pas au-delà', () => {
+    const reviews = [
+      review('demain', { dueAt: new Date(now.getTime() + 20 * 3_600_000) }),
+      review('plus-tard', { dueAt: new Date(now.getTime() + 3 * 86_400_000) }),
+    ]
+    const { steps } = composeSession(input({ reviews }))
+    expect(steps.map((s) => s.itemId)).toEqual(['demain'])
+  })
+
+  it("évite deux fois de suite le même type d'exercice quand c'est possible", () => {
+    const reviews = [
+      review('a', { exercise: 'word', retrievability: 0.1 }),
+      review('b', { exercise: 'word', retrievability: 0.2 }),
+      review('c', { exercise: 'cloze', retrievability: 0.3 }),
+    ]
+    const { steps } = composeSession(input({ reviews, budgetMs: minutes(0.1) + 20_000 }))
+    // Échauffement (15 % de 26 s ≈ 4 s) : « a » ; puis « c » passe avant « b » pour alterner.
+    expect(steps.map((s) => s.itemId)).toEqual(['a', 'c', 'b'])
+  })
+
+  it("ne dépasse jamais le budget", () => {
+    const reviews = ids('r', 30).map((id, i) => review(id, { exercise: i % 2 ? 'cloze' : 'word' }))
+    const result = composeSession(input({ reviews, newItemIds: ids('n', 10), budgetMs: minutes(5) }))
+    expect(result.plannedMs).toBeLessThanOrEqual(minutes(5))
+  })
+
+  it('un seul nouvel item sans révision : découverte puis deux rappels serrés, faute de matière', () => {
+    const { steps } = composeSession(input({ newItemIds: ['n0'] }))
+    expect(steps).toHaveLength(3)
+    expect(steps.map((s) => (s.kind === 'discover' ? `D${s.itemId}` : `R${s.itemId}`))).toEqual(['Dn0', 'Rn0', 'Rn0'])
+  })
+
+  it('deux nouveaux items sans révision : chacun découvert puis rappelé deux fois, découvertes d’abord', () => {
+    const { steps } = composeSession(input({ newItemIds: ['n0', 'n1'] }))
+    expect(steps).toHaveLength(6)
+    expect(steps.map((s) => (s.kind === 'discover' ? `D${s.itemId}` : `R${s.itemId}`))).toEqual([
+      'Dn0',
+      'Dn1',
+      'Rn0',
+      'Rn1',
+      'Rn0',
+      'Rn1',
+    ])
+    for (const id of ['n0', 'n1']) {
+      const positions = positionsOf(steps, id)
+      expect(positions).toHaveLength(3)
+      expect(steps[positions[0]].kind).toBe('discover')
+      expect(steps.slice(positions[1], positions[2] + 1).every((s) => s.kind === 'exercise')).toBe(true)
+    }
+  })
+})
+
+describe('reinsertLater', () => {
+  it('réinsère l’exercice 4 étapes plus loin, ou à la fin', () => {
+    const steps: SessionStep[] = ids('s', 6).map((id) => ({ kind: 'exercise', itemId: id, exercise: 'word', isNew: false }))
+    const failed = { kind: 'exercise' as const, itemId: 'x', exercise: 'word' as const, isNew: false }
+    expect(reinsertLater(steps, 1, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 'x', 's5'])
+    expect(reinsertLater(steps, 4, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 's5', 'x'])
+  })
+})
