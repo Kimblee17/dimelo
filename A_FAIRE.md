@@ -5,17 +5,14 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M2 (`docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md`) : tâches 1 à 9 faites ; reste la tâche 10 (spec, fusion, mise en ligne)
+- [ ] Vérifier M2 sur Chrome Android après la mise en ligne : session en rampe, indice mis en avant, pause et reprise (y compris après fermeture de l'app), réglages, téléchargement puis import d'une sauvegarde
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
 
 - [x] **M1 — Socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, vérification des réponses, exercices de type mot et phrase à trous, FSRS, paliers 1-2, session simple, stockage, déploiement sur GitHub Pages
-- [ ] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
-  - Réglage de la durée cible (10 / 12 / 15 min) — fixée à 12 min en M1
-  - Reprise d'une session interrompue le même jour
-  - Bandeau d'avertissement si IndexedDB est indisponible (navigation privée)
-  - UX : « ¡Correcto! » s'affiche aussi pour une réponse lente, avec indice, avec une faute de frappe ou une erreur d'article, alors que ces réponses sont notées « Difficile » et ne comptent pas dans « % de réussite » ; harmoniser le libellé (« juste, mais… ») ou renommer la statistique
+- [x] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
+  - Reporté en M5 : retrait des derniers exercices quand la session dépasse l'estimation de plus de 20 % (sert à préserver le défi)
 - [ ] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier
 - [ ] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation
 - [ ] **M5 — Voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, Rafale, Conjugaison, Scène express, test de positionnement, jauge de niveau A1/A2

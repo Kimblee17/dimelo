@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M2 : spec à jour et fusion
+
+- Spec : « Quitter » met en pause, conditions des points faibles, rampe et allègement, budget sans défi, champs de reprise de `SessionLog`, repli en mémoire, temps d'exercice du bilan.
+- Branche `m2-adaptatif` fusionnée dans `main`.
+
+---
+
 ## 2026-11-29 — M2 : téléchargement de la sauvegarde fiable sur mobile
 
 - Le lien de téléchargement est rattaché au document le temps du clic et l’URL est révoquée avec un léger délai, pour que la sauvegarde ne soit pas vide sur Safari, iOS et certains Firefox. Test dédié.

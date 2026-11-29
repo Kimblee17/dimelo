@@ -60,7 +60,7 @@ Durée cible réglable : 10, 12 (défaut) ou 15 min.
 
 **Découverte d'un nouvel item** : une fiche montre l'espagnol, le français et un exemple, et fait entendre l'audio ; l'utilisateur répète à voix haute (sans vérification). L'item est ensuite demandé en rappel **deux fois dans la même session**, avec au moins 3 autres exercices entre deux occurrences. C'est la seule fois où l'espagnol apparaît avant la production.
 
-**Interruption** : chaque réponse est enregistrée immédiatement. Une session quittée se reprend là où elle s'est arrêtée si on revient le même jour ; sinon elle est close telle quelle.
+**Interruption** : chaque réponse est enregistrée immédiatement. « Quitter » met la session en pause : l'accueil propose de la reprendre là où elle s'est arrêtée si on revient le même jour ; sinon elle est close telle quelle. Le bilan s'affiche en fin de session.
 
 ## 4. Exercices
 
@@ -138,10 +138,10 @@ Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du j
    - 0 si des révisions ont été reportées à l'étape 2.
    - Ordre de choix : items de l'étape courante du voyage, d'abord ceux issus d'Anki (déjà connus en reconnaissance), puis ceux du socle ; ensuite « Mon carnet ». L'étape courante est la première étape non validée (scène non réussie et pas validée par le test de positionnement). Les items non testés des étapes validées par le test sont introduits en **rappel direct** (§ 5.4).
    - Les items Anki démarrent au palier 1 comme les autres : les reconnaître ne garantit pas de savoir les produire.
-4. **Points faibles** : un tag (thème ou point de grammaire, par exemple `indefinido-irregular` ou `transports`) dont le taux de réussite sur ses 30 dernières réponses est inférieur à 70 % reçoit des items supplémentaires, même non dus (les moins stables d'abord), jusqu'à 15 % du budget.
+4. **Points faibles** : un tag (thème ou point de grammaire, par exemple `indefinido-irregular` ou `transports`) dont le taux de réussite sur ses 30 dernières réponses est inférieur à 70 % reçoit des items supplémentaires, même non dus (les moins stables d'abord), jusqu'à 15 % du budget. Un tag n'est jugé qu'à partir de 10 réponses, et ces items ne sont ajoutés que si aucune révision due n'est reportée.
 5. **Remplissage** : s'il reste du temps, on ajoute d'abord les révisions dues encore en attente, puis les items dus dans les 24 h.
 6. **Ordonnancement** : échauffement d'abord, puis le cœur mélangé : jamais deux fois de suite le même type d'exercice si on peut l'éviter, et les rappels de découverte espacés d'au moins 3 exercices ; s'il n'y a pas assez d'autres exercices pour les intercaler, les rappels sont rapprochés plutôt qu'abandonnés. Le défi vient en dernier.
-7. **Pendant la session** : si le temps réel dépasse l'estimation de plus de 20 %, les derniers exercices du cœur (les moins urgents) sont retirés pour préserver le défi.
+7. **Pendant la session** : si le temps réel dépasse l'estimation de plus de 20 %, les derniers exercices du cœur (les moins urgents) sont retirés pour préserver le défi. Cette règle arrive avec les défis (M5) ; d'ici là, le budget est la durée cible moins les 30 s du bilan.
 8. **Défi indisponible** : si aucun défi ne remplit ses conditions (§ 7), son temps est rendu au cœur.
 
 ### 5.4 Calibrage initial : le test de positionnement
@@ -165,6 +165,7 @@ Elle s'applique aux 5 premières sessions terminées :
 - exercices limités aux types « mot », « phrase à trous » et « conjugaison » au présent ;
 - le bouton d'indice est mis en avant après 5 s sans réponse ;
 - les seuils de rapidité utilisent les durées par défaut du § 4, majorées de 50 %.
+- si la session précédente est sous 70 %, la session allégée (§ 5.6) s'applique aussi pendant la rampe : 2 nouveautés.
 
 ### 5.6 Viser ~85 % de réussite
 
@@ -306,6 +307,8 @@ interface ReviewLog { id?: number; itemId: string; sessionId: string; exercise: 
 interface SessionLog { id: string; startedAt: string; endedAt?: string; targetMin: 10 | 12 | 15;
                        mode: 'ramp' | 'light' | 'normal';           // § 5.5 et 5.6
                        planned: number; done: number; success: number; reviewSuccess: number; newCount: number;
+                       ramp?: boolean; reviewCount?: number;        // rampe, nombre de révisions
+                       steps?: SessionStep[]; index?: number;       // reprise le même jour (§ 3)
                        challenge?: { kind: string; key: string; score: number } }
 interface ChallengeRecord { key: string; best: number; history: { at: string; score: number }[] }
 interface StageProgress { stageId: StageId; unlockedAt: string; sceneDoneAt?: string;
@@ -350,7 +353,7 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 - **Voix** : micro refusé, reconnaissance indisponible, absence de réseau ou rien entendu au bout de 8 s → bascule sur le clavier pour cet exercice, avec un message court ; la préférence n'est pas désactivée.
 - **Synthèse vocale** : sans voix es-ES disponible, l'audio est masqué.
 - **Contenu** : schémas validés au chargement (fonction de validation maison). Un item invalide est ignoré et consigné dans la console ; l'app continue.
-- **Stockage** : écriture après chaque réponse. Si IndexedDB est indisponible (navigation privée), un bandeau prévient que la progression ne sera pas conservée.
+- **Stockage** : écriture après chaque réponse et à chaque étape. Si IndexedDB est indisponible (navigation privée), l'app se replie sur une base en mémoire et un bandeau prévient que la progression ne sera pas conservée.
 - **Sauvegarde** : rappel discret au bout de 7 jours sans export. Une sauvegarde importée est validée avant d'être appliquée.
 - **Mise à jour de l'app** : le service worker signale une nouvelle version ; elle est appliquée au prochain lancement, jamais en pleine session.
 
@@ -380,7 +383,7 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 ## 15. Jalons de livraison
 
 1. **M1, socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, `checker`, exercices de type mot et phrase à trous, FSRS, paliers (1 et 2), session simple, stockage, déploiement sur GitHub Pages. Utilisable sur le téléphone.
-2. **M2, adaptatif complet** : paliers 3-4, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON.
+2. **M2, adaptatif complet** : paliers 3-4, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON. Le bilan indique le temps d'exercice, pas le temps écoulé (une session peut être mise en pause).
 3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier.
 4. **M4, conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés.
 5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records, test de positionnement (§ 5.4), jauge de niveau A1/A2 (§ 5.7).
