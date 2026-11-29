@@ -4,6 +4,9 @@ export function downloadText(fileName: string, text: string): void {
   const link = document.createElement('a')
   link.href = url
   link.download = fileName
+  document.body.appendChild(link)
   link.click()
-  URL.revokeObjectURL(url)
+  link.remove()
+  // Révocation différée : certains navigateurs (Safari, iOS) lisent encore l’URL après le clic.
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

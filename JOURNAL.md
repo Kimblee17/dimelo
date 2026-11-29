@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M2 : téléchargement de la sauvegarde fiable sur mobile
+
+- Le lien de téléchargement est rattaché au document le temps du clic et l’URL est révoquée avec un léger délai, pour que la sauvegarde ne soit pas vide sur Safari, iOS et certains Firefox. Test dédié.
+
+---
+
 ## 2026-11-29 — M2 : interface de session et accueil
 
 - Carte d'exercice : le message suit la note attribuée (« ¡Perfecto! », « ¡Correcto! », « Juste, mais à revoir » avec la raison, « Pas tout à fait… ») ; indice mis en avant après 5 s en rampe et en session allégée ; le bouton Indice garde le clavier ouvert.
