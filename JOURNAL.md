@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-29 — M2 : moteur adaptatif et bilan
+
+- Moteur : politique de session (rampe, allègement, dosage des nouveautés), seuils de rapidité de la rampe (durées par défaut + 50 %), palier interrogé selon la session, points faibles, budget lu dans les réglages.
+- Reprise : les étapes et la position sont enregistrées ; la session du jour reprend là où elle s'est arrêtée, celles des jours précédents sont closes telles quelles.
+- Bilan : mots réussis et à revoir, temps d'exercice, révisions d'ici demain soir, série de jours. Rappel de sauvegarde au bout de 7 jours. Export et import de la sauvegarde.
+
+---
+
 ## 2026-11-29 — M2 : sauvegarde JSON et repli en mémoire
 
 - `storage/backup` : format versionné de la sauvegarde, validation ligne par ligne avec des messages lisibles, nom de fichier daté.

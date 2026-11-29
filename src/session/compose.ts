@@ -1,8 +1,6 @@
 import type { ExerciseType } from '../shared/types'
 
 export const DEFAULT_TARGET_MIN = 12
-/** Nombre de nouveautés par session en M1 ; remplacé par la politique de session à la tâche 7. */
-export const NEW_PER_SESSION = 6
 /** Temps réservé au bilan de fin de session (spec § 3). */
 export const SUMMARY_MS = 30_000
 /** Nombre minimal d'étapes entre deux occurrences d'un nouvel item. */
