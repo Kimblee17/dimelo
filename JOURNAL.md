@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M3 : synthèse vocale
+
+- `speech/speaker` : choix d'une voix d'Espagne (es-ES ou es_ES), de préférence installée sur l'appareil, attente du chargement des voix (2 s au plus), lecture à la vitesse demandée en coupant la lecture précédente. Sans voix d'Espagne, rien n'est lu.
+- `speech/index` : objet `Speech` (reconnaissance + synthèse) transmis à l'interface ; `NO_SPEECH` par défaut.
+
+---
+
 ## 2026-11-29 — M3 : reconnaissance vocale
 
 - `speech/recognizer` : écoute en es-ES (une phrase, 3 transcriptions), erreurs traduites en raisons simples (micro refusé, pas de micro, pas de réseau, rien entendu, indisponible, abandon), arrêt au bout de 8 s sans résultat. Testé avec une fausse reconnaissance.
