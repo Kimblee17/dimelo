@@ -1,8 +1,9 @@
 import { describe, expect, it, vi, type Mock } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { Item } from '../../content/types'
 import type { RatingValue } from '../../shared/types'
+import { SpeechError, type Listening, type SpeechFailure } from '../../speech'
 import { ExerciseCard, type ExerciseResult } from './ExerciseCard'
 import { DiscoverCard } from './DiscoverCard'
 
@@ -45,7 +46,7 @@ describe('ExerciseCard — mot', () => {
     const { onCheck, onNext, input } = renderCard({ clock: fakeClock() })
     expect(screen.getByText('le billet')).toBeInTheDocument()
     await userEvent.type(input, 'el billete{Enter}')
-    expect(onCheck).toHaveBeenCalledWith({ outcome: 'exact', ms: 3000, hint: 0 })
+    expect(onCheck).toHaveBeenCalledWith({ outcome: 'exact', ms: 3000, hint: 0, input: 'keyboard' })
     expect(await screen.findByText('¡Correcto!')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Continuer' }))
     expect(onNext).toHaveBeenCalledOnce()
@@ -136,13 +137,144 @@ describe('ExerciseCard — phrase à trous', () => {
   })
 })
 
+describe('ExerciseCard — phrase à trous entière', () => {
+  it('la phrase entière est acceptée aussi', async () => {
+    const { onCheck, input } = renderCard({ exercise: 'cloze', clozeIndex: 0 })
+    await userEvent.type(input, 'Tienes el billete de avion{Enter}')
+    expect(onCheck.mock.calls[0][0].outcome).toBe('accent')
+  })
+})
+
+/** Écoute factice : le test décide de ce qui est entendu, ou de l'échec. */
+function fakeListening() {
+  let resolve!: (alternatives: string[]) => void
+  let reject!: (error: SpeechError) => void
+  const result = new Promise<string[]>((res, rej) => {
+    resolve = res
+    reject = rej
+  })
+  const listening: Listening = {
+    result,
+    stop: vi.fn(),
+    cancel: vi.fn(() => reject(new SpeechError('aborted'))),
+  }
+  return {
+    listen: vi.fn(() => listening),
+    listening,
+    hear: (...alternatives: string[]) => resolve(alternatives),
+    fail: (reason: SpeechFailure) => reject(new SpeechError(reason)),
+  }
+}
+
+function renderVoiceCard(props: Partial<Omit<CardProps, 'onCheck'>> & { onCheck?: CheckMock } = {}) {
+  const voice = fakeListening()
+  const onCheck = props.onCheck ?? rated(3)
+  render(<ExerciseCard item={billete} exercise="word" onNext={vi.fn()} listen={voice.listen} {...props} onCheck={onCheck} />)
+  return { voice, onCheck }
+}
+
+describe('ExerciseCard — voix', () => {
+  it('réponse dictée juste : transmise comme « voice », transcription affichée, réponse prononcée', async () => {
+    const say = vi.fn()
+    const { voice, onCheck } = renderVoiceCard({ say })
+    expect(screen.queryByLabelText('Ta réponse en espagnol')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    expect(screen.getByRole('button', { name: /J’écoute/ })).toBeInTheDocument()
+    voice.hear('el valle te', 'El billete')
+    expect(await screen.findByText('¡Correcto!')).toBeInTheDocument()
+    expect(onCheck.mock.calls[0][0]).toMatchObject({ outcome: 'exact', input: 'voice' })
+    expect(screen.getByRole('status')).toHaveTextContent('Entendu : « El billete »')
+    expect(say).toHaveBeenCalledWith('el billete')
+  })
+
+  it('toucher le bouton pendant l’écoute demande le résultat', async () => {
+    const { voice } = renderVoiceCard()
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    await userEvent.click(screen.getByRole('button', { name: /J’écoute/ }))
+    expect(voice.listening.stop).toHaveBeenCalledOnce()
+  })
+
+  it.each([
+    ['denied', 'Micro non autorisé'],
+    ['network', 'a besoin d’internet'],
+    ['silence', 'Je n’ai rien entendu'],
+  ] as const)('échec %s : bascule sur le clavier avec un message', async (reason, message) => {
+    const { voice, onCheck } = renderVoiceCard()
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    voice.fail(reason)
+    expect(await screen.findByText(new RegExp(message))).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'el billete{Enter}')
+    expect(onCheck.mock.calls[0][0]).toMatchObject({ outcome: 'exact', input: 'keyboard' })
+  })
+
+  it('on peut choisir le clavier, puis revenir à la voix', async () => {
+    const { voice } = renderVoiceCard()
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Répondre au clavier' }))
+    expect(voice.listening.cancel).toHaveBeenCalledOnce()
+    expect(screen.getByLabelText('Ta réponse en espagnol')).toBeInTheDocument()
+    expect(screen.queryByText(/réponds au clavier/)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Répondre à voix haute' }))
+    expect(screen.getByRole('button', { name: 'Parler' })).toBeInTheDocument()
+  })
+
+  it('« Je ne sais pas » pendant l’écoute l’arrête ; un résultat tardif est ignoré', async () => {
+    const { voice, onCheck } = renderVoiceCard({ onCheck: rated(1) })
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Je ne sais pas' }))
+    voice.hear('el billete')
+    expect(await screen.findByText('Pas tout à fait…')).toBeInTheDocument()
+    expect(onCheck).toHaveBeenCalledOnce()
+    expect(onCheck.mock.calls[0][0]).toMatchObject({ outcome: 'skipped', input: 'voice' })
+  })
+
+  it('l’indice demandé pendant l’écoute compte pour la réponse dictée', async () => {
+    const { voice, onCheck } = renderVoiceCard({ onCheck: rated(2) })
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Indice' }))
+    voice.hear('el billete')
+    expect(await screen.findByText('Juste, mais à revoir')).toBeInTheDocument()
+    expect(onCheck.mock.calls[0][0]).toMatchObject({ hint: 1, input: 'voice' })
+  })
+
+  it('phrase à trous dictée en entier : acceptée', async () => {
+    const { voice, onCheck } = renderVoiceCard({ exercise: 'cloze', clozeIndex: 0 })
+    await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+    voice.hear('¿Tienes el billete de avión?')
+    expect(await screen.findByText('¡Correcto!')).toBeInTheDocument()
+    expect(onCheck.mock.calls[0][0].outcome).toBe('exact')
+  })
+
+  it('« Écouter » relit la réponse ; sans audio, pas de bouton', async () => {
+    const say = vi.fn()
+    const { input } = renderCard({ say })
+    await userEvent.type(input, 'el billete{Enter}')
+    await userEvent.click(await screen.findByRole('button', { name: 'Écouter' }))
+    expect(say).toHaveBeenCalledTimes(2)
+    cleanup()
+    const plain = renderCard()
+    await userEvent.type(plain.input, 'el billete{Enter}')
+    await screen.findByText('¡Correcto!')
+    expect(screen.queryByRole('button', { name: 'Écouter' })).not.toBeInTheDocument()
+  })
+})
+
 describe('DiscoverCard', () => {
   it('montre le mot espagnol et un exemple, puis continue', async () => {
     const onDone = vi.fn()
     render(<DiscoverCard item={billete} onDone={onDone} />)
     expect(screen.getByText('el billete')).toBeInTheDocument()
     expect(screen.getByText('¿Tienes el billete de avión?')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Écouter' })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: /continuer/ }))
     expect(onDone).toHaveBeenCalledOnce()
+  })
+
+  it('fait entendre le mot à l’affichage, et sur demande', async () => {
+    const say = vi.fn()
+    render(<DiscoverCard item={billete} onDone={vi.fn()} say={say} />)
+    expect(say).toHaveBeenCalledWith('el billete')
+    await userEvent.click(screen.getByRole('button', { name: 'Écouter' }))
+    expect(say).toHaveBeenCalledTimes(2)
   })
 })

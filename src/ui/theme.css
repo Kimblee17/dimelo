@@ -383,3 +383,25 @@ label.btn {
   font-weight: 600;
   color: var(--terracotta-deep);
 }
+
+/* Voix : bouton du micro, repli clavier */
+.btn-mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+}
+
+.btn-listening {
+  background: var(--azulejo);
+  color: #fff;
+}
+
+.voice-notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn);
+}

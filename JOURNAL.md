@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-29 — M3 : cartes à voix haute
+
+- Carte d'exercice : bouton « Parler », transcription affichée (« Entendu : … »), repli sur le clavier avec un message court (micro refusé, pas de micro, pas de réseau, rien entendu, indisponible), passage du clavier à la voix et inversement ; la bonne réponse est lue après chaque réponse, avec un bouton « Écouter ».
+- Phrase à trous : la phrase entière est acceptée aussi.
+- Fiche de découverte : le mot est lu à l'affichage ; bouton « Écouter ».
+
+---
+
 ## 2026-11-29 — M3 : réglages vocaux
 
 - Réglages : répondre à voix haute et écouter les réponses (activés par défaut), vitesse de la voix (lente, normale, rapide). Champs facultatifs : les réglages et sauvegardes de M2 restent valides.
