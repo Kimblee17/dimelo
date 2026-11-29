@@ -354,3 +354,32 @@ label.btn {
   position: relative;
   cursor: pointer;
 }
+
+/* Session : retours selon la note, indice mis en avant ; accueil : série */
+:root {
+  --warn: #7a4f00;
+  --warn-soft: #fff3d6;
+}
+
+.feedback.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.feedback.pending {
+  background: var(--paper-deep);
+}
+
+.btn-nudge {
+  border-color: var(--ochre);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.streak {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--terracotta-deep);
+}

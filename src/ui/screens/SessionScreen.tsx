@@ -7,28 +7,60 @@ import { ExerciseCard, type CardExercise, type ExerciseResult } from '../exercis
 interface Props {
   engine: Engine
   onFinish: (summary: SessionSummary) => void
+  /** « Quitter » : la session reste ouverte et pourra être reprise aujourd'hui. */
+  onPause: () => void
   now?: () => Date
 }
 
 interface RunningSession {
   id: string
   steps: SessionStep[]
+  nudgeHint: boolean
 }
 
-export function SessionScreen({ engine, onFinish, now = () => new Date() }: Props) {
+/** Délai avant de mettre l'indice en avant, en rampe et en session allégée (spec § 5.5 et 5.6). */
+export const NUDGE_MS = 5_000
+
+const currentDate = () => new Date()
+
+export function SessionScreen({ engine, onFinish, onPause, now = currentDate }: Props) {
   const [session, setSession] = useState<RunningSession | null>(null)
   const [index, setIndex] = useState(0)
+  const [failed, setFailed] = useState(false)
+  const started = useRef(false)
   const busy = useRef(false)
   const finishing = useRef(false)
+  /** Dernier enregistrement en cours (réponse, découverte, progression). */
   const pending = useRef<Promise<unknown>>(Promise.resolve())
-  const started = useRef(false)
+  /** Étapes à suivre une fois l'étape courante enregistrée (avec une éventuelle réinsertion). */
+  const nextSteps = useRef<SessionStep[] | null>(null)
   const reinserted = useRef(new Set<string>())
 
   useEffect(() => {
     if (started.current) return
     started.current = true
-    void engine.startSession(now()).then(({ sessionId, steps }) => setSession({ id: sessionId, steps }))
+    engine.startSession(now()).then(
+      (opened) => {
+        setSession({ id: opened.sessionId, steps: opened.steps, nudgeHint: opened.nudgeHint })
+        setIndex(opened.index)
+      },
+      () => setFailed(true),
+    )
   }, [engine, now])
+
+  if (failed) {
+    return (
+      <main className="screen">
+        <section className="card stack">
+          <h2>Impossible de préparer la session</h2>
+          <p className="muted">Ta progression n’est pas perdue. Réessaie dans un instant.</p>
+          <button type="button" className="btn btn-primary" onClick={onPause}>
+            Retour à l’accueil
+          </button>
+        </section>
+      </main>
+    )
+  }
 
   if (session === null) {
     return (
@@ -38,42 +70,48 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
     )
   }
 
-  /** Termine la session une seule fois, même en cas de double appui. */
+  const track = <T,>(work: Promise<T>): Promise<T> => {
+    pending.current = work.catch(() => {})
+    return work
+  }
+
+  /** Termine la session une seule fois ; en cas d'échec, retour à l'accueil (elle sera close plus tard). */
   const finish = async () => {
     if (finishing.current) return
     finishing.current = true
-    let summary: SessionSummary
     try {
-      summary = await engine.finishSession(session.id, now())
-    } catch (error) {
-      finishing.current = false
-      throw error
+      onFinish(await engine.finishSession(session.id, now()))
+    } catch {
+      onPause()
     }
-    onFinish(summary)
   }
 
-  /** « Quitter » / « Retour » : attend la fin de l'enregistrement en cours, puis termine la session. */
+  /** « Quitter » : attend la fin de l'enregistrement en cours, puis revient à l'accueil. */
   const quit = async () => {
-    await pending.current.catch(() => {})
-    await finish()
+    await pending.current
+    onPause()
   }
 
-  /** Passe à l'étape suivante, ou termine la session. Empêche les doubles clics. */
-  const advance = async (work: () => Promise<SessionStep[]>) => {
+  /** Mémorise la suite de la session : après une interruption, on reprendra à l'étape suivante. */
+  const record = async (steps: SessionStep[]) => {
+    nextSteps.current = steps
+    await engine.saveProgress(session.id, steps, index + 1).catch(() => {})
+  }
+
+  /** Passe à l'étape suivante une fois l'étape courante enregistrée. Empêche les doubles clics. */
+  const moveOn = async () => {
     if (busy.current || finishing.current) return
     busy.current = true
-    const run = (async () => {
-      const steps = await work()
+    try {
+      await pending.current
+      const steps = nextSteps.current ?? session.steps
+      nextSteps.current = null
       if (index + 1 >= steps.length) {
         await finish()
       } else {
         setSession({ ...session, steps })
         setIndex(index + 1)
       }
-    })()
-    pending.current = run
-    try {
-      await run
     } finally {
       busy.current = false
     }
@@ -97,24 +135,33 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
   const item = engine.content.itemsById.get(step.itemId)!
   const total = session.steps.length
 
-  const onDiscovered = () =>
-    advance(async () => {
-      await engine.discover(step.itemId, now())
-      return session.steps
-    })
+  const onDiscovered = () => {
+    if (busy.current) return
+    track(
+      (async () => {
+        await engine.discover(step.itemId, now())
+        await record(session.steps)
+      })(),
+    )
+    void moveOn()
+  }
 
-  const onAnswered = (exercise: CardExercise, result: ExerciseResult) =>
-    advance(async () => {
-      const rating = await engine.answer(
-        { sessionId: session.id, itemId: step.itemId, exercise, ...result, input: 'keyboard' },
-        now(),
-      )
-      if (rating === 1 && step.kind === 'exercise' && !reinserted.current.has(step.itemId)) {
-        reinserted.current.add(step.itemId)
-        return reinsertLater(session.steps, index, step)
-      }
-      return session.steps
-    })
+  const onCheck = (exercise: CardExercise) => (result: ExerciseResult) =>
+    track(
+      (async () => {
+        const rating = await engine.answer(
+          { sessionId: session.id, itemId: step.itemId, exercise, ...result, input: 'keyboard' },
+          now(),
+        )
+        let steps = session.steps
+        if (rating === 1 && step.kind === 'exercise' && !reinserted.current.has(step.itemId)) {
+          reinserted.current.add(step.itemId)
+          steps = reinsertLater(steps, index, step)
+        }
+        await record(steps)
+        return rating
+      })(),
+    )
 
   const exercise: CardExercise = step.kind === 'exercise' && step.exercise === 'cloze' && item.cloze?.length ? 'cloze' : 'word'
 
@@ -129,9 +176,16 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
         </button>
       </div>
       {step.kind === 'discover' ? (
-        <DiscoverCard key={index} item={item} onDone={() => void onDiscovered()} />
+        <DiscoverCard key={index} item={item} onDone={onDiscovered} />
       ) : (
-        <ExerciseCard key={index} item={item} exercise={exercise} onDone={(result) => void onAnswered(exercise, result)} />
+        <ExerciseCard
+          key={index}
+          item={item}
+          exercise={exercise}
+          onCheck={onCheck(exercise)}
+          onNext={() => void moveOn()}
+          nudgeHintAfterMs={session.nudgeHint ? NUDGE_MS : undefined}
+        />
       )}
     </main>
   )

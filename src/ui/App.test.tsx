@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createEngine } from '../app/engine'
+import { createEngine, type Engine } from '../app/engine'
 import { loadContent } from '../content'
 import { createSrs } from '../srs/scheduler'
 import { openDb } from '../storage/db'
@@ -14,63 +14,108 @@ async function makeEngine() {
   return createEngine({ content: loadContent(), repo, srs: await createSrs() })
 }
 
+async function startFromHome(user: ReturnType<typeof userEvent.setup>, label = 'Commencer la session') {
+  const start = await screen.findByRole('button', { name: label })
+  await waitFor(() => expect(start).toBeEnabled())
+  await user.click(start)
+}
+
+const seenWords = () => screen.getByText('mots vus').previousSibling
+
 describe('App', () => {
-  it('accueil → session (découverte puis rappel) → bilan → accueil', async () => {
+  it('« Quitter » met la session en pause ; « Reprendre » repart de l’étape suivante', async () => {
     const user = userEvent.setup()
     render(<App engine={await makeEngine()} />)
-
     expect(await screen.findByText('Madrid — La llegada')).toBeInTheDocument()
-    const start = screen.getByRole('button', { name: 'Commencer la session' })
-    await waitFor(() => expect(start).toBeEnabled())
-    await user.click(start)
+    await startFromHome(user)
 
     // Première étape : découverte de « hola ».
     expect(await screen.findByText('Nouveau')).toBeInTheDocument()
     expect(screen.getByText('hola')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /continuer/ }))
-
-    // Deuxième étape : une autre découverte (pas encore de révision).
     await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1'))
-    expect(screen.getByText('Nouveau')).toBeInTheDocument()
-    expect(screen.queryByText('hola')).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Quitter' }))
-    expect(await screen.findByText('Session terminée')).toBeInTheDocument()
+    await waitFor(() => expect(seenWords()).toHaveTextContent('1'))
+    await startFromHome(user, 'Reprendre la session')
 
-    await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
-    expect(await screen.findByText('Madrid — La llegada')).toBeInTheDocument()
-    // « hola » a été découvert : il compte comme mot vu.
-    await waitFor(() => expect(screen.getByText('mots vus').previousSibling).toHaveTextContent('1'))
+    // On reprend à la deuxième étape, pas sur « hola ».
+    await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1'))
+    expect(screen.queryByText('hola')).not.toBeInTheDocument()
   })
 
-  it('« Quitter » pendant un enregistrement attend sa fin puis termine la session', async () => {
+  it('« Quitter » pendant un enregistrement attend sa fin', async () => {
     const user = userEvent.setup()
     const engine = await makeEngine()
     let release = () => {}
-    const slowEngine = {
+    const slowEngine: Engine = {
       ...engine,
-      discover: async (itemId: string, now: Date) => {
+      discover: async (itemId, now) => {
         await new Promise<void>((resolve) => (release = resolve))
         await engine.discover(itemId, now)
       },
     }
     render(<App engine={slowEngine} />)
-
-    const start = await screen.findByRole('button', { name: 'Commencer la session' })
-    await waitFor(() => expect(start).toBeEnabled())
-    await user.click(start)
+    await startFromHome(user)
     await user.click(await screen.findByRole('button', { name: /continuer/ }))
-    // La découverte est en cours d'enregistrement : « Quitter » ne doit pas être perdu.
+    // La découverte est en cours d'enregistrement : elle ne doit pas être perdue.
     await user.click(screen.getByRole('button', { name: 'Quitter' }))
     release()
-
-    expect(await screen.findByText('Session terminée')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
-    await waitFor(() => expect(screen.getByText('mots vus').previousSibling).toHaveTextContent('1'))
+    await waitFor(() => expect(seenWords()).toHaveTextContent('1'))
   })
 
-  it('affiche la bannière de mise à jour quand une version est prête', async () => {
-    render(<App engine={await makeEngine()} updateAvailable onUpdate={() => {}} />)
+  it('session complète : découvertes, rappels, puis bilan', async () => {
+    const user = userEvent.setup()
+    render(<App engine={await makeEngine()} />)
+    await startFromHome(user)
+
+    for (let step = 0; step < 40 && !screen.queryByText('Session terminée'); step++) {
+      const discover = screen.queryByRole('button', { name: /Je l’ai dit/ })
+      if (discover) {
+        await user.click(discover)
+      } else if (screen.queryByRole('button', { name: 'Je ne sais pas' })) {
+        // Rappel d'un mot découvert : on passe, la réponse est montrée.
+        await user.click(screen.getByRole('button', { name: 'Je ne sais pas' }))
+        const next = await screen.findByRole('button', { name: 'Continuer' })
+        await waitFor(() => expect(next).toBeEnabled())
+        await user.click(next)
+      }
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    }
+
+    expect(await screen.findByText('Session terminée')).toBeInTheDocument()
+    expect(screen.getByText('À revoir')).toBeInTheDocument()
+    expect(screen.getByText('hola')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
+    expect(await screen.findByText('Série : 1 jour d’affilée')).toBeInTheDocument()
+  })
+
+  it('accueil : si la progression est illisible, « Réessayer » relance la lecture', async () => {
+    const user = userEvent.setup()
+    const engine = await makeEngine()
+    let calls = 0
+    const flaky: Engine = {
+      ...engine,
+      homeStats: (now) => (calls++ === 0 ? Promise.reject(new Error('IndexedDB')) : engine.homeStats(now)),
+    }
+    render(<App engine={flaky} />)
+    await user.click(await screen.findByRole('button', { name: 'Réessayer' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeEnabled())
+  })
+
+  it('réglages : la durée choisie s’affiche sur l’accueil', async () => {
+    const user = userEvent.setup()
+    render(<App engine={await makeEngine()} />)
+    await user.click(await screen.findByRole('button', { name: 'Réglages' }))
+    await user.click(await screen.findByRole('button', { name: '15 min' }))
+    expect(await screen.findByText('Les prochaines sessions dureront environ 15 minutes.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Retour' }))
+    expect(await screen.findByText('Ta session du jour : environ 15 minutes.')).toBeInTheDocument()
+  })
+
+  it('bannières : mise à jour disponible, stockage indisponible', async () => {
+    render(<App engine={await makeEngine()} persistent={false} updateAvailable onUpdate={() => {}} />)
     expect(await screen.findByText('Une nouvelle version est disponible.')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('ta progression ne sera pas conservée')
   })
 })

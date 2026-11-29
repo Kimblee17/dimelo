@@ -5,7 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M2 (`docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md`) : tâches 1 à 8 faites (logique, stockage, moteur, réglages)
+- [ ] Exécuter le plan du jalon M2 (`docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md`) : tâches 1 à 9 faites ; reste la tâche 10 (spec, fusion, mise en ligne)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -36,8 +36,8 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **ladder** : `applyRating` ne borne pas un palier supérieur à `maxLevel`
 - **session** : l'alternance des types n'est pas tentée dans l'échauffement ni pour les rappels prêts ; le remplissage des items dus sous 24 h s'arrête au premier qui ne tient pas ; formulation ambiguë de l'étape 3 du § 5.3 ; contrat d'appel de `ComposeInput` non documenté (identifiants en double, NaN, durées ≤ 0)
 - **storage** : helper partagé `isCorrect(outcome)` (trois copies) ; tests pour `skipped` et pour l'écrasement par `putState` ; index `[exercise+at]` (Dexie v2)
-- **engine** : `newCount` écrasé si on quitte tôt ; `answer()` sans transaction ; `homeStats` compte les items retirés du contenu ; tests manquants (≥ 10 échantillons, `mastered` > 0, item inconnu, plafond du palier)
-- **ui** : initialisation paresseuse de `useRef(clock())` ; aria-live, role et aria-label ; le bouton Indice prend le focus (sans gêne constatée sur Android) ; tests de typo, d'article et du contrat cloze ; le test App n'atteint pas le rappel (spec § 12) ; `startSession` et `homeStats` sans `.catch` (écran bloqué, à traiter avec le bandeau IndexedDB) ; la barre de progression recule après une réinsertion
+- **engine** : `answer()` sans transaction ; `homeStats` compte les items retirés du contenu ; tests manquants (≥ 10 échantillons, `mastered` > 0, item inconnu, plafond du palier)
+- **ui** : role et aria-label des éléments décoratifs ; la barre de progression recule après une réinsertion ; « Quitter » est sans effet visible pendant un enregistrement très lent
 
 ## Idées hors v1
 

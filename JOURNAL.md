@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-29 — M2 : interface de session et accueil
+
+- Carte d'exercice : le message suit la note attribuée (« ¡Perfecto! », « ¡Correcto! », « Juste, mais à revoir » avec la raison, « Pas tout à fait… ») ; indice mis en avant après 5 s en rampe et en session allégée ; le bouton Indice garde le clavier ouvert.
+- Session : progression enregistrée à chaque étape, « Quitter » met en pause, reprise le même jour ; plus d'écran bloqué en cas d'erreur.
+- Accueil : « Reprendre la session », série de jours, rappel de sauvegarde, accès aux réglages, bandeau si le stockage est indisponible (repli en mémoire).
+- Exemples : majuscule en début de phrase (« ¡Hola! Me llamo Ana. »).
+
+---
+
 ## 2026-11-29 — M2 : écran des réglages
 
 - Réglages : durée d'une session (10, 12 ou 15 min), téléchargement d'une sauvegarde datée, import avec résumé et confirmation avant de remplacer la progression ; un fichier invalide est refusé sans rien modifier.
