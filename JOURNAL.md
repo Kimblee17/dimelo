@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M3 : vérification d'une réponse dictée
+
+- `checker/spoken` : chaque transcription proposée par la reconnaissance vocale passe par les règles habituelles ; la meilleure est retenue (exact, puis accent, puis article ou faute, puis faux), la première à égalité.
+
+---
+
 ## 2026-11-29 — Plan d'implémentation du jalon M3
 
 - Plan M3 (7 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m3-voix.md` : vérification d'une réponse dictée, reconnaissance vocale avec erreurs typées et délai de 8 s, synthèse vocale es-ES, réglages « Voix » (répondre à voix haute, écouter les réponses, vitesse), cartes à voix haute avec repli clavier, branchement dans la session.
