@@ -151,7 +151,8 @@ function orderSteps(
     } else if (queue.length > 0) {
       steps.push(reviewStep(takeNextReview(queue, steps)))
     } else {
-      // Plus rien d'autre à placer : on rapproche le rappel le plus proche.
+      // Aucun rappel n'est prêt et il ne reste rien à intercaler : on place quand même
+      // le rappel le plus proche. L'espacement est alors réduit, le rappel n'est pas abandonné.
       placeRecall(earliest(pending)!)
     }
   }

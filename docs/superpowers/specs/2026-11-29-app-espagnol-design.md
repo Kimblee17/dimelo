@@ -140,7 +140,7 @@ Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du j
    - Les items Anki démarrent au palier 1 comme les autres : les reconnaître ne garantit pas de savoir les produire.
 4. **Points faibles** : un tag (thème ou point de grammaire, par exemple `indefinido-irregular` ou `transports`) dont le taux de réussite sur ses 30 dernières réponses est inférieur à 70 % reçoit des items supplémentaires, même non dus (les moins stables d'abord), jusqu'à 15 % du budget.
 5. **Remplissage** : s'il reste du temps, on ajoute d'abord les révisions dues encore en attente, puis les items dus dans les 24 h.
-6. **Ordonnancement** : échauffement d'abord, puis le cœur mélangé : jamais deux fois de suite le même type d'exercice si on peut l'éviter, et les rappels de découverte espacés d'au moins 3 exercices. Le défi vient en dernier.
+6. **Ordonnancement** : échauffement d'abord, puis le cœur mélangé : jamais deux fois de suite le même type d'exercice si on peut l'éviter, et les rappels de découverte espacés d'au moins 3 exercices ; s'il n'y a pas assez d'autres exercices pour les intercaler, les rappels sont rapprochés plutôt qu'abandonnés. Le défi vient en dernier.
 7. **Pendant la session** : si le temps réel dépasse l'estimation de plus de 20 %, les derniers exercices du cœur (les moins urgents) sont retirés pour préserver le défi.
 8. **Défi indisponible** : si aucun défi ne remplit ses conditions (§ 7), son temps est rendu au cœur.
 

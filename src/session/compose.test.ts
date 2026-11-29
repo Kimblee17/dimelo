@@ -102,6 +102,31 @@ describe('composeSession', () => {
     const result = composeSession(input({ reviews, newItemIds: ids('n', 10), budgetMs: minutes(5) }))
     expect(result.plannedMs).toBeLessThanOrEqual(minutes(5))
   })
+
+  it('un seul nouvel item sans révision : découverte puis deux rappels serrés, faute de matière', () => {
+    const { steps } = composeSession(input({ newItemIds: ['n0'] }))
+    expect(steps).toHaveLength(3)
+    expect(steps.map((s) => (s.kind === 'discover' ? `D${s.itemId}` : `R${s.itemId}`))).toEqual(['Dn0', 'Rn0', 'Rn0'])
+  })
+
+  it('deux nouveaux items sans révision : chacun découvert puis rappelé deux fois, découvertes d’abord', () => {
+    const { steps } = composeSession(input({ newItemIds: ['n0', 'n1'] }))
+    expect(steps).toHaveLength(6)
+    expect(steps.map((s) => (s.kind === 'discover' ? `D${s.itemId}` : `R${s.itemId}`))).toEqual([
+      'Dn0',
+      'Dn1',
+      'Rn0',
+      'Rn1',
+      'Rn0',
+      'Rn1',
+    ])
+    for (const id of ['n0', 'n1']) {
+      const positions = positionsOf(steps, id)
+      expect(positions).toHaveLength(3)
+      expect(steps[positions[0]].kind).toBe('discover')
+      expect(steps.slice(positions[1], positions[2] + 1).every((s) => s.kind === 'exercise')).toBe(true)
+    }
+  })
 })
 
 describe('reinsertLater', () => {

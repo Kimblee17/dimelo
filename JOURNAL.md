@@ -4,6 +4,10 @@
 
 ---
 
+## 2026-11-29 — M1 : composeur de session, espacement dégradé documenté
+
+- Sans autre exercice pour intercaler, les rappels de découverte sont rapprochés plutôt qu'abandonnés : comportement commenté dans `compose.ts`, pinné par deux tests, et précisé dans la spec § 5.3.
+
 ## 2026-11-29 — M1 : composeur de session
 
 - Budget de 12 min : révisions dues les plus fragiles d'abord (jusqu'à 70 %), 6 nouveautés si rien n'est reporté, puis remplissage.
