@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M2 : points faibles et budget
+
+- Nouveau module pur `session/weak` : un tag est faible quand ses 30 dernières réponses (au moins 10) comptent moins de 70 % de Good ou Easy.
+- Composeur : le budget retire les 30 s du bilan (`budgetFor`) ; les items des points faibles, même non dus, sont ajoutés jusqu'à 15 % du budget, sauf si des révisions dues sont reportées.
+
+---
+
 ## 2026-11-29 — M2 : politique de session
 
 - Nouveau module pur `session/policy` : rampe de démarrage (5 premières sessions, 4 nouveautés au plus), session allégée après une session sous 70 % (2 nouveautés), dosage des nouveautés selon les révisions des 3 dernières sessions (3 sous 80 %, 8 au-dessus de 90 %, 6 sinon).

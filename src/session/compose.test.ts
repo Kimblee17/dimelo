@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_MS } from '../srs/rating'
 import type { ExerciseType } from '../shared/types'
 import {
+  budgetFor,
   composeSession,
   NEW_ITEM_GAP,
   reinsertLater,
@@ -135,5 +136,41 @@ describe('reinsertLater', () => {
     const failed = { kind: 'exercise' as const, itemId: 'x', exercise: 'word' as const, isNew: false }
     expect(reinsertLater(steps, 1, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 'x', 's5'])
     expect(reinsertLater(steps, 4, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 's5', 'x'])
+  })
+})
+
+describe('budgetFor', () => {
+  it('retire 30 s de bilan à la durée cible', () => {
+    expect(budgetFor(12)).toBe(minutes(12) - 30_000)
+    expect(budgetFor(10)).toBe(minutes(10) - 30_000)
+  })
+})
+
+describe('composeSession — points faibles', () => {
+  const later = (itemId: string) => review(itemId, { dueAt: new Date(now.getTime() + 10 * 86_400_000) })
+
+  it('ajoute des items faibles non dus, jusqu’à 15 % du budget', () => {
+    const weakExtras = ids('faible', 30).map(later)
+    const { steps } = composeSession(input({ budgetMs: minutes(10), weakExtras }))
+    // 15 % de 10 min = 90 s, soit 11 exercices « mot » de 8 s.
+    expect(steps.filter((s) => s.itemId.startsWith('faible'))).toHaveLength(11)
+  })
+
+  it('n’ajoute pas deux fois un item déjà dû', () => {
+    const { steps } = composeSession(input({ reviews: [review('a')], weakExtras: [review('a'), later('b')] }))
+    expect(steps.map((s) => s.itemId)).toEqual(['a', 'b'])
+  })
+
+  it('pas de points faibles quand des révisions dues sont reportées', () => {
+    const reviews = ids('r', 100).map((id) => review(id))
+    const { steps, deferredReviews } = composeSession(input({ reviews, weakExtras: [later('faible')] }))
+    expect(deferredReviews).toBeGreaterThan(0)
+    expect(steps.some((s) => s.itemId === 'faible')).toBe(false)
+  })
+
+  it('les items faibles passent avant les items dus dans les 24 h', () => {
+    const soon = review('bientot', { dueAt: new Date(now.getTime() + 3_600_000) })
+    const { steps } = composeSession(input({ budgetMs: 60_000, reviews: [soon], weakExtras: [later('faible')] }))
+    expect(steps.map((s) => s.itemId)).toEqual(['faible', 'bientot'])
   })
 })
