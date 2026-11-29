@@ -3,11 +3,12 @@ import { loadContent } from '../content'
 import { createSrs } from '../srs/scheduler'
 import { openDb } from '../storage/db'
 import { createRepo } from '../storage/repo'
-import { createEngine, type AnswerInput } from './engine'
+import { createEngine, type AnswerInput, type Engine } from './engine'
 
 let counter = 0
 const t0 = new Date('2026-12-01T09:00:00Z')
 const at = (seconds: number) => new Date(t0.getTime() + seconds * 1000)
+const days = (n: number) => n * 86_400
 
 async function setup() {
   const repo = createRepo(openDb(`test-engine-${Date.now()}-${counter++}`))
@@ -17,7 +18,7 @@ async function setup() {
 }
 
 const answer = (overrides: Partial<AnswerInput>): AnswerInput => ({
-  sessionId: 'session-0',
+  sessionId: 'hors-session',
   itemId: 'madrid:el-billete',
   exercise: 'word',
   outcome: 'exact',
@@ -27,16 +28,15 @@ const answer = (overrides: Partial<AnswerInput>): AnswerInput => ({
   ...overrides,
 })
 
-describe('engine', () => {
-  it('première session : 6 découvertes, session enregistrée', async () => {
-    const { engine, repo } = await setup()
-    const { sessionId, steps } = await engine.startSession(t0)
-    expect(sessionId).toBe('session-0')
-    expect(steps.filter((s) => s.kind === 'discover')).toHaveLength(6)
-    expect(steps[0]).toEqual({ kind: 'discover', itemId: 'madrid:hola' })
-    expect((await repo.getSession('session-0'))?.planned).toBe(12)
-  })
+/** Joue et termine une session d'une seule réponse, juste (`ok`) ou ratée. */
+async function playSession(engine: Engine, when: Date, ok: boolean) {
+  const { sessionId } = await engine.startSession(when)
+  await engine.discover('madrid:hola', when)
+  await engine.answer(answer({ sessionId, itemId: 'madrid:hola', outcome: ok ? 'exact' : 'wrong' }), when)
+  return engine.finishSession(sessionId, when)
+}
 
+describe('engine — M1', () => {
   it('une découverte crée un état au palier 1, sans doublon', async () => {
     const { engine, repo } = await setup()
     await engine.discover('madrid:el-billete', t0)
@@ -48,15 +48,13 @@ describe('engine', () => {
 
   it('note la réponse, met à jour la carte et le palier, journalise', async () => {
     const { engine, repo } = await setup()
-    await engine.startSession(t0)
     await engine.discover('madrid:el-billete', t0)
     expect(await engine.answer(answer({ ms: 5000 }), at(10))).toBe(3)
     expect(await engine.answer(answer({ ms: 2000 }), at(60))).toBe(4)
     const state = await repo.getState('madrid:el-billete')
     expect(state?.ladder).toBe(2)
     expect(new Date(state!.card.dueAt).getTime()).toBeGreaterThan(at(60).getTime())
-    expect(await repo.reviewsOfSession('session-0')).toHaveLength(2)
-    expect((await repo.getSession('session-0'))?.done).toBe(2)
+    expect(await repo.reviewsOfSession('hors-session')).toHaveLength(2)
   })
 
   it('une mauvaise réponse vaut Again', async () => {
@@ -65,30 +63,177 @@ describe('engine', () => {
     expect(await engine.answer(answer({ outcome: 'wrong' }), at(10))).toBe(1)
   })
 
-  it('bilan de fin de session', async () => {
-    const { engine, repo } = await setup()
-    const { sessionId } = await engine.startSession(t0)
-    await engine.discover('madrid:hola', at(1))
-    await engine.answer(answer({ itemId: 'madrid:hola', ms: 5000 }), at(10))
-    await engine.answer(answer({ itemId: 'madrid:hola', outcome: 'wrong' }), at(20))
-    const summary = await engine.finishSession(sessionId, at(120))
-    expect(summary).toEqual({ done: 2, correct: 1, successRate: 0.5, newCount: 1, durationMs: 120_000 })
-    expect((await repo.getSession(sessionId))?.endedAt).toBe(at(120).toISOString())
-  })
-
-  it('statistiques de l’accueil', async () => {
-    const { engine } = await setup()
-    const total = engine.content.items.length
-    expect(await engine.homeStats(t0)).toEqual({ due: 0, newAvailable: total, introduced: 0, mastered: 0 })
-    await engine.discover('madrid:hola', t0)
-    expect(await engine.homeStats(t0)).toEqual({ due: 1, newAvailable: total - 1, introduced: 1, mastered: 0 })
-  })
-
   it('la session suivante propose les items découverts en révision', async () => {
     const { engine } = await setup()
     await engine.discover('madrid:hola', t0)
     await engine.answer(answer({ itemId: 'madrid:hola', outcome: 'wrong' }), at(10))
     const { steps } = await engine.startSession(at(3600))
     expect(steps[0]).toEqual({ kind: 'exercise', itemId: 'madrid:hola', exercise: 'word', isNew: false })
+  })
+})
+
+describe('engine — politique de session', () => {
+  it('première session : rampe, 4 découvertes, étapes enregistrées pour la reprise', async () => {
+    const { engine, repo } = await setup()
+    const started = await engine.startSession(t0)
+    expect(started).toMatchObject({ sessionId: 'session-0', index: 0, nudgeHint: true })
+    expect(started.steps.filter((s) => s.kind === 'discover')).toHaveLength(4)
+    expect(await repo.getSession('session-0')).toMatchObject({ mode: 'ramp', ramp: true, index: 0, planned: 8, steps: started.steps })
+  })
+
+  it('rampe : les seuils de rapidité partent des durées par défaut majorées de 50 %', async () => {
+    const { engine } = await setup()
+    const { sessionId } = await engine.startSession(t0)
+    await engine.discover('madrid:el-billete', t0)
+    // Référence 12 s au lieu de 8 s : 7 s est rapide (Easy), 13 s reste juste (Good).
+    expect(await engine.answer(answer({ sessionId, ms: 7000 }), at(10))).toBe(4)
+    expect(await engine.answer(answer({ sessionId, ms: 13_000 }), at(20))).toBe(3)
+    // Hors rampe, 7 s vaut Good (référence 8 s).
+    expect(await engine.answer(answer({ ms: 7000 }), at(30))).toBe(3)
+  })
+
+  it('après une session sous 70 % : session allégée, 2 découvertes', async () => {
+    const { engine, repo } = await setup()
+    await playSession(engine, t0, false)
+    const { sessionId, steps, nudgeHint } = await engine.startSession(at(60))
+    expect(steps.filter((s) => s.kind === 'discover')).toHaveLength(2)
+    expect(nudgeHint).toBe(true)
+    expect((await repo.getSession(sessionId))?.mode).toBe('light')
+  })
+
+  it('un item interrogé sous son palier ne progresse pas', async () => {
+    const { engine, repo } = await setup()
+    await engine.discover('madrid:el-billete', t0)
+    await engine.answer(answer({ ms: 5000 }), at(10))
+    await engine.answer(answer({ ms: 5000 }), at(20))
+    expect((await repo.getState('madrid:el-billete'))?.ladder).toBe(2)
+    // Au palier 2, une réponse juste à l'exercice « mot » ne fait pas avancer la série.
+    await engine.answer(answer({ ms: 5000 }), at(30))
+    expect(await repo.getState('madrid:el-billete')).toMatchObject({ ladder: 2, streakAtLevel: 0 })
+  })
+
+  it('points faibles : un item d’un thème raté revient même s’il n’est pas dû', async () => {
+    /** « la reserva » (thème hotel), réussie vite : elle n'est pas due avant plusieurs jours. */
+    async function sessionAfter(llaveOutcome: 'wrong' | 'exact') {
+      const { engine } = await setup()
+      await engine.discover('madrid:la-llave', t0)
+      await engine.discover('madrid:la-reserva', t0)
+      for (let i = 0; i < 10; i++) await engine.answer(answer({ itemId: 'madrid:la-llave', outcome: llaveOutcome }), at(i))
+      await engine.answer(answer({ itemId: 'madrid:la-reserva', ms: 1000 }), at(20))
+      return (await engine.startSession(at(days(1) + 3600))).steps
+    }
+    // Thème hotel faible (10 réponses ratées sur 11) : « la reserva » est ajoutée.
+    expect((await sessionAfter('wrong')).some((s) => s.itemId === 'madrid:la-reserva')).toBe(true)
+    // Thème hotel réussi : elle n'est pas proposée.
+    expect((await sessionAfter('exact')).some((s) => s.itemId === 'madrid:la-reserva')).toBe(false)
+  })
+})
+
+describe('engine — reprise de session', () => {
+  it('le même jour, la session commencée reprend là où elle s’était arrêtée', async () => {
+    const { engine } = await setup()
+    const first = await engine.startSession(t0)
+    await engine.saveProgress(first.sessionId, first.steps, 3)
+    expect((await engine.homeStats(at(60))).resumable).toBe(true)
+    expect(await engine.startSession(at(60))).toEqual({ ...first, index: 3 })
+  })
+
+  it('le lendemain, la session non finie est close telle quelle', async () => {
+    const { engine, repo } = await setup()
+    const { sessionId } = await engine.startSession(t0)
+    await engine.discover('madrid:hola', at(1))
+    await engine.answer(answer({ sessionId, itemId: 'madrid:hola' }), at(10))
+    expect((await engine.startSession(at(days(1)))).sessionId).toBe('session-1')
+    expect(await repo.getSession(sessionId)).toMatchObject({ endedAt: at(10).toISOString(), done: 1, newCount: 1 })
+  })
+
+  it('une session parcourue jusqu’au bout mais non terminée ne se reprend pas', async () => {
+    const { engine } = await setup()
+    const first = await engine.startSession(t0)
+    await engine.saveProgress(first.sessionId, first.steps, first.steps.length)
+    expect((await engine.homeStats(at(60))).resumable).toBe(false)
+    expect((await engine.startSession(at(60))).sessionId).toBe('session-1')
+  })
+})
+
+describe('engine — bilan et accueil', () => {
+  it('bilan de fin de session : mots réussis et à revoir, temps, demain, série', async () => {
+    const { engine, repo } = await setup()
+    const { sessionId } = await engine.startSession(t0)
+    await engine.discover('madrid:hola', at(1))
+    await engine.discover('madrid:gracias', at(2))
+    await engine.answer(answer({ sessionId, itemId: 'madrid:hola', ms: 5000 }), at(10))
+    await engine.answer(answer({ sessionId, itemId: 'madrid:gracias', ms: 5000 }), at(20))
+    await engine.answer(answer({ sessionId, itemId: 'madrid:gracias', outcome: 'wrong', ms: 3000 }), at(30))
+    const summary = await engine.finishSession(sessionId, at(120))
+    expect(summary).toEqual({
+      done: 3,
+      correct: 2,
+      successRate: 2 / 3,
+      newCount: 2,
+      activeMs: 13_000 + 2 * 8_000,
+      succeeded: [{ itemId: 'madrid:hola', es: 'hola', fr: 'salut / bonjour' }],
+      toReview: [{ itemId: 'madrid:gracias', es: 'gracias', fr: 'merci' }],
+      // « gracias », raté, revient vite ; « hola », noté Easy, dans plusieurs jours.
+      dueTomorrow: 1,
+      streak: 1,
+    })
+    expect((await repo.getSession(sessionId))?.endedAt).toBe(at(120).toISOString())
+  })
+
+  it('statistiques de l’accueil', async () => {
+    const { engine } = await setup()
+    const total = engine.content.items.length
+    expect(await engine.homeStats(t0)).toEqual({
+      due: 0,
+      newAvailable: total,
+      introduced: 0,
+      mastered: 0,
+      streak: 0,
+      resumable: false,
+      backupDue: false,
+      targetMin: 12,
+    })
+    await engine.discover('madrid:hola', t0)
+    expect(await engine.homeStats(t0)).toMatchObject({ due: 1, newAvailable: total - 1, introduced: 1 })
+  })
+
+  it('série de jours : deux jours de suite, puis un jour manqué', async () => {
+    const { engine } = await setup()
+    await playSession(engine, t0, true)
+    await playSession(engine, at(days(1)), true)
+    expect((await engine.homeStats(at(days(1) + 60))).streak).toBe(2)
+    expect((await engine.homeStats(at(days(3)))).streak).toBe(0)
+  })
+})
+
+describe('engine — réglages et sauvegarde', () => {
+  it('la durée cible est enregistrée et sert aux sessions suivantes', async () => {
+    const { engine, repo } = await setup()
+    expect(await engine.getSettings()).toEqual({ targetMin: 12, lastBackupAt: undefined })
+    await engine.setTargetMin(15)
+    expect((await engine.homeStats(t0)).targetMin).toBe(15)
+    const { sessionId } = await engine.startSession(t0)
+    expect((await repo.getSession(sessionId))?.targetMin).toBe(15)
+  })
+
+  it('rappel de sauvegarde : après une première session, puis 7 jours après l’export', async () => {
+    const { engine } = await setup()
+    await playSession(engine, t0, true)
+    expect((await engine.homeStats(at(60))).backupDue).toBe(true)
+    await engine.exportBackup(at(60))
+    expect((await engine.homeStats(at(120))).backupDue).toBe(false)
+    expect((await engine.homeStats(at(days(8)))).backupDue).toBe(true)
+  })
+
+  it('export puis import dans une autre installation', async () => {
+    const source = await setup()
+    await playSession(source.engine, t0, true)
+    const backup = await source.engine.exportBackup(at(60))
+    expect(backup.settings?.lastBackupAt).toBe(at(60).toISOString())
+    const target = await setup()
+    await target.engine.importBackup(backup)
+    expect(await target.repo.getState('madrid:hola')).toEqual(await source.repo.getState('madrid:hola'))
+    expect((await target.engine.homeStats(at(120))).introduced).toBe(1)
   })
 })

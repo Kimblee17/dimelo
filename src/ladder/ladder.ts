@@ -29,12 +29,37 @@ export function exerciseForLevel(level: LadderLevel): ExerciseType {
   return EXERCISE_BY_LEVEL[level]
 }
 
-/** Montée après 2 Good/Easy consécutifs, descente sur Again, Hard remet la série à zéro. */
-export function applyRating(state: LadderState, rating: RatingValue, maxLevel: LadderLevel): LadderState {
+/** Palier d'un type d'exercice ; `undefined` pour les exercices hors paliers (conjugaison, rafale). */
+export function levelOfExercise(exercise: ExerciseType): LadderLevel | undefined {
+  const levels: LadderLevel[] = [1, 2, 3, 4]
+  return levels.find((level) => EXERCISE_BY_LEVEL[level] === exercise)
+}
+
+export interface AskOptions {
+  /** Rampe de démarrage (spec § 5.5) : exercices « mot » et « phrase à trous » seulement. */
+  ramp: boolean
+  /** Session allégée (spec § 5.6) : paliers 3 et 4 interrogés avec l'exercice du palier inférieur. */
+  light: boolean
+}
+
+/** Palier auquel l'item est interrogé dans cette session. */
+export function askedLevel(ladder: LadderLevel, maxLevel: LadderLevel, { ramp, light }: AskOptions): LadderLevel {
+  let level = Math.min(ladder, maxLevel)
+  if (light && level >= 3) level -= 1
+  if (ramp) level = Math.min(level, 2)
+  return level as LadderLevel
+}
+
+/**
+ * Montée après 2 Good/Easy consécutifs, descente sur Again, Hard remet la série à zéro.
+ * `canClimb` vaut faux quand l'item a été interrogé sous son palier : la réponse ne le fait pas monter.
+ */
+export function applyRating(state: LadderState, rating: RatingValue, maxLevel: LadderLevel, canClimb = true): LadderState {
   if (rating === 1) {
     return { ladder: Math.max(1, state.ladder - 1) as LadderLevel, streakAtLevel: 0 }
   }
   if (rating === 2) return { ladder: state.ladder, streakAtLevel: 0 }
+  if (!canClimb) return { ladder: state.ladder, streakAtLevel: state.streakAtLevel }
   const streak = state.streakAtLevel + 1
   if (streak >= 2 && state.ladder < maxLevel) {
     return { ladder: (state.ladder + 1) as LadderLevel, streakAtLevel: 0 }

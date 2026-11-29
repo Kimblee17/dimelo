@@ -5,17 +5,14 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M2 (`docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md`)
+- [ ] Vérifier M2 sur Chrome Android après la mise en ligne : session en rampe, indice mis en avant, pause et reprise (y compris après fermeture de l'app), réglages, téléchargement puis import d'une sauvegarde ; ouvrir aussi l'app avec des données M1 existantes (première vraie migration v1→v2)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
 
 - [x] **M1 — Socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, vérification des réponses, exercices de type mot et phrase à trous, FSRS, paliers 1-2, session simple, stockage, déploiement sur GitHub Pages
-- [ ] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
-  - Réglage de la durée cible (10 / 12 / 15 min) — fixée à 12 min en M1
-  - Reprise d'une session interrompue le même jour
-  - Bandeau d'avertissement si IndexedDB est indisponible (navigation privée)
-  - UX : « ¡Correcto! » s'affiche aussi pour une réponse lente, avec indice, avec une faute de frappe ou une erreur d'article, alors que ces réponses sont notées « Difficile » et ne comptent pas dans « % de réussite » ; harmoniser le libellé (« juste, mais… ») ou renommer la statistique
+- [x] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
+  - Reporté en M5 : retrait des derniers exercices quand la session dépasse l'estimation de plus de 20 % (sert à préserver le défi)
 - [ ] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier
 - [ ] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation
 - [ ] **M5 — Voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, Rafale, Conjugaison, Scène express, test de positionnement, jauge de niveau A1/A2
@@ -36,8 +33,19 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **ladder** : `applyRating` ne borne pas un palier supérieur à `maxLevel`
 - **session** : l'alternance des types n'est pas tentée dans l'échauffement ni pour les rappels prêts ; le remplissage des items dus sous 24 h s'arrête au premier qui ne tient pas ; formulation ambiguë de l'étape 3 du § 5.3 ; contrat d'appel de `ComposeInput` non documenté (identifiants en double, NaN, durées ≤ 0)
 - **storage** : helper partagé `isCorrect(outcome)` (trois copies) ; tests pour `skipped` et pour l'écrasement par `putState` ; index `[exercise+at]` (Dexie v2)
-- **engine** : `newCount` écrasé si on quitte tôt ; `answer()` sans transaction ; `homeStats` compte les items retirés du contenu ; tests manquants (≥ 10 échantillons, `mastered` > 0, item inconnu, plafond du palier)
-- **ui** : initialisation paresseuse de `useRef(clock())` ; aria-live, role et aria-label ; le bouton Indice prend le focus (sans gêne constatée sur Android) ; tests de typo, d'article et du contrat cloze ; le test App n'atteint pas le rappel (spec § 12) ; `startSession` et `homeStats` sans `.catch` (écran bloqué, à traiter avec le bandeau IndexedDB) ; la barre de progression recule après une réinsertion
+- **engine** : `answer()` sans transaction ; `homeStats` compte les items retirés du contenu ; tests manquants (≥ 10 échantillons, `mastered` > 0, item inconnu, plafond du palier)
+- **ui** : role et aria-label des éléments décoratifs ; la barre de progression recule après une réinsertion ; « Quitter » est sans effet visible pendant un enregistrement très lent
+
+## Dette technique relevée en M2
+
+- **policy** : pas de test aux bornes exactes 0,7 / 0,8 / 0,9
+- **session** (weak/compose) : filtre des items déjà choisis sur la liste « soon » non testé ; `weakTags` compterait deux fois un tag en double (utiliser `new Set(tags)`) ; la boucle des points faibles s'arrête au premier item qui ne tient pas ; une session abandonnée après une seule réponse fausse compte dans la rampe et rend la suivante allégée (envisager un minimum de réponses)
+- **ladder** : pas de test rampe + allègement combinés, ni Easy/Hard avec `canClimb = false`
+- **progression** : pas de test pour des jours postérieurs à aujourd'hui ni un jour de changement d'heure ; la série compte le jour de début d'une session à cheval sur minuit
+- **storage** : `replaceAll` avec `settings: null` non testé ; le test de migration v1→v2 ne vérifie que `sessionLogs` (étendre à `itemStates` et `reviewLogs`) ; `SessionLogRow.targetMin` pourrait utiliser `TargetMin` ; validation de la sauvegarde superficielle (champs FSRS, `streakAtLevel`, `steps`/`index`/`mode`, dates, version entière) ; pas de test de ligne `itemStates` abîmée ; nom du fichier de sauvegarde daté en UTC ; `primary()` hors du `try` dans `openStorage` ; les sessions finies gardent leur tableau `steps` (le vider dans `finalize`)
+- **engine** : `reviewSuccess`/`reviewCount` à 0 sans révision (contrat implicite avec `sessionPolicy`) ; `homeStats` écrit via `closeStaleSessions` ; `lastBackupAt` enregistré même si le téléchargement échoue ; assertion non nulle sans commentaire ; des étapes reprises dont l'item a disparu du contenu feraient planter l'écran (pas de garde ni d'error boundary)
+- **ui** : « mot(s) » dans le bilan alors que les items peuvent être des phrases ; `attempt()` masque un rechargement raté ; pas de test des boutons de durée, d'« Annuler » ni de l'échec d'import ; pas d'anneau de focus sur « Importer » ni de garde contre le double appui ; échec d'enregistrement d'une découverte sans message ; « Quitter » pendant la fin de session affiche l'accueil puis le bilan ; l'ensemble des items réinsérés n'est pas conservé après reprise ; `fillBlank` ne gère ni “ ” » ni plusieurs `___` ; tests manquants (câblage de l'indice mis en avant, écrans d'échec et vides, `bootstrap`) ; la boucle de 40 étapes du test App gagnerait à attendre une condition ; région `aria-live` montée avec son contenu
+- **spec** : `SessionStep` non défini au § 9
 
 ## Idées hors v1
 

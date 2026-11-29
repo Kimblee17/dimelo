@@ -1,3 +1,4 @@
+import { fillBlank } from '../../content/fill'
 import type { Item } from '../../content/types'
 
 export function DiscoverCard({ item, onDone }: { item: Item; onDone: () => void }) {
@@ -11,7 +12,7 @@ export function DiscoverCard({ item, onDone }: { item: Item; onDone: () => void 
       </p>
       {example && (
         <p>
-          <span lang="es">{example.es.replace('___', example.answer)}</span>
+          <span lang="es">{fillBlank(example.es, example.answer)}</span>
           <br />
           <span className="muted">{example.fr}</span>
         </p>

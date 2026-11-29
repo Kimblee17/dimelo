@@ -1,5 +1,7 @@
-import Dexie, { type EntityTable } from 'dexie'
+import Dexie, { type DexieOptions, type EntityTable } from 'dexie'
 import type { LadderLevel } from '../ladder/ladder'
+import type { SessionMode } from '../session/policy'
+import type { SessionStep } from '../session/compose'
 import type { SerializedCard } from '../srs/scheduler'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../shared/types'
 
@@ -29,26 +31,44 @@ export interface SessionLogRow {
   startedAt: string
   endedAt?: string
   targetMin: 10 | 12 | 15
-  mode: 'ramp' | 'light' | 'normal'
+  mode: SessionMode
+  /** Session de la rampe de démarrage (spec § 5.5) ; absent pour les sessions de M1. */
+  ramp?: boolean
   planned: number
   done: number
   success: number
   reviewSuccess: number
+  /** Nombre de réponses de révision ; absent pour les sessions de M1. */
+  reviewCount?: number
   newCount: number
+  /** Étapes prévues et position atteinte, pour reprendre la session le même jour (spec § 3). */
+  steps?: SessionStep[]
+  index?: number
+}
+
+export type TargetMin = 10 | 12 | 15
+
+export interface SettingsRow {
+  id: 'settings'
+  targetMin: TargetMin
+  lastBackupAt?: string
 }
 
 export type DimeloDb = Dexie & {
   itemStates: EntityTable<ItemStateRow, 'itemId'>
   reviewLogs: EntityTable<ReviewLogRow, 'id'>
   sessionLogs: EntityTable<SessionLogRow, 'id'>
+  settings: EntityTable<SettingsRow, 'id'>
 }
 
-export function openDb(name = 'dimelo'): DimeloDb {
-  const db = new Dexie(name) as DimeloDb
+/** `options` permet de fournir une autre implémentation d'IndexedDB (stockage en mémoire). */
+export function openDb(name = 'dimelo', options?: DexieOptions): DimeloDb {
+  const db = new Dexie(name, options) as DimeloDb
   db.version(1).stores({
     itemStates: 'itemId',
     reviewLogs: '++id, itemId, sessionId, exercise, at',
     sessionLogs: 'id, startedAt',
   })
+  db.version(2).stores({ settings: 'id' })
   return db
 }

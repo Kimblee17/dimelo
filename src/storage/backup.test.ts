@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest'
+import { backupFileName, BackupError, createBackup, parseBackup, type Backup } from './backup'
+import type { StoredData } from './repo'
+
+const data: StoredData = {
+  itemStates: [
+    {
+      itemId: 'madrid:hola',
+      card: { dueAt: '2026-12-02T09:00:00.000Z' } as never,
+      ladder: 1,
+      streakAtLevel: 0,
+      introducedAt: '2026-12-01T09:00:00.000Z',
+    },
+  ],
+  reviewLogs: [
+    {
+      id: 1, itemId: 'madrid:hola', sessionId: 's1', exercise: 'word', outcome: 'exact',
+      rating: 3, ms: 4000, hint: 0, input: 'keyboard', at: '2026-12-01T09:01:00.000Z',
+    },
+  ],
+  sessionLogs: [
+    { id: 's1', startedAt: '2026-12-01T09:00:00.000Z', targetMin: 12, mode: 'ramp', planned: 1, done: 1, success: 1, reviewSuccess: 1, newCount: 1 },
+  ],
+  settings: { id: 'settings', targetMin: 12 },
+}
+const now = new Date('2026-12-01T10:00:00Z')
+const backup = createBackup(data, now)
+const withChange = (change: (copy: Record<string, unknown>) => void) => {
+  const copy = JSON.parse(JSON.stringify(backup)) as Record<string, unknown>
+  change(copy)
+  return JSON.stringify(copy)
+}
+
+describe('sauvegarde', () => {
+  it('aller-retour : la sauvegarde relue est identique', () => {
+    expect(backup).toMatchObject({ app: 'dimelo', version: 1, exportedAt: now.toISOString() })
+    expect(parseBackup(JSON.stringify(backup))).toEqual(backup)
+  })
+
+  it('nom de fichier daté', () => {
+    expect(backupFileName(backup)).toBe('dimelo-sauvegarde-2026-12-01.json')
+  })
+
+  it('refuse un fichier qui n’est pas du JSON ou pas une sauvegarde Dímelo', () => {
+    expect(() => parseBackup('pas du json')).toThrow('Ce fichier n’est pas une sauvegarde Dímelo.')
+    expect(() => parseBackup('{"app":"autre","version":1}')).toThrow(BackupError)
+  })
+
+  it('refuse une sauvegarde d’une version plus récente', () => {
+    expect(() => parseBackup(withChange((b) => (b.version = 2)))).toThrow('version plus récente')
+  })
+
+  it('signale la ligne endommagée', () => {
+    expect(() => parseBackup(withChange((b) => ((b.reviewLogs as Backup['reviewLogs'])[0].rating = 9 as never)))).toThrow(
+      'Sauvegarde endommagée : réponse n° 1 invalide.',
+    )
+    expect(() => parseBackup(withChange((b) => delete b.sessionLogs))).toThrow('Sauvegarde endommagée : liste des sessions absente.')
+    expect(() => parseBackup(withChange((b) => (b.settings = { id: 'settings', targetMin: 20 })))).toThrow('réglages invalides')
+  })
+
+  it('accepte une sauvegarde sans réglages', () => {
+    expect(parseBackup(withChange((b) => (b.settings = null))).settings).toBeNull()
+  })
+})

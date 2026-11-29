@@ -281,3 +281,105 @@ h2 {
   flex-direction: column;
   gap: 12px;
 }
+
+/* Bilan : listes de mots */
+.stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stack-tight h2 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.word-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.word-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.word-list li span:first-child {
+  font-weight: 600;
+}
+
+/* En-têtes d'écran, messages, réglages */
+.home-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.banner-warn {
+  border-color: var(--terracotta);
+}
+
+.notice {
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.notice-error {
+  background: var(--ko-soft);
+  color: var(--ko);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+label.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Session : retours selon la note, indice mis en avant ; accueil : série */
+:root {
+  --warn: #7a4f00;
+  --warn-soft: #fff3d6;
+}
+
+.feedback.warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.feedback.pending {
+  background: var(--paper-deep);
+}
+
+.btn-nudge {
+  border-color: var(--ochre);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.streak {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  color: var(--terracotta-deep);
+}

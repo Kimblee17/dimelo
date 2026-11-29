@@ -1,14 +1,21 @@
 import type { ExerciseType } from '../shared/types'
 
 export const DEFAULT_TARGET_MIN = 12
-export const NEW_PER_SESSION = 6
+/** Temps réservé au bilan de fin de session (spec § 3). */
+export const SUMMARY_MS = 30_000
 /** Nombre minimal d'étapes entre deux occurrences d'un nouvel item. */
 export const NEW_ITEM_GAP = 3
 /** Une découverte coûte l'équivalent de 3 exercices « mot » (fiche + 2 rappels). */
 const DISCOVERY_COST = 3
 const REVIEW_SHARE = 0.7
+const WEAK_SHARE = 0.15
 const WARMUP_SHARE = 0.15
 const DAY_MS = 86_400_000
+
+/** Budget d'exercices pour une durée cible : la durée moins le bilan (spec § 5.3, étape 1). */
+export function budgetFor(targetMin: number): number {
+  return targetMin * 60_000 - SUMMARY_MS
+}
 
 export type SessionStep =
   | { kind: 'discover'; itemId: string }
@@ -31,6 +38,8 @@ export interface ComposeInput {
   /** Items jamais introduits, dans l'ordre d'introduction souhaité. */
   newItemIds: string[]
   newPerSession: number
+  /** Items des points faibles, même non dus, les moins stables d'abord (spec § 5.3, étape 4). */
+  weakExtras?: ReviewCandidate[]
   durationOf: (exercise: ExerciseType) => number
 }
 
@@ -54,11 +63,13 @@ export function composeSession(input: ComposeInput): ComposedSession {
   const { now, budgetMs, durationOf } = input
   const nowMs = now.getTime()
   const selected: ReviewCandidate[] = []
+  const chosen = new Set<string>()
   let used = 0
   const tryAdd = (review: ReviewCandidate, limit: number): boolean => {
     const cost = durationOf(review.exercise)
     if (used + cost > limit) return false
     selected.push(review)
+    chosen.add(review.itemId)
     used += cost
     return true
   }
@@ -77,14 +88,20 @@ export function composeSession(input: ComposeInput): ComposedSession {
       newIds.push(id)
       used += cost
     }
+
+    // 3. Points faibles, jusqu'à 15 % du budget, eux aussi seulement sans révision reportée.
+    const weakLimit = Math.min(budgetMs, used + WEAK_SHARE * budgetMs)
+    for (const extra of input.weakExtras ?? []) {
+      if (!chosen.has(extra.itemId) && !tryAdd(extra, weakLimit)) break
+    }
   }
 
-  // 3. Remplissage : d'abord les révisions reportées, puis celles dues dans les 24 h.
+  // 4. Remplissage : d'abord les révisions reportées, puis celles dues dans les 24 h.
   while (dueIndex < due.length && tryAdd(due[dueIndex], budgetMs)) dueIndex++
   const deferredReviews = due.length - dueIndex
   if (deferredReviews === 0) {
     const soon = input.reviews
-      .filter((r) => r.dueAt.getTime() > nowMs && r.dueAt.getTime() <= nowMs + DAY_MS)
+      .filter((r) => r.dueAt.getTime() > nowMs && r.dueAt.getTime() <= nowMs + DAY_MS && !chosen.has(r.itemId))
       .sort(byDueDate)
     for (const review of soon) if (!tryAdd(review, budgetMs)) break
   }

@@ -4,6 +4,91 @@
 
 ---
 
+## 2026-11-29 — M2 : correctifs de la revue finale
+
+- « Quitter » sur la dernière carte, une fois répondue, affiche le bilan au lieu de l'accueil. Test dédié.
+- Sauvegarde : messages d'erreur en bon français (« liste des sessions absente », « réponse n° 1 invalide »).
+- Stockage : la cause du repli en mémoire est écrite dans la console.
+- Spec § 12 : le rappel de sauvegarde apparaît dès la première session terminée si aucune sauvegarde n'existe, puis au bout de 7 jours.
+- Suivi : dette technique relevée en M2 ajoutée à `A_FAIRE.md` ; vérification Android étendue à la migration des données M1.
+
+---
+
+## 2026-11-29 — M2 : spec à jour et fusion
+
+- Spec : « Quitter » met en pause, conditions des points faibles, rampe et allègement, budget sans défi, champs de reprise de `SessionLog`, repli en mémoire, temps d'exercice du bilan.
+- Branche `m2-adaptatif` fusionnée dans `main`.
+
+---
+
+## 2026-11-29 — M2 : téléchargement de la sauvegarde fiable sur mobile
+
+- Le lien de téléchargement est rattaché au document le temps du clic et l’URL est révoquée avec un léger délai, pour que la sauvegarde ne soit pas vide sur Safari, iOS et certains Firefox. Test dédié.
+
+---
+
+## 2026-11-29 — M2 : interface de session et accueil
+
+- Carte d'exercice : le message suit la note attribuée (« ¡Perfecto! », « ¡Correcto! », « Juste, mais à revoir » avec la raison, « Pas tout à fait… ») ; indice mis en avant après 5 s en rampe et en session allégée ; le bouton Indice garde le clavier ouvert.
+- Session : progression enregistrée à chaque étape, « Quitter » met en pause, reprise le même jour ; plus d'écran bloqué en cas d'erreur.
+- Accueil : « Reprendre la session », série de jours, rappel de sauvegarde, accès aux réglages, bandeau si le stockage est indisponible (repli en mémoire).
+- Exemples : majuscule en début de phrase (« ¡Hola! Me llamo Ana. »).
+
+---
+
+## 2026-11-29 — M2 : écran des réglages
+
+- Réglages : durée d'une session (10, 12 ou 15 min), téléchargement d'une sauvegarde datée, import avec résumé et confirmation avant de remplacer la progression ; un fichier invalide est refusé sans rien modifier.
+
+---
+
+## 2026-11-29 — M2 : moteur adaptatif et bilan
+
+- Moteur : politique de session (rampe, allègement, dosage des nouveautés), seuils de rapidité de la rampe (durées par défaut + 50 %), palier interrogé selon la session, points faibles, budget lu dans les réglages.
+- Reprise : les étapes et la position sont enregistrées ; la session du jour reprend là où elle s'est arrêtée, celles des jours précédents sont closes telles quelles.
+- Bilan : mots réussis et à revoir, temps d'exercice, révisions d'ici demain soir, série de jours. Rappel de sauvegarde au bout de 7 jours. Export et import de la sauvegarde.
+
+---
+
+## 2026-11-29 — M2 : sauvegarde JSON et repli en mémoire
+
+- `storage/backup` : format versionné de la sauvegarde, validation ligne par ligne avec des messages lisibles, nom de fichier daté.
+- `storage/open` : si IndexedDB refuse de s'ouvrir, repli sur une base en mémoire (`fake-indexeddb`, désormais dépendance de l'app).
+
+---
+
+## 2026-11-29 — M2 : base de données v2
+
+- Schéma Dexie en version 2 : table des réglages ; les sessions gardent leurs étapes et leur position pour être reprises.
+- Accès aux données : dernières réponses toutes sessions confondues, liste des sessions, réglages, export complet et remplacement en une transaction. Les données de M1 sont conservées (test de migration).
+
+---
+
+## 2026-11-29 — M2 : série de jours
+
+- Nouveau module pur `progression/streak` : jours consécutifs avec au moins une session, en fuseau local ; la série d'hier reste en cours tant que la journée n'est pas finie.
+
+---
+
+## 2026-11-29 — M2 : paliers 3 et 4 en session allégée
+
+- `ladder` : palier interrogé selon la session (allégée : paliers 3 et 4 interrogés au palier inférieur ; rampe : palier 2 au plus) ; une réponse donnée sous le palier de l'item compte pour FSRS mais ne le fait pas monter.
+
+---
+
+## 2026-11-29 — M2 : points faibles et budget
+
+- Nouveau module pur `session/weak` : un tag est faible quand ses 30 dernières réponses (au moins 10) comptent moins de 70 % de Good ou Easy.
+- Composeur : le budget retire les 30 s du bilan (`budgetFor`) ; les items des points faibles, même non dus, sont ajoutés jusqu'à 15 % du budget, sauf si des révisions dues sont reportées.
+
+---
+
+## 2026-11-29 — M2 : politique de session
+
+- Nouveau module pur `session/policy` : rampe de démarrage (5 premières sessions, 4 nouveautés au plus), session allégée après une session sous 70 % (2 nouveautés), dosage des nouveautés selon les révisions des 3 dernières sessions (3 sous 80 %, 8 au-dessus de 90 %, 6 sinon).
+
+---
+
 ## 2026-11-29 — Plan d'implémentation du jalon M2
 
 - Plan M2 (10 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m2-adaptatif-complet.md` : politique de session (rampe, allègement, dosage des nouveautés), points faibles, paliers 3-4 en session allégée, série de jours, base v2, sauvegarde JSON, repli en mémoire, moteur, réglages, pause et reprise, message selon la note.

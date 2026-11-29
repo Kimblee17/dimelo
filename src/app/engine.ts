@@ -1,14 +1,21 @@
 import type { Content } from '../content/types'
-import { applyRating, exerciseForLevel, isMastered, maxLevelFor, type LadderLevel } from '../ladder/ladder'
 import {
-  composeSession,
-  DEFAULT_TARGET_MIN,
-  NEW_PER_SESSION,
-  type ReviewCandidate,
-  type SessionStep,
-} from '../session/compose'
+  applyRating,
+  askedLevel,
+  exerciseForLevel,
+  isMastered,
+  levelOfExercise,
+  maxLevelFor,
+  type LadderLevel,
+} from '../ladder/ladder'
+import { dayStreak, localDay } from '../progression/streak'
+import { budgetFor, composeSession, DEFAULT_TARGET_MIN, type ReviewCandidate, type SessionStep } from '../session/compose'
+import { sessionPolicy, type FinishedSession } from '../session/policy'
+import { weakTags } from '../session/weak'
 import { deduceRating, DEFAULT_MS, referenceMs } from '../srs/rating'
 import { deserializeCard, serializeCard, type Srs } from '../srs/scheduler'
+import { createBackup, type Backup } from '../storage/backup'
+import type { SessionLogRow, TargetMin } from '../storage/db'
 import type { Repo } from '../storage/repo'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../shared/types'
 
@@ -22,12 +29,26 @@ export interface AnswerInput {
   input: InputMode
 }
 
+export interface SummaryItem {
+  itemId: string
+  es: string
+  fr: string
+}
+
 export interface SessionSummary {
   done: number
   correct: number
   successRate: number
   newCount: number
-  durationMs: number
+  /** Temps d'exercice : durée des réponses, plus 8 s par découverte. */
+  activeMs: number
+  /** Items dont toutes les réponses de la session sont notées Good ou Easy. */
+  succeeded: SummaryItem[]
+  /** Items avec au moins une réponse Again ou Hard. */
+  toReview: SummaryItem[]
+  /** Items à réviser d'ici la fin de la journée de demain. */
+  dueTomorrow: number
+  streak: number
 }
 
 export interface HomeStats {
@@ -35,36 +56,72 @@ export interface HomeStats {
   newAvailable: number
   introduced: number
   mastered: number
+  streak: number
+  /** Une session commencée aujourd'hui peut être reprise. */
+  resumable: boolean
+  /** Rappel de sauvegarde : jamais faite, ou plus de 7 jours (spec § 12). */
+  backupDue: boolean
+  targetMin: TargetMin
+}
+
+export interface StartedSession {
+  sessionId: string
+  steps: SessionStep[]
+  /** Étape où reprendre (0 pour une nouvelle session). */
+  index: number
+  /** Mettre l'indice en avant après 5 s (rampe et session allégée). */
+  nudgeHint: boolean
+}
+
+export interface Settings {
+  targetMin: TargetMin
+  lastBackupAt?: string
 }
 
 export interface Engine {
   readonly content: Content
   homeStats(now: Date): Promise<HomeStats>
-  startSession(now: Date): Promise<{ sessionId: string; steps: SessionStep[] }>
+  /** Reprend la session du jour si elle n'est pas finie, sinon en compose une nouvelle. */
+  startSession(now: Date): Promise<StartedSession>
+  saveProgress(sessionId: string, steps: SessionStep[], index: number): Promise<void>
   discover(itemId: string, now: Date): Promise<void>
   answer(input: AnswerInput, now: Date): Promise<RatingValue>
   finishSession(sessionId: string, now: Date): Promise<SessionSummary>
+  getSettings(): Promise<Settings>
+  setTargetMin(targetMin: TargetMin): Promise<void>
+  exportBackup(now: Date): Promise<Backup>
+  importBackup(backup: Backup): Promise<void>
 }
 
 export interface EngineDeps {
   content: Content
   repo: Repo
   srs: Srs
-  targetMin?: 10 | 12 | 15
   newId?: () => string
 }
 
 const TIMED_EXERCISES: ExerciseType[] = ['word', 'cloze', 'conjugation', 'sentence', 'situation']
+const DAY_MS = 86_400_000
+const BACKUP_REMINDER_MS = 7 * DAY_MS
+/** Nombre de réponses récentes examinées pour repérer les points faibles. */
+const WEAK_HISTORY = 1_000
+/** Pendant la rampe, les seuils de rapidité partent des durées par défaut majorées de 50 % (spec § 5.5). */
+const RAMP_SLACK = 1.5
+const DISCOVERY_MS = DEFAULT_MS.word
 
-export function createEngine({
-  content,
-  repo,
-  srs,
-  targetMin = DEFAULT_TARGET_MIN,
-  newId = () => crypto.randomUUID(),
-}: EngineDeps): Engine {
+const isFinished = (s: SessionLogRow) => s.endedAt !== undefined && s.done > 0
+
+export function createEngine({ content, repo, srs, newId = () => crypto.randomUUID() }: EngineDeps): Engine {
   const introducible = (introduced: Set<string>) =>
     content.items.filter((item) => item.kind !== 'verb' && !introduced.has(item.id))
+
+  const isOpenToday = (s: SessionLogRow, now: Date) =>
+    s.endedAt === undefined &&
+    s.steps !== undefined &&
+    (s.index ?? 0) < s.steps.length &&
+    localDay(new Date(s.startedAt)) === localDay(now)
+
+  const activeDays = (sessions: SessionLogRow[]) => sessions.filter(isFinished).map((s) => localDay(new Date(s.startedAt)))
 
   async function referenceDurations(): Promise<Map<ExerciseType, number>> {
     const entries = await Promise.all(
@@ -73,40 +130,119 @@ export function createEngine({
     return new Map(entries)
   }
 
+  async function getSettings(): Promise<Settings> {
+    const row = await repo.getSettings()
+    return { targetMin: row?.targetMin ?? DEFAULT_TARGET_MIN, lastBackupAt: row?.lastBackupAt }
+  }
+
+  async function saveSettings(settings: Settings): Promise<void> {
+    await repo.putSettings({ id: 'settings', ...settings })
+  }
+
+  /** Clôt une session : recalcule ses totaux à partir des réponses enregistrées. */
+  async function finalize(session: SessionLogRow, endAt: Date) {
+    const reviews = await repo.reviewsOfSession(session.id)
+    const states = await repo.allStates()
+    const endedAt = endAt.toISOString()
+    const newIds = new Set(
+      states.filter((s) => s.introducedAt >= session.startedAt && s.introducedAt <= endedAt).map((s) => s.itemId),
+    )
+    const correct = reviews.filter((r) => r.rating >= 3).length
+    const old = reviews.filter((r) => !newIds.has(r.itemId))
+    await repo.putSession({
+      ...session,
+      endedAt,
+      done: reviews.length,
+      success: reviews.length > 0 ? correct / reviews.length : 0,
+      reviewSuccess: old.length > 0 ? old.filter((r) => r.rating >= 3).length / old.length : 0,
+      reviewCount: old.length,
+      newCount: newIds.size,
+    })
+    return { reviews, newIds, correct }
+  }
+
+  /** Clôt les sessions restées ouvertes un autre jour, ou déjà parcourues jusqu'au bout. */
+  async function closeStaleSessions(now: Date): Promise<void> {
+    for (const session of await repo.allSessions()) {
+      if (session.endedAt !== undefined || isOpenToday(session, now)) continue
+      const reviews = await repo.reviewsOfSession(session.id)
+      const lastAt = reviews.map((r) => r.at).sort().at(-1) ?? session.startedAt
+      await finalize(session, new Date(lastAt))
+    }
+  }
+
+  const summaryItem = (itemId: string): SummaryItem => {
+    const item = content.itemsById.get(itemId)
+    return { itemId, es: item?.es ?? itemId, fr: item?.fr ?? '' }
+  }
+
   return {
     content,
 
     async homeStats(now) {
-      const states = await repo.allStates()
+      await closeStaleSessions(now)
+      const [states, sessions, settings] = await Promise.all([repo.allStates(), repo.allSessions(), getSettings()])
       const introduced = new Set(states.map((s) => s.itemId))
       const mastered = states.filter((s) => {
         const item = content.itemsById.get(s.itemId)
         return item !== undefined && isMastered(s, maxLevelFor(item), s.card.stability)
       })
+      const lastBackup = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : undefined
       return {
         due: states.filter((s) => new Date(s.card.dueAt).getTime() <= now.getTime()).length,
         newAvailable: introducible(introduced).length,
         introduced: introduced.size,
         mastered: mastered.length,
+        streak: dayStreak(activeDays(sessions), localDay(now)),
+        resumable: sessions.some((s) => isOpenToday(s, now)),
+        backupDue: sessions.some(isFinished) && (lastBackup === undefined || now.getTime() - lastBackup > BACKUP_REMINDER_MS),
+        targetMin: settings.targetMin,
       }
     },
 
     async startSession(now) {
+      await closeStaleSessions(now)
+      const sessions = await repo.allSessions()
+      const open = sessions.find((s) => isOpenToday(s, now))
+      if (open) {
+        return { sessionId: open.id, steps: open.steps!, index: open.index ?? 0, nudgeHint: open.mode === 'light' || open.ramp === true }
+      }
+
+      const finished: FinishedSession[] = sessions
+        .filter(isFinished)
+        .map((s) => ({ success: s.success, reviewSuccess: s.reviewSuccess, reviewCount: s.reviewCount ?? 0 }))
+      const policy = sessionPolicy(finished)
+      const { targetMin } = await getSettings()
       const states = await repo.allStates()
+
+      const stability = new Map<string, number>()
       const reviews: ReviewCandidate[] = states.flatMap((s) => {
         const item = content.itemsById.get(s.itemId)
         if (!item) return []
         const card = deserializeCard(s.card)
-        const level = Math.min(s.ladder, maxLevelFor(item)) as LadderLevel
+        stability.set(s.itemId, card.stability)
+        const level = askedLevel(s.ladder, maxLevelFor(item), policy)
         return [{ itemId: s.itemId, dueAt: card.dueAt, retrievability: srs.retrievability(card, now), exercise: exerciseForLevel(level) }]
       })
+
+      const weak = weakTags(
+        (await repo.recentReviews(WEAK_HISTORY)).flatMap((r) => {
+          const item = content.itemsById.get(r.itemId)
+          return item ? [{ tags: item.tags, rating: r.rating }] : []
+        }),
+      )
+      const weakExtras = reviews
+        .filter((r) => content.itemsById.get(r.itemId)!.tags.some((tag) => weak.has(tag)))
+        .sort((a, b) => stability.get(a.itemId)! - stability.get(b.itemId)!)
+
       const durations = await referenceDurations()
       const { steps, newCount } = composeSession({
         now,
-        budgetMs: targetMin * 60_000,
+        budgetMs: budgetFor(targetMin),
         reviews,
         newItemIds: introducible(new Set(states.map((s) => s.itemId))).map((i) => i.id),
-        newPerSession: NEW_PER_SESSION,
+        newPerSession: policy.newPerSession,
+        weakExtras,
         durationOf: (exercise) => durations.get(exercise) ?? DEFAULT_MS[exercise],
       })
       const sessionId = newId()
@@ -114,14 +250,24 @@ export function createEngine({
         id: sessionId,
         startedAt: now.toISOString(),
         targetMin,
-        mode: 'normal',
+        mode: policy.mode,
+        ramp: policy.ramp,
         planned: steps.filter((s) => s.kind === 'exercise').length,
         done: 0,
         success: 0,
         reviewSuccess: 0,
+        reviewCount: 0,
         newCount,
+        steps,
+        index: 0,
       })
-      return { sessionId, steps }
+      return { sessionId, steps, index: 0, nudgeHint: policy.nudgeHint }
+    },
+
+    async saveProgress(sessionId, steps, index) {
+      const session = await repo.getSession(sessionId)
+      if (!session) throw new Error(`Session inconnue : ${sessionId}`)
+      await repo.putSession({ ...session, steps, index })
     },
 
     async discover(itemId, now) {
@@ -145,14 +291,16 @@ export function createEngine({
         streakAtLevel: 0,
         introducedAt: now.toISOString(),
       }
-      const rating = deduceRating({
-        outcome: input.outcome,
-        ms: input.ms,
-        hint: input.hint,
-        referenceMs: referenceMs(input.exercise, await repo.recentCorrectMs(input.exercise)),
-      })
+      const session = await repo.getSession(input.sessionId)
+      const reference = session?.ramp
+        ? RAMP_SLACK * DEFAULT_MS[input.exercise]
+        : referenceMs(input.exercise, await repo.recentCorrectMs(input.exercise))
+      const rating = deduceRating({ outcome: input.outcome, ms: input.ms, hint: input.hint, referenceMs: reference })
       const card = srs.review(deserializeCard(state.card), rating, now)
-      const ladder = applyRating(state, rating, maxLevelFor(item))
+      // Un item interrogé sous son palier (session allégée, rampe) ne monte pas (spec § 5.6).
+      const exerciseLevel = levelOfExercise(input.exercise)
+      const canClimb = exerciseLevel === undefined || exerciseLevel >= state.ladder
+      const ladder = applyRating(state, rating, maxLevelFor(item), canClimb)
       await repo.putState({ ...state, ...ladder, card: serializeCard(card) })
       await repo.addReview({
         itemId: input.itemId,
@@ -165,40 +313,54 @@ export function createEngine({
         input: input.input,
         at: now.toISOString(),
       })
-      const session = await repo.getSession(input.sessionId)
-      if (session) await repo.putSession({ ...session, done: session.done + 1 })
       return rating
     },
 
     async finishSession(sessionId, now) {
       const session = await repo.getSession(sessionId)
-      const startedAt = session?.startedAt ?? now.toISOString()
-      const reviews = await repo.reviewsOfSession(sessionId)
-      const itemIds = [...new Set(reviews.map((r) => r.itemId))]
-      const states = await Promise.all(itemIds.map((id) => repo.getState(id)))
-      const newIds = new Set(states.filter((s) => s !== undefined && s.introducedAt >= startedAt).map((s) => s!.itemId))
-      const correct = reviews.filter((r) => r.rating >= 3).length
-      const old = reviews.filter((r) => !newIds.has(r.itemId))
-      const successRate = reviews.length > 0 ? correct / reviews.length : 0
-      // Sans révision dans la session, on ne pénalise pas : taux de 1.
-      const reviewSuccess = old.length > 0 ? old.filter((r) => r.rating >= 3).length / old.length : 1
-      if (session) {
-        await repo.putSession({
-          ...session,
-          endedAt: now.toISOString(),
-          done: reviews.length,
-          success: successRate,
-          reviewSuccess,
-          newCount: newIds.size,
-        })
+      if (!session) throw new Error(`Session inconnue : ${sessionId}`)
+      const { reviews, newIds, correct } = await finalize(session, now)
+
+      const byItem = new Map<string, RatingValue[]>()
+      for (const review of [...reviews].sort((a, b) => a.at.localeCompare(b.at))) {
+        byItem.set(review.itemId, [...(byItem.get(review.itemId) ?? []), review.rating])
       }
+      const succeeded = [...byItem].filter(([, ratings]) => ratings.every((r) => r >= 3)).map(([id]) => summaryItem(id))
+      const toReview = [...byItem].filter(([, ratings]) => ratings.some((r) => r <= 2)).map(([id]) => summaryItem(id))
+
+      const [states, sessions] = await Promise.all([repo.allStates(), repo.allSessions()])
+      const endOfTomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2).getTime()
       return {
         done: reviews.length,
         correct,
-        successRate,
+        successRate: reviews.length > 0 ? correct / reviews.length : 0,
         newCount: newIds.size,
-        durationMs: now.getTime() - new Date(startedAt).getTime(),
+        activeMs: reviews.reduce((sum, r) => sum + r.ms, 0) + newIds.size * DISCOVERY_MS,
+        succeeded,
+        toReview,
+        dueTomorrow: states.filter((s) => new Date(s.card.dueAt).getTime() < endOfTomorrow).length,
+        streak: dayStreak(activeDays(sessions), localDay(now)),
       }
+    },
+
+    getSettings,
+
+    async setTargetMin(targetMin) {
+      await saveSettings({ ...(await getSettings()), targetMin })
+    },
+
+    async exportBackup(now) {
+      await saveSettings({ ...(await getSettings()), lastBackupAt: now.toISOString() })
+      return createBackup(await repo.exportAll(), now)
+    },
+
+    async importBackup(backup) {
+      await repo.replaceAll({
+        itemStates: backup.itemStates,
+        reviewLogs: backup.reviewLogs,
+        sessionLogs: backup.sessionLogs,
+        settings: backup.settings,
+      })
     },
   }
 }
