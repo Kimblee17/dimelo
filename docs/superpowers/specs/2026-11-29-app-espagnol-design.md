@@ -380,7 +380,7 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 ## 15. Jalons de livraison
 
 1. **M1, socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, `checker`, exercices de type mot et phrase à trous, FSRS, paliers (1 et 2), session simple, stockage, déploiement sur GitHub Pages. Utilisable sur le téléphone.
-2. **M2, adaptatif complet** : paliers, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON.
+2. **M2, adaptatif complet** : paliers 3-4, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON.
 3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier.
 4. **M4, conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés.
 5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records, test de positionnement (§ 5.4), jauge de niveau A1/A2 (§ 5.7).

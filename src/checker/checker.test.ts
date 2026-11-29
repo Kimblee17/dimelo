@@ -102,6 +102,16 @@ describe('hintFor', () => {
     expect(hintFor('buenos días', 1)).toBe('b…')
   })
 
+  it('conserve « ¿ » / « ¡ » de tête sans les compter comme lettres', () => {
+    expect(hintFor('¿cómo te llamas?', 1)).toBe('¿c…')
+    expect(hintFor('¿cómo te llamas?', 2)).toBe('¿có…')
+    expect(hintFor('¡hola!', 1)).toBe('¡h…')
+  })
+
+  it('ignore les espaces de tête ou en double', () => {
+    expect(hintFor('  el   billete', 1)).toBe('el b…')
+  })
+
   it('niveau 0 = aucun indice', () => {
     expect(hintFor('el billete', 0)).toBe('')
   })

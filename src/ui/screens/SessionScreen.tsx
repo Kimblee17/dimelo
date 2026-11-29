@@ -38,6 +38,17 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
 
   const finish = async () => onFinish(await engine.finishSession(session.id, now()))
 
+  /** « Quitter » / « Retour » : ignoré tant qu'une réponse s'enregistre ou qu'une fin est en cours. */
+  const quit = async () => {
+    if (busy.current) return
+    busy.current = true
+    try {
+      await finish()
+    } finally {
+      busy.current = false
+    }
+  }
+
   /** Passe à l'étape suivante, ou termine la session. Empêche les doubles clics. */
   const advance = async (work: () => Promise<SessionStep[]>) => {
     if (busy.current) return
@@ -61,7 +72,7 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
         <section className="card stack">
           <h2>Rien à faire pour l’instant</h2>
           <p className="muted">Tout est à jour. Reviens demain !</p>
-          <button type="button" className="btn btn-primary" onClick={() => void finish()}>
+          <button type="button" className="btn btn-primary" onClick={() => void quit()}>
             Retour
           </button>
         </section>
@@ -100,7 +111,7 @@ export function SessionScreen({ engine, onFinish, now = () => new Date() }: Prop
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
           <div style={{ width: `${(index / total) * 100}%` }} />
         </div>
-        <button type="button" className="btn btn-ghost" onClick={() => void finish()}>
+        <button type="button" className="btn btn-ghost" onClick={() => void quit()}>
           Quitter
         </button>
       </div>

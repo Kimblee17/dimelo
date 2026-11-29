@@ -3588,6 +3588,8 @@ grep -o '"start_url":"[^"]*"' dist/manifest.webmanifest
 grep -o 'src="/dimelo/[^"]*"' dist/index.html | head -1
 ```
 
+Note : sous Git Bash, MSYS réécrit `BASE_PATH=/dimelo/` (même avec `MSYS_NO_PATHCONV`) ; faire cette vérification dans PowerShell (`$env:BASE_PATH='/dimelo/'; npm run build`). La CI sous Linux n'est pas concernée.
+
 Attendu : `"start_url":"."` et un script chargé depuis `/dimelo/assets/…`. Reconstruire ensuite sans sous-chemin avec `npm run build`.
 
 - [ ] **Étape 3 : mettre à jour les fichiers de suivi**

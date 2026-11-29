@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M1 : correctifs de la revue finale
+
+- Indice : les « ¿ » / « ¡ » de tête sont conservés mais ne comptent plus comme lettre (`¿c…`) ; espaces superflus ignorés.
+- « Quitter » et « Retour » passent par la garde `busy` : plus de fin de session pendant l'enregistrement d'une réponse.
+- Demande de stockage persistant au démarrage.
+- Suivi : liste de contrôle Android, dette technique M1, précisions M2 (paliers 3-4, libellé « Correct »), note MSYS dans le plan.
+
 ## 2026-11-29 — M1 : déploiement
 
 - GitHub Action : tests, build sous `/<dépôt>/` et publication sur GitHub Pages à chaque push sur `main`.
