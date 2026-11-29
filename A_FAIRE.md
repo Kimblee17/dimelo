@@ -11,10 +11,10 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 ## Jalons v1
 
 - [ ] **M1 — Socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, vérification des réponses, exercices de type mot et phrase à trous, FSRS, session simple, stockage, déploiement sur GitHub Pages
-- [ ] **M2 — Adaptatif complet** : paliers, composeur de session, découverte et rappels, points faibles, bilan, série de jours, sauvegarde JSON
+- [ ] **M2 — Adaptatif complet** : paliers, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
 - [ ] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier
 - [ ] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation
-- [ ] **M5 — Voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, Rafale, Conjugaison, Scène express
+- [ ] **M5 — Voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, Rafale, Conjugaison, Scène express, test de positionnement, jauge de niveau A1/A2
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
 
@@ -25,6 +25,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## Idées hors v1
 
+- Saison 2 du voyage pour viser le B1 : imparfait face à l'indefinido, futur simple, conditionnel, pronoms compléments, donner son avis, bases du subjonctif
 - Synchronisation multi-appareils (backend, par exemple Supabase)
 - XP, niveaux et badges
 - Import `.apkg` directement dans l'app

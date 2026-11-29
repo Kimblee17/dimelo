@@ -7,4 +7,4 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 - Design de référence : `docs/superpowers/specs/2026-11-29-app-espagnol-design.md`.
 - Langue du projet : français (commits, docs, interface). Contenu pédagogique : espagnol d'Espagne.
 - `sources/` contient les fichiers personnels de l'utilisateur (decks Anki, PDF) : jamais commité. Ne jamais copier de phrases des livres telles quelles dans le contenu.
-- Les modules de logique (`checker`, `srs`, `ladder`, `session`, `challenges`, `journey`) restent purs : ils ne dépendent ni de React, ni de Dexie, ni du navigateur.
+- Les modules de logique (`checker`, `srs`, `ladder`, `session`, `challenges`, `journey`, `placement`, `progression`) restent purs : ils ne dépendent ni de React, ni de Dexie, ni du navigateur.

@@ -18,7 +18,16 @@ Une web app responsive, installable sur Android (PWA), pour **produire** de l'es
 - Variante visée : espagnol d'Espagne (vosotros, vocabulaire et voix es-ES).
 - Appareil : téléphone Android (Chrome), usage hors-ligne, sans synchronisation.
 
+**Niveau cible**
+- **v1 : un A2 solide en production.** Se présenter ; parler de sa famille, de son travail et de son quotidien ; commander, acheter, demander son chemin ; raconter simplement un événement passé (passé composé, indefinido) ; parler de ses projets (futur proche) ; tenir un échange court sans chercher chaque mot.
+- **Volume** : A1 correspond à ~500 mots actifs, A2 à ~1 000 à 1 500. La v1 en couvre 400 à 500 dans le socle, plus les items Anki.
+- **Rythme attendu** : ~150 à 180 nouveaux items par mois, soit le socle introduit en ~3 mois et un A2 confortable en production en 4 à 6 mois de pratique quotidienne.
+- **Ensuite** : B1, avec une « saison 2 » du voyage (hors v1, § 2).
+- **Limite assumée** : l'app entraîne le rappel et la construction de phrases. La fluidité en conversation réelle demande aussi de converser ; le mode IA y contribue.
+
 **Critères de réussite**
+- Au départ, la difficulté est calibrée sur l'utilisateur (test de positionnement, rampe de démarrage, § 5.4 et 5.5), puis elle augmente selon ses résultats (§ 5.7).
+- Le taux de réussite par session reste proche de 85 % (§ 5.6).
 - Une session tient dans la durée cible choisie (10, 12 ou 15 min, à ±2 min près).
 - Chaque exercice demande de produire l'espagnol à partir du français ou d'une situation. Aucun exercice n'est un QCM.
 - L'app ajuste le nombre de nouveautés, les révisions et les points faibles d'après l'historique.
@@ -36,7 +45,7 @@ Une web app responsive, installable sur Android (PWA), pour **produire** de l'es
 - Export et import d'une sauvegarde JSON.
 - Déploiement sur GitHub Pages.
 
-**Hors v1** (listé dans `A_FAIRE.md`) : synchronisation multi-appareils, XP et badges, import `.apkg` dans l'app, variantes latino-américaines, notifications push.
+**Hors v1** (listé dans `A_FAIRE.md`) : saison 2 du voyage pour viser le B1 (imparfait face à l'indefinido, futur simple, conditionnel, pronoms compléments, donner son avis, bases du subjonctif), synchronisation multi-appareils, XP et badges, import `.apkg` dans l'app, variantes latino-américaines, notifications push.
 
 ## 3. La session quotidienne
 
@@ -121,15 +130,66 @@ Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du j
 1. **Budget** : durée cible moins le défi (~2,5 min) et le bilan. La durée de chaque exercice est estimée par la médiane du § 5.1, ou par défaut au § 4.
 2. **Révisions dues** : items dont l'échéance FSRS est passée, triés par probabilité de rappel croissante, ajoutés jusqu'à **70 % du budget** au maximum. Les révisions qui ne rentrent pas sont reportées : en cas de retard (jours manqués), la charge est ainsi lissée sur plusieurs jours.
 3. **Nouveautés** (une découverte compte pour 3 exercices) :
+   - pendant la rampe de démarrage (§ 5.5) : 4 au maximum ;
+   - après une session à moins de 70 % de réussite : 2 (session allégée, § 5.6) ;
    - base : 6 par session ;
    - 3 si le taux de réussite des révisions des 3 dernières sessions est inférieur à 80 % ;
    - 8 s'il dépasse 90 % et qu'il ne reste aucune révision reportée ;
    - 0 si des révisions ont été reportées à l'étape 2.
-   - Ordre de choix : items de l'étape courante du voyage, d'abord ceux issus d'Anki (déjà connus en reconnaissance), puis ceux du socle ; ensuite « Mon carnet ».
+   - Ordre de choix : items de l'étape courante du voyage, d'abord ceux issus d'Anki (déjà connus en reconnaissance), puis ceux du socle ; ensuite « Mon carnet ». L'étape courante est la première étape non validée (scène non réussie et pas validée par le test de positionnement). Les items non testés des étapes validées par le test sont introduits en **rappel direct** (§ 5.4).
+   - Les items Anki démarrent au palier 1 comme les autres : les reconnaître ne garantit pas de savoir les produire.
 4. **Points faibles** : un tag (thème ou point de grammaire, par exemple `indefinido-irregular` ou `transports`) dont le taux de réussite sur ses 30 dernières réponses est inférieur à 70 % reçoit des items supplémentaires, même non dus (les moins stables d'abord), jusqu'à 15 % du budget.
 5. **Remplissage** : s'il reste du temps, on ajoute des items dus demain.
 6. **Ordonnancement** : échauffement d'abord, puis le cœur mélangé : jamais deux fois de suite le même type d'exercice si on peut l'éviter, et les rappels de découverte espacés d'au moins 3 exercices. Le défi vient en dernier.
 7. **Pendant la session** : si le temps réel dépasse l'estimation de plus de 20 %, les derniers exercices du cœur (les moins urgents) sont retirés pour préserver le défi.
+8. **Défi indisponible** : si aucun défi ne remplit ses conditions (§ 7), son temps est rendu au cœur.
+
+### 5.4 Calibrage initial : le test de positionnement
+
+Il est proposé au premier lancement (on peut le passer) et peut être refait depuis les réglages ; il ne porte alors que sur des items pas encore introduits.
+
+- **Durée** : ~5 min au plus, sans chrono visible ; le temps de réponse est mesuré.
+- **Contenu** : pour chaque étape dans l'ordre du voyage, 5 items tirés au hasard (exercice « traduction de mot ») et 1 conjugaison correspondant au point de grammaire de l'étape. Seules les étapes qui ont du contenu sont testées.
+- **Arrêt anticipé** : le test s'arrête après 2 étapes consécutives à 2/6 ou moins.
+- **Résultats**
+  - Item juste en moins de 1,5 × la durée par défaut du § 4 → **déjà connu** : il entre directement au palier 2, et sa fiche FSRS reçoit une première révision *Good* (prochaine échéance dans quelques jours).
+  - Item faux ou lent → traité comme une nouveauté ordinaire.
+  - Étape à 5/6 ou plus, si toutes les étapes précédentes le sont aussi → **validée par le test** : débloquée, sa scène n'est pas exigée (elle reste jouable en Scène express).
+  - Les items non testés d'une étape validée sont introduits en **rappel direct** : pas de fiche de découverte, l'item est demandé tout de suite. S'il est raté, la fiche de découverte s'affiche et l'item suit le parcours normal.
+- **Sans test** : on démarre à Madrid, tout en nouveautés ordinaires.
+
+### 5.5 Rampe de démarrage
+
+Elle s'applique aux 5 premières sessions terminées :
+- 4 nouveautés au maximum par session ;
+- exercices limités aux types « mot », « phrase à trous » et « conjugaison » au présent ;
+- le bouton d'indice est mis en avant après 5 s sans réponse ;
+- les seuils de rapidité utilisent les durées par défaut du § 4, majorées de 50 %.
+
+### 5.6 Viser ~85 % de réussite
+
+C'est la zone où l'on progresse sans se décourager. Le taux de réussite d'une session est la part des réponses notées *Good* ou *Easy*, défis exclus.
+
+- **Session à moins de 70 %** → la suivante est **allégée** :
+  - 2 nouveautés ;
+  - les items aux paliers 3 et 4 sont interrogés avec l'exercice du palier inférieur (la note FSRS compte, mais pas la montée de palier) ;
+  - l'indice est mis en avant après 5 s.
+- **Entre 70 et 90 %** → fonctionnement normal (§ 5.3).
+- **Au-dessus de 90 %** → accélération des nouveautés (§ 5.3, étape 3).
+
+### 5.7 Progression de la difficulté
+
+La difficulté augmente sur cinq axes, toujours déclenchés par les résultats et jamais par le calendrier :
+
+| Axe | Progression |
+|---|---|
+| Par mot | Les 4 paliers du § 5.2 |
+| Vocabulaire | Chaque item porte un niveau `A1` ou `A2`. Les étapes 1 à 5 sont surtout A1, les étapes 6 à 10 surtout A2 |
+| Grammaire | Ordre fixé par les étapes (§ 6) : présent régulier → présent irrégulier → pronominaux → passé composé → futur proche → indefinido. Une conjugaison n'est demandée que si son temps a été introduit par une étape débloquée |
+| Longueur | Phrases du palier 3 : 6 mots au plus dans les étapes 1 à 4, 10 au plus ensuite. Scènes : 4 répliques (étapes 1 à 4), 5 (étapes 5 à 7), 6 (étapes 8 à 10) |
+| Rapidité | Les seuils *Easy* et *Hard* suivent la médiane personnelle (§ 5.1) : ils se resserrent à mesure que l'utilisateur va plus vite |
+
+**Jauge de niveau** (écran d'accueil) : « A1 : x % · A2 : y % ». x et y sont la part des items de ce niveau qui sont « maîtrisés » (§ 5.2), tous items confondus : socle, Anki et manuels classés A1 ou A2. Le niveau est atteint en production quand au moins 80 % des items du niveau sont maîtrisés et que les scènes des étapes correspondantes sont réussies : étapes 1 à 5 pour A1, 6 à 10 pour A2.
 
 ## 6. Le voyage (fil narratif)
 
@@ -150,7 +210,7 @@ Une carte de l'Espagne avec 10 étapes. Chaque étape a un thème, un lot d'item
 | — | Mon carnet | Items Anki ou manuels sans thème reconnu | — |
 
 - **Scène** : un dialogue de 4 à 6 répliques avec un personnage local. À chaque réplique, une consigne en français (« Commande un café au lait et demande l'addition ») ; la réponse attendue est vérifiée par mots-clés (exercice de type 5). Une scène est réussie si au plus une réplique est ratée.
-- **Déverrouillage** de l'étape suivante : au moins 70 % des items de l'étape au palier 2 ou plus, et la scène réussie. La scène devient disponible dès que le seuil de 70 % est atteint ; elle est alors proposée comme défi du jour.
+- **Déverrouillage** de l'étape suivante : au moins 70 % des items de l'étape au palier 2 ou plus, et la scène réussie, ou bien l'étape validée par le test de positionnement (§ 5.4). La scène devient disponible dès que le seuil de 70 % est atteint ; elle est alors proposée comme défi du jour.
 - L'étape 1 est ouverte d'office. Les étapes visitées restent dans les révisions.
 
 ## 7. Les défis
@@ -162,6 +222,13 @@ Un par session, en rotation : Rafale → Conjugaison → Scène express. Si une 
 | **Rafale** | 45 s pour citer un maximum de mots d'un thème déjà vu (tapés ou dictés, un par un) | 1 point par mot juste et non répété. Record par thème |
 | **Contre-la-montre conjugaison** | 10 formes verbales parmi les verbes vus, chronométrées | 10 points par forme juste ; combo ×2 à partir de 3 justes d'affilée, ×3 à partir de 6 ; bonus de temps. Record global |
 | **Scène express** | Rejouer une scène d'une étape passée, 20 s par réplique | Répliques justes + bonus de temps. Record par scène |
+
+**Conditions d'accès**, pour que les défis ne portent que sur des acquis :
+- Rafale : le thème a au moins 10 items au palier 2 ou plus.
+- Conjugaison : au moins 5 verbes ont été introduits, dans un temps débloqué.
+- Scène express : au moins une scène a été réussie, ou une étape validée par le test.
+
+Si le défi prévu par la rotation n'est pas accessible, on passe au suivant ; si aucun ne l'est, voir § 5.3, étape 8.
 
 Le record personnel et la tendance sur les 7 derniers essais sont affichés à la fin de chaque défi.
 
@@ -182,6 +249,8 @@ src/
   session/      composeur et déroulé d'une session (logique pure + état)
   challenges/   règles et scores des défis (fonctions pures)
   journey/      progression du voyage, règles de déverrouillage (fonctions pures)
+  placement/    test de positionnement : sélection, arrêt, résultats (fonctions pures)
+  progression/  jauge A1/A2, conditions d'accès aux défis et aux temps verbaux (fonctions pures)
   speech/       reconnaissance (Web Speech API) et synthèse vocale, avec repli
   storage/      base Dexie, dépôts, export et import de la sauvegarde JSON
   ai/           client Claude, prompts, interprétation des réponses
@@ -192,7 +261,7 @@ scripts/
 sources/        fichiers fournis par l'utilisateur (ignoré par git)
 ```
 
-**Règle de dépendance** : `ui` dépend de tout le reste ; les modules de logique (`checker`, `srs`, `ladder`, `session`, `challenges`, `journey`) ne dépendent ni de React, ni de Dexie, ni du navigateur. Ils reçoivent et renvoient des données simples, ce qui les rend testables isolément.
+**Règle de dépendance** : `ui` dépend de tout le reste ; les modules de logique (`checker`, `srs`, `ladder`, `session`, `challenges`, `journey`, `placement`, `progression`) ne dépendent ni de React, ni de Dexie, ni du navigateur. Ils reçoivent et renvoient des données simples, ce qui les rend testables isolément.
 
 ## 9. Modèle de données
 
@@ -207,6 +276,7 @@ interface Item {                           // contenu (JSON versionné)
   es: string; fr: string;
   accept: string[];                        // autres réponses acceptées
   gender?: 'm' | 'f';                      // pour les noms
+  level: 'A1' | 'A2';
   stageId: StageId;
   tags: string[];                          // thème et grammaire
   cloze?: { es: string; fr: string; answer: string }[];   // es contient "___"
@@ -234,10 +304,14 @@ interface ReviewLog { id?: number; itemId: string; sessionId: string; exercise: 
                       outcome: Outcome; rating: 1 | 2 | 3 | 4; ms: number; hint: 0 | 1 | 2;
                       input: 'keyboard' | 'voice'; at: string }
 interface SessionLog { id: string; startedAt: string; endedAt?: string; targetMin: 10 | 12 | 15;
-                       planned: number; done: number; reviewSuccess: number; newCount: number;
+                       mode: 'ramp' | 'light' | 'normal';           // § 5.5 et 5.6
+                       planned: number; done: number; success: number; reviewSuccess: number; newCount: number;
                        challenge?: { kind: string; key: string; score: number } }
 interface ChallengeRecord { key: string; best: number; history: { at: string; score: number }[] }
-interface StageProgress { stageId: StageId; unlockedAt: string; sceneDoneAt?: string }
+interface StageProgress { stageId: StageId; unlockedAt: string; sceneDoneAt?: string;
+                          validatedByPlacement?: boolean }
+interface PlacementLog { at: string; stagesTested: StageId[]; knownItemIds: string[];
+                         validatedStages: StageId[] }
 interface UserItem extends Item { source: 'user'; createdAt: string }
 interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
                      ai: { enabled: boolean; apiKey?: string; model: 'claude-opus-5-5' | 'claude-haiku-5-5' };
@@ -246,16 +320,16 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 
 `FsrsCard` est le type `Card` de `ts-fsrs`, sérialisé (dates en ISO).
 
-**Sauvegarde** : un fichier JSON unique contenant `ItemState`, `ReviewLog`, `SessionLog`, `ChallengeRecord`, `StageProgress`, `UserItem` et `Settings` (sans la clé API), avec un numéro de version de schéma. L'import remplace les données après confirmation.
+**Sauvegarde** : un fichier JSON unique contenant `ItemState`, `ReviewLog`, `SessionLog`, `ChallengeRecord`, `StageProgress`, `PlacementLog`, `UserItem` et `Settings` (sans la clé API), avec un numéro de version de schéma. L'import remplace les données après confirmation.
 
 ## 10. Pipeline de contenu
 
 1. **Socle** : rédigé pendant le développement (étapes, items, phrases, scènes, ~60 verbes conjugués), puis relu. Les phrases d'exemple sont originales.
 2. **Anki** : l'utilisateur dépose ses exports dans `sources/anki/`, au format `.apkg` (base SQLite, éventuellement compressée en zstd, lue par le script Node) ou `.txt` (notes en texte brut). `scripts/import-anki.ts` extrait les champs, retire le HTML et le son, détecte le sens ES/FR, conserve le GUID de la note comme `id`, et produit un JSON candidat.
 3. **PDF** : déposés dans `sources/pdf/`. `scripts/extract-pdf.ts` en extrait le texte, qui sert de matière première pour repérer le vocabulaire et les thèmes. **Aucune phrase n'est copiée telle quelle depuis les livres** : seul le vocabulaire est repris, et les exemples sont réécrits.
-4. **Curation** (pendant le développement, assistée par Claude Code) : dédoublonnage avec le socle, ajout des articles et du genre, des réponses alternatives, des phrases à trous et des phrases complètes, classement dans les étapes (sinon « Mon carnet »). Le résultat est fusionné dans `src/content/`.
+4. **Curation** (pendant le développement, assistée par Claude Code) : dédoublonnage avec le socle, attribution d'un niveau A1 ou A2, ajout des articles et du genre, des réponses alternatives, des phrases à trous et des phrases complètes, classement dans les étapes (sinon « Mon carnet »). Le résultat est fusionné dans `src/content/`.
 5. **Stabilité** : les `id` ne changent jamais une fois publiés, pour que la progression soit conservée quand on relance l'import.
-6. **Ajout manuel dans l'app** : formulaire espagnol, français et thème optionnel (→ `UserItem`, étape « Mon carnet » par défaut). Ces items sont limités aux paliers 1 et 2, sauf si l'IA est activée et génère des phrases.
+6. **Ajout manuel dans l'app** : formulaire espagnol, français, thème et niveau optionnels (→ `UserItem`, étape « Mon carnet » et niveau A2 par défaut). Ces items sont limités aux paliers 1 et 2, sauf si l'IA est activée et génère des phrases.
 
 `sources/` est exclu du dépôt git : fichiers personnels et protégés.
 
@@ -286,7 +360,9 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
   - `checker` : accents, fautes de frappe, articles, alternatives, mots-clés, ponctuation ;
   - `srs` : déduction de la note (temps, indices, résultats) ;
   - `ladder` : montée, descente, plafond, « maîtrisé » ;
-  - `session` : composition sur des historiques simulés (débutant sans historique, bon élève à plus de 90 %, élève en difficulté à moins de 80 %, 5 jours manqués, gros retard) ; respect du budget, dosage des nouveautés, espacement des rappels ;
+  - `session` : composition sur des historiques simulés (débutant sans historique, rampe de démarrage, bon élève à plus de 90 %, élève en difficulté à moins de 80 %, session précédente à moins de 70 % → session allégée, 5 jours manqués, gros retard) ; respect du budget, dosage des nouveautés, espacement des rappels, défi indisponible ;
+  - `placement` : sélection des items, arrêt anticipé, items « déjà connus », validation d'étapes en chaîne, rappel direct ;
+  - `progression` : calcul de la jauge A1/A2, conditions d'accès aux défis, verbes limités aux temps débloqués ;
   - `challenges` : scores et combos ; `journey` : déverrouillage ;
   - `content` : validation du contenu livré (tous les items valides, `id` uniques) ;
   - `scripts` : import Anki sur des exports d'exemple.
@@ -304,9 +380,9 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 ## 15. Jalons de livraison
 
 1. **M1, socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, `checker`, exercices de type mot et phrase à trous, FSRS, session simple, stockage, déploiement sur GitHub Pages. Utilisable sur le téléphone.
-2. **M2, adaptatif complet** : paliers, composeur complet (§ 5.3), découverte et rappels, points faibles, bilan, série de jours, sauvegarde JSON.
+2. **M2, adaptatif complet** : paliers, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON.
 3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier.
 4. **M4, conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés.
-5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records.
+5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records, test de positionnement (§ 5.4), jauge de niveau A1/A2 (§ 5.7).
 6. **M6, contenu personnel** : scripts d'import Anki et PDF, curation, « Mon carnet », ajout manuel.
 7. **M7, mode IA** : réglages, conversation, correction fine, retour vers le SRS.

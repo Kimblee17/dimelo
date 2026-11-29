@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — Niveau cible, calibrage et progression
+
+- Niveau visé : A2 solide en production pour la v1, puis B1 (saison 2, hors v1) → ajouté à `CONTEXTE.md` (dernier ajout avant gel) et à la spec (§ 1).
+- Spec : test de positionnement (§ 5.4), rampe de démarrage (§ 5.5), objectif de ~85 % de réussite et sessions allégées (§ 5.6), 5 axes de progression et jauge A1/A2 (§ 5.7), conditions d'accès aux défis (§ 7).
+- Modèle de données : niveau `A1`/`A2` par item, mode de session, `PlacementLog`. Nouveaux modules purs `placement/` et `progression/`.
+
 ## 2026-11-29 — Cadrage et design
 
 - Cadrage du projet (objectif, profil, contraintes) → `CONTEXTE.md` (figé).

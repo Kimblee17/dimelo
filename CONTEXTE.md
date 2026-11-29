@@ -1,6 +1,6 @@
 # CONTEXTE DU PROJET — « Dímelo »
 
-> ⚠️ **Fichier figé.** Ce document pose le contexte validé le 2026-11-29. Il ne doit plus être modifié.
+> ⚠️ **Fichier figé.** Ce document pose le contexte validé le 2026-11-29 (complété le même jour par le niveau visé). Il ne doit plus être modifié.
 > Les évolutions réalisées sont consignées dans `JOURNAL.md`, celles à réaliser dans `A_FAIRE.md`,
 > et le design technique détaillé dans `docs/superpowers/specs/2026-11-29-app-espagnol-design.md`.
 
@@ -11,6 +11,14 @@ J'apprends l'espagnol (niveau débutant A1/A2) avec Anki et Duolingo. La compré
 ## Objectif
 
 Une web app responsive et ludique, installable sur mon téléphone, qui me propose chaque jour **10 à 15 minutes d'exercices de production** (du français ou d'une situation vers l'espagnol) et qui **s'adapte après chaque session** selon mes résultats.
+
+## Niveau visé
+
+- **v1 : un A2 solide en production.** Me présenter, parler de ma famille, de mon travail et de mon quotidien, commander, acheter, demander mon chemin, raconter simplement ce que j'ai fait, parler de mes projets, et tenir un échange court sans chercher chaque mot.
+- **Ensuite : le B1**, avec une « saison 2 » de l'app.
+- **Départ adapté** : un test de positionnement et une rampe de démarrage évitent que la difficulté soit trop élevée au début.
+- **Progression** : la difficulté augmente selon mes résultats, jamais selon le calendrier, en visant environ 85 % de réussite par session.
+- Une jauge A1/A2 me montre où j'en suis.
 
 ## Mon profil
 
