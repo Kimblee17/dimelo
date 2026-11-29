@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M1 : moteur d'application
+
+- Assemble contenu, FSRS, paliers, composeur et stockage : démarrage d'une session, découverte, réponse notée, bilan, statistiques de l'accueil.
+- `createAppEngine()` (`src/app/bootstrap.ts`) : point d'entrée unique pour l'interface.
+
+---
+
 ## 2026-11-29 — M1 : stockage local
 
 - Base IndexedDB (Dexie) : état de chaque item, journal des réponses, journal des sessions.
