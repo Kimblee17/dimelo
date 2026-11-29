@@ -4,6 +4,64 @@
 
 ---
 
+## 2026-11-29 — M3 : correctifs de la revue finale
+
+- Reconnaissance : le délai de 8 s compte le silence après le début de la capture (plus la demande d'autorisation du micro ni la parole elle-même).
+- Nombres dictés en chiffres convertis en lettres (« a las 10 » → « a las diez »).
+- Après un échec durable (micro refusé, pas de micro, pas de réseau, indisponible), les cartes suivantes de la session démarrent au clavier ; la préférence reste activée.
+- Une écoute ratée n'est plus comptée dans le temps de réponse.
+- Accessibilité : message de repli annoncé, état du micro exposé, seuls les textes espagnols marqués en espagnol. Synthèse : coupure seulement si une lecture est en cours, voix préchargées au démarrage, lecture coupée en quittant les réglages.
+
+---
+
+## 2026-11-29 — M3 : spec à jour et suivi
+
+- Spec : déroulé d'un exercice à voix haute (§ 4.1), relecture de l'audio en découverte (§ 3), réglages `voice`, `audio` et `ttsRate` (§ 9), synthèse vocale (§ 12), jalon M3 (§ 15).
+- Suivi : vérification Android de M3 et dette technique relevée en M3 ajoutées à `A_FAIRE.md`.
+
+---
+
+## 2026-11-29 — M3 : voix dans la session et réglages
+
+- Session : réponses à voix haute si le réglage est activé et le navigateur compatible ; mot découvert et bonnes réponses lus si une voix d'Espagne est disponible ; la lecture est coupée avant chaque écoute et en quittant la session.
+- Réglages : section « Voix » (répondre à voix haute, écouter les réponses, vitesse avec un exemple lu), options désactivées avec une explication quand le navigateur ou l'appareil ne les permet pas.
+
+---
+
+## 2026-11-29 — M3 : cartes à voix haute
+
+- Carte d'exercice : bouton « Parler », transcription affichée (« Entendu : … »), repli sur le clavier avec un message court (micro refusé, pas de micro, pas de réseau, rien entendu, indisponible), passage du clavier à la voix et inversement ; la bonne réponse est lue après chaque réponse, avec un bouton « Écouter ».
+- Phrase à trous : la phrase entière est acceptée aussi.
+- Fiche de découverte : le mot est lu à l'affichage ; bouton « Écouter ».
+
+---
+
+## 2026-11-29 — M3 : réglages vocaux
+
+- Réglages : répondre à voix haute et écouter les réponses (activés par défaut), vitesse de la voix (lente, normale, rapide). Champs facultatifs : les réglages et sauvegardes de M2 restent valides.
+- Moteur : `updateSettings` remplace `setTargetMin` ; une réponse dictée est enregistrée comme telle (`input: 'voice'`).
+
+---
+
+## 2026-11-29 — M3 : synthèse vocale
+
+- `speech/speaker` : choix d'une voix d'Espagne (es-ES ou es_ES), de préférence installée sur l'appareil, attente du chargement des voix (2 s au plus), lecture à la vitesse demandée en coupant la lecture précédente. Sans voix d'Espagne, rien n'est lu.
+- `speech/index` : objet `Speech` (reconnaissance + synthèse) transmis à l'interface ; `NO_SPEECH` par défaut.
+
+---
+
+## 2026-11-29 — M3 : reconnaissance vocale
+
+- `speech/recognizer` : écoute en es-ES (une phrase, 3 transcriptions), erreurs traduites en raisons simples (micro refusé, pas de micro, pas de réseau, rien entendu, indisponible, abandon), arrêt au bout de 8 s sans résultat. Testé avec une fausse reconnaissance.
+
+---
+
+## 2026-11-29 — M3 : vérification d'une réponse dictée
+
+- `checker/spoken` : chaque transcription proposée par la reconnaissance vocale passe par les règles habituelles ; la meilleure est retenue (exact, puis accent, puis article ou faute, puis faux), la première à égalité.
+
+---
+
 ## 2026-11-29 — Plan d'implémentation du jalon M3
 
 - Plan M3 (7 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m3-voix.md` : vérification d'une réponse dictée, reconnaissance vocale avec erreurs typées et délai de 8 s, synthèse vocale es-ES, réglages « Voix » (répondre à voix haute, écouter les réponses, vitesse), cartes à voix haute avec repli clavier, branchement dans la session.

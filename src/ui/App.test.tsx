@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createEngine, type Engine } from '../app/engine'
@@ -6,6 +6,7 @@ import { loadContent } from '../content'
 import { createSrs } from '../srs/scheduler'
 import { openDb } from '../storage/db'
 import { createRepo } from '../storage/repo'
+import { SpeechError, type Listening, type Speech } from '../speech'
 import { App } from './App'
 
 let counter = 0
@@ -143,5 +144,96 @@ describe('App', () => {
     render(<App engine={await makeEngine()} persistent={false} updateAvailable onUpdate={() => {}} />)
     expect(await screen.findByText('Une nouvelle version est disponible.')).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('ta progression ne sera pas conservée')
+  })
+
+  it('session à voix haute : le mot découvert est lu, la réponse dictée est enregistrée comme telle', async () => {
+    const user = userEvent.setup()
+    const repo = createRepo(openDb(`test-app-${Date.now()}-${counter++}`))
+    const engine = createEngine({ content: loadContent(), repo, srs: await createSrs() })
+    const said: string[] = []
+    let hear: (alternatives: string[]) => void = () => {}
+    const speech: Speech = {
+      recognizer: {
+        supported: true,
+        listen: (): Listening => ({
+          result: new Promise<string[]>((resolve) => (hear = resolve)),
+          stop: () => {},
+          cancel: () => {},
+        }),
+      },
+      speaker: { ready: async () => true, speak: (text) => said.push(text), cancel: () => {} },
+    }
+    render(<App engine={engine} speech={speech} />)
+    await startFromHome(user)
+
+    expect(await screen.findByText('Nouveau')).toBeInTheDocument()
+    await waitFor(() => expect(said).toContain('hola'))
+    // Les découvertes de la rampe s'enchaînent, puis vient le premier rappel.
+    while (screen.queryByText('Nouveau')) {
+      const shown = screen.getByText('Nouveau').parentElement!.querySelector('.spanish')!.textContent!
+      await user.click(screen.getByRole('button', { name: /continuer/ }))
+      await waitFor(() => expect(screen.queryByText(shown)).not.toBeInTheDocument())
+    }
+    const prompt = await screen.findByRole('button', { name: 'Parler' })
+    await user.click(prompt)
+    hear(['no sé'])
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Entendu : « no sé »'))
+    await waitFor(async () => expect((await repo.recentReviews(5)).map((r) => r.input)).toEqual(['voice']))
+  })
+
+  it('synthèse en erreur : la session démarre quand même, sans lecture', async () => {
+    const user = userEvent.setup()
+    const speak = vi.fn()
+    const speech: Speech = {
+      recognizer: { supported: false, listen: vi.fn() },
+      speaker: { ready: () => Promise.reject(new Error('audio')), speak, cancel: () => {} },
+    }
+    render(<App engine={await makeEngine()} speech={speech} />)
+    await startFromHome(user)
+    expect(await screen.findByText('Nouveau')).toBeInTheDocument()
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(speak).not.toHaveBeenCalled()
+  })
+
+  it('micro refusé : les cartes suivantes de la session démarrent au clavier', async () => {
+    const user = userEvent.setup()
+    let listens = 0
+    const speech: Speech = {
+      recognizer: {
+        supported: true,
+        listen: (): Listening => {
+          listens++
+          return { result: Promise.reject(new SpeechError('denied')), stop: () => {}, cancel: () => {} }
+        },
+      },
+      speaker: { ready: async () => false, speak: () => {}, cancel: () => {} },
+    }
+    render(<App engine={await makeEngine()} speech={speech} />)
+    await startFromHome(user)
+
+    // Les découvertes de la rampe s'enchaînent, puis vient le premier rappel, à voix haute.
+    await screen.findByRole('button', { name: /Je l’ai dit/ })
+    for (let step = 0; step < 40 && !screen.queryByRole('button', { name: 'Parler' }); step++) {
+      const discover = screen.queryByRole('button', { name: /Je l’ai dit/ })
+      if (discover) await user.click(discover)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    }
+    await user.click(screen.getByRole('button', { name: 'Parler' }))
+    expect(await screen.findByText(/Micro non autorisé/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Je ne sais pas' }))
+    const next = await screen.findByRole('button', { name: 'Continuer' })
+    await waitFor(() => expect(next).toBeEnabled())
+    await user.click(next)
+
+    // Carte d'exercice suivante : directement au clavier, la voix reste proposée.
+    for (let step = 0; step < 40 && !screen.queryByLabelText('Ta réponse en espagnol'); step++) {
+      const discover = screen.queryByRole('button', { name: /Je l’ai dit/ })
+      if (discover) await user.click(discover)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    }
+    expect(screen.getByLabelText('Ta réponse en espagnol')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Parler' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Répondre à voix haute' })).toBeInTheDocument()
+    expect(listens).toBe(1)
   })
 })

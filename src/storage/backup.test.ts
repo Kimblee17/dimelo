@@ -56,6 +56,18 @@ describe('sauvegarde', () => {
     )
     expect(() => parseBackup(withChange((b) => delete b.sessionLogs))).toThrow('Sauvegarde endommagée : liste des sessions absente.')
     expect(() => parseBackup(withChange((b) => (b.settings = { id: 'settings', targetMin: 20 })))).toThrow('réglages invalides')
+    expect(() => parseBackup(withChange((b) => (b.settings = { id: 'settings', targetMin: 12, voice: 'oui' as never })))).toThrow(
+      'réglages invalides',
+    )
+    expect(() => parseBackup(withChange((b) => (b.settings = { id: 'settings', targetMin: 12, ttsRate: 3 as never })))).toThrow(
+      'réglages invalides',
+    )
+  })
+
+  it('accepte les réglages vocaux, et leur absence (sauvegarde de M2)', () => {
+    const settings = { id: 'settings' as const, targetMin: 12 as const, voice: false, audio: true, ttsRate: 0.7 as const }
+    expect(parseBackup(withChange((b) => (b.settings = settings))).settings).toEqual(settings)
+    expect(parseBackup(withChange((b) => (b.settings = { id: 'settings', targetMin: 10 }))).settings).toEqual({ id: 'settings', targetMin: 10 })
   })
 
   it('accepte une sauvegarde sans réglages', () => {

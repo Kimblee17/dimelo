@@ -208,10 +208,30 @@ describe('engine — bilan et accueil', () => {
 })
 
 describe('engine — réglages et sauvegarde', () => {
+  it('réglages par défaut : 12 min, voix et audio activés, vitesse normale', async () => {
+    const { engine } = await setup()
+    expect(await engine.getSettings()).toEqual({ targetMin: 12, voice: true, audio: true, ttsRate: 0.9, lastBackupAt: undefined })
+  })
+
+  it('les réglages vocaux sont enregistrés sans toucher aux autres', async () => {
+    const { engine, repo } = await setup()
+    await engine.updateSettings({ targetMin: 10 })
+    await engine.updateSettings({ voice: false, ttsRate: 0.7 })
+    await engine.updateSettings({ audio: false })
+    expect(await engine.getSettings()).toMatchObject({ targetMin: 10, voice: false, audio: false, ttsRate: 0.7 })
+    expect(await repo.getSettings()).toMatchObject({ id: 'settings', voice: false, audio: false, ttsRate: 0.7 })
+  })
+
+  it('une réponse dictée est enregistrée comme telle', async () => {
+    const { engine, repo } = await setup()
+    await engine.discover('madrid:el-billete', t0)
+    await engine.answer(answer({ input: 'voice' }), at(10))
+    expect((await repo.recentReviews(10)).map((r) => r.input)).toEqual(['voice'])
+  })
+
   it('la durée cible est enregistrée et sert aux sessions suivantes', async () => {
     const { engine, repo } = await setup()
-    expect(await engine.getSettings()).toEqual({ targetMin: 12, lastBackupAt: undefined })
-    await engine.setTargetMin(15)
+    await engine.updateSettings({ targetMin: 15 })
     expect((await engine.homeStats(t0)).targetMin).toBe(15)
     const { sessionId } = await engine.startSession(t0)
     expect((await repo.getSession(sessionId))?.targetMin).toBe(15)

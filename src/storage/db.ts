@@ -48,9 +48,17 @@ export interface SessionLogRow {
 
 export type TargetMin = 10 | 12 | 15
 
+/** Vitesse de la synthèse vocale : lente, normale, rapide. */
+export type TtsRate = 0.7 | 0.9 | 1.1
+
 export interface SettingsRow {
   id: 'settings'
   targetMin: TargetMin
+  /** Répondre à voix haute ; absent avant M3 (activé par défaut). */
+  voice?: boolean
+  /** Lire les réponses à voix haute ; absent avant M3 (activé par défaut). */
+  audio?: boolean
+  ttsRate?: TtsRate
   lastBackupAt?: string
 }
 

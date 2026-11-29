@@ -58,7 +58,7 @@ Durée cible réglable : 10, 12 (défaut) ou 15 min.
 | Défi final | ~20 % (2 à 3 min) | Un défi par jour, en rotation (§ 7) |
 | Bilan | 30 s | Mots réussis et ratés, temps passé, ce qui revient demain, série de jours |
 
-**Découverte d'un nouvel item** : une fiche montre l'espagnol, le français et un exemple, et fait entendre l'audio ; l'utilisateur répète à voix haute (sans vérification). L'item est ensuite demandé en rappel **deux fois dans la même session**, avec au moins 3 autres exercices entre deux occurrences. C'est la seule fois où l'espagnol apparaît avant la production.
+**Découverte d'un nouvel item** : une fiche montre l'espagnol, le français et un exemple, et fait entendre l'audio (relu à la demande) ; l'utilisateur répète à voix haute (sans vérification). L'item est ensuite demandé en rappel **deux fois dans la même session**, avec au moins 3 autres exercices entre deux occurrences. C'est la seule fois où l'espagnol apparaît avant la production.
 
 **Interruption** : chaque réponse est enregistrée immédiatement. « Quitter » met la session en pause : l'accueil propose de la reprendre là où elle s'est arrêtée si on revient le même jour ; sinon elle est close telle quelle. Le bilan s'affiche en fin de session.
 
@@ -92,7 +92,7 @@ Les règles s'appliquent dans cet ordre :
 6. **Phrases (types 4 et 5)** : sans IA, on compare la phrase normalisée aux réponses acceptées (tolérance « typo » appliquée mot par mot). Pour le type 5, on vérifie les **mots-clés attendus** : une liste de groupes de synonymes, dont chaque groupe doit être présent. Si la vérification est incertaine (mots-clés présents mais phrase différente des modèles), l'app affiche le modèle et demande : « J'avais juste » (→ *Good*), « À peu près » (→ *Hard*) ou « Raté » (→ *Again*).
 7. Sinon → résultat `wrong`.
 
-**Voix** : la transcription (es-ES, `continuous = false`, 3 alternatives) passe par les mêmes règles ; la réponse est juste si l'une des alternatives correspond. Après chaque réponse, la bonne réponse est prononcée par la synthèse vocale es-ES.
+**Voix** : l'utilisateur touche « Parler » ; l'écoute (es-ES, `continuous = false`, 3 alternatives) s'arrête seule à la fin de la phrase ou quand il touche de nouveau le bouton. Chaque transcription passe par les mêmes règles et la meilleure est retenue (exact, puis accent, puis article ou faute, puis faux ; la première à égalité) ; la transcription retenue est affichée. Une faute de type « typo » à l'oral est signalée comme une affaire de prononciation. Pour une phrase à trous, la phrase entière est acceptée en plus du mot manquant. Le temps de réponse court jusqu'à l'arrivée de la transcription. On peut passer du clavier à la voix et inversement pendant un exercice. Après chaque réponse, la bonne réponse est prononcée par la synthèse vocale es-ES, coupée avant chaque écoute ; un bouton « Écouter » la relit.
 
 ## 5. Moteur adaptatif
 
@@ -316,7 +316,10 @@ interface StageProgress { stageId: StageId; unlockedAt: string; sceneDoneAt?: st
 interface PlacementLog { at: string; stagesTested: StageId[]; knownItemIds: string[];
                          validatedStages: StageId[] }
 interface UserItem extends Item { source: 'user'; createdAt: string }
-interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
+interface Settings { targetMin: 10 | 12 | 15;
+                     voice: boolean;                    // répondre à voix haute (défaut : oui)
+                     audio: boolean;                    // écouter les réponses (défaut : oui)
+                     ttsRate: 0.7 | 0.9 | 1.1;          // lente, normale (défaut), rapide
                      ai: { enabled: boolean; apiKey?: string; model: 'claude-opus-5-5' | 'claude-haiku-5-5' };
                      lastBackupAt?: string }
 ```
@@ -351,7 +354,7 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 ## 12. Gestion des erreurs
 
 - **Voix** : micro refusé, reconnaissance indisponible, absence de réseau ou rien entendu au bout de 8 s → bascule sur le clavier pour cet exercice, avec un message court ; la préférence n'est pas désactivée.
-- **Synthèse vocale** : sans voix es-ES disponible, l'audio est masqué.
+- **Synthèse vocale** : seule une voix es-ES (es_ES sur Android) est utilisée, de préférence installée sur l'appareil ; sans elle, l'audio est masqué et les réglages expliquent comment en ajouter une. Le réglage « Écouter les réponses » coupe le son sans toucher au reste.
 - **Contenu** : schémas validés au chargement (fonction de validation maison). Un item invalide est ignoré et consigné dans la console ; l'app continue.
 - **Stockage** : écriture après chaque réponse et à chaque étape. Si IndexedDB est indisponible (navigation privée), l'app se replie sur une base en mémoire et un bandeau prévient que la progression ne sera pas conservée.
 - **Sauvegarde** : rappel discret dès la première session terminée si aucune sauvegarde n'a été faite, puis au bout de 7 jours sans export. Une sauvegarde importée est validée avant d'être appliquée.
@@ -384,7 +387,7 @@ interface Settings { targetMin: 10 | 12 | 15; voice: boolean; ttsRate: number;
 
 1. **M1, socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, `checker`, exercices de type mot et phrase à trous, FSRS, paliers (1 et 2), session simple, stockage, déploiement sur GitHub Pages. Utilisable sur le téléphone.
 2. **M2, adaptatif complet** : paliers 3-4, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON. Le bilan indique le temps d'exercice, pas le temps écoulé (une session peut être mise en pause).
-3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier.
+3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier, réglages « Voix » (répondre à voix haute, écouter les réponses, vitesse).
 4. **M4, conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés.
 5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records, test de positionnement (§ 5.4), jauge de niveau A1/A2 (§ 5.7).
 6. **M6, contenu personnel** : scripts d'import Anki et PDF, curation, « Mon carnet », ajout manuel.
