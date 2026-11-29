@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M1 : application jouable
+
+- Écrans accueil (étape en cours, compteurs), session (barre de progression, découvertes, exercices, réinsertion d'un exercice raté) et bilan.
+- Mise à jour de la PWA proposée sur l'accueil, jamais appliquée en pleine session.
+
+---
+
 ## 2026-11-29 — M1 : exercices à l'écran
 
 - Fiche de découverte, exercice « mot » et « phrase à trous » : saisie, barre d'accents (á é í ó ú ñ ü ¿ ¡), indice, « Je ne sais pas », retour immédiat avec la bonne réponse.
