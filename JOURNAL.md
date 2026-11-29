@@ -4,6 +4,11 @@
 
 ---
 
+## 2026-11-29 — M1 : paliers de maîtrise (montée, descente, plafond, maîtrisé)
+
+- Échelle de 4 paliers (mot → phrase à trous → phrase → situation), plafonnée au contenu disponible ; montée après 2 bonnes réponses, descente sur un échec.
+- Les paliers passent de M2 à M1, car ils servent à choisir l'exercice (spec § 15 mise à jour).
+
 ## 2026-11-29 — M1 : révision espacée FSRS et note déduite automatiquement
 
 - Adaptateur ts-fsrs 6 (rétention visée 0,90) : nouvelle carte, révision, probabilité de rappel, sérialisation JSON.
