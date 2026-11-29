@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M1 : contenu de l'étape Madrid
+
+- Modèle de contenu, validation au chargement (items invalides ignorés et signalés).
+- Étape Madrid : 45 items A1 (salutations, présentations, aéroport, hôtel), chacun avec une phrase à trous.
+- Spec § 9 : une phrase à trous peut accepter plusieurs réponses (`accept`).
+
 ## 2026-11-29 — M1 : initialisation du projet
 
 - Projet Vite + React + TypeScript, PWA installable (vite-plugin-pwa), icônes générées.

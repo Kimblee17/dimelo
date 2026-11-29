@@ -279,7 +279,7 @@ interface Item {                           // contenu (JSON versionné)
   level: 'A1' | 'A2';
   stageId: StageId;
   tags: string[];                          // thème et grammaire
-  cloze?: { es: string; fr: string; answer: string }[];   // es contient "___"
+  cloze?: { es: string; fr: string; answer: string; accept?: string[] }[];   // es contient "___"
   sentences?: { fr: string; es: string; accept: string[] }[];
   situations?: { promptEs: string; promptFr: string; keywords: string[][]; modelEs: string }[];
   source: 'core' | 'anki' | 'pdf' | 'user';
