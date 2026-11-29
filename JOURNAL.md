@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — Plan d'implémentation du jalon M1
+
+- Spec relue et validée par l'utilisateur.
+- Plan M1 (11 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m1-socle-jouable.md`. Tout le code du plan a été prototypé et vérifié avant rédaction : 76 tests, typage et build PWA au vert, parcours contrôlé dans le navigateur.
+- Versions retenues : Vite 8.3.8, React 19.3.1, TypeScript 6.0.3, ts-fsrs 6.0.0, Dexie 4.4.7, Vitest 5.1.0, vite-plugin-pwa 2.0.0.
+
 ## 2026-11-29 — Niveau cible, calibrage et progression
 
 - Niveau visé : A2 solide en production pour la v1, puis B1 (saison 2, hors v1) → ajouté à `CONTEXTE.md` (dernier ajout avant gel) et à la spec (§ 1).

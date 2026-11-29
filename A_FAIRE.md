@@ -5,8 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Relecture de la spec par l'utilisateur
-- [ ] Plan d'implémentation du jalon M1
+- [ ] Exécuter le plan du jalon M1 (`docs/superpowers/plans/2026-11-29-m1-socle-jouable.md`)
 
 ## Jalons v1
 
