@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-29 — M2 : série de jours
+
+- Nouveau module pur `progression/streak` : jours consécutifs avec au moins une session, en fuseau local ; la série d'hier reste en cours tant que la journée n'est pas finie.
+
+---
+
 ## 2026-11-29 — M2 : paliers 3 et 4 en session allégée
 
 - `ladder` : palier interrogé selon la session (allégée : paliers 3 et 4 interrogés au palier inférieur ; rampe : palier 2 au plus) ; une réponse donnée sous le palier de l'item compte pour FSRS mais ne le fait pas monter.
