@@ -2,8 +2,11 @@ import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createAppEngine, type AppStart } from './app/bootstrap'
 import { applyUpdate, onUpdateAvailable } from './pwa'
+import { createSpeech } from './speech'
 import { App } from './ui/App'
 import './ui/theme.css'
+
+const speech = createSpeech()
 
 function Root() {
   const [start, setStart] = useState<AppStart | null>(null)
@@ -29,7 +32,15 @@ function Root() {
       </main>
     )
   }
-  return <App engine={start.engine} persistent={start.persistent} updateAvailable={updateAvailable} onUpdate={applyUpdate} />
+  return (
+    <App
+      engine={start.engine}
+      persistent={start.persistent}
+      updateAvailable={updateAvailable}
+      onUpdate={applyUpdate}
+      speech={speech}
+    />
+  )
 }
 
 createRoot(document.getElementById('root')!).render(

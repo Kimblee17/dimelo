@@ -6,6 +6,7 @@ import { loadContent } from '../content'
 import { createSrs } from '../srs/scheduler'
 import { openDb } from '../storage/db'
 import { createRepo } from '../storage/repo'
+import type { Listening, Speech } from '../speech'
 import { App } from './App'
 
 let counter = 0
@@ -143,5 +144,40 @@ describe('App', () => {
     render(<App engine={await makeEngine()} persistent={false} updateAvailable onUpdate={() => {}} />)
     expect(await screen.findByText('Une nouvelle version est disponible.')).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('ta progression ne sera pas conservée')
+  })
+
+  it('session à voix haute : le mot découvert est lu, la réponse dictée est enregistrée comme telle', async () => {
+    const user = userEvent.setup()
+    const repo = createRepo(openDb(`test-app-${Date.now()}-${counter++}`))
+    const engine = createEngine({ content: loadContent(), repo, srs: await createSrs() })
+    const said: string[] = []
+    let hear: (alternatives: string[]) => void = () => {}
+    const speech: Speech = {
+      recognizer: {
+        supported: true,
+        listen: (): Listening => ({
+          result: new Promise<string[]>((resolve) => (hear = resolve)),
+          stop: () => {},
+          cancel: () => {},
+        }),
+      },
+      speaker: { ready: async () => true, speak: (text) => said.push(text), cancel: () => {} },
+    }
+    render(<App engine={engine} speech={speech} />)
+    await startFromHome(user)
+
+    expect(await screen.findByText('Nouveau')).toBeInTheDocument()
+    await waitFor(() => expect(said).toContain('hola'))
+    // Les découvertes de la rampe s'enchaînent, puis vient le premier rappel.
+    while (screen.queryByText('Nouveau')) {
+      const shown = screen.getByText('Nouveau').parentElement!.querySelector('.spanish')!.textContent!
+      await user.click(screen.getByRole('button', { name: /continuer/ }))
+      await waitFor(() => expect(screen.queryByText(shown)).not.toBeInTheDocument())
+    }
+    const prompt = await screen.findByRole('button', { name: 'Parler' })
+    await user.click(prompt)
+    hear(['no sé'])
+    expect(await screen.findByText(/Entendu : « no sé »/)).toBeInTheDocument()
+    await waitFor(async () => expect((await repo.recentReviews(5)).map((r) => r.input)).toEqual(['voice']))
   })
 })

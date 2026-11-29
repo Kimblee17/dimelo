@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { Engine, HomeStats, SessionSummary } from '../app/engine'
+import { NO_SPEECH, type Speech } from '../speech'
 import { DoneScreen } from './screens/DoneScreen'
 import { Home } from './screens/Home'
 import { SessionScreen } from './screens/SessionScreen'
@@ -13,9 +14,11 @@ interface Props {
   persistent?: boolean
   updateAvailable?: boolean
   onUpdate?: () => void
+  /** Reconnaissance et synthèse vocales du navigateur (absentes par défaut). */
+  speech?: Speech
 }
 
-export function App({ engine, persistent = true, updateAvailable = false, onUpdate = () => {} }: Props) {
+export function App({ engine, persistent = true, updateAvailable = false, onUpdate = () => {}, speech = NO_SPEECH }: Props) {
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const [stats, setStats] = useState<HomeStats | null>(null)
   const [failed, setFailed] = useState(false)
@@ -42,13 +45,15 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
   const home = () => setScreen({ name: 'home' })
 
   if (screen.name === 'session') {
-    return <SessionScreen engine={engine} onFinish={(summary) => setScreen({ name: 'done', summary })} onPause={home} />
+    return (
+      <SessionScreen engine={engine} speech={speech} onFinish={(summary) => setScreen({ name: 'done', summary })} onPause={home} />
+    )
   }
   if (screen.name === 'done') {
     return <DoneScreen summary={screen.summary} onHome={home} />
   }
   if (screen.name === 'settings') {
-    return <SettingsScreen engine={engine} onBack={home} />
+    return <SettingsScreen engine={engine} speech={speech} onBack={home} />
   }
   return (
     <Home

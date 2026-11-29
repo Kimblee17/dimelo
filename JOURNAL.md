@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-29 — M3 : voix dans la session et réglages
+
+- Session : réponses à voix haute si le réglage est activé et le navigateur compatible ; mot découvert et bonnes réponses lus si une voix d'Espagne est disponible ; la lecture est coupée avant chaque écoute et en quittant la session.
+- Réglages : section « Voix » (répondre à voix haute, écouter les réponses, vitesse avec un exemple lu), options désactivées avec une explication quand le navigateur ou l'appareil ne les permet pas.
+
+---
+
 ## 2026-11-29 — M3 : cartes à voix haute
 
 - Carte d'exercice : bouton « Parler », transcription affichée (« Entendu : … »), repli sur le clavier avec un message court (micro refusé, pas de micro, pas de réseau, rien entendu, indisponible), passage du clavier à la voix et inversement ; la bonne réponse est lue après chaque réponse, avec un bouton « Écouter ».
