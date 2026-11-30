@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M3 : mise en ligne et vérification sur Android validée
+
+- M3 publié sur GitHub Pages.
+- Vérifié par l'utilisateur sur Chrome Android : réponses dictées, lecture des réponses et des mots découverts par une voix d'Espagne, repli sur le clavier, réglages « Voix ».
+
+---
+
 ## 2026-11-29 — M3 : correctifs de la revue finale
 
 - Reconnaissance : le délai de 8 s compte le silence après le début de la capture (plus la demande d'autorisation du micro ni la parole elle-même).

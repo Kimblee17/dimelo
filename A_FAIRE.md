@@ -5,7 +5,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Vérifier M3 sur Chrome Android après la mise en ligne : autorisation du micro, réponse dictée juste et fausse, repli clavier (micro refusé, mode avion), lecture des réponses et du mot découvert, vitesse de la voix, réglages « Voix » ; noter si une voix es-ES est présente et si la reconnaissance marche hors ligne
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
