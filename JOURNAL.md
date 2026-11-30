@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M5a : spec à jour et suivi
+
+- Spec : déverrouillage et états des étapes (§ 6), ordre des nouveautés par étape (§ 5.3), `StageProgress` et `Scene` (§ 9), découpage de M5 (§ 15).
+- Suivi : vérification Android de M5a, découpage de M5 et dette technique relevée en M5a dans `A_FAIRE.md`.
+
+---
+
 ## 2026-11-30 — M5a : carte du voyage, scènes et accueil
 
 - Carte du voyage : les 10 étapes, leur état, leur grammaire, la progression vers la scène.

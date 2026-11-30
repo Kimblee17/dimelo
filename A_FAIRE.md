@@ -5,7 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M5a (`docs/superpowers/plans/2026-11-30-m5a-voyage.md`)
+- [ ] Vérifier M5a sur Chrome Android après la mise en ligne : étape en cours sur l'accueil, carte du voyage, scène de Madrid (à 70 % des mots au palier 2), ouverture de Tolède et ses nouveautés, nouveaux verbes de Tolède ; ouvrir aussi l'app avec les données existantes (passage de la base en version 3)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -15,7 +15,11 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
   - Reporté en M5 : retrait des derniers exercices quand la session dépasse l'estimation de plus de 20 % (sert à préserver le défi)
 - [x] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier, réglages « Voix »
 - [x] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés
-- [ ] **M5 — Voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, Rafale, Conjugaison, Scène express, test de positionnement, jauge de niveau A1/A2
+- [ ] **M5 — Voyage et défis**, en plusieurs parties :
+  - [x] **M5a — Voyage** : carte des 10 étapes, déverrouillage, scènes, contenu de Tolède
+  - [ ] **M5b — Défis** : Rafale, Conjugaison, Scène express, records, défi dans la session
+  - [ ] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
+  - [ ] **Contenu des étapes 3 à 10** (Valencia, Barcelona, Bilbao, Santiago, Salamanca, Sevilla, Granada, Málaga)
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
 
@@ -65,6 +69,11 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **session** : le composeur s'arrête au premier nouvel item trop coûteux ; pas de test du coût d'une découverte de verbe
 - **ui** : indice peu utile sur les phrases et situations (premières lettres du premier mot) ; personne « yo » par défaut si une étape de conjugaison n'en a pas ; tests manquants (réponse dictée incertaine, repli d'exercice enregistré, reprise qui garde la personne)
 - **voix** : au-delà de 8 s de réflexion après « Parler », repli « rien entendu » ; à observer sur Android avec les phrases
+
+## Dette technique relevée en M5a
+
+- **journey** : `unlockedAt` non enregistré (calculé) ; le défi du jour (M5b) devra proposer la scène disponible
+- **content** : Tolède seule ajoutée ; les étapes 3 à 10 sont « à venir »
 
 ## Idées hors v1
 
