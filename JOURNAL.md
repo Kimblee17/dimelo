@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-30 — M5a : carte du voyage, scènes et accueil
+
+- Carte du voyage : les 10 étapes, leur état, leur grammaire, la progression vers la scène.
+- Scène d'étape : mise en situation, puis chaque réplique jouée comme une réponse en situation (voix, jugement, réessai) ; réussie avec au plus une réplique ratée ; l'étape suivante s'ouvre.
+- Accueil : l'étape en cours, sa progression, « Jouer la scène de l'étape » quand elle est disponible, accès à la carte.
+- La voix (réglages, écoute, lecture, échecs durables) est partagée par la session et les scènes (`useVoice`).
+
+---
+
 ## 2026-11-30 — M5a : le voyage dans le moteur
 
 - Le moteur calcule le voyage à partir des paliers et des étapes réussies ; il ne propose que les items des étapes débloquées (l'étape en cours d'abord) et les conjugaisons des temps qu'elles introduisent.

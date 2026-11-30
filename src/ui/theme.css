@@ -479,3 +479,85 @@ label.btn {
 .prompt-instruction {
   font-size: 1.1rem;
 }
+
+/* Voyage : carte postale de l'étape en cours, carte des étapes */
+.postcard-progress {
+  margin: 8px 0 0;
+  color: #e8f1f8;
+}
+
+.btn-postcard {
+  margin-top: 12px;
+  width: 100%;
+  background: #fff;
+  color: var(--azulejo);
+}
+
+.btn-postcard-link {
+  margin-top: 4px;
+  padding-left: 0;
+  color: #fff;
+  text-decoration: underline;
+}
+
+.map {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-stage {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.map-stage h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.map-stage p {
+  margin: 0;
+}
+
+.map-number {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper-deep);
+  font-family: var(--font-title);
+  font-weight: 700;
+}
+
+.map-open {
+  border-color: var(--terracotta);
+}
+
+.map-open .map-number {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+.map-done .map-number {
+  background: var(--ok);
+  color: #fff;
+}
+
+.map-locked,
+.map-soon {
+  color: var(--ink-soft);
+}
+
+.map-grammar {
+  font-size: 0.95rem;
+}

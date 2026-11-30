@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Engine, SessionSummary } from '../../app/engine'
 import { reinsertLater, type SessionStep } from '../../session/compose'
-import { NO_SPEECH, type Speech, type SpeechFailure } from '../../speech'
+import { NO_SPEECH, type Speech } from '../../speech'
 import { DiscoverCard } from '../exercises/DiscoverCard'
 import { ExerciseCard, type CardExercise, type ExerciseResult } from '../exercises/ExerciseCard'
 import { playableExercise } from '../exercises/task'
+import { useVoice } from '../useVoice'
 
 interface Props {
   engine: Engine
@@ -25,9 +26,6 @@ interface RunningSession {
 /** Délai avant de mettre l'indice en avant, en rampe et en session allégée (spec § 5.5 et 5.6). */
 export const NUDGE_MS = 5_000
 
-/** Échecs qui se reproduiraient à chaque carte ; « rien entendu » n'en fait pas partie. */
-const DURABLE_FAILURES = new Set<SpeechFailure>(['denied', 'no-mic', 'unavailable', 'network'])
-
 const currentDate = () => new Date()
 
 export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, now = currentDate }: Props) {
@@ -42,39 +40,19 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   /** Étapes à suivre une fois l'étape courante enregistrée (avec une éventuelle réinsertion). */
   const nextSteps = useRef<SessionStep[] | null>(null)
   const reinserted = useRef(new Set<string>())
-  /** Répondre à voix haute : réglage activé et navigateur compatible. */
-  const [voice, setVoice] = useState(false)
-  /** Vitesse de lecture des réponses, ou null si l'audio est coupé ou sans voix es-ES. */
-  const [audioRate, setAudioRate] = useState<number | null>(null)
-  /**
-   * La voix a échoué durablement (micro refusé, pas de micro, pas de réseau, indisponible) :
-   * les cartes suivantes démarrent au clavier. La préférence n'est pas modifiée (spec § 12) :
-   * on retente à la session suivante.
-   */
-  const [voiceBlocked, setVoiceBlocked] = useState(false)
+  const voice = useVoice(engine, speech)
 
   useEffect(() => {
     if (started.current) return
     started.current = true
-    // Sans réglages lisibles, la session se fait au clavier et sans audio.
-    const settings = engine.getSettings().catch(() => null)
-    void settings
-      .then(async (value) => {
-        if (value?.audio && (await speech.speaker.ready())) setAudioRate(value.ttsRate)
-      })
-      .catch(() => {}) // Une erreur d'audio ne doit jamais remonter : la session se fait sans lecture.
-    Promise.all([engine.startSession(now()), settings]).then(
-      ([opened, value]) => {
-        setVoice(value?.voice === true && speech.recognizer.supported)
+    engine.startSession(now()).then(
+      (opened) => {
         setSession({ id: opened.sessionId, steps: opened.steps, nudgeHint: opened.nudgeHint })
         setIndex(opened.index)
       },
       () => setFailed(true),
     )
-  }, [engine, now, speech])
-
-  // En quittant l'écran, la lecture en cours s'arrête.
-  useEffect(() => () => speech.speaker.cancel(), [speech])
+  }, [engine, now])
 
   if (failed) {
     return (
@@ -90,7 +68,8 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
     )
   }
 
-  if (session === null) {
+  // La première carte attend les réglages : elle doit savoir si elle démarre à voix haute.
+  if (session === null || !voice.loaded) {
     return (
       <main className="screen">
         <p className="muted">Préparation de la session…</p>
@@ -201,17 +180,6 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   const verb = item.verb ? engine.content.verbsById.get(item.verb.verbId) : undefined
   // Exercice jouable : celui de l'étape, ou celui du palier inférieur si le contenu manque.
   const exercise: CardExercise = step.kind === 'exercise' ? playableExercise(item, step.exercise, verb) : 'word'
-  const say = audioRate === null ? undefined : (text: string) => speech.speaker.speak(text, audioRate)
-  // On coupe la lecture avant d'écouter : le micro ne doit pas entendre l'app.
-  const listen = voice
-    ? () => {
-        speech.speaker.cancel()
-        return speech.recognizer.listen()
-      }
-    : undefined
-  const onVoiceFailure = (reason: SpeechFailure) => {
-    if (DURABLE_FAILURES.has(reason)) setVoiceBlocked(true)
-  }
 
   return (
     <main className="screen">
@@ -224,7 +192,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
         </button>
       </div>
       {step.kind === 'discover' ? (
-        <DiscoverCard key={index} item={item} onDone={onDiscovered} say={say} verb={verb} />
+        <DiscoverCard key={index} item={item} onDone={onDiscovered} say={voice.say} verb={verb} />
       ) : (
         <ExerciseCard
           key={index}
@@ -235,10 +203,10 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
           onCheck={onCheck(exercise)}
           onNext={() => void moveOn()}
           nudgeHintAfterMs={session.nudgeHint ? NUDGE_MS : undefined}
-          listen={listen}
-          startWithKeyboard={voiceBlocked}
-          onVoiceFailure={onVoiceFailure}
-          say={say}
+          listen={voice.listen}
+          startWithKeyboard={voice.voiceBlocked}
+          onVoiceFailure={voice.onVoiceFailure}
+          say={voice.say}
         />
       )}
     </main>

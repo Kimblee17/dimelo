@@ -3,10 +3,18 @@ import type { Engine, HomeStats, SessionSummary } from '../app/engine'
 import { NO_SPEECH, type Speech } from '../speech'
 import { DoneScreen } from './screens/DoneScreen'
 import { Home } from './screens/Home'
+import { MapScreen } from './screens/MapScreen'
+import { SceneScreen } from './screens/SceneScreen'
 import { SessionScreen } from './screens/SessionScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 
-type Screen = { name: 'home' } | { name: 'session' } | { name: 'done'; summary: SessionSummary } | { name: 'settings' }
+type Screen =
+  | { name: 'home' }
+  | { name: 'session' }
+  | { name: 'done'; summary: SessionSummary }
+  | { name: 'settings' }
+  | { name: 'map' }
+  | { name: 'scene'; stageId: string }
 
 interface Props {
   engine: Engine
@@ -55,6 +63,12 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
   if (screen.name === 'settings') {
     return <SettingsScreen engine={engine} speech={speech} onBack={home} />
   }
+  if (screen.name === 'map') {
+    return <MapScreen engine={engine} onBack={home} onScene={(stageId) => setScreen({ name: 'scene', stageId })} />
+  }
+  if (screen.name === 'scene') {
+    return <SceneScreen engine={engine} speech={speech} stageId={screen.stageId} onDone={home} />
+  }
   return (
     <Home
       stage={engine.content.stages[0]}
@@ -63,6 +77,8 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
       onRetry={() => setAttempt(attempt + 1)}
       onStart={() => setScreen({ name: 'session' })}
       onSettings={() => setScreen({ name: 'settings' })}
+      onMap={() => setScreen({ name: 'map' })}
+      onScene={() => stats && setScreen({ name: 'scene', stageId: stats.stage.stage.id })}
       updateAvailable={updateAvailable}
       onUpdate={onUpdate}
       persistent={persistent}
