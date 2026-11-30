@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-30 — M5b vérifié sur Android
+
+- M5b mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne, données existantes conservées au passage de la base en version 4.
+
+---
+
 ## 2026-11-30 — M5b : correctifs de la revue finale
 
 - Une réponse ratée en fin de session est réinsérée avant le défi, qui reste la dernière étape.

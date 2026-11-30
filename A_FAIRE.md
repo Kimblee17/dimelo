@@ -5,7 +5,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Vérifier M5b sur Chrome Android après la mise en ligne : défi en fin de session (rafale, contre-la-montre, scène express, scène d'étape), voix pendant la rafale, records et tendance, bilan ; ouvrir aussi l'app avec les données existantes (passage de la base en version 4)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
