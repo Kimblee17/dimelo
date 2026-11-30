@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — Plan d'implémentation du jalon M5b (défis)
+
+- Plan M5b (5 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-30-m5b-defis.md` : règles des défis (rotation, scores, records, accès), base en version 4, défi en fin de session avec son temps réservé et retrait des révisions en cas de retard, écrans de la rafale, du contre-la-montre et de la scène express, spec à jour.
+- Tout le code du plan a été prototypé avant rédaction : 346 tests, typage et build au vert ; les états après les tâches 1 à 4 ont été rejoués seuls depuis `main`, au vert.
+
+---
+
 ## 2026-11-30 — M5a vérifié sur Android
 
 - M5a mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne, données existantes conservées au passage de la base en version 3.

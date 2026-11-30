@@ -5,6 +5,12 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
+- [ ] Exécuter le plan du jalon M5b (`docs/superpowers/plans/2026-11-30-m5b-defis.md`)
+  - [ ] Tâche 1 — règles des défis
+  - [ ] Tâche 2 — base en version 4
+  - [ ] Tâche 3 — défi dans la session et le moteur
+  - [ ] Tâche 4 — écrans des défis
+  - [ ] Tâche 5 — spec et suivi
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
