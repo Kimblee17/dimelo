@@ -1,15 +1,17 @@
-import type { Content } from '../content/types'
+import type { Content, Item, Person } from '../content/types'
 import {
   applyRating,
   askedLevel,
-  exerciseForLevel,
+  exerciseFor,
   isMastered,
   levelOfExercise,
   maxLevelFor,
   type LadderLevel,
 } from '../ladder/ladder'
 import { dayStreak, localDay } from '../progression/streak'
+import { unlockedTenses } from '../progression/tenses'
 import { budgetFor, composeSession, DEFAULT_TARGET_MIN, type ReviewCandidate, type SessionStep } from '../session/compose'
+import { pickPerson, updatePersonErrors } from '../session/person'
 import { sessionPolicy, type FinishedSession } from '../session/policy'
 import { weakTags } from '../session/weak'
 import { deduceRating, DEFAULT_MS, referenceMs } from '../srs/rating'
@@ -27,6 +29,8 @@ export interface AnswerInput {
   ms: number
   hint: HintLevel
   input: InputMode
+  /** Conjugaison : personne interrogée. */
+  person?: Person
 }
 
 export interface SummaryItem {
@@ -108,6 +112,8 @@ export interface EngineDeps {
   repo: Repo
   srs: Srs
   newId?: () => string
+  /** Hasard dans [0, 1[ (tirage des personnes de conjugaison), injectable pour les tests. */
+  random?: () => number
 }
 
 const TIMED_EXERCISES: ExerciseType[] = ['word', 'cloze', 'conjugation', 'sentence', 'situation']
@@ -121,9 +127,12 @@ const DISCOVERY_MS = DEFAULT_MS.word
 
 const isFinished = (s: SessionLogRow) => s.endedAt !== undefined && s.done > 0
 
-export function createEngine({ content, repo, srs, newId = () => crypto.randomUUID() }: EngineDeps): Engine {
-  const introducible = (introduced: Set<string>) =>
-    content.items.filter((item) => item.kind !== 'verb' && !introduced.has(item.id))
+export function createEngine({ content, repo, srs, newId = () => crypto.randomUUID(), random = Math.random }: EngineDeps): Engine {
+  // Le voyage (M5) débloquera les étapes suivantes ; d'ici là, seule la première est ouverte.
+  const tenses = unlockedTenses(new Set(content.stages.slice(0, 1).map((stage) => stage.id)))
+  /** Une conjugaison n'est proposée que si son temps est débloqué (spec § 5.7). */
+  const isOpen = (item: Item) => item.verb === undefined || tenses.has(item.verb.tense)
+  const introducible = (introduced: Set<string>) => content.items.filter((item) => isOpen(item) && !introduced.has(item.id))
 
   const isOpenToday = (s: SessionLogRow, now: Date) =>
     s.endedAt === undefined &&
@@ -234,12 +243,13 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       const stability = new Map<string, number>()
       const reviews: ReviewCandidate[] = states.flatMap((s) => {
         const item = content.itemsById.get(s.itemId)
-        if (!item) return []
+        if (!item || !isOpen(item)) return []
         const card = deserializeCard(s.card)
         stability.set(s.itemId, card.stability)
         const level = askedLevel(s.ladder, maxLevelFor(item), policy)
-        return [{ itemId: s.itemId, dueAt: card.dueAt, retrievability: srs.retrievability(card, now), exercise: exerciseForLevel(level) }]
+        return [{ itemId: s.itemId, dueAt: card.dueAt, retrievability: srs.retrievability(card, now), exercise: exerciseFor(item, level) }]
       })
+      const personErrors = new Map(states.map((s) => [s.itemId, s.personErrors]))
 
       const weak = weakTags(
         (await repo.recentReviews(WEAK_HISTORY)).flatMap((r) => {
@@ -252,15 +262,23 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         .sort((a, b) => stability.get(a.itemId)! - stability.get(b.itemId)!)
 
       const durations = await referenceDurations()
-      const { steps, newCount } = composeSession({
+      const composed = composeSession({
         now,
         budgetMs: budgetFor(targetMin),
         reviews,
         newItemIds: introducible(new Set(states.map((s) => s.itemId))).map((i) => i.id),
         newPerSession: policy.newPerSession,
+        recallExerciseOf: (itemId) => exerciseFor(content.itemsById.get(itemId)!, 1),
         weakExtras,
         durationOf: (exercise) => durations.get(exercise) ?? DEFAULT_MS[exercise],
       })
+      const { newCount } = composed
+      // Chaque conjugaison porte sa personne, tirée maintenant : une session reprise la retrouve.
+      const steps = composed.steps.map((step) =>
+        step.kind === 'exercise' && step.exercise === 'conjugation'
+          ? { ...step, person: pickPerson(personErrors.get(step.itemId), random) }
+          : step,
+      )
       const sessionId = newId()
       await repo.putSession({
         id: sessionId,
@@ -317,7 +335,11 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       const exerciseLevel = levelOfExercise(input.exercise)
       const canClimb = exerciseLevel === undefined || exerciseLevel >= state.ladder
       const ladder = applyRating(state, rating, maxLevelFor(item), canClimb)
-      await repo.putState({ ...state, ...ladder, card: serializeCard(card) })
+      const personErrors =
+        input.exercise === 'conjugation' && input.person !== undefined
+          ? { personErrors: updatePersonErrors(state.personErrors, input.person, rating === 1) }
+          : {}
+      await repo.putState({ ...state, ...ladder, ...personErrors, card: serializeCard(card) })
       await repo.addReview({
         itemId: input.itemId,
         sessionId: input.sessionId,

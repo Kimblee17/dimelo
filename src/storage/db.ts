@@ -11,6 +11,8 @@ export interface ItemStateRow {
   ladder: LadderLevel
   streakAtLevel: number
   introducedAt: string
+  /** Items de conjugaison : erreurs par personne, pour interroger plus souvent les plus ratées. */
+  personErrors?: number[]
 }
 
 export interface ReviewLogRow {

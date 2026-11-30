@@ -74,3 +74,13 @@ describe('sauvegarde', () => {
     expect(parseBackup(withChange((b) => (b.settings = null))).settings).toBeNull()
   })
 })
+
+describe('sauvegarde — erreurs par personne (M4)', () => {
+  it('accepte des erreurs par personne valides, refuse une liste qui n’a pas 6 nombres positifs', () => {
+    const withErrors = (personErrors: unknown) =>
+      withChange((b) => ((b.itemStates as Record<string, unknown>[])[0].personErrors = personErrors))
+    expect(parseBackup(withErrors([0, 1, 0, 2, 0, 0])).itemStates[0].personErrors).toEqual([0, 1, 0, 2, 0, 0])
+    expect(() => parseBackup(withErrors([0, 1]))).toThrow('état n° 1 invalide')
+    expect(() => parseBackup(withErrors([0, -1, 0, 0, 0, 0]))).toThrow('état n° 1 invalide')
+  })
+})

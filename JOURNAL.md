@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M4 : conjugaisons dans le moteur
+
+- Le moteur propose les conjugaisons des temps débloqués (le présent tant que seule Madrid est ouverte), tire la personne à la composition de la session et compte les erreurs par personne.
+- Stockage et sauvegarde : erreurs par personne (facultatives, aucune migration).
+
+---
+
 ## 2026-11-30 — M4 : temps, personnes, paliers et rappels
 
 - `progression/tenses` : présent avec Madrid, passé composé avec Salamanque, indefinido avec Málaga.
