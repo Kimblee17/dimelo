@@ -1,3 +1,13 @@
+import { addScore, leastRecentlyPlayed, recentScores } from '../challenges/records'
+import {
+  drawConjugationForms,
+  recordKey,
+  rotationAfter,
+  type ChallengeKind,
+  type PlannedChallenge,
+  type ScoredChallenge,
+} from '../challenges/rotation'
+import { themeLabel } from '../content/themes'
 import type { Content, Item, Person } from '../content/types'
 import {
   applyRating,
@@ -9,9 +19,11 @@ import {
   type LadderLevel,
 } from '../ladder/ladder'
 import { journeyOf, scenePassed, type Journey, type StageView } from '../journey/journey'
+import { burstThemes, conjugationOpen } from '../progression/challenges'
 import { dayStreak, localDay } from '../progression/streak'
 import { unlockedTenses } from '../progression/tenses'
 import { budgetFor, composeSession, DEFAULT_TARGET_MIN, type ReviewCandidate, type SessionStep } from '../session/compose'
+import { trimToPace } from '../session/pace'
 import { pickPerson, updatePersonErrors } from '../session/person'
 import { sessionPolicy, type FinishedSession } from '../session/policy'
 import { weakTags } from '../session/weak'
@@ -54,6 +66,18 @@ export interface SessionSummary {
   /** Items à réviser d'ici la fin de la journée de demain. */
   dueTomorrow: number
   streak: number
+  /** Défi joué pendant la session, s'il y en a eu un (hors scène d'étape). */
+  challenge?: { kind: ChallengeKind; label: string; score: number }
+}
+
+/** Résultat d'un défi, avec le record et la tendance (spec § 7). */
+export interface ChallengeOutcome {
+  score: number
+  best: number
+  /** Record avant cet essai ; absent au premier essai. */
+  previousBest?: number
+  /** Scores des 7 derniers essais, du plus ancien au plus récent (celui-ci compris). */
+  recent: number[]
 }
 
 export interface HomeStats {
@@ -100,7 +124,12 @@ export interface Engine {
   homeStats(now: Date): Promise<HomeStats>
   /** Reprend la session du jour si elle n'est pas finie, sinon en compose une nouvelle. */
   startSession(now: Date): Promise<StartedSession>
-  saveProgress(sessionId: string, steps: SessionStep[], index: number): Promise<void>
+  /**
+   * Enregistre la suite de la session et la position atteinte. Renvoie les étapes gardées : si la
+   * session a pris trop de retard, les dernières révisions sont retirées pour préserver le défi
+   * (spec § 5.3, étape 7).
+   */
+  saveProgress(sessionId: string, steps: SessionStep[], index: number): Promise<SessionStep[]>
   discover(itemId: string, now: Date): Promise<void>
   answer(input: AnswerInput, now: Date): Promise<RatingValue>
   finishSession(sessionId: string, now: Date): Promise<SessionSummary>
@@ -116,6 +145,8 @@ export interface Engine {
    * verrouillée ou à venir, ou sans exactement une note par réplique.
    */
   finishScene(stageId: string, ratings: RatingValue[], now: Date): Promise<boolean>
+  /** Enregistre le score d'un défi : record, historique et défi joué par la session (spec § 7). */
+  finishChallenge(sessionId: string, challenge: ScoredChallenge, score: number, now: Date): Promise<ChallengeOutcome>
 }
 
 export interface EngineDeps {
@@ -190,6 +221,72 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       TIMED_EXERCISES.map(async (exercise) => [exercise, referenceMs(exercise, await repo.recentCorrectMs(exercise))] as const),
     )
     return new Map(entries)
+  }
+
+  /** Durée estimée d'une étape : médiane de son type d'exercice, 8 s pour une découverte, rien pour le défi. */
+  const estimator = (durations: Map<ExerciseType, number>) => (step: SessionStep) => {
+    if (step.kind === 'exercise') return durations.get(step.exercise) ?? DEFAULT_MS[step.exercise]
+    return step.kind === 'discover' ? DISCOVERY_MS : 0
+  }
+
+  /**
+   * Défi du jour (spec § 7) : la scène de l'étape en cours si elle est disponible, sinon le premier
+   * défi accessible de la rotation, en partant de celui qui suit le dernier joué.
+   */
+  async function planChallenge(states: ItemStateRow[], journey: Journey, sessions: SessionLogRow[]): Promise<PlannedChallenge | undefined> {
+    if (journey.current.sceneAvailable) return { kind: 'scene', stageId: journey.current.stage.id }
+    const { isOpen } = accessOf(journey)
+    const records = new Map((await repo.allChallengeRecords()).map((record) => [record.key, record]))
+    const ladders = new Map(states.map((s) => [s.itemId, s.ladder]))
+
+    const burst = (): PlannedChallenge | undefined => {
+      const words = content.items.filter((item) => item.kind === 'word' && isOpen(item))
+      const known = words.flatMap((item) => {
+        const ladder = ladders.get(item.id)
+        return ladder === undefined ? [] : [{ tags: item.tags, ladder }]
+      })
+      const key = leastRecentlyPlayed(burstThemes(known).map((tag) => `burst:${tag}`), records)
+      if (key === undefined) return undefined
+      const tag = key.slice('burst:'.length)
+      const themed = words.filter((item) => item.tags.includes(tag))
+      return {
+        kind: 'burst',
+        tag,
+        itemIds: themed.map((item) => item.id),
+        known: themed.filter((item) => (ladders.get(item.id) ?? 0) >= 2).map((item) => item.id),
+      }
+    }
+
+    const conjugation = (): PlannedChallenge | undefined => {
+      const verbItems = states.flatMap((s) => {
+        const item = content.itemsById.get(s.itemId)
+        return item?.verb && isOpen(item) ? [item] : []
+      })
+      if (!conjugationOpen(verbItems.map((item) => item.verb!.verbId))) return undefined
+      return { kind: 'conjugation', forms: drawConjugationForms(verbItems.map((item) => item.id), random) }
+    }
+
+    const express = (): PlannedChallenge | undefined => {
+      const passed = journey.stages.filter((view) => view.state === 'done' && content.scenesByStage.has(view.stage.id))
+      const key = leastRecentlyPlayed(passed.map((view) => `express:${view.stage.id}`), records)
+      return key === undefined ? undefined : { kind: 'express', stageId: key.slice('express:'.length) }
+    }
+
+    const plans = { burst, conjugation, express }
+    // Les sessions arrivent de la plus récente à la plus ancienne.
+    const last = sessions.find((s) => s.challenge !== undefined)?.challenge?.kind
+    for (const kind of rotationAfter(last)) {
+      const plan = plans[kind]()
+      if (plan) return plan
+    }
+    return undefined
+  }
+
+  function challengeLabel(kind: ChallengeKind, key: string): string {
+    if (kind === 'burst') return `Rafale · ${themeLabel(key.slice('burst:'.length))}`
+    if (kind === 'conjugation') return 'Contre-la-montre'
+    const scene = content.scenesByStage.get(key.slice('express:'.length))
+    return scene ? `Scène express · ${scene.title}` : 'Scène express'
   }
 
   async function getSettings(): Promise<Settings> {
@@ -306,10 +403,11 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         .filter((r) => content.itemsById.get(r.itemId)!.tags.some((tag) => weak.has(tag)))
         .sort((a, b) => stability.get(a.itemId)! - stability.get(b.itemId)!)
 
+      const challenge = await planChallenge(states, journey, sessions)
       const durations = await referenceDurations()
       const composed = composeSession({
         now,
-        budgetMs: budgetFor(targetMin),
+        budgetMs: budgetFor(targetMin, challenge !== undefined),
         reviews,
         newItemIds: introducible(new Set(states.map((s) => s.itemId))).map((i) => i.id),
         newPerSession: policy.newPerSession,
@@ -319,11 +417,14 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       })
       const { newCount } = composed
       // Chaque conjugaison porte sa personne, tirée maintenant : une session reprise la retrouve.
-      const steps = composed.steps.map((step) =>
+      const core = composed.steps.map((step) =>
         step.kind === 'exercise' && step.exercise === 'conjugation'
           ? { ...step, person: pickPerson(personErrors.get(step.itemId), random) }
           : step,
       )
+      // Le défi vient en dernier (spec § 5.3, étape 6).
+      const steps: SessionStep[] = challenge ? [...core, { kind: 'challenge', challenge }] : core
+      const estimateOf = estimator(durations)
       const sessionId = newId()
       await repo.putSession({
         id: sessionId,
@@ -339,6 +440,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         newCount,
         steps,
         index: 0,
+        plannedMs: core.reduce((total, step) => total + estimateOf(step), 0),
       })
       return { sessionId, steps, index: 0, nudgeHint: policy.nudgeHint }
     },
@@ -346,7 +448,15 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
     async saveProgress(sessionId, steps, index) {
       const session = await repo.getSession(sessionId)
       if (!session) throw new Error(`Session inconnue : ${sessionId}`)
-      await repo.putSession({ ...session, steps, index })
+      let kept = steps
+      if (session.plannedMs !== undefined) {
+        const [reviews, durations] = await Promise.all([repo.reviewsOfSession(sessionId), referenceDurations()])
+        const discovered = steps.slice(0, index).filter((step) => step.kind === 'discover').length
+        const elapsed = reviews.reduce((total, review) => total + review.ms, 0) + discovered * DISCOVERY_MS
+        kept = trimToPace(steps, index, elapsed, session.plannedMs, estimator(durations))
+      }
+      await repo.putSession({ ...session, steps: kept, index })
+      return kept
     },
 
     async discover(itemId, now) {
@@ -425,6 +535,13 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         toReview,
         dueTomorrow: open.filter((s) => new Date(s.card.dueAt).getTime() < endOfTomorrow).length,
         streak: dayStreak(activeDays(sessions), localDay(now)),
+        ...(session.challenge && {
+          challenge: {
+            kind: session.challenge.kind,
+            label: challengeLabel(session.challenge.kind, session.challenge.key),
+            score: session.challenge.score,
+          },
+        }),
       }
     },
 
@@ -472,6 +589,16 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         await repo.putStageProgress({ ...record, stageId, sceneDoneAt: now.toISOString() })
       }
       return passed
+    },
+
+    async finishChallenge(sessionId, challenge, score, now) {
+      const key = recordKey(challenge)
+      const previous = await repo.getChallengeRecord(key)
+      const record = addScore(previous, key, score, now.toISOString())
+      await repo.putChallengeRecord(record)
+      const session = await repo.getSession(sessionId)
+      if (session) await repo.putSession({ ...session, challenge: { kind: challenge.kind, key, score } })
+      return { score, best: record.best, previousBest: previous?.best, recent: recentScores(record) }
     },
   }
 }

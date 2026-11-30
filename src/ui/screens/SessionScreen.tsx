@@ -106,10 +106,17 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
     }
   }
 
-  /** Mémorise la suite de la session : après une interruption, on reprendra à l'étape suivante. */
+  /**
+   * Mémorise la suite de la session : après une interruption, on reprendra à l'étape suivante.
+   * Le moteur peut retirer des révisions si la session a pris du retard (spec § 5.3, étape 7).
+   */
   const record = async (steps: SessionStep[]) => {
     nextSteps.current = steps
-    await engine.saveProgress(session.id, steps, index + 1).catch(() => {})
+    try {
+      nextSteps.current = await engine.saveProgress(session.id, steps, index + 1)
+    } catch {
+      // Progression non enregistrée : on garde la suite telle quelle.
+    }
   }
 
   /** Passe à l'étape suivante une fois l'étape courante enregistrée. Empêche les doubles clics. */
@@ -146,6 +153,19 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   }
 
   const step = session.steps[index]
+  // Défi de fin de session : son écran arrive à la tâche suivante ; en attendant, il mène au bilan.
+  if (step.kind === 'challenge') {
+    return (
+      <main className="screen">
+        <section className="card stack">
+          <h2>Défi du jour</h2>
+          <button type="button" className="btn btn-primary btn-block" onClick={() => void moveOn()}>
+            Voir le bilan
+          </button>
+        </section>
+      </main>
+    )
+  }
   const item = engine.content.itemsById.get(step.itemId)!
   const total = session.steps.length
 

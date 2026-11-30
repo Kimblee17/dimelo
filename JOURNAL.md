@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M5b : le défi dans la session
+
+- Défi du jour choisi à la composition : scène de l'étape si elle est disponible, sinon la rotation, en sautant les défis inaccessibles ; il est la dernière étape de la session et réserve 2 min 30 du budget (rendues au cœur sans défi).
+- Rythme : au-delà de 20 % de retard, les dernières révisions sont retirées pour préserver le défi (§ 5.3, étape 7).
+- Moteur : `finishChallenge` enregistre record, historique et défi joué ; le bilan le rappelle.
+
+---
+
 ## 2026-11-30 — M5b : base en version 4
 
 - Table `challengeRecords` (records et historique des défis), lue, exportée et remplacée avec le reste ; une sauvegarde plus ancienne, sans records, reste lisible.

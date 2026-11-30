@@ -8,7 +8,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - [ ] Exécuter le plan du jalon M5b (`docs/superpowers/plans/2026-11-30-m5b-defis.md`)
   - [x] Tâche 1 — règles des défis
   - [x] Tâche 2 — base en version 4
-  - [ ] Tâche 3 — défi dans la session et le moteur
+  - [x] Tâche 3 — défi dans la session et le moteur
   - [ ] Tâche 4 — écrans des défis
   - [ ] Tâche 5 — spec et suivi
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
@@ -17,7 +17,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 - [x] **M1 — Socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, vérification des réponses, exercices de type mot et phrase à trous, FSRS, paliers 1-2, session simple, stockage, déploiement sur GitHub Pages
 - [x] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
-  - Reporté en M5 : retrait des derniers exercices quand la session dépasse l'estimation de plus de 20 % (sert à préserver le défi)
 - [x] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier, réglages « Voix »
 - [x] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés
 - [ ] **M5 — Voyage et défis**, en plusieurs parties :

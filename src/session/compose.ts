@@ -1,3 +1,4 @@
+import type { PlannedChallenge } from '../challenges/rotation'
 import type { Person } from '../content/types'
 import type { ExerciseType } from '../shared/types'
 
@@ -13,14 +14,24 @@ const WEAK_SHARE = 0.15
 const WARMUP_SHARE = 0.15
 const DAY_MS = 86_400_000
 
-/** Budget d'exercices pour une durée cible : la durée moins le bilan (spec § 5.3, étape 1). */
-export function budgetFor(targetMin: number): number {
-  return targetMin * 60_000 - SUMMARY_MS
+/** Temps réservé au défi de fin de session (spec § 5.3, étape 1). */
+export const CHALLENGE_MS = 150_000
+
+/**
+ * Budget d'exercices pour une durée cible : la durée moins le bilan, et moins le défi s'il y en a
+ * un ; sans défi accessible, son temps est rendu au cœur (spec § 5.3, étapes 1 et 8).
+ */
+export function budgetFor(targetMin: number, withChallenge = false): number {
+  return targetMin * 60_000 - SUMMARY_MS - (withChallenge ? CHALLENGE_MS : 0)
 }
 
-export type SessionStep =
+/** Étape du cœur de la session : découverte ou exercice. */
+export type CoreStep =
   | { kind: 'discover'; itemId: string }
   | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean; person?: Person }
+
+/** Étape de session : celles du cœur, puis le défi, toujours en dernier (spec § 5.3, étape 6). */
+export type SessionStep = CoreStep | { kind: 'challenge'; challenge: PlannedChallenge }
 
 export type ExerciseStep = Extract<SessionStep, { kind: 'exercise' }>
 
@@ -47,7 +58,7 @@ export interface ComposeInput {
 }
 
 export interface ComposedSession {
-  steps: SessionStep[]
+  steps: CoreStep[]
   plannedMs: number
   newCount: number
   deferredReviews: number
@@ -115,12 +126,12 @@ export function composeSession(input: ComposeInput): ComposedSession {
   return { steps, plannedMs: used, newCount: newIds.length, deferredReviews }
 }
 
-function reviewStep(review: ReviewCandidate): SessionStep {
+function reviewStep(review: ReviewCandidate): CoreStep {
   return { kind: 'exercise', itemId: review.itemId, exercise: review.exercise, isNew: false }
 }
 
 /** Prend la prochaine révision en évitant de répéter le type d'exercice précédent. */
-function takeNextReview(queue: ReviewCandidate[], steps: SessionStep[]): ReviewCandidate {
+function takeNextReview(queue: ReviewCandidate[], steps: CoreStep[]): ReviewCandidate {
   const last = steps.at(-1)
   const lastExercise = last?.kind === 'exercise' ? last.exercise : undefined
   const index = queue.findIndex((r) => r.exercise !== lastExercise)
@@ -137,8 +148,8 @@ function orderSteps(
   warmupMs: number,
   durationOf: (exercise: ExerciseType) => number,
   recallOf: (itemId: string) => ExerciseType,
-): SessionStep[] {
-  const steps: SessionStep[] = []
+): CoreStep[] {
+  const steps: CoreStep[] = []
   const queue = [...reviews]
 
   // Échauffement : les révisions les plus fragiles.
@@ -185,7 +196,7 @@ function orderSteps(
 /** Réinsère un exercice raté quelques étapes plus loin (spec § 4, « Je ne sais pas »). */
 export const REINSERT_GAP = 4
 
-export function reinsertLater(steps: SessionStep[], currentIndex: number, step: ExerciseStep): SessionStep[] {
+export function reinsertLater<S extends SessionStep>(steps: S[], currentIndex: number, step: ExerciseStep): (S | ExerciseStep)[] {
   const position = Math.min(currentIndex + REINSERT_GAP, steps.length)
   return [...steps.slice(0, position), step, ...steps.slice(position)]
 }
