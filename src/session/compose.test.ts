@@ -174,3 +174,15 @@ describe('composeSession — points faibles', () => {
     expect(steps.map((s) => s.itemId)).toEqual(['faible', 'bientot'])
   })
 })
+
+describe('composeSession — rappels de conjugaison', () => {
+  it('les rappels d’un nouveau verbe sont des conjugaisons, et leur coût suit cette durée', () => {
+    const { steps } = composeSession(
+      input({ newItemIds: ['verb:ser:presente', 'w1'], recallExerciseOf: (id) => (id.startsWith('verb:') ? 'conjugation' : 'word') }),
+    )
+    const recalls = steps.filter((s) => s.kind === 'exercise' && s.itemId === 'verb:ser:presente')
+    expect(recalls).toHaveLength(2)
+    expect(recalls.every((s) => s.kind === 'exercise' && s.exercise === 'conjugation')).toBe(true)
+    expect(steps.filter((s) => s.kind === 'exercise' && s.itemId === 'w1').every((s) => s.kind === 'exercise' && s.exercise === 'word')).toBe(true)
+  })
+})

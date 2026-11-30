@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M4 : temps, personnes, paliers et rappels
+
+- `progression/tenses` : présent avec Madrid, passé composé avec Salamanque, indefinido avec Málaga.
+- `session/person` : personne tirée au hasard, les plus ratées plus souvent (poids 1 + 2 × erreurs) ; erreurs +1 sur un échec, −1 sinon.
+- Paliers : un item verbe reste au palier 1 et se travaille en conjugaison. Composeur : les rappels d'un nouveau verbe sont des conjugaisons.
+
+---
+
 ## 2026-11-30 — M4 : verbes et contenu de Madrid
 
 - Verbes (`content/verbs.json`) : ser, tener, estar, llamarse, hablar, vivir, au présent, au passé composé et à l'indefinido. Chaque verbe donne un item de conjugaison par temps, glissé tous les 5 items de son étape.
