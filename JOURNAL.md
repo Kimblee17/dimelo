@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-30 — M5c vérifié sur Android
+
+- M5c mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne, données existantes conservées au passage de la base en version 5.
+
+---
+
 ## 2026-11-30 — M5c : correctifs de la revue finale
 
 - Résultat du test : texte neutre quand aucun nouveau mot n’était connu (juste aussi pour un test refait depuis les réglages) ; « éléments » au lieu de « mots » (les conjugaisons comptent aussi).
