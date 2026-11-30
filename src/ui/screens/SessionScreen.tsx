@@ -2,10 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import type { Engine, SessionSummary } from '../../app/engine'
 import { reinsertLater, type SessionStep } from '../../session/compose'
 import { NO_SPEECH, type Speech } from '../../speech'
+import { ChallengeStep } from '../challenges/ChallengeStep'
 import { DiscoverCard } from '../exercises/DiscoverCard'
 import { ExerciseCard, type CardExercise, type ExerciseResult } from '../exercises/ExerciseCard'
 import { playableExercise } from '../exercises/task'
 import { useVoice } from '../useVoice'
+import { SceneScreen } from './SceneScreen'
 
 interface Props {
   engine: Engine
@@ -106,10 +108,17 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
     }
   }
 
-  /** Mémorise la suite de la session : après une interruption, on reprendra à l'étape suivante. */
+  /**
+   * Mémorise la suite de la session : après une interruption, on reprendra à l'étape suivante.
+   * Le moteur peut retirer des révisions si la session a pris du retard (spec § 5.3, étape 7).
+   */
   const record = async (steps: SessionStep[]) => {
     nextSteps.current = steps
-    await engine.saveProgress(session.id, steps, index + 1).catch(() => {})
+    try {
+      nextSteps.current = await engine.saveProgress(session.id, steps, index + 1)
+    } catch {
+      // Progression non enregistrée : on garde la suite telle quelle.
+    }
   }
 
   /** Passe à l'étape suivante une fois l'étape courante enregistrée. Empêche les doubles clics. */
@@ -146,8 +155,53 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   }
 
   const step = session.steps[index]
-  const item = engine.content.itemsById.get(step.itemId)!
   const total = session.steps.length
+
+  // La scène d'étape remplace le défi du jour : elle se joue comme depuis l'accueil, puis le bilan.
+  const challenge = step.kind === 'challenge' ? step.challenge : undefined
+  if (challenge?.kind === 'scene') {
+    return (
+      <SceneScreen
+        engine={engine}
+        speech={speech}
+        stageId={challenge.stageId}
+        onDone={() => void moveOn()}
+        doneLabel="Voir le bilan"
+        now={now}
+      />
+    )
+  }
+
+  const progressBar = (
+    <div className="session-top">
+      <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
+        <div style={{ width: `${(index / total) * 100}%` }} />
+      </div>
+      <button type="button" className="btn btn-ghost" onClick={() => void quit()}>
+        Quitter
+      </button>
+    </div>
+  )
+
+  if (challenge) {
+    return (
+      <main className="screen">
+        {progressBar}
+        <ChallengeStep
+          key={index}
+          engine={engine}
+          sessionId={session.id}
+          challenge={challenge}
+          voice={voice}
+          onDone={() => void moveOn()}
+          now={now}
+        />
+      </main>
+    )
+  }
+
+  if (step.kind === 'challenge') return null
+  const item = engine.content.itemsById.get(step.itemId)!
 
   const onDiscovered = () => {
     if (busy.current) return
@@ -183,14 +237,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
 
   return (
     <main className="screen">
-      <div className="session-top">
-        <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
-          <div style={{ width: `${(index / total) * 100}%` }} />
-        </div>
-        <button type="button" className="btn btn-ghost" onClick={() => void quit()}>
-          Quitter
-        </button>
-      </div>
+      {progressBar}
       {step.kind === 'discover' ? (
         <DiscoverCard key={index} item={item} onDone={onDiscovered} say={voice.say} verb={verb} />
       ) : (
@@ -199,7 +246,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
           item={item}
           exercise={exercise}
           verb={verb}
-          person={step.kind === 'exercise' ? step.person : undefined}
+          person={step.person}
           onCheck={onCheck(exercise)}
           onNext={() => void moveOn()}
           nudgeHintAfterMs={session.nudgeHint ? NUDGE_MS : undefined}

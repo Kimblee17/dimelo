@@ -4,6 +4,56 @@
 
 ---
 
+## 2026-11-30 — M5b : correctifs de la revue finale
+
+- Une réponse ratée en fin de session est réinsérée avant le défi, qui reste la dernière étape.
+- Un défi joué ne se rejoue plus : `finishChallenge` place la session après le défi, elle ne se reprend pas.
+- Rotation : le dernier défi prévu compte, même passé ; un défi toujours passé ne revient plus à chaque session.
+- Rafale : « Valider » garde le focus sur le champ (le clavier d'Android reste ouvert) ; seul le mot est en espagnol dans le retour ; une rafale sans mot affiche « Défi indisponible ».
+- Pas de session réduite au seul défi quand rien n'est dû ni nouveau.
+- Scène express : avec « réduire les animations », la barre du compte à rebours est masquée.
+- Test du combo ×2 au contre-la-montre.
+
+---
+
+## 2026-11-30 — M5b : spec à jour et suivi
+
+- Spec : rythme de la session (§ 5.3, étape 7), scores, règles communes et choix des thèmes et scènes (§ 7), `SessionStep`, `PlannedChallenge`, `plannedMs` et clés des records (§ 9).
+- Suivi : M5b coché, vérification Android de M5b ajoutée.
+
+---
+
+## 2026-11-30 — M5b : écrans des défis
+
+- Rafale : 45 s, mots tapés ou dictés un par un, mots trouvés affichés, répétitions et mots hors thème signalés, mots connus non cités montrés à la fin.
+- Contre-la-montre : 10 formes sur la carte de conjugaison, score et combo en direct. Scène express : compte à rebours de 20 s par réplique.
+- Chaque défi se présente (on peut le passer), puis affiche score, record et tendance des derniers essais ; la scène d'étape se joue comme défi du jour ; le bilan rappelle le défi.
+
+---
+
+## 2026-11-30 — M5b : le défi dans la session
+
+- Défi du jour choisi à la composition : scène de l'étape si elle est disponible, sinon la rotation, en sautant les défis inaccessibles ; il est la dernière étape de la session et réserve 2 min 30 du budget (rendues au cœur sans défi).
+- Rythme : au-delà de 20 % de retard, les dernières révisions sont retirées pour préserver le défi (§ 5.3, étape 7).
+- Moteur : `finishChallenge` enregistre record, historique et défi joué ; le bilan le rappelle.
+
+---
+
+## 2026-11-30 — M5b : base en version 4
+
+- Table `challengeRecords` (records et historique des défis), lue, exportée et remplacée avec le reste ; une sauvegarde plus ancienne, sans records, reste lisible.
+- Une session garde la durée prévue de son cœur et le défi joué.
+
+---
+
+## 2026-11-30 — M5b : règles des défis
+
+- Module pur `challenges/` : rotation Rafale → Conjugaison → Scène express, défi prévu enregistré avec la session, tirage des 10 formes du contre-la-montre.
+- Scores : rafale (mots du thème, article facultatif, fautes tolérées), contre-la-montre (combo ×2 puis ×3, bonus de temps), scène express (20 s par réplique) ; records et tendance des 7 derniers essais.
+- Conditions d'accès dans `progression/` ; noms affichés des thèmes.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M5b (défis)
 
 - Plan M5b (5 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-30-m5b-defis.md` : règles des défis (rotation, scores, records, accès), base en version 4, défi en fin de session avec son temps réservé et retrait des révisions en cas de retard, écrans de la rafale, du contre-la-montre et de la scène express, spec à jour.

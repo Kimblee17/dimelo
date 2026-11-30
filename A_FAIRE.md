@@ -5,24 +5,18 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M5b (`docs/superpowers/plans/2026-11-30-m5b-defis.md`)
-  - [ ] Tâche 1 — règles des défis
-  - [ ] Tâche 2 — base en version 4
-  - [ ] Tâche 3 — défi dans la session et le moteur
-  - [ ] Tâche 4 — écrans des défis
-  - [ ] Tâche 5 — spec et suivi
+- [ ] Vérifier M5b sur Chrome Android après la mise en ligne : défi en fin de session (rafale, contre-la-montre, scène express, scène d'étape), voix pendant la rafale, records et tendance, bilan ; ouvrir aussi l'app avec les données existantes (passage de la base en version 4)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
 
 - [x] **M1 — Socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, vérification des réponses, exercices de type mot et phrase à trous, FSRS, paliers 1-2, session simple, stockage, déploiement sur GitHub Pages
 - [x] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
-  - Reporté en M5 : retrait des derniers exercices quand la session dépasse l'estimation de plus de 20 % (sert à préserver le défi)
 - [x] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier, réglages « Voix »
 - [x] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés
 - [ ] **M5 — Voyage et défis**, en plusieurs parties :
   - [x] **M5a — Voyage** : carte des 10 étapes, déverrouillage, scènes, contenu de Tolède
-  - [ ] **M5b — Défis** : Rafale, Conjugaison, Scène express, records, défi dans la session
+  - [x] **M5b — Défis** : Rafale, Conjugaison, Scène express, records, défi dans la session
   - [ ] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
   - [ ] **Contenu des étapes 3 à 10** (Valencia, Barcelona, Bilbao, Santiago, Salamanca, Sevilla, Granada, Málaga)
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
@@ -84,6 +78,14 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **storage** : pas de test du passage v2 → v3 ni de replaceAll avec une progression vide ; une sauvegarde M5a importée dans une app M4 perd son voyage sans avertissement
 - **engine** : finishScene non atomique (double appui protégé par l'interface) ; tests manquants (état d'une étape verrouillée exclu des compteurs, restes de Madrid après Tolède)
 - **ui** : boutons « Jouer la scène » sans nom d'étape ; grammaire sans attribut lang ; tests manquants (Quitter en pleine scène, message « bientôt », ligne de progression, voix en scène)
+
+## Dette technique relevée en M5b
+
+- **challenges** : `leastRecentlyPlayed` compare les dates en chaînes (ISO homogène requis) ; `burstThemes` compterait deux fois un tag en double ; `themeLabel` sans test direct ; nom `close` peu parlant dans `scores.ts`
+- **storage** : pas de test de migration v3 → v4
+- **engine** : `saveProgress` relit les médianes à chaque étape (coût, et dérive par rapport à `plannedMs` figé) : figer les durées à la composition ; temps réel non plafonné par réponse (une carte laissée ouverte fait tout rogner) ; le bilan ne compte pas le temps du défi
+- **session** : le rognage peut retirer une reprise insérée après « Je ne sais pas »
+- **ui** : « Quitter » pendant la scène d'étape jouée en défi termine la session (bilan) au lieu de la mettre en pause, sans barre de progression de session ; la barre de la scène express n'est pas synchronisée avec le temps compté (écoutes ratées, jugement) et la lecture de la réplique mange le chrono ; réponse tardive de la scène express non testée en UI ; `role="status"` sur toute la carte de résultat ; `now` par défaut de `ChallengeStep` recréé à chaque rendu ; titres h1/h2 incohérents
 
 ## Idées hors v1
 

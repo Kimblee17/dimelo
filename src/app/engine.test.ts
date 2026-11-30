@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { loadContent } from '../content'
 import { createSrs } from '../srs/scheduler'
 import { openDb } from '../storage/db'
+import type { ScoredChallenge } from '../challenges/rotation'
+import type { LadderLevel } from '../ladder/ladder'
+import type { SessionStep } from '../session/compose'
+import type { Repo } from '../storage/repo'
 import { createRepo } from '../storage/repo'
 import { createEngine, type AnswerInput, type Engine } from './engine'
 
@@ -123,9 +127,9 @@ describe('engine — politique de session', () => {
       return (await engine.startSession(at(days(1) + 3600))).steps
     }
     // Thème hotel faible (10 réponses ratées sur 11) : « la reserva » est ajoutée.
-    expect((await sessionAfter('wrong')).some((s) => s.itemId === 'madrid:la-reserva')).toBe(true)
+    expect((await sessionAfter('wrong')).some((s) => s.kind !== 'challenge' && s.itemId === 'madrid:la-reserva')).toBe(true)
     // Thème hotel réussi : elle n'est pas proposée.
-    expect((await sessionAfter('exact')).some((s) => s.itemId === 'madrid:la-reserva')).toBe(false)
+    expect((await sessionAfter('exact')).some((s) => s.kind !== 'challenge' && s.itemId === 'madrid:la-reserva')).toBe(false)
   })
 })
 
@@ -272,7 +276,7 @@ describe('engine — conjugaison (M4)', () => {
     const { engine } = await setup(() => 0.5)
     await engine.discover('verb:tener:presente', t0)
     const { steps } = await engine.startSession(at(days(3)))
-    const step = steps.find((s) => s.itemId === 'verb:tener:presente')
+    const step = steps.find((s) => s.kind !== 'challenge' && s.itemId === 'verb:tener:presente')
     expect(step).toMatchObject({ kind: 'exercise', exercise: 'conjugation', person: 3 })
   })
 
@@ -323,7 +327,7 @@ describe('engine — voyage (M5a)', () => {
     expect(journey.current.stage.id).toBe('madrid')
     expect(journey.stages.find((s) => s.stage.id === 'toledo')?.state).toBe('locked')
     const { steps } = await engine.startSession(t0)
-    expect(steps.some((s) => s.itemId.startsWith('toledo:'))).toBe(false)
+    expect(steps.some((s) => s.kind !== 'challenge' && s.itemId.startsWith('toledo:'))).toBe(false)
   })
 
   it('la scène de Madrid devient disponible à 70 % des items au palier 2', async () => {
@@ -377,5 +381,162 @@ describe('engine — voyage (M5a)', () => {
     const target = await setup()
     await target.engine.importBackup(backup)
     expect((await target.engine.journey()).current.stage.id).toBe('toledo')
+  })
+})
+
+describe('engine — défis (M5b)', () => {
+  /** Introduit des items et les place au palier voulu. */
+  async function reach(engine: Engine, repo: Repo, itemIds: string[], ladder: LadderLevel) {
+    for (const id of itemIds) {
+      await engine.discover(id, t0)
+      await repo.putState({ ...(await repo.getState(id))!, ladder })
+    }
+  }
+  const challengeOf = (steps: SessionStep[]) => {
+    const last = steps.at(-1)
+    return last?.kind === 'challenge' ? last.challenge : undefined
+  }
+  const VERBS = ['ser', 'estar', 'tener', 'hacer', 'salir'].map((verb) => `verb:${verb}:presente`)
+
+  it('débutant : aucun défi accessible, pas d’étape de défi', async () => {
+    const { engine } = await setup()
+    const { steps } = await engine.startSession(t0)
+    expect(steps.some((s) => s.kind === 'challenge')).toBe(false)
+  })
+
+  it('scène de l’étape disponible : elle devient le défi du jour, en dernier', async () => {
+    const { engine, repo } = await setup()
+    const madrid = engine.content.items.filter((i) => i.stageId === 'madrid' && i.kind !== 'verb')
+    await reach(engine, repo, madrid.slice(0, Math.ceil(madrid.length * 0.7)).map((i) => i.id), 2)
+    const { steps } = await engine.startSession(at(days(1)))
+    expect(challengeOf(steps)).toEqual({ kind: 'scene', stageId: 'madrid' })
+    expect(steps.filter((s) => s.kind === 'challenge')).toHaveLength(1)
+  })
+
+  it('rotation : rafale, puis conjugaison, puis scène express ; chaque défi tient compte des acquis', async () => {
+    const { engine, repo } = await setup(() => 0.3)
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const famille = engine.content.items.filter((i) => i.kind === 'word' && i.tags.includes('famille')).map((i) => i.id)
+    await reach(engine, repo, famille.slice(0, 10), 2)
+    await reach(engine, repo, VERBS, 1)
+
+    const first = await engine.startSession(at(days(1)))
+    const burst = challengeOf(first.steps)
+    expect(burst).toMatchObject({ kind: 'burst', tag: 'famille', known: famille.slice(0, 10) })
+    expect(burst?.kind === 'burst' && burst.itemIds).toEqual(famille)
+    await engine.finishChallenge(first.sessionId, burst as ScoredChallenge, 7, at(days(1) + 600))
+    await engine.finishSession(first.sessionId, at(days(1) + 600))
+
+    const second = await engine.startSession(at(days(1) + 3600))
+    const conjugation = challengeOf(second.steps)
+    expect(conjugation?.kind).toBe('conjugation')
+    const forms = conjugation?.kind === 'conjugation' ? conjugation.forms : []
+    expect(forms).toHaveLength(10)
+    expect(new Set(forms.map((f) => f.itemId))).toEqual(new Set(VERBS))
+    await engine.finishChallenge(second.sessionId, conjugation as ScoredChallenge, 120, at(days(1) + 4000))
+    await engine.finishSession(second.sessionId, at(days(1) + 4000))
+
+    const third = await engine.startSession(at(days(1) + 7200))
+    expect(challengeOf(third.steps)).toEqual({ kind: 'express', stageId: 'madrid' })
+  })
+
+  it('rotation : un défi passé sans être joué compte comme vu, le suivant change', async () => {
+    const { engine, repo } = await setup(() => 0.3)
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const famille = engine.content.items.filter((i) => i.kind === 'word' && i.tags.includes('famille')).map((i) => i.id)
+    await reach(engine, repo, famille.slice(0, 10), 2)
+    await reach(engine, repo, VERBS, 1)
+
+    const first = await engine.startSession(at(days(1)))
+    expect(challengeOf(first.steps)?.kind).toBe('burst')
+    await engine.finishSession(first.sessionId, at(days(1) + 600))
+
+    const second = await engine.startSession(at(days(1) + 3600))
+    expect(challengeOf(second.steps)?.kind).toBe('conjugation')
+  })
+
+  it('un défi joué ne se rejoue pas à la reprise', async () => {
+    const { engine } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const first = await engine.startSession(at(60))
+    const express = challengeOf(first.steps)
+    expect(express).toEqual({ kind: 'express', stageId: 'madrid' })
+    await engine.saveProgress(first.sessionId, first.steps, first.steps.length - 1)
+    await engine.finishChallenge(first.sessionId, express as ScoredChallenge, 20, at(120))
+    expect((await engine.homeStats(at(180))).resumable).toBe(false)
+    expect((await engine.startSession(at(180))).sessionId).not.toBe(first.sessionId)
+  })
+
+  it('rien de dû ni de nouveau : pas de session réduite au seul défi', async () => {
+    const { engine, repo } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const later = at(days(30)).toISOString()
+    for (const item of engine.content.items) {
+      await engine.discover(item.id, t0)
+      const state = (await repo.getState(item.id))!
+      await repo.putState({ ...state, card: { ...state.card, dueAt: later } })
+    }
+    const { steps } = await engine.startSession(at(60))
+    expect(steps.some((s) => s.kind === 'challenge')).toBe(false)
+  })
+
+  it('défi prévu inaccessible : on passe au suivant ; scène express seule accessible', async () => {
+    const { engine } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const { steps } = await engine.startSession(at(60))
+    expect(challengeOf(steps)).toEqual({ kind: 'express', stageId: 'madrid' })
+  })
+
+  it('score : record, tendance et défi de la session, repris par le bilan', async () => {
+    const { engine } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const express: ScoredChallenge = { kind: 'express', stageId: 'madrid' }
+
+    const first = await engine.startSession(at(60))
+    expect(await engine.finishChallenge(first.sessionId, express, 25, at(120))).toEqual({ score: 25, best: 25, recent: [25] })
+    await engine.finishSession(first.sessionId, at(120))
+
+    const second = await engine.startSession(at(3600))
+    expect(await engine.finishChallenge(second.sessionId, express, 18, at(3700))).toEqual({
+      score: 18,
+      best: 25,
+      previousBest: 25,
+      recent: [25, 18],
+    })
+    const summary = await engine.finishSession(second.sessionId, at(3700))
+    expect(summary.challenge).toEqual({ kind: 'express', label: 'Scène express · Llegada al hotel', score: 18 })
+  })
+
+  it('les records voyagent avec la sauvegarde', async () => {
+    const source = await setup()
+    await source.engine.finishChallenge('s', { kind: 'conjugation', forms: [] }, 90, t0)
+    const target = await setup()
+    await target.engine.importBackup(await source.engine.exportBackup(at(60)))
+    expect(await target.repo.getChallengeRecord('conjugation')).toMatchObject({ best: 90 })
+  })
+
+  it('session en retard : les dernières révisions sont retirées pour préserver le défi', async () => {
+    const { engine, repo } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const words = engine.content.items.filter((i) => i.stageId === 'madrid' && i.kind === 'word').slice(0, 30)
+    await reach(engine, repo, words.map((i) => i.id), 1)
+    const { sessionId, steps } = await engine.startSession(at(days(3)))
+    expect(steps.at(-1)?.kind).toBe('challenge')
+
+    // Dans les temps : rien ne change.
+    const first = steps[0]
+    if (first.kind !== 'exercise') throw new Error('révision attendue')
+    await engine.answer(answer({ sessionId, itemId: first.itemId, exercise: first.exercise, ms: 5000 }), at(days(3) + 10))
+    expect(await engine.saveProgress(sessionId, steps, 1)).toEqual(steps)
+
+    // Très en retard : des révisions disparaissent, le défi reste en dernier.
+    const second = steps[1]
+    if (second.kind !== 'exercise') throw new Error('révision attendue')
+    await engine.answer(answer({ sessionId, itemId: second.itemId, exercise: second.exercise, ms: 120_000 }), at(days(3) + 200))
+    const kept = await engine.saveProgress(sessionId, steps, 2)
+    expect(kept.length).toBeLessThan(steps.length)
+    expect(kept.slice(0, 2)).toEqual(steps.slice(0, 2))
+    expect(kept.at(-1)?.kind).toBe('challenge')
+    expect((await repo.getSession(sessionId))?.steps).toEqual(kept)
   })
 })

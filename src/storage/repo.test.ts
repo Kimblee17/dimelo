@@ -96,6 +96,19 @@ describe('repo — M2', () => {
     expect(data.settings).toEqual({ id: 'settings', targetMin: 10 })
   })
 
+  it('enregistre, relit, exporte et remplace les records des défis', async () => {
+    const repo = freshRepo()
+    const record = { key: 'burst:famille', best: 9, history: [{ at: '2026-12-01T09:00:00.000Z', score: 9 }] }
+    await repo.putChallengeRecord(record)
+    expect(await repo.getChallengeRecord('burst:famille')).toEqual(record)
+    expect(await repo.allChallengeRecords()).toEqual([record])
+    const other = freshRepo()
+    await other.replaceAll(await repo.exportAll())
+    expect(await other.allChallengeRecords()).toEqual([record])
+    await other.replaceAll({ ...(await freshRepo().exportAll()) })
+    expect(await other.allChallengeRecords()).toEqual([])
+  })
+
   it('la version 2 de la base garde les données de la version 1', async () => {
     const name = `test-migration-${Date.now()}`
     const v1 = new Dexie(name)

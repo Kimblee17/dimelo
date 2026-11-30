@@ -8,6 +8,7 @@ import {
   reinsertLater,
   type ComposeInput,
   type ReviewCandidate,
+  type CoreStep,
   type SessionStep,
 } from './compose'
 
@@ -26,11 +27,11 @@ function input(overrides: Partial<ComposeInput> = {}): ComposeInput {
 const ids = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}${i}`)
 
 /** Positions de toutes les étapes concernant un item. */
-function positionsOf(steps: SessionStep[], itemId: string): number[] {
+function positionsOf(steps: CoreStep[], itemId: string): number[] {
   return steps.flatMap((s, i) => (s.itemId === itemId ? [i] : []))
 }
 
-function expectNewItemsSpaced(steps: SessionStep[]) {
+function expectNewItemsSpaced(steps: CoreStep[]) {
   const discovered = steps.filter((s) => s.kind === 'discover').map((s) => s.itemId)
   for (const id of discovered) {
     const positions = positionsOf(steps, id)
@@ -132,10 +133,18 @@ describe('composeSession', () => {
 
 describe('reinsertLater', () => {
   it('réinsère l’exercice 4 étapes plus loin, ou à la fin', () => {
-    const steps: SessionStep[] = ids('s', 6).map((id) => ({ kind: 'exercise', itemId: id, exercise: 'word', isNew: false }))
+    const steps: CoreStep[] = ids('s', 6).map((id) => ({ kind: 'exercise', itemId: id, exercise: 'word', isNew: false }))
     const failed = { kind: 'exercise' as const, itemId: 'x', exercise: 'word' as const, isNew: false }
     expect(reinsertLater(steps, 1, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 'x', 's5'])
     expect(reinsertLater(steps, 4, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 's5', 'x'])
+  })
+
+  it('laisse le défi en dernier', () => {
+    const core: SessionStep[] = ids('s', 3).map((id) => ({ kind: 'exercise', itemId: id, exercise: 'word', isNew: false }))
+    const steps: SessionStep[] = [...core, { kind: 'challenge', challenge: { kind: 'conjugation', forms: [] } }]
+    const failed = { kind: 'exercise' as const, itemId: 'x', exercise: 'word' as const, isNew: false }
+    const order = reinsertLater(steps, 1, failed).map((s) => (s.kind === 'challenge' ? 'défi' : s.itemId))
+    expect(order).toEqual(['s0', 's1', 's2', 'x', 'défi'])
   })
 })
 
@@ -143,6 +152,10 @@ describe('budgetFor', () => {
   it('retire 30 s de bilan à la durée cible', () => {
     expect(budgetFor(12)).toBe(minutes(12) - 30_000)
     expect(budgetFor(10)).toBe(minutes(10) - 30_000)
+  })
+
+  it('avec un défi, retire aussi ses 2 min 30', () => {
+    expect(budgetFor(12, true)).toBe(minutes(12) - 30_000 - 150_000)
   })
 })
 

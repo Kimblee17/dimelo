@@ -143,7 +143,7 @@ Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du j
 4. **Points faibles** : un tag (thème ou point de grammaire, par exemple `indefinido-irregular` ou `transports`) dont le taux de réussite sur ses 30 dernières réponses est inférieur à 70 % reçoit des items supplémentaires, même non dus (les moins stables d'abord), jusqu'à 15 % du budget. Un tag n'est jugé qu'à partir de 10 réponses, et ces items ne sont ajoutés que si aucune révision due n'est reportée.
 5. **Remplissage** : s'il reste du temps, on ajoute d'abord les révisions dues encore en attente, puis les items dus dans les 24 h.
 6. **Ordonnancement** : échauffement d'abord, puis le cœur mélangé : jamais deux fois de suite le même type d'exercice si on peut l'éviter, et les rappels de découverte espacés d'au moins 3 exercices ; s'il n'y a pas assez d'autres exercices pour les intercaler, les rappels sont rapprochés plutôt qu'abandonnés. Le défi vient en dernier.
-7. **Pendant la session** : si le temps réel dépasse l'estimation de plus de 20 %, les derniers exercices du cœur (les moins urgents) sont retirés pour préserver le défi. Cette règle arrive avec les défis (M5) ; d'ici là, le budget est la durée cible moins les 30 s du bilan.
+7. **Pendant la session** : si le temps réel dépasse l'estimation de plus de 20 %, les derniers exercices du cœur (les moins urgents) sont retirés pour préserver le défi. Le temps réel est la somme des temps de réponse, plus 8 s par découverte ; il est comparé, après chaque étape, à l'estimation des étapes déjà faites. Les dernières révisions sont alors retirées jusqu'à ce que la fin prévue du cœur retombe sous sa durée prévue à la composition ; les découvertes et leurs rappels restent. Sans défi prévu, rien n'est retiré.
 8. **Défi indisponible** : si aucun défi ne remplit ses conditions (§ 7), son temps est rendu au cœur.
 
 ### 5.4 Calibrage initial : le test de positionnement
@@ -224,17 +224,19 @@ Un par session, en rotation : Rafale → Conjugaison → Scène express. Si une 
 | Défi | Règle | Score |
 |---|---|---|
 | **Rafale** | 45 s pour citer un maximum de mots d'un thème déjà vu (tapés ou dictés, un par un) | 1 point par mot juste et non répété. Record par thème |
-| **Contre-la-montre conjugaison** | 10 formes verbales parmi les verbes vus, chronométrées | 10 points par forme juste ; combo ×2 à partir de 3 justes d'affilée, ×3 à partir de 6 ; bonus de temps. Record global |
-| **Scène express** | Rejouer une scène d'une étape passée, 20 s par réplique | Répliques justes + bonus de temps. Record par scène |
+| **Contre-la-montre conjugaison** | 10 formes verbales parmi les verbes vus, chronométrées | 10 points par forme juste ; combo ×2 à partir de 3 justes d'affilée, ×3 à partir de 6 ; bonus de temps : 1 point par seconde gagnée sous 10 s, par forme juste. Record global |
+| **Scène express** | Rejouer une scène d'une étape passée, 20 s par réplique | 10 points par réplique juste dans les 20 s, plus 1 point par seconde d'avance ; une réplique hors délai ne rapporte rien. Record par scène |
+
+**Règles communes** : une réponse rapporte des points si elle est juste (accents, fautes de frappe et « À peu près » compris) et donnée sans indice. Les défis ne touchent ni FSRS ni les paliers. Le défi se présente avant de commencer et peut être passé (rien n'est alors enregistré). La rafale ne compte que les items de type mot ; l'article y est facultatif, les accents et fautes de frappe sont tolérés comme au § 4.1. Le contre-la-montre tire les verbes à tour de rôle, dans un ordre mélangé, avec une autre personne quand un verbe revient ; les formes se jouent sur la carte de conjugaison habituelle. La scène express se joue comme une scène d'étape, avec un compte à rebours de 20 s par réplique. Parmi plusieurs thèmes ou scènes accessibles, on choisit celui joué il y a le plus longtemps (jamais joué d'abord).
 
 **Conditions d'accès**, pour que les défis ne portent que sur des acquis :
-- Rafale : le thème a au moins 10 items au palier 2 ou plus.
+- Rafale : le thème a au moins 10 mots au palier 2 ou plus.
 - Conjugaison : au moins 5 verbes ont été introduits, dans un temps débloqué.
 - Scène express : au moins une scène a été réussie, ou une étape validée par le test.
 
 Si le défi prévu par la rotation n'est pas accessible, on passe au suivant ; si aucun ne l'est, voir § 5.3, étape 8.
 
-Le record personnel et la tendance sur les 7 derniers essais sont affichés à la fin de chaque défi.
+Le record personnel et la tendance sur les 7 derniers essais (en petites barres) sont affichés à la fin de chaque défi ; l'historique garde les 50 derniers essais. La rafale montre aussi quelques mots du thème au palier 2 ou plus qui n'ont pas été cités. Le bilan de la session rappelle le défi joué et son score.
 
 **Motivation** : série de jours (une session terminée par jour calendaire local), jauge de temps pendant la session, écran de bilan. Pas d'XP ni de badges en v1.
 
@@ -313,8 +315,17 @@ interface SessionLog { id: string; startedAt: string; endedAt?: string; targetMi
                        planned: number; done: number; success: number; reviewSuccess: number; newCount: number;
                        ramp?: boolean; reviewCount?: number;        // rampe, nombre de révisions
                        steps?: SessionStep[]; index?: number;       // reprise le même jour (§ 3)
-                       challenge?: { kind: string; key: string; score: number } }
+                       plannedMs?: number;                          // durée prévue du cœur (§ 5.3, étape 7)
+                       challenge?: { kind: 'burst' | 'conjugation' | 'express'; key: string; score: number } }
+type SessionStep = { kind: 'discover'; itemId: string }
+                 | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean; person?: Person }
+                 | { kind: 'challenge'; challenge: PlannedChallenge }   // toujours en dernier
+type PlannedChallenge = { kind: 'burst'; tag: string; itemIds: string[]; known: string[] }
+                      | { kind: 'conjugation'; forms: { itemId: string; person: Person }[] }
+                      | { kind: 'express'; stageId: StageId }
+                      | { kind: 'scene'; stageId: StageId }            // scène d'étape, sans record
 interface ChallengeRecord { key: string; best: number; history: { at: string; score: number }[] }
+                       // clé : `burst:<thème>`, `conjugation` ou `express:<étape>` ; 50 derniers essais
 interface StageProgress { stageId: StageId; unlockedAt?: string; sceneDoneAt?: string;
                           validatedByPlacement?: boolean }
 interface PlacementLog { at: string; stagesTested: StageId[]; knownItemIds: string[];

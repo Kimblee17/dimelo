@@ -23,6 +23,7 @@ const data: StoredData = {
   ],
   settings: { id: 'settings', targetMin: 12 },
   stageProgress: [{ stageId: 'madrid', sceneDoneAt: '2026-12-01T10:00:00.000Z' }],
+  challengeRecords: [{ key: 'conjugation', best: 120, history: [{ at: '2026-12-01T09:20:00.000Z', score: 120 }] }],
 }
 const now = new Date('2026-12-01T10:00:00Z')
 const backup = createBackup(data, now)
@@ -94,5 +95,21 @@ describe('sauvegarde — progression du voyage (M5a)', () => {
 
   it('refuse une étape endommagée', () => {
     expect(() => parseBackup(withChange((b) => (b.stageProgress = [{ stageId: 3 }])))).toThrow('Sauvegarde endommagée : étape n° 1 invalide.')
+  })
+})
+
+describe('sauvegarde — records des défis (M5b)', () => {
+  it('garde les records ; une sauvegarde plus ancienne, sans records, donne une liste vide', () => {
+    expect(parseBackup(JSON.stringify(backup)).challengeRecords).toEqual(data.challengeRecords)
+    expect(parseBackup(withChange((b) => delete b.challengeRecords)).challengeRecords).toEqual([])
+  })
+
+  it('refuse un record endommagé', () => {
+    expect(() => parseBackup(withChange((b) => (b.challengeRecords = [{ key: 'conjugation', best: '9', history: [] }])))).toThrow(
+      'Sauvegarde endommagée : record n° 1 invalide.',
+    )
+    expect(() =>
+      parseBackup(withChange((b) => (b.challengeRecords = [{ key: 'conjugation', best: 9, history: [{ at: 1, score: 9 }] }]))),
+    ).toThrow('record n° 1 invalide')
   })
 })

@@ -1,5 +1,5 @@
 import type { ExerciseType } from '../shared/types'
-import type { DimeloDb, ItemStateRow, ReviewLogRow, SessionLogRow, SettingsRow, StageProgressRow } from './db'
+import type { ChallengeRecordRow, DimeloDb, ItemStateRow, ReviewLogRow, SessionLogRow, SettingsRow, StageProgressRow } from './db'
 
 /** Tout le contenu de la base, tel qu'il est sauvegardé (spec § 9). */
 export interface StoredData {
@@ -8,6 +8,7 @@ export interface StoredData {
   sessionLogs: SessionLogRow[]
   settings: SettingsRow | null
   stageProgress: StageProgressRow[]
+  challengeRecords: ChallengeRecordRow[]
 }
 
 export interface Repo {
@@ -28,6 +29,9 @@ export interface Repo {
   putSettings(row: SettingsRow): Promise<void>
   allStageProgress(): Promise<StageProgressRow[]>
   putStageProgress(row: StageProgressRow): Promise<void>
+  allChallengeRecords(): Promise<ChallengeRecordRow[]>
+  getChallengeRecord(key: string): Promise<ChallengeRecordRow | undefined>
+  putChallengeRecord(row: ChallengeRecordRow): Promise<void>
   exportAll(): Promise<StoredData>
   /** Remplace tout le contenu de la base, en une seule transaction. */
   replaceAll(data: StoredData): Promise<void>
@@ -66,27 +70,35 @@ export function createRepo(db: DimeloDb): Repo {
     putStageProgress: async (row) => {
       await db.stageProgress.put(row)
     },
+    allChallengeRecords: () => db.challengeRecords.toArray(),
+    getChallengeRecord: (key) => db.challengeRecords.get(key),
+    putChallengeRecord: async (row) => {
+      await db.challengeRecords.put(row)
+    },
     exportAll: async () => ({
       itemStates: await db.itemStates.toArray(),
       reviewLogs: await db.reviewLogs.toArray(),
       sessionLogs: await db.sessionLogs.toArray(),
       settings: (await db.settings.get('settings')) ?? null,
       stageProgress: await db.stageProgress.toArray(),
+      challengeRecords: await db.challengeRecords.toArray(),
     }),
     replaceAll: (data) =>
-      db.transaction('rw', [db.itemStates, db.reviewLogs, db.sessionLogs, db.settings, db.stageProgress], async () => {
+      db.transaction('rw', [db.itemStates, db.reviewLogs, db.sessionLogs, db.settings, db.stageProgress, db.challengeRecords], async () => {
         await Promise.all([
           db.itemStates.clear(),
           db.reviewLogs.clear(),
           db.sessionLogs.clear(),
           db.settings.clear(),
           db.stageProgress.clear(),
+          db.challengeRecords.clear(),
         ])
         await db.itemStates.bulkPut(data.itemStates)
         await db.reviewLogs.bulkPut(data.reviewLogs)
         await db.sessionLogs.bulkPut(data.sessionLogs)
         if (data.settings) await db.settings.put(data.settings)
         await db.stageProgress.bulkPut(data.stageProgress)
+        await db.challengeRecords.bulkPut(data.challengeRecords)
       }),
   }
 }

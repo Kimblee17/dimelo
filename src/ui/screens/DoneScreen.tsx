@@ -1,4 +1,5 @@
 import type { SessionSummary, SummaryItem } from '../../app/engine'
+import { scoreText } from '../challenges/ChallengeStep'
 
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
 
@@ -44,6 +45,11 @@ export function DoneScreen({ summary, onHome }: { summary: SessionSummary; onHom
         <p className="muted">
           {minutes} min d’entraînement · Série : {plural(summary.streak, 'jour')}
         </p>
+        {summary.challenge && (
+          <p>
+            Défi du jour : {summary.challenge.label} — {scoreText(summary.challenge.kind, summary.challenge.score)}
+          </p>
+        )}
         <p>
           {summary.dueTomorrow > 0
             ? `D’ici demain soir : ${plural(summary.dueTomorrow, 'mot')} à réviser.`
