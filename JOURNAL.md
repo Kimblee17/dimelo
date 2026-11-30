@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — Plan d'implémentation du jalon M4
+
+- Plan M4 (6 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m4-conjugaison.md` : vérification des conjugaisons, phrases et situations, verbes de Madrid et items de conjugaison, phrases et situations pour Madrid, temps débloqués, personne tirée et erreurs par personne, moteur, cartes de conjugaison, de phrase et de situation.
+- Choix de conception, faute de précision dans la spec : jugement par l'utilisateur étendu aux phrases proches du modèle, personne tirée à la composition de la session, seul le présent proposé tant que le voyage (M5) n'ouvre pas d'autres étapes.
+- Tout le code du plan a été prototypé avant rédaction : 253 tests, typage et build au vert ; l'état après la tâche 4 a été rejoué seul depuis `main`, au vert.
+
+---
+
 ## 2026-11-30 — M3 : mise en ligne et vérification sur Android validée
 
 - M3 publié sur GitHub Pages.
