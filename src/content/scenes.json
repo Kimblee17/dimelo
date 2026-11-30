@@ -8,9 +8,9 @@
     ] },
   { "id": "toledo:familia", "stageId": "toledo", "title": "La familia de Lucía", "setting": "Lucía, une amie de Tolède, te montre des photos de famille et te pose des questions.",
     "lines": [
-      { "npcEs": "¡Hola! ¿Tienes hermanos?", "instructionFr": "Dis que tu as une sœur et un frère.", "keywords": [["hermana"], ["hermano"]], "modelEs": "Sí, tengo una hermana y un hermano." },
+      { "npcEs": "Mira, esta es mi familia. ¿Y tú, tienes hermanos?", "instructionFr": "Dis que tu as une sœur et un frère.", "keywords": [["hermana"], ["hermano"]], "modelEs": "Sí, tengo una hermana y un hermano." },
       { "npcEs": "¿Cuántos años tiene tu hermana?", "instructionFr": "Dis qu'elle a vingt ans.", "keywords": [["veinte"]], "modelEs": "Tiene veinte años." },
       { "npcEs": "¿Y cómo es?", "instructionFr": "Dis qu'elle est grande et brune.", "keywords": [["alta"], ["morena"]], "modelEs": "Es alta y morena." },
-      { "npcEs": "¿Dónde viven tus padres?", "instructionFr": "Dis que tes parents habitent à Paris.", "keywords": [["viven"], ["paris"]], "modelEs": "Mis padres viven en París." }
+      { "npcEs": "¿Dónde viven tus padres?", "instructionFr": "Dis que tes parents habitent à Paris.", "keywords": [["paris"]], "modelEs": "Mis padres viven en París." }
     ] }
 ]

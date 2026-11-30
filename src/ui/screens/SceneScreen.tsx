@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Engine } from '../../app/engine'
 import type { Item, Scene, Stage } from '../../content/types'
 import { sceneLineRating } from '../../journey/journey'
@@ -39,15 +39,24 @@ type Phase =
   | { name: 'saving' }
   /** `next` : étape ouverte par cette réussite, s'il y en a une avec du contenu. */
   | { name: 'result'; passed: boolean; failures: number; next?: Stage }
+  /** Le résultat n'a pas pu être enregistré. */
+  | { name: 'error' }
 
 const currentDate = () => new Date()
 
 export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now = currentDate }: Props) {
   const scene = engine.content.scenesByStage.get(stageId)
   const [phase, setPhase] = useState<Phase>({ name: 'intro' })
-  const [error, setError] = useState(false)
   const ratings = useRef<RatingValue[]>([])
+  /** Enregistrement en cours : un second appui sur « Continuer » ne relance rien. */
+  const finishing = useRef(false)
   const voice = useVoice(engine, speech)
+
+  // « Commencer » est désactivé tant que les réglages ne sont pas lus : il prend le focus en devenant actif.
+  const startRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (voice.loaded) startRef.current?.focus()
+  }, [voice.loaded])
 
   if (!scene) {
     return (
@@ -63,22 +72,32 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
   }
 
   const finish = async () => {
+    if (finishing.current) return
+    finishing.current = true
     setPhase({ name: 'saving' })
     const failures = ratings.current.filter((rating) => rating === 1).length
+    let passed: boolean
     try {
-      const passed = await engine.finishScene(stageId, ratings.current, now())
-      const { current } = await engine.journey()
-      const next = passed && current.stage.id !== stageId && current.state === 'open' ? current.stage : undefined
-      setPhase({ name: 'result', passed, failures, next })
+      passed = await engine.finishScene(stageId, ratings.current, now())
     } catch {
-      setError(true)
-      setPhase({ name: 'result', passed: false, failures })
+      setPhase({ name: 'error' })
+      return
     }
+    let next: Stage | undefined
+    if (passed) {
+      try {
+        const { current } = await engine.journey()
+        if (current.stage.id !== stageId && current.state === 'open') next = current.stage
+      } catch {
+        // La réussite est enregistrée : voyage illisible, on l'annonce sans étape suivante.
+      }
+    }
+    setPhase({ name: 'result', passed, failures, next })
   }
 
   const replay = () => {
     ratings.current = []
-    setError(false)
+    finishing.current = false
     setPhase({ name: 'line', index: 0 })
   }
 
@@ -107,9 +126,11 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
         >
           <div style={{ width: `${phase.name === 'line' ? (phase.index / scene.lines.length) * 100 : phase.name === 'intro' ? 0 : 100}%` }} />
         </div>
-        <button type="button" className="btn btn-ghost" onClick={onDone}>
-          Quitter
-        </button>
+        {(phase.name === 'intro' || phase.name === 'line') && (
+          <button type="button" className="btn btn-ghost" onClick={onDone}>
+            Quitter
+          </button>
+        )}
       </div>
 
       {phase.name === 'intro' && (
@@ -120,7 +141,13 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
           <p className="muted">
             {scene.lines.length} répliques. Réussis-en au moins {scene.lines.length - 1} pour réussir la scène.
           </p>
-          <button type="button" className="btn btn-primary btn-block" autoFocus onClick={() => setPhase({ name: 'line', index: 0 })} disabled={!voice.loaded}>
+          <button
+            ref={startRef}
+            type="button"
+            className="btn btn-primary btn-block"
+            onClick={() => setPhase({ name: 'line', index: 0 })}
+            disabled={!voice.loaded}
+          >
             Commencer
           </button>
         </section>
@@ -138,6 +165,7 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
           startWithKeyboard={voice.voiceBlocked}
           onVoiceFailure={voice.onVoiceFailure}
           say={voice.say}
+          practice={false}
         />
       )}
 
@@ -148,7 +176,7 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
           <span className="eyebrow">Scène</span>
           {phase.passed ? (
             <>
-              <h1>¡Enhorabuena!</h1>
+              <h1 lang="es">¡Enhorabuena!</h1>
               <p>
                 {phase.next
                   ? `Scène réussie : l’étape ${phase.next.order}, ${phase.next.city}, est ouverte.`
@@ -159,17 +187,30 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
             <>
               <h1>Presque !</h1>
               <p>
-                {phase.failures} répliques ratées : il faut en réussir au moins {scene.lines.length - 1}. Rejoue la scène
-                quand tu veux.
+                {phase.failures} {phase.failures > 1 ? 'répliques ratées' : 'réplique ratée'} : il faut en réussir au moins{' '}
+                {scene.lines.length - 1}. Rejoue la scène quand tu veux.
               </p>
             </>
           )}
-          {error && <p className="notice notice-error">Résultat non enregistré : rejoue la scène plus tard.</p>}
           {!phase.passed && (
             <button type="button" className="btn btn-block" onClick={replay}>
               Rejouer la scène
             </button>
           )}
+          <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
+            Retour à l’accueil
+          </button>
+        </section>
+      )}
+
+      {phase.name === 'error' && (
+        <section className="card stack" role="alert">
+          <span className="eyebrow">Scène</span>
+          <h1>Résultat non enregistré</h1>
+          <p>Ta progression n’a pas pu être enregistrée. Rejoue la scène dans un instant.</p>
+          <button type="button" className="btn btn-block" onClick={replay}>
+            Rejouer la scène
+          </button>
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
             Retour à l’accueil
           </button>

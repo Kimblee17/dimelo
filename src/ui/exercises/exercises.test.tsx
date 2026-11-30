@@ -99,6 +99,24 @@ describe('ExerciseCard — mot', () => {
     expect(screen.getByRole('status')).toHaveTextContent('el billete')
   })
 
+  it('hors entraînement (scène) : les remarques ne promettent pas de retour', async () => {
+    const slow = renderCard({ onCheck: rated(2), practice: false })
+    await userEvent.type(slow.input, 'el billete{Enter}')
+    expect(await screen.findByRole('status')).toHaveTextContent('Un peu lent.')
+    expect(screen.getByRole('status')).not.toHaveTextContent('reviendra')
+    cleanup()
+    renderCard({ onCheck: rated(2), practice: false })
+    await userEvent.click(screen.getByRole('button', { name: 'Indice' }))
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'el billete{Enter}')
+    expect(await screen.findByRole('status')).toHaveTextContent('Trouvé avec un indice.')
+    expect(screen.getByRole('status')).not.toHaveTextContent('reviendra')
+    cleanup()
+    renderCard({ onCheck: rated(1), practice: false })
+    await userEvent.click(screen.getByRole('button', { name: 'Je ne sais pas' }))
+    expect(await screen.findByRole('status')).toHaveTextContent('Voici la réponse.')
+    expect(screen.getByRole('status')).not.toHaveTextContent('reviendra')
+  })
+
   it('« Continuer » attend la note ; si l’enregistrement échoue, on peut quand même avancer', async () => {
     const { onNext, input } = renderCard({ onCheck: vi.fn(() => Promise.reject(new Error('disque plein'))) as CheckMock })
     await userEvent.type(input, 'el billete{Enter}')

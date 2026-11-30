@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { validateItem, validateItems, validateScene, validateScenes, validateVerb } from './validate'
-import { missingKeywords } from '../checker/production'
+import { checkAnswer } from '../checker/check'
+import { checkSituation, missingKeywords } from '../checker/production'
 import { buildContent, loadContent } from './index'
 import stagesJson from './stages.json'
 import madridJson from './items/madrid.json'
@@ -193,5 +194,14 @@ describe('contenu livré — voyage (M5a)', () => {
       if (stage.order <= 4) expect(scene!.lines, stage.id).toHaveLength(4)
       for (const line of scene!.lines) expect(missingKeywords(line.modelEs, line.keywords), `${scene!.id} : ${line.modelEs}`).toEqual([])
     }
+  })
+
+  it('Tolède : « En París. » suffit pour les parents, « soy soltero » est accepté', () => {
+    const sceneLine = content.scenesByStage.get('toledo')!.lines[3]
+    expect(checkSituation('En París.', sceneLine).outcome).not.toBe('wrong')
+    const parents = content.itemsById.get('toledo:los-padres')!
+    expect(checkSituation('En París.', parents.situations![0]).outcome).not.toBe('wrong')
+    const single = content.itemsById.get('toledo:estoy-soltero')!
+    expect(checkAnswer('soy soltero', { answers: [single.es, ...single.accept] }).correct).toBe(true)
   })
 })

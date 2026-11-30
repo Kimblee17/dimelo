@@ -483,7 +483,7 @@ label.btn {
 /* Voyage : carte postale de l'étape en cours, carte des étapes */
 .postcard-progress {
   margin: 8px 0 0;
-  color: #e8f1f8;
+  color: #fff;
 }
 
 .btn-postcard {

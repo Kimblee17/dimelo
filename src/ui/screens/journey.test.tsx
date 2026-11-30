@@ -8,7 +8,7 @@ import { openDb } from '../../storage/db'
 import { createRepo, type Repo } from '../../storage/repo'
 import { App } from '../App'
 import { MapScreen } from './MapScreen'
-import { sceneLineItem } from './SceneScreen'
+import { SceneScreen, sceneLineItem } from './SceneScreen'
 
 let counter = 0
 async function makeEngine(): Promise<{ engine: Engine; repo: Repo }> {
@@ -41,6 +41,7 @@ describe('MapScreen', () => {
     expect(stages[0]).toHaveTextContent('En cours')
     expect(stages[0]).toHaveTextContent('0 mots sur 45 bien installés')
     expect(stages[0]).toHaveAttribute('aria-current', 'step')
+    expect(screen.getByRole('progressbar', { name: 'Mots bien installés' })).toHaveAttribute('aria-valuemax', '45')
     expect(stages[1]).toHaveTextContent('Verrouillée')
     expect(stages[2]).toHaveTextContent('Bientôt')
     expect(screen.queryByRole('button', { name: 'Jouer la scène' })).not.toBeInTheDocument()
@@ -53,6 +54,26 @@ describe('MapScreen', () => {
     render(<MapScreen engine={engine} onBack={vi.fn()} onScene={onScene} />)
     await userEvent.click(await screen.findByRole('button', { name: 'Jouer la scène' }))
     expect(onScene).toHaveBeenCalledWith('madrid')
+  })
+})
+
+describe('accueil — carte postale', () => {
+  it('pendant le chargement : pas d’étape affichée, un état neutre', async () => {
+    const { engine } = await makeEngine()
+    const pending: Engine = { ...engine, homeStats: () => new Promise(() => {}) }
+    render(<App engine={pending} />)
+    expect(await screen.findByText('Chargement de ton voyage…')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Madrid — La llegada' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Étape 1/)).not.toBeInTheDocument()
+  })
+
+  it('dernière étape disponible réussie : la suite arrive bientôt', async () => {
+    const { engine } = await makeEngine()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    await engine.finishScene('toledo', [3, 3, 3, 3], t0)
+    render(<App engine={engine} />)
+    expect(await screen.findByText('Étape réussie. La suite du voyage arrive bientôt.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Toledo — La familia' })).toBeInTheDocument()
   })
 })
 
@@ -92,7 +113,52 @@ describe('scène d’une étape', () => {
     await answerLine(user, lines[2].modelEs)
     await answerLine(user, lines[3].modelEs)
     expect(await screen.findByRole('heading', { name: 'Presque !' })).toBeInTheDocument()
+    expect(screen.getByText(/2 répliques ratées/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Rejouer la scène' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Quitter' })).not.toBeInTheDocument()
     await waitFor(async () => expect((await engine.journey()).current.stage.id).toBe('madrid'))
+  })
+
+  /** Ouvre la scène de Madrid et attend que « Commencer » soit actif. */
+  async function startMadrid(engine: Engine) {
+    render(<SceneScreen engine={engine} stageId="madrid" onDone={vi.fn()} />)
+    const start = await screen.findByRole('button', { name: 'Commencer' })
+    await waitFor(() => expect(start).toBeEnabled())
+    return start
+  }
+
+  it('« Commencer » prend le focus dès qu’il est actif ; « Quitter » est proposé pendant la scène', async () => {
+    const { engine } = await makeEngine()
+    const start = await startMadrid(engine)
+    await waitFor(() => expect(start).toHaveFocus())
+    expect(screen.getByRole('button', { name: 'Quitter' })).toBeInTheDocument()
+  })
+
+  it('enregistrement impossible : annoncé comme tel ; « Rejouer la scène » repart à la réplique 1', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    vi.spyOn(engine, 'finishScene').mockRejectedValue(new Error('base indisponible'))
+    await user.click(await startMadrid(engine))
+    const lines = engine.content.scenesByStage.get('madrid')!.lines
+    for (const line of lines) await answerLine(user, line.modelEs)
+    expect(await screen.findByRole('heading', { name: 'Résultat non enregistré' })).toBeInTheDocument()
+    expect(screen.getByText('Ta progression n’a pas pu être enregistrée. Rejoue la scène dans un instant.')).toBeInTheDocument()
+    expect(screen.queryByText(/Presque/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Quitter' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Retour à l’accueil' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Rejouer la scène' }))
+    expect(await screen.findByText(`« ${lines[0].npcEs} »`)).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Répliques' })).toHaveAttribute('aria-valuenow', '0')
+  })
+
+  it('réussite enregistrée mais voyage illisible : « Scène réussie ! » sans étape suivante', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    vi.spyOn(engine, 'journey').mockRejectedValue(new Error('base indisponible'))
+    await user.click(await startMadrid(engine))
+    for (const line of engine.content.scenesByStage.get('madrid')!.lines) await answerLine(user, line.modelEs)
+    expect(await screen.findByRole('heading', { name: '¡Enhorabuena!' })).toHaveAttribute('lang', 'es')
+    expect(screen.getByText('Scène réussie ! Les étapes suivantes du voyage arrivent bientôt.')).toBeInTheDocument()
+    expect(screen.queryByText(/non enregistré/)).not.toBeInTheDocument()
   })
 })

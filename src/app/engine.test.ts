@@ -362,6 +362,14 @@ describe('engine — voyage (M5a)', () => {
     await expect(engine.finishScene('valencia', [3, 3], t0)).rejects.toThrow()
   })
 
+  it('une scène ne s’enregistre que pour une étape ouverte, avec une note par réplique', async () => {
+    const { engine } = await setup()
+    await expect(engine.finishScene('toledo', [3, 3, 3, 3], t0)).rejects.toThrow()
+    expect((await engine.journey()).stages.find((s) => s.stage.id === 'toledo')?.state).toBe('locked')
+    await expect(engine.finishScene('madrid', [], t0)).rejects.toThrow()
+    expect((await engine.journey()).current.stage.id).toBe('madrid')
+  })
+
   it('l’étape réussie voyage avec la sauvegarde', async () => {
     const source = await setup()
     await source.engine.finishScene('madrid', [3, 3, 3, 3], at(60))

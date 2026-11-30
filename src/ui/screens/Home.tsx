@@ -1,8 +1,6 @@
 import type { HomeStats } from '../../app/engine'
-import type { Stage } from '../../content/types'
 
 interface Props {
-  stage: Stage
   stats: HomeStats | null
   /** La lecture de la progression a échoué. */
   failed: boolean
@@ -21,10 +19,9 @@ interface Props {
 
 const days = (n: number) => `${n} jour${n > 1 ? 's' : ''}`
 
-export function Home({ stage, stats, failed, onRetry, onStart, onSettings, onMap, onScene, updateAvailable, onUpdate, persistent }: Props) {
-  // L'étape en cours vient de la progression ; en attendant, la première étape.
+export function Home({ stats, failed, onRetry, onStart, onSettings, onMap, onScene, updateAvailable, onUpdate, persistent }: Props) {
+  // L'étape en cours vient de la progression : rien n'est affiché avant de la connaître.
   const current = stats?.stage
-  const shown = current?.stage ?? stage
   return (
     <main className="screen">
       <header className="home-top">
@@ -72,16 +69,23 @@ export function Home({ stage, stats, failed, onRetry, onStart, onSettings, onMap
       )}
 
       <section className="postcard">
-        <span className="eyebrow">Étape {shown.order}</span>
-        <h2>
-          {shown.city} — <span lang="es">{shown.title}</span>
-        </h2>
-        <p>{shown.theme}</p>
+        {current ? (
+          <>
+            <span className="eyebrow">Étape {current.stage.order}</span>
+            <h2>
+              {current.stage.city} — <span lang="es">{current.stage.title}</span>
+            </h2>
+            <p>{current.stage.theme}</p>
+          </>
+        ) : (
+          <p>Chargement de ton voyage…</p>
+        )}
         {current && current.state === 'open' && !current.sceneAvailable && (
           <p className="postcard-progress">
             {current.readyCount} mots sur {current.itemCount} bien installés. La scène s’ouvre à 70 %.
           </p>
         )}
+        {current?.state === 'done' && <p className="postcard-progress">Étape réussie. La suite du voyage arrive bientôt.</p>}
         {current?.sceneAvailable && (
           <button type="button" className="btn btn-postcard" onClick={onScene}>
             Jouer la scène de l’étape

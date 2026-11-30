@@ -74,6 +74,11 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 - **journey** : `unlockedAt` non enregistré (calculé) ; le défi du jour (M5b) devra proposer la scène disponible
 - **content** : Tolède seule ajoutée ; les étapes 3 à 10 sont « à venir »
+- **journey** : une étape réussie dont le contenu disparaîtrait repasserait « à venir » ; un item sans phrase à trous ne peut pas atteindre le palier 2 (exiger une phrase à trous pour les items d'étape, ou compter min(2, palier maximum)) ; tests manquants (validation par le test plus loin dans la chaîne, typo/article dans une scène)
+- **content** : genre non imposé par les mots-clés (fautes tolérées : « hermano » passe pour « hermana ») ; isKeywordGroups à réutiliser pour les situations ; unicité des id de scène non vérifiée ; tests de validateScene incomplets ; décompte des situations non testé
+- **storage** : pas de test du passage v2 → v3 ni de replaceAll avec une progression vide ; une sauvegarde M5a importée dans une app M4 perd son voyage sans avertissement
+- **engine** : finishScene non atomique (double appui protégé par l'interface) ; tests manquants (état d'une étape verrouillée exclu des compteurs, restes de Madrid après Tolède)
+- **ui** : boutons « Jouer la scène » sans nom d'étape ; grammaire sans attribut lang ; tests manquants (Quitter en pleine scène, message « bientôt », ligne de progression, voix en scène)
 
 ## Idées hors v1
 

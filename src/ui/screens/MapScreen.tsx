@@ -87,7 +87,7 @@ export function MapScreen({ engine, onBack, onScene }: Props) {
                   <div
                     className="progress"
                     role="progressbar"
-                    aria-label="Mots au palier 2"
+                    aria-label="Mots bien installés"
                     aria-valuemin={0}
                     aria-valuemax={view.itemCount}
                     aria-valuenow={view.readyCount}

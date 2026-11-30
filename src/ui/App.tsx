@@ -71,7 +71,6 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
   }
   return (
     <Home
-      stage={engine.content.stages[0]}
       stats={stats}
       failed={failed}
       onRetry={() => setAttempt(attempt + 1)}

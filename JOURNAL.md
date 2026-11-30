@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-11-30 — M5a : correctifs de la revue finale
+
+- Scène : un échec d'enregistrement est annoncé comme tel ; pas de double enregistrement ; « Quitter » seulement pendant la scène ; focus sur « Commencer » ; textes sans promesse de retour de la réplique.
+- Moteur : une scène ne peut être enregistrée que pour une étape ouverte, avec une note par réplique.
+- Contenu : mots-clés de Tolède moins stricts (« En París »), « soy soltero » accepté, réplique de Lucía plus naturelle, petites retouches.
+- Accueil : étape réussie annoncée, plus d'étape 1 affichée pendant le chargement ; contraste de la ligne de progression.
+- Note : une session commencée avant la réussite d'une scène ne contient que l'étape précédente ; les nouveautés de l'étape ouverte arrivent à la session suivante.
+
+---
+
 ## 2026-11-30 — M5a : spec à jour et suivi
 
 - Spec : déverrouillage et états des étapes (§ 6), ordre des nouveautés par étape (§ 5.3), `StageProgress` et `Scene` (§ 9), découpage de M5 (§ 15).

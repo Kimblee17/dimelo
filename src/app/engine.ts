@@ -112,7 +112,8 @@ export interface Engine {
   journey(): Promise<Journey>
   /**
    * Enregistre une scène jouée : réussie si au plus une réplique est ratée. Une étape réussie
-   * le reste ; la date retenue est celle de la première réussite.
+   * le reste ; la date retenue est celle de la première réussite. Refusée pour une étape
+   * verrouillée ou à venir, ou sans exactement une note par réplique.
    */
   finishScene(stageId: string, ratings: RatingValue[], now: Date): Promise<boolean>
 }
@@ -453,12 +454,21 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
     },
 
     async finishScene(stageId, ratings, now) {
-      if (!content.scenesByStage.has(stageId)) throw new Error(`Pas de scène pour l'étape ${stageId}`)
+      const scene = content.scenesByStage.get(stageId)
+      if (!scene) throw new Error(`Pas de scène pour l'étape ${stageId}`)
+      if (ratings.length !== scene.lines.length) {
+        throw new Error(`Scène ${stageId} : ${ratings.length} notes pour ${scene.lines.length} répliques`)
+      }
+      const [states, records] = await Promise.all([repo.allStates(), repo.allStageProgress()])
+      const view = journeyFrom(states, records).stages.find((s) => s.stage.id === stageId)
+      if (view === undefined || view.state === 'locked' || view.state === 'soon') {
+        throw new Error(`L'étape ${stageId} n'est pas ouverte`)
+      }
       const passed = scenePassed(ratings)
-      if (passed) {
-        const records = await repo.allStageProgress()
+      // Une étape déjà réussie le reste : rien à écrire.
+      if (passed && view.state === 'open') {
         const record = records.find((r) => r.stageId === stageId)
-        if (record?.sceneDoneAt === undefined) await repo.putStageProgress({ ...record, stageId, sceneDoneAt: now.toISOString() })
+        await repo.putStageProgress({ ...record, stageId, sceneDoneAt: now.toISOString() })
       }
       return passed
     },
