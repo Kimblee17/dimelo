@@ -5,7 +5,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Vérifier M4 sur Chrome Android après la mise en ligne : nouveau verbe (tableau, audio), conjugaison au clavier et à la voix, phrase à traduire, situation (réplique lue), jugement « J'avais juste / À peu près / Raté », réponse dictée coupée (« Réessayer » / « Corriger au clavier ») ; noter si la reconnaissance vocale gêne pour les phrases longues
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1

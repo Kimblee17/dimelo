@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M4 : mise en ligne et vérification sur Android validée
+
+- M4 publié sur GitHub Pages.
+- Vérifié par l'utilisateur sur Chrome Android : nouveaux verbes, conjugaison, phrases à traduire, situations et jugement de sa réponse.
+
+---
+
 ## 2026-11-30 — M4 : correctifs de la revue finale
 
 - Conjugaison : un verbe pronominal avec la terminaison d'une autre personne (« me llama ») est faux ; indice sur le mot du verbe.
