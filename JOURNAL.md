@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — Plan d'implémentation du jalon M5a (voyage)
+
+- M5 découpé : M5a voyage, M5b défis, M5c test de positionnement et jauge A1/A2, puis le contenu des étapes 3 à 10.
+- Plan M5a (6 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-30-m5a-voyage.md` : 10 étapes, scènes de Madrid et de Tolède, contenu de Tolède (42 items, 6 verbes), logique du voyage, base en version 3, voyage dans le moteur, carte, écran de scène, étape en cours sur l'accueil.
+- Tout le code du plan a été prototypé avant rédaction : 295 tests, typage et build au vert, accueil, carte et scène vus dans le navigateur ; les états après les tâches 1, 3 et 4 ont été rejoués seuls depuis `main`, au vert.
+
+---
+
 ## 2026-11-30 — M4 : mise en ligne et vérification sur Android validée
 
 - M4 publié sur GitHub Pages.
