@@ -424,3 +424,58 @@ label.btn {
 .toggle:has(input:disabled) {
   color: var(--ink-soft);
 }
+
+/* Conjugaison, situations, jugement d'une réponse */
+.conj-person {
+  margin: 4px 0 0;
+  font-size: 1.1rem;
+}
+
+.conj-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.conj-table caption {
+  text-align: left;
+  color: var(--ink-soft);
+  padding-bottom: 6px;
+}
+
+.conj-table th,
+.conj-table td {
+  text-align: left;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.conj-table th {
+  font-weight: 400;
+  color: var(--ink-soft);
+  width: 45%;
+}
+
+.conj-table td {
+  font-weight: 600;
+}
+
+.npc {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--paper-deep);
+}
+
+/* La réplique prend la police des titres ; le bouton « Réécouter » garde celle des autres boutons. */
+.npc p {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+}
+
+.prompt-instruction {
+  font-size: 1.1rem;
+}

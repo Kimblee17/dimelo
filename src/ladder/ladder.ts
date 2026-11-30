@@ -19,7 +19,8 @@ const MASTERED_STABILITY_DAYS = 21
 
 /** Dernier palier pour lequel l'item a du contenu, sans trou (spec § 5.2). */
 export function maxLevelFor(item: Item): LadderLevel {
-  if (!item.cloze?.length) return 1
+  // Les items verbe n'ont qu'un exercice, la conjugaison (spec § 5.2).
+  if (item.kind === 'verb' || !item.cloze?.length) return 1
   if (!item.sentences?.length) return 2
   if (!item.situations?.length) return 3
   return 4
@@ -27,6 +28,11 @@ export function maxLevelFor(item: Item): LadderLevel {
 
 export function exerciseForLevel(level: LadderLevel): ExerciseType {
   return EXERCISE_BY_LEVEL[level]
+}
+
+/** Exercice d'un item à un palier : un item verbe est toujours interrogé en conjugaison. */
+export function exerciseFor(item: Item, level: LadderLevel): ExerciseType {
+  return item.kind === 'verb' ? 'conjugation' : EXERCISE_BY_LEVEL[level]
 }
 
 /** Palier d'un type d'exercice ; `undefined` pour les exercices hors paliers (conjugaison, rafale). */

@@ -10,10 +10,10 @@ const t0 = new Date('2026-12-01T09:00:00Z')
 const at = (seconds: number) => new Date(t0.getTime() + seconds * 1000)
 const days = (n: number) => n * 86_400
 
-async function setup() {
+async function setup(random?: () => number) {
   const repo = createRepo(openDb(`test-engine-${Date.now()}-${counter++}`))
   let ids = 0
-  const engine = createEngine({ content: loadContent(), repo, srs: await createSrs(), newId: () => `session-${ids++}` })
+  const engine = createEngine({ content: loadContent(), repo, srs: await createSrs(), newId: () => `session-${ids++}`, random })
   return { engine, repo }
 }
 
@@ -183,7 +183,8 @@ describe('engine — bilan et accueil', () => {
 
   it('statistiques de l’accueil', async () => {
     const { engine } = await setup()
-    const total = engine.content.items.length
+    // Les conjugaisons au passé composé et à l'indefinido attendent leur étape (M5).
+    const total = engine.content.items.filter((i) => !i.verb || i.verb.tense === 'presente').length
     expect(await engine.homeStats(t0)).toEqual({
       due: 0,
       newAvailable: total,
@@ -255,5 +256,61 @@ describe('engine — réglages et sauvegarde', () => {
     await target.engine.importBackup(backup)
     expect(await target.repo.getState('madrid:hola')).toEqual(await source.repo.getState('madrid:hola'))
     expect((await target.engine.homeStats(at(120))).introduced).toBe(1)
+  })
+})
+
+describe('engine — conjugaison (M4)', () => {
+  it('seuls les temps débloqués sont proposés : le présent, avec Madrid', async () => {
+    const { engine } = await setup()
+    const open = engine.content.items.filter((i) => !i.verb || i.verb.tense === 'presente').length
+    expect((await engine.homeStats(t0)).newAvailable).toBe(open)
+    expect(engine.content.itemsById.has('verb:ser:perfecto')).toBe(true)
+  })
+
+  it('une conjugaison due est interrogée en conjugaison, avec une personne tirée et enregistrée dans l’étape', async () => {
+    const { engine } = await setup(() => 0.5)
+    await engine.discover('verb:tener:presente', t0)
+    const { steps } = await engine.startSession(at(days(3)))
+    const step = steps.find((s) => s.itemId === 'verb:tener:presente')
+    expect(step).toMatchObject({ kind: 'exercise', exercise: 'conjugation', person: 3 })
+  })
+
+  it('une conjugaison ratée compte une erreur pour sa personne, une réussie en retire une', async () => {
+    const { engine, repo } = await setup()
+    await engine.discover('verb:tener:presente', t0)
+    const conjugation = { itemId: 'verb:tener:presente', exercise: 'conjugation' as const, person: 2 as const }
+    await engine.answer(answer({ ...conjugation, outcome: 'wrong' }), at(10))
+    expect((await repo.getState('verb:tener:presente'))?.personErrors).toEqual([0, 0, 1, 0, 0, 0])
+    await engine.answer(answer({ ...conjugation, outcome: 'exact', ms: 3000 }), at(20))
+    expect((await repo.getState('verb:tener:presente'))?.personErrors).toEqual([0, 0, 0, 0, 0, 0])
+  })
+
+  it('un item verbe reste au palier 1 (pas d’autre exercice que la conjugaison)', async () => {
+    const { engine, repo } = await setup()
+    await engine.discover('verb:ser:presente', t0)
+    for (const seconds of [10, 20, 30]) {
+      await engine.answer(answer({ itemId: 'verb:ser:presente', exercise: 'conjugation', person: 0, ms: 3000 }), at(seconds))
+    }
+    expect((await repo.getState('verb:ser:presente'))?.ladder).toBe(1)
+  })
+})
+
+describe('engine — accueil et temps verrouillés (M4)', () => {
+  it('une conjugaison d’un temps verrouillé ne compte ni dans les révisions dues ni dans les maîtrisés', async () => {
+    const { engine } = await setup()
+    await engine.discover('verb:ser:perfecto', t0)
+    const stats = await engine.homeStats(at(days(30)))
+    expect(stats.due).toBe(0)
+    expect(stats.mastered).toBe(0)
+    expect(stats.introduced).toBe(1)
+  })
+
+  it('le bilan ne compte pas une conjugaison d’un temps verrouillé dans « à réviser demain »', async () => {
+    const { engine } = await setup()
+    const { sessionId } = await engine.startSession(t0)
+    await engine.discover('madrid:hola', at(1))
+    await engine.discover('verb:ser:perfecto', at(2))
+    const summary = await engine.finishSession(sessionId, at(60))
+    expect(summary.dueTomorrow).toBe(1)
   })
 })

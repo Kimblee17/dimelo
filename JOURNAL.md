@@ -4,6 +4,68 @@
 
 ---
 
+## 2026-11-30 — M4 : correctifs de la revue finale
+
+- Conjugaison : un verbe pronominal avec la terminaison d'une autre personne (« me llama ») est faux ; indice sur le mot du verbe.
+- Jugement d'une réponse : le focus va sur le bloc qui montre le modèle, plus sur « J'avais juste » (Entrée ne valide plus sans choix).
+- Mots-clés de Madrid élargis (synonymes courants en Espagne), nombres tapés en chiffres acceptés, phrases et réponses acceptées complétées.
+- Réponse dictée coupée à une phrase ou une situation : pas de note, « Réessayer » ou « Corriger au clavier ».
+- Bilan : « à réviser demain » ne compte que les items ouverts ; bouton « Réécouter » pour la réplique ; spec § 4.1 à jour.
+
+---
+
+## 2026-11-30 — M4 : spec à jour et suivi
+
+- Spec : règle 6 et conjugaison (§ 4.1), personne tirée et erreurs par personne (§ 5.1), `Verb.level` et `Item.verb` (§ 9), items de conjugaison dérivés des verbes (§ 10), jalon M4 (§ 15).
+- Suivi : vérification Android de M4 et dette technique relevée en M4 ajoutées à `A_FAIRE.md`.
+
+---
+
+## 2026-11-30 — M4 : accueil limité aux temps débloqués
+
+- Accueil : les révisions dues et les items maîtrisés ne comptent plus les états d'un temps verrouillé (ou d'un item retiré du contenu), pour ne pas annoncer des révisions que la session ne propose jamais.
+
+---
+
+## 2026-11-30 — M4 : cartes de conjugaison, de phrase et de situation
+
+- Conjugaison : infinitif, personne et temps ; forme seule ou avec son pronom. Fiche d'un nouveau verbe : tableau des 6 formes, lues à voix haute.
+- Phrase à traduire et réponse en situation (réplique du personnage lue à l'affichage) ; quand la réponse diffère du modèle sans être fausse, l'utilisateur se juge : « J'avais juste », « À peu près » ou « Raté ». Mots-clés manquants signalés.
+- Un exercice sans contenu redescend vers celui du palier inférieur.
+
+---
+
+## 2026-11-30 — M4 : conjugaisons dans le moteur
+
+- Le moteur propose les conjugaisons des temps débloqués (le présent tant que seule Madrid est ouverte), tire la personne à la composition de la session et compte les erreurs par personne.
+- Stockage et sauvegarde : erreurs par personne (facultatives, aucune migration).
+
+---
+
+## 2026-11-30 — M4 : temps, personnes, paliers et rappels
+
+- `progression/tenses` : présent avec Madrid, passé composé avec Salamanque, indefinido avec Málaga.
+- `session/person` : personne tirée au hasard, les plus ratées plus souvent (poids 1 + 2 × erreurs) ; erreurs +1 sur un échec, −1 sinon.
+- Paliers : un item verbe reste au palier 1 et se travaille en conjugaison. Composeur : les rappels d'un nouveau verbe sont des conjugaisons.
+
+---
+
+## 2026-11-30 — M4 : verbes et contenu de Madrid
+
+- Verbes (`content/verbs.json`) : ser, tener, estar, llamarse, hablar, vivir, au présent, au passé composé et à l'indefinido. Chaque verbe donne un item de conjugaison par temps, glissé tous les 5 items de son étape.
+- Validation des phrases, des situations et des verbes (6 formes par temps).
+- Madrid : une phrase à traduire pour chacun des 45 items, une situation pour 36 d'entre eux.
+
+---
+
+## 2026-11-30 — M4 : vérification des conjugaisons, phrases et situations
+
+- Conjugaison : une autre personne du même temps est refusée même à une lettre près ; les vraies fautes de frappe restent tolérées.
+- Phrases et situations (`checker/production`) : mots-clés par groupes de synonymes (sans accents, fautes tolérées), réponse incertaine laissée au jugement de l'utilisateur.
+- Réponses dictées : la meilleure transcription est retenue pour toute vérification.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M4
 
 - Plan M4 (6 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m4-conjugaison.md` : vérification des conjugaisons, phrases et situations, verbes de Madrid et items de conjugaison, phrases et situations pour Madrid, temps débloqués, personne tirée et erreurs par personne, moteur, cartes de conjugaison, de phrase et de situation.

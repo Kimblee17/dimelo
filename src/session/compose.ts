@@ -1,3 +1,4 @@
+import type { Person } from '../content/types'
 import type { ExerciseType } from '../shared/types'
 
 export const DEFAULT_TARGET_MIN = 12
@@ -19,7 +20,7 @@ export function budgetFor(targetMin: number): number {
 
 export type SessionStep =
   | { kind: 'discover'; itemId: string }
-  | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean }
+  | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean; person?: Person }
 
 export type ExerciseStep = Extract<SessionStep, { kind: 'exercise' }>
 
@@ -38,6 +39,8 @@ export interface ComposeInput {
   /** Items jamais introduits, dans l'ordre d'introduction souhaité. */
   newItemIds: string[]
   newPerSession: number
+  /** Exercice des rappels d'une nouveauté : « mot » par défaut, conjugaison pour un verbe. */
+  recallExerciseOf?: (itemId: string) => ExerciseType
   /** Items des points faibles, même non dus, les moins stables d'abord (spec § 5.3, étape 4). */
   weakExtras?: ReviewCandidate[]
   durationOf: (exercise: ExerciseType) => number
@@ -52,6 +55,7 @@ export interface ComposedSession {
 
 interface PendingRecall {
   itemId: string
+  exercise: ExerciseType
   readyAt: number
   left: number
 }
@@ -61,6 +65,7 @@ const byDueDate = (a: ReviewCandidate, b: ReviewCandidate) => a.dueAt.getTime() 
 
 export function composeSession(input: ComposeInput): ComposedSession {
   const { now, budgetMs, durationOf } = input
+  const recallOf = input.recallExerciseOf ?? (() => 'word')
   const nowMs = now.getTime()
   const selected: ReviewCandidate[] = []
   const chosen = new Set<string>()
@@ -82,8 +87,8 @@ export function composeSession(input: ComposeInput): ComposedSession {
   // 2. Nouveautés, seulement si aucune révision due n'a été reportée.
   const newIds: string[] = []
   if (dueIndex === due.length) {
-    const cost = DISCOVERY_COST * durationOf('word')
     for (const id of input.newItemIds) {
+      const cost = DISCOVERY_COST * durationOf(recallOf(id))
       if (newIds.length >= input.newPerSession || used + cost > budgetMs) break
       newIds.push(id)
       used += cost
@@ -106,7 +111,7 @@ export function composeSession(input: ComposeInput): ComposedSession {
     for (const review of soon) if (!tryAdd(review, budgetMs)) break
   }
 
-  const steps = orderSteps(selected, newIds, WARMUP_SHARE * budgetMs, durationOf)
+  const steps = orderSteps(selected, newIds, WARMUP_SHARE * budgetMs, durationOf, recallOf)
   return { steps, plannedMs: used, newCount: newIds.length, deferredReviews }
 }
 
@@ -131,6 +136,7 @@ function orderSteps(
   newIds: string[],
   warmupMs: number,
   durationOf: (exercise: ExerciseType) => number,
+  recallOf: (itemId: string) => ExerciseType,
 ): SessionStep[] {
   const steps: SessionStep[] = []
   const queue = [...reviews]
@@ -148,7 +154,7 @@ function orderSteps(
   const pending: PendingRecall[] = []
   const placeRecall = (recall: PendingRecall) => {
     const position = steps.length
-    steps.push({ kind: 'exercise', itemId: recall.itemId, exercise: 'word', isNew: true })
+    steps.push({ kind: 'exercise', itemId: recall.itemId, exercise: recall.exercise, isNew: true })
     recall.left -= 1
     if (recall.left === 0) pending.splice(pending.indexOf(recall), 1)
     else recall.readyAt = position + NEW_ITEM_GAP + 1
@@ -164,7 +170,7 @@ function orderSteps(
     } else if (fresh.length > 0 && (queue.length === 0 || position % 2 === 0)) {
       const itemId = fresh.shift()!
       steps.push({ kind: 'discover', itemId })
-      pending.push({ itemId, readyAt: position + NEW_ITEM_GAP + 1, left: 2 })
+      pending.push({ itemId, exercise: recallOf(itemId), readyAt: position + NEW_ITEM_GAP + 1, left: 2 })
     } else if (queue.length > 0) {
       steps.push(reviewStep(takeNextReview(queue, steps)))
     } else {

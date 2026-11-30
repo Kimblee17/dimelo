@@ -1,4 +1,5 @@
-import type { Item } from './types'
+import type { Item, Verb } from './types'
+import { TENSES } from './verbs'
 
 export interface ValidationResult {
   items: Item[]
@@ -39,7 +40,65 @@ export function validateItem(raw: unknown): string | null {
       if (c.accept !== undefined && !isTextList(c.accept)) return `${id} : cloze.accept doit être une liste`
     }
   }
+  if (r.sentences !== undefined) {
+    if (!Array.isArray(r.sentences)) return `${id} : sentences doit être une liste`
+    for (const s of r.sentences as Record<string, unknown>[]) {
+      if (!isText(s?.es) || !isText(s?.fr)) return `${id} : phrase incomplète`
+      if (!isTextList(s.accept)) return `${id} : sentences.accept doit être une liste`
+    }
+  }
+  if (r.situations !== undefined) {
+    if (!Array.isArray(r.situations)) return `${id} : situations doit être une liste`
+    for (const s of r.situations as Record<string, unknown>[]) {
+      if (!isText(s?.promptEs) || !isText(s?.promptFr) || !isText(s?.modelEs)) return `${id} : situation incomplète`
+      const groups = s.keywords
+      if (!Array.isArray(groups) || groups.length === 0 || !groups.every((g) => isTextList(g) && g.length > 0 && g.every(isText))) {
+        return `${id} : situation sans mots-clés`
+      }
+    }
+  }
   return null
+}
+
+/** Renvoie un message d'erreur, ou null si le verbe est valide (6 formes par temps). */
+export function validateVerb(raw: unknown): string | null {
+  if (typeof raw !== 'object' || raw === null) return 'verbe qui n’est pas un objet'
+  const r = raw as Record<string, unknown>
+  if (!isText(r.id)) return 'verbe sans id'
+  const id = r.id
+  if (!isText(r.infinitive) || !isText(r.fr)) return `${id} : infinitif ou fr manquant`
+  if (typeof r.irregular !== 'boolean') return `${id} : irregular invalide`
+  if (r.level !== 'A1' && r.level !== 'A2') return `${id} : level invalide`
+  if (!isText(r.stageId)) return `${id} : stageId manquant`
+  if (!isTextList(r.tags)) return `${id} : tags doit être une liste`
+  const forms = r.forms as Record<string, unknown> | undefined
+  if (typeof forms !== 'object' || forms === null) return `${id} : formes manquantes`
+  for (const tense of TENSES) {
+    const list = forms[tense]
+    if (!isTextList(list) || list.length !== 6 || !list.every(isText)) return `${id} : il faut 6 formes au ${tense}`
+  }
+  return null
+}
+
+export function validateVerbs(raws: unknown[]): { verbs: Verb[]; errors: string[] } {
+  const verbs: Verb[] = []
+  const errors: string[] = []
+  const seen = new Set<string>()
+  for (const raw of raws) {
+    const error = validateVerb(raw)
+    if (error) {
+      errors.push(error)
+      continue
+    }
+    const verb = raw as Verb
+    if (seen.has(verb.id)) {
+      errors.push(`${verb.id} : verbe en double`)
+      continue
+    }
+    seen.add(verb.id)
+    verbs.push(verb)
+  }
+  return { verbs, errors }
 }
 
 export function validateItems(raws: unknown[]): ValidationResult {

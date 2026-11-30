@@ -1,0 +1,32 @@
+[
+  { "id": "ser", "infinitive": "ser", "fr": "être (identité, origine)", "irregular": true, "level": "A1", "stageId": "madrid", "tags": ["verbes"],
+    "forms": {
+      "presente": ["soy", "eres", "es", "somos", "sois", "son"],
+      "perfecto": ["he sido", "has sido", "ha sido", "hemos sido", "habéis sido", "han sido"],
+      "indefinido": ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"] } },
+  { "id": "tener", "infinitive": "tener", "fr": "avoir", "irregular": true, "level": "A1", "stageId": "madrid", "tags": ["verbes"],
+    "forms": {
+      "presente": ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"],
+      "perfecto": ["he tenido", "has tenido", "ha tenido", "hemos tenido", "habéis tenido", "han tenido"],
+      "indefinido": ["tuve", "tuviste", "tuvo", "tuvimos", "tuvisteis", "tuvieron"] } },
+  { "id": "estar", "infinitive": "estar", "fr": "être (lieu, état)", "irregular": true, "level": "A1", "stageId": "madrid", "tags": ["verbes"],
+    "forms": {
+      "presente": ["estoy", "estás", "está", "estamos", "estáis", "están"],
+      "perfecto": ["he estado", "has estado", "ha estado", "hemos estado", "habéis estado", "han estado"],
+      "indefinido": ["estuve", "estuviste", "estuvo", "estuvimos", "estuvisteis", "estuvieron"] } },
+  { "id": "llamarse", "infinitive": "llamarse", "fr": "s'appeler", "irregular": false, "level": "A1", "stageId": "madrid", "tags": ["verbes", "pronominaux"],
+    "forms": {
+      "presente": ["me llamo", "te llamas", "se llama", "nos llamamos", "os llamáis", "se llaman"],
+      "perfecto": ["me he llamado", "te has llamado", "se ha llamado", "nos hemos llamado", "os habéis llamado", "se han llamado"],
+      "indefinido": ["me llamé", "te llamaste", "se llamó", "nos llamamos", "os llamasteis", "se llamaron"] } },
+  { "id": "hablar", "infinitive": "hablar", "fr": "parler", "irregular": false, "level": "A1", "stageId": "madrid", "tags": ["verbes"],
+    "forms": {
+      "presente": ["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"],
+      "perfecto": ["he hablado", "has hablado", "ha hablado", "hemos hablado", "habéis hablado", "han hablado"],
+      "indefinido": ["hablé", "hablaste", "habló", "hablamos", "hablasteis", "hablaron"] } },
+  { "id": "vivir", "infinitive": "vivir", "fr": "habiter, vivre", "irregular": false, "level": "A1", "stageId": "madrid", "tags": ["verbes"],
+    "forms": {
+      "presente": ["vivo", "vives", "vive", "vivimos", "vivís", "viven"],
+      "perfecto": ["he vivido", "has vivido", "ha vivido", "hemos vivido", "habéis vivido", "han vivido"],
+      "indefinido": ["viví", "viviste", "vivió", "vivimos", "vivisteis", "vivieron"] } }
+]

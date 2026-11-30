@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Item } from '../content/types'
-import { applyRating, askedLevel, exerciseForLevel, isMastered, levelOfExercise, maxLevelFor } from './ladder'
+import { applyRating, askedLevel, exerciseFor, exerciseForLevel, isMastered, levelOfExercise, maxLevelFor } from './ladder'
 
 function makeItem(overrides: Partial<Item> = {}): Item {
   return {
@@ -106,5 +106,15 @@ describe('applyRating sans montée', () => {
 
   it('Again sous le palier : la descente s’applique quand même', () => {
     expect(applyRating({ ladder: 3, streakAtLevel: 1 }, 1, 4, false)).toEqual({ ladder: 2, streakAtLevel: 0 })
+  })
+})
+
+describe('items verbe', () => {
+  const verbItem = makeItem({ id: 'verb:ser:presente', kind: 'verb', es: 'ser', gender: undefined, verb: { verbId: 'ser', tense: 'presente' } })
+
+  it('palier maximum 1 et toujours la conjugaison', () => {
+    expect(maxLevelFor(verbItem)).toBe(1)
+    expect(exerciseFor(verbItem, 1)).toBe('conjugation')
+    expect(exerciseFor(makeItem({ cloze, sentences }), 3)).toBe('sentence')
   })
 })

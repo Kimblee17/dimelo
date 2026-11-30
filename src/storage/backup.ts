@@ -29,6 +29,7 @@ const isTargetMin = (value: unknown) => value === 10 || value === 12 || value ==
 const isTtsRate = (value: unknown) => value === 0.7 || value === 0.9 || value === 1.1
 const isOptional = (value: unknown, isValid: (value: unknown) => boolean) => value === undefined || isValid(value)
 const isBoolean = (value: unknown) => typeof value === 'boolean'
+const isPersonErrors = (value: unknown) => Array.isArray(value) && value.length === 6 && value.every((n) => isNumber(n) && n >= 0)
 
 /** Réglages : les champs vocaux (M3) sont facultatifs, pour lire les sauvegardes de M2. */
 const isSettings = (value: unknown) =>
@@ -61,7 +62,12 @@ export function parseBackup(text: string): Backup {
   }
   if (!isString(raw.exportedAt)) throw new BackupError('Sauvegarde endommagée : date d’export manquante.')
   checkRows(raw.itemStates, 'liste des états', 'état', (row) =>
-    isString(row.itemId) && isObject(row.card) && isString(row.card.dueAt) && isRating(row.ladder) && isString(row.introducedAt),
+    isString(row.itemId) &&
+    isObject(row.card) &&
+    isString(row.card.dueAt) &&
+    isRating(row.ladder) &&
+    isString(row.introducedAt) &&
+    isOptional(row.personErrors, isPersonErrors),
   )
   checkRows(raw.reviewLogs, 'liste des réponses', 'réponse', (row) =>
     isString(row.itemId) && isString(row.sessionId) && isString(row.at) && isRating(row.rating) && isNumber(row.ms),
