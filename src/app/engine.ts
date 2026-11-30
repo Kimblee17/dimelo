@@ -273,8 +273,14 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
     }
 
     const plans = { burst, conjugation, express }
-    // Les sessions arrivent de la plus récente à la plus ancienne.
-    const last = sessions.find((s) => s.challenge !== undefined)?.challenge?.kind
+    // Les sessions arrivent de la plus récente à la plus ancienne. Un défi prévu compte, même passé :
+    // sinon un défi toujours passé reviendrait à chaque session.
+    const lastOf = (s: SessionLogRow): ChallengeKind | undefined => {
+      const planned = s.steps?.find((step) => step.kind === 'challenge')
+      if (planned?.kind === 'challenge' && planned.challenge.kind !== 'scene') return planned.challenge.kind
+      return s.challenge?.kind
+    }
+    const last = sessions.map(lastOf).find((kind) => kind !== undefined)
     for (const kind of rotationAfter(last)) {
       const plan = plans[kind]()
       if (plan) return plan
@@ -422,8 +428,8 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
           ? { ...step, person: pickPerson(personErrors.get(step.itemId), random) }
           : step,
       )
-      // Le défi vient en dernier (spec § 5.3, étape 6).
-      const steps: SessionStep[] = challenge ? [...core, { kind: 'challenge', challenge }] : core
+      // Le défi vient en dernier (spec § 5.3, étape 6), jamais seul : sans cœur, pas de session.
+      const steps: SessionStep[] = challenge && core.length > 0 ? [...core, { kind: 'challenge', challenge }] : core
       const estimateOf = estimator(durations)
       const sessionId = newId()
       await repo.putSession({
@@ -597,7 +603,14 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       const record = addScore(previous, key, score, now.toISOString())
       await repo.putChallengeRecord(record)
       const session = await repo.getSession(sessionId)
-      if (session) await repo.putSession({ ...session, challenge: { kind: challenge.kind, key, score } })
+      // L'index passe après le défi : la session ne se reprend plus, le défi ne se rejoue pas.
+      if (session) {
+        await repo.putSession({
+          ...session,
+          challenge: { kind: challenge.kind, key, score },
+          ...(session.steps && { index: session.steps.length }),
+        })
+      }
       return { score, best: record.best, previousBest: previous?.best, recent: recentScores(record) }
     },
   }

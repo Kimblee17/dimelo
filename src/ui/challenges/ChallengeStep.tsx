@@ -186,6 +186,7 @@ export function ChallengeStep({ engine, sessionId, challenge, voice, onDone, now
       const item = content.itemsById.get(itemId)
       return item ? [{ itemId, answers: [item.es, ...item.accept] }] : []
     })
+    if (words.length === 0) return <Unavailable onDone={onDone} />
     return (
       <BurstChallenge
         words={words}

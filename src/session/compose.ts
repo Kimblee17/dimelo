@@ -197,6 +197,9 @@ function orderSteps(
 export const REINSERT_GAP = 4
 
 export function reinsertLater<S extends SessionStep>(steps: S[], currentIndex: number, step: ExerciseStep): (S | ExerciseStep)[] {
-  const position = Math.min(currentIndex + REINSERT_GAP, steps.length)
+  // Le défi reste en dernier (spec § 5.3, étape 6) : la reprise passe avant lui.
+  const challengeAt = steps.findIndex((s) => s.kind === 'challenge')
+  const end = challengeAt === -1 ? steps.length : challengeAt
+  const position = Math.min(currentIndex + REINSERT_GAP, end)
   return [...steps.slice(0, position), step, ...steps.slice(position)]
 }

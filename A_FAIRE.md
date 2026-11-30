@@ -79,6 +79,14 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **engine** : finishScene non atomique (double appui protégé par l'interface) ; tests manquants (état d'une étape verrouillée exclu des compteurs, restes de Madrid après Tolède)
 - **ui** : boutons « Jouer la scène » sans nom d'étape ; grammaire sans attribut lang ; tests manquants (Quitter en pleine scène, message « bientôt », ligne de progression, voix en scène)
 
+## Dette technique relevée en M5b
+
+- **challenges** : `leastRecentlyPlayed` compare les dates en chaînes (ISO homogène requis) ; `burstThemes` compterait deux fois un tag en double ; `themeLabel` sans test direct ; nom `close` peu parlant dans `scores.ts`
+- **storage** : pas de test de migration v3 → v4
+- **engine** : `saveProgress` relit les médianes à chaque étape (coût, et dérive par rapport à `plannedMs` figé) : figer les durées à la composition ; temps réel non plafonné par réponse (une carte laissée ouverte fait tout rogner) ; le bilan ne compte pas le temps du défi
+- **session** : le rognage peut retirer une reprise insérée après « Je ne sais pas »
+- **ui** : « Quitter » pendant la scène d'étape jouée en défi termine la session (bilan) au lieu de la mettre en pause, sans barre de progression de session ; la barre de la scène express n'est pas synchronisée avec le temps compté (écoutes ratées, jugement) et la lecture de la réplique mange le chrono ; réponse tardive de la scène express non testée en UI ; `role="status"` sur toute la carte de résultat ; `now` par défaut de `ChallengeStep` recréé à chaque rendu ; titres h1/h2 incohérents
+
 ## Idées hors v1
 
 - Saison 2 du voyage pour viser le B1 : imparfait face à l'indefinido, futur simple, conditionnel, pronoms compléments, donner son avis, bases du subjonctif

@@ -4,6 +4,18 @@
 
 ---
 
+## 2026-11-30 — M5b : correctifs de la revue finale
+
+- Une réponse ratée en fin de session est réinsérée avant le défi, qui reste la dernière étape.
+- Un défi joué ne se rejoue plus : `finishChallenge` place la session après le défi, elle ne se reprend pas.
+- Rotation : le dernier défi prévu compte, même passé ; un défi toujours passé ne revient plus à chaque session.
+- Rafale : « Valider » garde le focus sur le champ (le clavier d'Android reste ouvert) ; seul le mot est en espagnol dans le retour ; une rafale sans mot affiche « Défi indisponible ».
+- Pas de session réduite au seul défi quand rien n'est dû ni nouveau.
+- Scène express : avec « réduire les animations », la barre du compte à rebours est masquée.
+- Test du combo ×2 au contre-la-montre.
+
+---
+
 ## 2026-11-30 — M5b : spec à jour et suivi
 
 - Spec : rythme de la session (§ 5.3, étape 7), scores, règles communes et choix des thèmes et scènes (§ 7), `SessionStep`, `PlannedChallenge`, `plannedMs` et clés des records (§ 9).

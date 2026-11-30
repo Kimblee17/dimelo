@@ -18,7 +18,8 @@ interface Props {
   clock?: () => number
 }
 
-type Feedback = { tone: 'ok' | 'ko'; text: string }
+/** Retour affiché : le mot (`word`), seul en espagnol, entre un texte français avant et après. */
+type Feedback = { tone: 'ok' | 'ko'; before?: string; word?: string; after?: string }
 
 const failureOf = (error: unknown): SpeechFailure => (error instanceof SpeechError ? error.reason : 'unavailable')
 
@@ -69,21 +70,21 @@ export function BurstChallenge({ words, labelOf, listen, startWithKeyboard = fal
       const itemId = matchBurstWord(text, words)
       if (itemId === undefined) continue
       if (foundRef.current.includes(itemId)) {
-        setFeedback({ tone: 'ko', text: `Déjà dit : ${labelOf(itemId)}` })
+        setFeedback({ tone: 'ko', before: 'Déjà dit : ', word: labelOf(itemId) })
         return
       }
       foundRef.current = [...foundRef.current, itemId]
       setFound(foundRef.current)
-      setFeedback({ tone: 'ok', text: `+1 : ${labelOf(itemId)}` })
+      setFeedback({ tone: 'ok', before: '+1 : ', word: labelOf(itemId) })
       return
     }
-    setFeedback({ tone: 'ko', text: `« ${shown} » : pas trouvé dans ce thème` })
+    setFeedback({ tone: 'ko', before: '« ', word: shown, after: ' » : pas trouvé dans ce thème' })
   }
 
   const fail = (reason: SpeechFailure) => {
     if (reason === 'aborted') return
     if (reason === 'silence') {
-      setFeedback({ tone: 'ko', text: 'Je n’ai rien entendu.' })
+      setFeedback({ tone: 'ko', before: 'Je n’ai rien entendu.' })
       return
     }
     setNotice('La voix ne marche pas pour l’instant : continue au clavier.')
@@ -133,6 +134,8 @@ export function BurstChallenge({ words, labelOf, listen, startWithKeyboard = fal
     if (value.trim() === '') return
     take([value], value.trim())
     setValue('')
+    // Le champ garde le focus : sur Android, le clavier reste ouvert entre deux mots.
+    inputRef.current?.focus()
   }
 
   const insert = (character: string) => {
@@ -162,7 +165,9 @@ export function BurstChallenge({ words, labelOf, listen, startWithKeyboard = fal
 
       {feedback && (
         <p className={`burst-feedback ${feedback.tone}`} role="status">
-          <span lang="es">{feedback.text}</span>
+          {feedback.before}
+          {feedback.word !== undefined && <span lang="es">{feedback.word}</span>}
+          {feedback.after}
         </p>
       )}
 
@@ -204,7 +209,12 @@ export function BurstChallenge({ words, labelOf, listen, startWithKeyboard = fal
             enterKeyHint="send"
           />
           <AccentBar onInsert={insert} />
-          <button type="submit" className="btn btn-primary btn-block" disabled={value.trim() === ''}>
+          <button
+            type="submit"
+            className="btn btn-primary btn-block"
+            disabled={value.trim() === ''}
+            onMouseDown={(event) => event.preventDefault()}
+          >
             Valider
           </button>
           {listen && (

@@ -9,6 +9,7 @@ import {
   type ComposeInput,
   type ReviewCandidate,
   type CoreStep,
+  type SessionStep,
 } from './compose'
 
 const now = new Date('2026-12-01T09:00:00Z')
@@ -136,6 +137,14 @@ describe('reinsertLater', () => {
     const failed = { kind: 'exercise' as const, itemId: 'x', exercise: 'word' as const, isNew: false }
     expect(reinsertLater(steps, 1, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 'x', 's5'])
     expect(reinsertLater(steps, 4, failed).map((s) => s.itemId)).toEqual(['s0', 's1', 's2', 's3', 's4', 's5', 'x'])
+  })
+
+  it('laisse le défi en dernier', () => {
+    const core: SessionStep[] = ids('s', 3).map((id) => ({ kind: 'exercise', itemId: id, exercise: 'word', isNew: false }))
+    const steps: SessionStep[] = [...core, { kind: 'challenge', challenge: { kind: 'conjugation', forms: [] } }]
+    const failed = { kind: 'exercise' as const, itemId: 'x', exercise: 'word' as const, isNew: false }
+    const order = reinsertLater(steps, 1, failed).map((s) => (s.kind === 'challenge' ? 'défi' : s.itemId))
+    expect(order).toEqual(['s0', 's1', 's2', 'x', 'défi'])
   })
 })
 

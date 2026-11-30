@@ -689,7 +689,7 @@ label.btn {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .countdown-run {
-    animation: none;
+  .countdown-express {
+    display: none;
   }
 }

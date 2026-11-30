@@ -440,6 +440,46 @@ describe('engine — défis (M5b)', () => {
     expect(challengeOf(third.steps)).toEqual({ kind: 'express', stageId: 'madrid' })
   })
 
+  it('rotation : un défi passé sans être joué compte comme vu, le suivant change', async () => {
+    const { engine, repo } = await setup(() => 0.3)
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const famille = engine.content.items.filter((i) => i.kind === 'word' && i.tags.includes('famille')).map((i) => i.id)
+    await reach(engine, repo, famille.slice(0, 10), 2)
+    await reach(engine, repo, VERBS, 1)
+
+    const first = await engine.startSession(at(days(1)))
+    expect(challengeOf(first.steps)?.kind).toBe('burst')
+    await engine.finishSession(first.sessionId, at(days(1) + 600))
+
+    const second = await engine.startSession(at(days(1) + 3600))
+    expect(challengeOf(second.steps)?.kind).toBe('conjugation')
+  })
+
+  it('un défi joué ne se rejoue pas à la reprise', async () => {
+    const { engine } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const first = await engine.startSession(at(60))
+    const express = challengeOf(first.steps)
+    expect(express).toEqual({ kind: 'express', stageId: 'madrid' })
+    await engine.saveProgress(first.sessionId, first.steps, first.steps.length - 1)
+    await engine.finishChallenge(first.sessionId, express as ScoredChallenge, 20, at(120))
+    expect((await engine.homeStats(at(180))).resumable).toBe(false)
+    expect((await engine.startSession(at(180))).sessionId).not.toBe(first.sessionId)
+  })
+
+  it('rien de dû ni de nouveau : pas de session réduite au seul défi', async () => {
+    const { engine, repo } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const later = at(days(30)).toISOString()
+    for (const item of engine.content.items) {
+      await engine.discover(item.id, t0)
+      const state = (await repo.getState(item.id))!
+      await repo.putState({ ...state, card: { ...state.card, dueAt: later } })
+    }
+    const { steps } = await engine.startSession(at(60))
+    expect(steps.some((s) => s.kind === 'challenge')).toBe(false)
+  })
+
   it('défi prévu inaccessible : on passe au suivant ; scène express seule accessible', async () => {
     const { engine } = await setup()
     await engine.finishScene('madrid', [3, 3, 3, 3], t0)

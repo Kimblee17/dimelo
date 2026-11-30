@@ -48,7 +48,7 @@ export function ExpressChallenge({ scene, voice, onEnd }: Props) {
         </span>
         <strong aria-live="polite">{score} pts</strong>
       </div>
-      <div className="countdown" aria-hidden="true">
+      <div className="countdown countdown-express" aria-hidden="true">
         <div
           key={index}
           className="countdown-run"

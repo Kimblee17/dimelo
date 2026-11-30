@@ -69,6 +69,21 @@ describe('BurstChallenge', () => {
     expect(onEnd).toHaveBeenCalledTimes(1)
   })
 
+  it('« Valider » garde le clavier ouvert ; seul le mot espagnol est marqué en espagnol', async () => {
+    const user = userEvent.setup()
+    render(<BurstChallenge words={words} labelOf={labelOf} onEnd={vi.fn()} clock={() => 1_000} />)
+    const input = screen.getByLabelText('Un mot du thème, en espagnol')
+    await user.type(input, 'madre')
+    await user.click(screen.getByRole('button', { name: 'Valider' }))
+    expect(screen.getByRole('status')).toHaveTextContent('+1 : la madre')
+    expect(input).toHaveFocus()
+    const status = screen.getByRole('status')
+    expect(status.querySelector('[lang="es"]')).toHaveTextContent(/^la madre$/)
+    expect(status.querySelectorAll('[lang]')).toHaveLength(1)
+    await user.type(input, 'perro{Enter}')
+    expect(screen.getByRole('status').querySelector('[lang="es"]')).toHaveTextContent(/^perro$/)
+  })
+
   it('à voix haute : chaque écoute donne un mot ; un échec durable repasse au clavier', async () => {
     const user = userEvent.setup()
     const voice = fakeListening()
@@ -76,7 +91,8 @@ describe('BurstChallenge', () => {
     render(<BurstChallenge words={words} labelOf={labelOf} onEnd={vi.fn()} listen={voice.listen} onVoiceFailure={onVoiceFailure} />)
     await user.click(screen.getByRole('button', { name: 'Dire un mot' }))
     voice.hear('el padre', 'el madre')
-    expect(await screen.findByText('+1 : el padre')).toBeInTheDocument()
+    // Le mot est dans son propre élément (lang="es") : on lit le texte de tout le retour.
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('+1 : el padre'))
 
     const next = fakeListening()
     voice.listen.mockImplementation(next.listen)
@@ -135,6 +151,18 @@ describe('ChallengeStep', () => {
     expect(await repo.allChallengeRecords()).toEqual([])
   })
 
+  it('rafale sans mot (contenu retiré) : défi indisponible, on passe au bilan', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    const onDone = vi.fn()
+    const challenge: ScoredChallenge = { kind: 'burst', tag: 'famille', itemIds: ['retire:mot'], known: [] }
+    render(<ChallengeStep engine={engine} sessionId="s" challenge={challenge} voice={keyboard} onDone={onDone} />)
+    await user.click(screen.getByRole('button', { name: 'C’est parti' }))
+    expect(screen.getByRole('heading', { name: 'Défi indisponible' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Voir le bilan' }))
+    expect(onDone).toHaveBeenCalled()
+  })
+
   it('contre-la-montre : combo à la 3e forme juste, score en points', async () => {
     const user = userEvent.setup()
     const { engine } = await makeEngine()
@@ -153,7 +181,9 @@ describe('ChallengeStep', () => {
       expect(screen.getByText(`Forme ${i + 1} / 3`)).toBeInTheDocument()
       const verb = engine.content.verbsById.get(form.itemId.split(':')[1])!
       await user.type(screen.getByLabelText('Ta réponse en espagnol'), `${conjugated(verb, 'presente', form.person).form}{Enter}`)
-      await user.click(await screen.findByRole('button', { name: 'Continuer' }))
+      const next = await screen.findByRole('button', { name: 'Continuer' })
+      if (i === 2) expect(screen.getByText('Combo ×2')).toBeInTheDocument()
+      await user.click(next)
     }
     // 3 formes juste et rapides : (10 + 10 + 20) points, plus le bonus de temps.
     const heading = await screen.findByRole('heading', { name: /points$/ })
