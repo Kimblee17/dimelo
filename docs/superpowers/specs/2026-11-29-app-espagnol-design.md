@@ -89,7 +89,10 @@ Les règles s'appliquent dans cet ordre :
 3. **Correspondance sans accents** (ni tilde, ñ ↔ n compris) → résultat `accent`. La réponse est comptée juste, l'accent manquant est signalé, la note n'est pas abaissée.
 4. **Faute de frappe** : distance de Levenshtein ≤ 1 pour les mots de 5 à 8 lettres, ≤ 2 à partir de 9 lettres (calculée sur la forme sans accents) → résultat `typo`. Comptée juste mais notée au mieux *Hard*, avec la correction affichée.
 5. **Article** : pour les noms, l'article est exigé (*el/la/los/las*, ou *un/una* si la consigne le demande). Article absent ou de mauvais genre, mais nom correct → résultat `article`, noté au mieux *Hard*, avec la correction affichée.
-6. **Phrases (types 4 et 5)** : sans IA, on compare la phrase normalisée aux réponses acceptées (tolérance « typo » appliquée mot par mot). Pour le type 5, on vérifie les **mots-clés attendus** : une liste de groupes de synonymes, dont chaque groupe doit être présent. Si la vérification est incertaine (mots-clés présents mais phrase différente des modèles), l'app affiche le modèle et demande : « J'avais juste » (→ *Good*), « À peu près » (→ *Hard*) ou « Raté » (→ *Again*).
+6. **Phrases (types 4 et 5)** : sans IA, on compare la phrase normalisée aux réponses acceptées (tolérance « typo » appliquée mot par mot). Pour le type 4, une phrase différente qui reprend au moins la moitié des mots d'un modèle est jugée incertaine. Pour le type 5, on vérifie les **mots-clés attendus** : une liste de groupes de synonymes, dont chaque groupe doit être présent (sans accents, fautes de frappe tolérées) ; s'il en manque, la réponse est fausse et les mots manquants sont signalés. Si la vérification est incertaine (type 4 proche du modèle, ou type 5 avec tous les mots-clés mais une phrase différente du modèle), l'app affiche la réponse donnée et le modèle et demande : « J'avais juste » (→ *Good*), « À peu près » (→ *Hard*) ou « Raté » (→ *Again*). Le temps de réponse est celui de la réponse, pas du jugement.
+
+**Conjugaison** : la forme seule ou précédée d'un pronom sujet est acceptée ; la forme d'une autre personne du même temps est fausse, même à une lettre près.
+
 7. Sinon → résultat `wrong`.
 
 **Voix** : l'utilisateur touche « Parler » ; l'écoute (es-ES, `continuous = false`, 3 alternatives) s'arrête seule à la fin de la phrase ou quand il touche de nouveau le bouton. Chaque transcription passe par les mêmes règles et la meilleure est retenue (exact, puis accent, puis article ou faute, puis faux ; la première à égalité) ; la transcription retenue est affichée. Une faute de type « typo » à l'oral est signalée comme une affaire de prononciation. Pour une phrase à trous, la phrase entière est acceptée en plus du mot manquant. Le temps de réponse court jusqu'à l'arrivée de la transcription. On peut passer du clavier à la voix et inversement pendant un exercice. Après chaque réponse, la bonne réponse est prononcée par la synthèse vocale es-ES, coupée avant chaque écoute ; un bouton « Écouter » la relit.
@@ -99,7 +102,7 @@ Les règles s'appliquent dans cet ordre :
 ### 5.1 Par élément : FSRS
 
 - Bibliothèque `ts-fsrs`, rétention visée 0,90, paramètres par défaut.
-- Chaque item a sa propre fiche FSRS. Pour les verbes, un item = un couple (verbe, temps), par exemple `verb:tener:indefinido` ; chaque exercice tire une personne au hasard, en favorisant celles qui ont été le plus ratées.
+- Chaque item a sa propre fiche FSRS. Pour les verbes, un item = un couple (verbe, temps), par exemple `verb:tener:presente`. La personne de chaque exercice est tirée à la composition de la session (une session reprise la retrouve), avec un poids 1 + 2 × erreurs : une conjugaison ratée ajoute une erreur à sa personne, une conjugaison réussie en retire une.
 - **Note déduite automatiquement** (pas de bouton) :
   - `wrong`, « Je ne sais pas » ou « Raté » → **Again**
   - juste, mais avec indice, `typo`, `article`, « À peu près », ou un temps supérieur à 1,5 × la médiane → **Hard**
@@ -284,12 +287,13 @@ interface Item {                           // contenu (JSON versionné)
   sentences?: { fr: string; es: string; accept: string[] }[];
   situations?: { promptEs: string; promptFr: string; keywords: string[][]; modelEs: string }[];
   source: 'core' | 'anki' | 'pdf' | 'user';
+  verb?: { verbId: string; tense: 'presente' | 'perfecto' | 'indefinido' };   // items de conjugaison
 }
 
 interface Verb {
   id: string;                              // "tener"
   infinitive: string; fr: string;
-  irregular: boolean; stageId: StageId; tags: string[];
+  irregular: boolean; level: 'A1' | 'A2'; stageId: StageId; tags: string[];
   forms: Record<'presente' | 'perfecto' | 'indefinido', [string, string, string, string, string, string]>;
 }
 
@@ -330,7 +334,7 @@ interface Settings { targetMin: 10 | 12 | 15;
 
 ## 10. Pipeline de contenu
 
-1. **Socle** : rédigé pendant le développement (étapes, items, phrases, scènes, ~60 verbes conjugués), puis relu. Les phrases d'exemple sont originales.
+1. **Socle** : rédigé pendant le développement (étapes, items, phrases, scènes, ~60 verbes conjugués), puis relu. Les phrases d'exemple sont originales. Les items de conjugaison sont dérivés des verbes (un par temps) et glissés tous les 5 items de leur étape.
 2. **Anki** : l'utilisateur dépose ses exports dans `sources/anki/`, au format `.apkg` (base SQLite, éventuellement compressée en zstd, lue par le script Node) ou `.txt` (notes en texte brut). `scripts/import-anki.ts` extrait les champs, retire le HTML et le son, détecte le sens ES/FR, conserve le GUID de la note comme `id`, et produit un JSON candidat.
 3. **PDF** : déposés dans `sources/pdf/`. `scripts/extract-pdf.ts` en extrait le texte, qui sert de matière première pour repérer le vocabulaire et les thèmes. **Aucune phrase n'est copiée telle quelle depuis les livres** : seul le vocabulaire est repris, et les exemples sont réécrits.
 4. **Curation** (pendant le développement, assistée par Claude Code) : dédoublonnage avec le socle, attribution d'un niveau A1 ou A2, ajout des articles et du genre, des réponses alternatives, des phrases à trous et des phrases complètes, classement dans les étapes (sinon « Mon carnet »). Le résultat est fusionné dans `src/content/`.
@@ -388,7 +392,7 @@ interface Settings { targetMin: 10 | 12 | 15;
 1. **M1, socle jouable** : projet Vite/React/TS/PWA, contenu de l'étape Madrid, `checker`, exercices de type mot et phrase à trous, FSRS, paliers (1 et 2), session simple, stockage, déploiement sur GitHub Pages. Utilisable sur le téléphone.
 2. **M2, adaptatif complet** : paliers 3-4, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON. Le bilan indique le temps d'exercice, pas le temps écoulé (une session peut être mise en pause).
 3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier, réglages « Voix » (répondre à voix haute, écouter les réponses, vitesse).
-4. **M4, conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés.
+4. **M4, conjugaison et phrases** : verbes (ser, tener, estar, llamarse, hablar, vivir pour Madrid), exercices de type conjugaison, phrase et situation, vérification par mots-clés et jugement par l'utilisateur, contenu de Madrid pour les paliers 3 et 4. Seul le présent est proposé tant que le voyage (M5) n'ouvre pas d'autres étapes.
 5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records, test de positionnement (§ 5.4), jauge de niveau A1/A2 (§ 5.7).
 6. **M6, contenu personnel** : scripts d'import Anki et PDF, curation, « Mon carnet », ajout manuel.
 7. **M7, mode IA** : réglages, conversation, correction fine, retour vers le SRS.

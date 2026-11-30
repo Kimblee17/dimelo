@@ -5,7 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M4 (`docs/superpowers/plans/2026-11-29-m4-conjugaison.md`)
+- [ ] Vérifier M4 sur Chrome Android après la mise en ligne : nouveau verbe (tableau, audio), conjugaison au clavier et à la voix, phrase à traduire, situation (réplique lue), jugement « J'avais juste / À peu près / Raté » ; noter si la reconnaissance vocale gêne pour les phrases longues
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -14,7 +14,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - [x] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
   - Reporté en M5 : retrait des derniers exercices quand la session dépasse l'estimation de plus de 20 % (sert à préserver le défi)
 - [x] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier, réglages « Voix »
-- [ ] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation
+- [x] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés
 - [ ] **M5 — Voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, Rafale, Conjugaison, Scène express, test de positionnement, jauge de niveau A1/A2
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
@@ -27,7 +27,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 ## Dette technique relevée en M1
 
 - **outillage** : pas de `.gitattributes` (avertissements CRLF sous Windows) ; vérifier la build sous sous-chemin avec PowerShell plutôt que Git Bash (MSYS réécrit `BASE_PATH`) ; la CI signale que les actions GitHub du déploiement ciblent Node 20 (obsolète, forcé en Node 24) : passer à leurs versions suivantes quand elles sortent
-- **content** : dette soldée en M4 (validation de `cloze.accept`, `sentences` et `situations` testée)
 - **checker** : la regex de ponctuation ne couvre pas les apostrophes ni les guillemets typographiques ; les tests d'article devraient vérifier aussi `correct` et `expected`
 - **srs** : borner la retrievability quand `now` < `lastReviewAt` ; tester qu'un « self-good » lent donne « Difficile »
 - **ladder** : `applyRating` ne borne pas un palier supérieur à `maxLevel`
@@ -56,6 +55,11 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **speech** : résultat vide résolu en liste vide (géré par la carte) ; pas de test du nettoyage des minuteurs ni du retrait de l'écouteur voiceschanged ; lookUp() peut remettre la voix à null
 - **engine** : updateSettings accepte un undefined explicite ; défauts figés au premier enregistrement ; deux bascules rapides peuvent s'écraser (pas de file d'écriture)
 - **ui** : finishRef écrit pendant le rendu ; classe mic-icon sans règle ; chemins non testés (no-mic, unavailable, listen() qui lève, transcription vide, réglages illisibles, audio coupé) ; explications des réglages non liées par aria-describedby ; boucle de découverte du test App fragile ; vérifier sur appareil que TalkBack ne se fait pas transcrire et que la lecture juste après l'écoute n'est pas coupée
+
+## Dette technique relevée en M4
+
+- **content** : verbes de Madrid seulement ; les autres étapes apporteront leurs verbes (M5)
+- **checker** : le seuil de 50 % des mots pour juger une phrase « incertaine » est à confirmer à l'usage
 
 ## Idées hors v1
 

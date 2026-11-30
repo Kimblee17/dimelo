@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M4 : spec à jour et suivi
+
+- Spec : règle 6 et conjugaison (§ 4.1), personne tirée et erreurs par personne (§ 5.1), `Verb.level` et `Item.verb` (§ 9), items de conjugaison dérivés des verbes (§ 10), jalon M4 (§ 15).
+- Suivi : vérification Android de M4 et dette technique relevée en M4 ajoutées à `A_FAIRE.md`.
+
+---
+
 ## 2026-11-30 — M4 : accueil limité aux temps débloqués
 
 - Accueil : les révisions dues et les items maîtrisés ne comptent plus les états d'un temps verrouillé (ou d'un item retiré du contenu), pour ne pas annoncer des révisions que la session ne propose jamais.
