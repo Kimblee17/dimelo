@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — Plan d'implémentation du jalon M5c (positionnement et jauge)
+
+- Plan M5c (5 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-30-m5c-positionnement.md` : règles du test de positionnement et de la jauge, rappel direct, base en version 5, test et jauge dans le moteur, écran du test, offre au premier lancement, jauge sur l'accueil, spec à jour.
+- Tout le code du plan a été prototypé avant rédaction : 380 tests, typage et build au vert ; les états après les tâches 1 à 4 ont été rejoués seuls depuis `main`, au vert.
+
+---
+
 ## 2026-11-30 — M5b vérifié sur Android
 
 - M5b mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne, données existantes conservées au passage de la base en version 4.
