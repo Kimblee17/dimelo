@@ -446,6 +446,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         sessionLogs: backup.sessionLogs,
         settings: backup.settings,
         stageProgress: backup.stageProgress,
+        challengeRecords: backup.challengeRecords,
       })
     },
 

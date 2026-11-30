@@ -81,5 +81,13 @@ export function parseBackup(text: string): Backup {
   checkRows(stageProgress, 'liste des étapes', 'étape', (row) =>
     isString(row.stageId) && isOptional(row.sceneDoneAt, isString) && isOptional(row.validatedByPlacement, isBoolean),
   )
-  return { ...raw, stageProgress } as unknown as Backup
+  // Records des défis (M5b) : absents des sauvegardes plus anciennes, ils valent alors une liste vide.
+  const challengeRecords = raw.challengeRecords ?? []
+  checkRows(challengeRecords, 'liste des records', 'record', (row) =>
+    isString(row.key) &&
+    isNumber(row.best) &&
+    Array.isArray(row.history) &&
+    row.history.every((entry) => isObject(entry) && isString(entry.at) && isNumber(entry.score)),
+  )
+  return { ...raw, stageProgress, challengeRecords } as unknown as Backup
 }

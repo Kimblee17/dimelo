@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M5b : base en version 4
+
+- Table `challengeRecords` (records et historique des défis), lue, exportée et remplacée avec le reste ; une sauvegarde plus ancienne, sans records, reste lisible.
+- Une session garde la durée prévue de son cœur et le défi joué.
+
+---
+
 ## 2026-11-30 — M5b : règles des défis
 
 - Module pur `challenges/` : rotation Rafale → Conjugaison → Scène express, défi prévu enregistré avec la session, tirage des 10 formes du contre-la-montre.

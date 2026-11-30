@@ -1,4 +1,6 @@
 import Dexie, { type DexieOptions, type EntityTable } from 'dexie'
+import type { ChallengeKind } from '../challenges/rotation'
+import type { ChallengeRecord } from '../challenges/records'
 import type { LadderLevel } from '../ladder/ladder'
 import type { SessionMode } from '../session/policy'
 import type { SessionStep } from '../session/compose'
@@ -46,6 +48,10 @@ export interface SessionLogRow {
   /** Étapes prévues et position atteinte, pour reprendre la session le même jour (spec § 3). */
   steps?: SessionStep[]
   index?: number
+  /** Durée prévue des étapes avant le défi, pour retirer des exercices si la session prend du retard (spec § 5.3, étape 7). */
+  plannedMs?: number
+  /** Défi joué : sert à la rotation (spec § 7) et au bilan. */
+  challenge?: { kind: ChallengeKind; key: string; score: number }
 }
 
 export type TargetMin = 10 | 12 | 15
@@ -73,12 +79,16 @@ export interface StageProgressRow {
   validatedByPlacement?: boolean
 }
 
+/** Record d'un défi (spec § 9). */
+export type ChallengeRecordRow = ChallengeRecord
+
 export type DimeloDb = Dexie & {
   itemStates: EntityTable<ItemStateRow, 'itemId'>
   reviewLogs: EntityTable<ReviewLogRow, 'id'>
   sessionLogs: EntityTable<SessionLogRow, 'id'>
   settings: EntityTable<SettingsRow, 'id'>
   stageProgress: EntityTable<StageProgressRow, 'stageId'>
+  challengeRecords: EntityTable<ChallengeRecordRow, 'key'>
 }
 
 /** `options` permet de fournir une autre implémentation d'IndexedDB (stockage en mémoire). */
@@ -91,5 +101,6 @@ export function openDb(name = 'dimelo', options?: DexieOptions): DimeloDb {
   })
   db.version(2).stores({ settings: 'id' })
   db.version(3).stores({ stageProgress: 'stageId' })
+  db.version(4).stores({ challengeRecords: 'key' })
   return db
 }
