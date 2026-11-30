@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-30 — M5a vérifié sur Android
+
+- M5a mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne, données existantes conservées au passage de la base en version 3.
+
+---
+
 ## 2026-11-30 — M5a : correctifs de la revue finale
 
 - Scène : un échec d'enregistrement est annoncé comme tel ; pas de double enregistrement ; « Quitter » seulement pendant la scène ; focus sur « Commencer » ; textes sans promesse de retour de la réplique.
