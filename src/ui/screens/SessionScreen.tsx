@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Engine, SessionSummary } from '../../app/engine'
-import { reinsertLater, type SessionStep } from '../../session/compose'
+import { expandFailedDirect, reinsertLater, type SessionStep } from '../../session/compose'
 import { NO_SPEECH, type Speech } from '../../speech'
 import { ChallengeStep } from '../challenges/ChallengeStep'
 import { DiscoverCard } from '../exercises/DiscoverCard'
@@ -222,7 +222,11 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
           now(),
         )
         let steps = session.steps
-        if (rating === 1 && step.kind === 'exercise' && !reinserted.current.has(step.itemId)) {
+        if (rating === 1 && step.kind === 'exercise' && step.direct) {
+          // Rappel direct raté : la fiche de découverte, puis le parcours normal (spec § 5.4).
+          reinserted.current.add(step.itemId)
+          steps = expandFailedDirect(steps, index, step)
+        } else if (rating === 1 && step.kind === 'exercise' && !reinserted.current.has(step.itemId)) {
           reinserted.current.add(step.itemId)
           steps = reinsertLater(steps, index, step)
         }

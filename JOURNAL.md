@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M5c : écran du test, offre et jauge
+
+- Écran du test de positionnement : présentation, questions étape par étape sur la carte d'exercice, arrêt anticipé, résultat (mots déjà connus, étapes validées).
+- Accueil : offre du test au premier lancement (« Non merci » la retire), jauge A1/A2 ; réglages : « Refaire le test ».
+- Session : un rappel direct raté affiche la fiche de découverte juste après.
+
+---
+
 ## 2026-11-30 — M5c : le test et la jauge dans le moteur
 
 - Test de positionnement : questions sur les items pas encore introduits, au temps du point de grammaire de chaque étape ; items déjà connus au palier 2 avec une première révision Good, étapes validées, test journalisé ; refus journalisé.

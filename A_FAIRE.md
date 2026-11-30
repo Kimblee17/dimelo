@@ -9,7 +9,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
   - [x] Tâche 1 — règles du test et de la jauge
   - [x] Tâche 2 — base en version 5
   - [x] Tâche 3 — le test et la jauge dans le moteur
-  - [ ] Tâche 4 — écran du test, offre et jauge
+  - [x] Tâche 4 — écran du test, offre et jauge
   - [ ] Tâche 5 — spec et suivi
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 

@@ -8,6 +8,8 @@ import { downloadText } from '../download'
 interface Props {
   engine: Engine
   onBack: () => void
+  /** Refaire le test de positionnement. */
+  onPlacement?: () => void
   /** Reconnaissance et synthèse vocales (absentes par défaut). */
   speech?: Speech
   now?: () => Date
@@ -28,7 +30,7 @@ const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
 
-export function SettingsScreen({ engine, onBack, speech = NO_SPEECH, now = currentDate, download = downloadText }: Props) {
+export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH, now = currentDate, download = downloadText }: Props) {
   const [settings, setSettings] = useState<Settings | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -211,6 +213,16 @@ export function SettingsScreen({ engine, onBack, speech = NO_SPEECH, now = curre
           </div>
         )}
       </section>
+
+      {onPlacement && (
+        <section className="card stack">
+          <h2>Test de positionnement</h2>
+          <p className="muted">Il ne porte que sur les mots que tu n’as pas encore vus.</p>
+          <button type="button" className="btn btn-block" onClick={onPlacement}>
+            Refaire le test
+          </button>
+        </section>
+      )}
 
       <section className="card stack">
         <h2>Sauvegarde</h2>
