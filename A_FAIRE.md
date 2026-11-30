@@ -5,7 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Vérifier M4 sur Chrome Android après la mise en ligne : nouveau verbe (tableau, audio), conjugaison au clavier et à la voix, phrase à traduire, situation (réplique lue), jugement « J'avais juste / À peu près / Raté » ; noter si la reconnaissance vocale gêne pour les phrases longues
+- [ ] Vérifier M4 sur Chrome Android après la mise en ligne : nouveau verbe (tableau, audio), conjugaison au clavier et à la voix, phrase à traduire, situation (réplique lue), jugement « J'avais juste / À peu près / Raté », réponse dictée coupée (« Réessayer » / « Corriger au clavier ») ; noter si la reconnaissance vocale gêne pour les phrases longues
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -48,7 +48,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## Dette technique relevée en M3
 
-- **checker** : nombres dictés convertis de 0 à 31 et par dizaines jusqu'à 100 ; au-delà (années, prix), à compléter quand le contenu en aura
+- **checker** : nombres dictés (ou tapés dans une phrase ou une situation) convertis de 0 à 31 et par dizaines jusqu'à 100 ; au-delà (années, prix), à compléter quand le contenu en aura
 - **checker** : tests manquants (cas accent, égalité article/faute)
 - **srs** : médianes de temps communes au clavier et à la voix ; à séparer si l'historique montre un écart
 - **speech** : sur beaucoup d'Android, la reconnaissance passe par le réseau (repli clavier hors ligne)
@@ -60,6 +60,11 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 - **content** : verbes de Madrid seulement ; les autres étapes apporteront leurs verbes (M5)
 - **checker** : le seuil de 50 % des mots pour juger une phrase « incertaine » est à confirmer à l'usage
+- **checker** : chevauchement de 50 % atteint par des mots-outils (articles, pronoms) ; pronom à une lettre près accepté (« vosotros tenemos ») ; en phrase, une terminaison d'une autre personne passe en faute de frappe (« Quiere una habitación ») ; formes identiques sans accents entre temps (« hablo » / « habló ») à refuser quand d'autres temps s'ouvriront (M5)
+- **content** : chaînes vides acceptées dans les listes (isTextList) ; pas de contrôle de collision entre id de verbe et id d'item ; certaines phrases emploient des mots jamais vus en fiche (funciona, abierta, roja, allí)
+- **session** : le composeur s'arrête au premier nouvel item trop coûteux ; pas de test du coût d'une découverte de verbe
+- **ui** : indice peu utile sur les phrases et situations (premières lettres du premier mot) ; personne « yo » par défaut si une étape de conjugaison n'en a pas ; tests manquants (réponse dictée incertaine, repli d'exercice enregistré, reprise qui garde la personne)
+- **voix** : au-delà de 8 s de réflexion après « Parler », repli « rien entendu » ; à observer sur Android avec les phrases
 
 ## Idées hors v1
 

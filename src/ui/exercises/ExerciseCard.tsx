@@ -133,7 +133,7 @@ function PromptView({ prompt, say }: { prompt: Prompt; say?: (text: string) => v
             <p lang="es">« {prompt.npc} »</p>
             {say && (
               <button type="button" className="btn btn-ghost" onClick={() => say(prompt.npc)}>
-                Écouter
+                Réécouter
               </button>
             )}
           </div>
@@ -186,6 +186,11 @@ export function ExerciseCard({
   /** Réponse incertaine (phrase, situation) : l'utilisateur se juge en voyant le modèle (spec § 4.1, règle 6). */
   const [judging, setJudging] = useState<{ ms: number; input: InputMode; given: string } | null>(null)
   const [missing, setMissing] = useState<string[]>([])
+  /**
+   * Phrase ou situation dictée jugée fausse : la reconnaissance s'arrête à la première pause, la
+   * réponse est peut-être coupée. Elle n'est pas notée ; on montre ce qui a été entendu (spec § 4.1, « Voix »).
+   */
+  const [retry, setRetry] = useState<string | null>(null)
   const listeningRef = useRef<Listening | null>(null)
 
   useLayoutEffect(() => {
@@ -199,6 +204,13 @@ export function ExerciseCard({
   useEffect(() => {
     if (rating !== null || saveFailed) continueRef.current?.focus()
   }, [rating, saveFailed])
+
+  // Le jugement prend le focus sur le bloc qui montre le modèle, pas sur un choix : Entrée ne juge pas à la place de l'utilisateur.
+  const judgeRef = useRef<HTMLDivElement>(null)
+  const isJudging = judging !== null
+  useEffect(() => {
+    if (isJudging) judgeRef.current?.focus()
+  }, [isJudging])
 
   useEffect(() => {
     if (nudgeHintAfterMs === undefined) return
@@ -274,6 +286,10 @@ export function ExerciseCard({
         setListening(false)
         const spoken = task.checkSpoken(alternatives)
         if (spoken.heard === '') return failed('silence')
+        // Le temps de cette écoute reste compté : l'utilisateur a bien réfléchi.
+        if (spoken.outcome === 'wrong' && (task.exercise === 'sentence' || task.exercise === 'situation')) {
+          return setRetry(spoken.heard)
+        }
         setHeard(spoken.heard)
         answerRef.current(spoken, 'voice', spoken.heard)
       },
@@ -289,7 +305,19 @@ export function ExerciseCard({
   const switchMode = (next: InputMode) => {
     stopListening()
     setNotice(null)
+    setRetry(null)
     setMode(next)
+  }
+
+  const listenAgain = () => {
+    setRetry(null)
+    startListening()
+  }
+
+  /** Passe au clavier avec la transcription à corriger. */
+  const correctByKeyboard = (heardText: string) => {
+    switchMode('keyboard')
+    setValue(heardText)
   }
 
   const skip = () => {
@@ -338,7 +366,27 @@ export function ExerciseCard({
     <section className="card stack">
       <PromptView prompt={task.prompt} say={say} />
 
-      {answering && mode === 'voice' && listen && (
+      {answering && mode === 'voice' && listen && retry !== null && (
+        <div className="stack">
+          <div className="feedback pending" role="status" aria-live="polite">
+            <p>
+              Entendu : « <span lang="es">{retry}</span> »
+            </p>
+            <p>Ce n’est pas la réponse attendue, ou la fin a été coupée.</p>
+          </div>
+          <button type="button" className="btn btn-primary btn-block btn-mic" autoFocus onClick={listenAgain}>
+            <MicIcon />
+            Réessayer
+          </button>
+          <button type="button" className="btn btn-block" onClick={() => correctByKeyboard(retry)}>
+            Corriger au clavier
+          </button>
+          {hintLine}
+          {helpRow}
+        </div>
+      )}
+
+      {answering && mode === 'voice' && listen && retry === null && (
         <div className="stack">
           <button
             type="button"
@@ -395,7 +443,7 @@ export function ExerciseCard({
 
       {judging && (
         <div className="stack" role="group" aria-label="Juge ta réponse">
-          <div className="feedback pending">
+          <div ref={judgeRef} className="feedback pending" tabIndex={-1} role="status" aria-live="polite">
             <strong>Ta réponse diffère du modèle</strong>
             <p>
               Ta réponse : « <span lang="es">{judging.given}</span> »
@@ -405,7 +453,7 @@ export function ExerciseCard({
             </p>
             <p>Avais-tu juste ?</p>
           </div>
-          <button type="button" className="btn btn-primary btn-block" autoFocus onClick={() => finish('self-good', judging.input, judging.ms)}>
+          <button type="button" className="btn btn-primary btn-block" onClick={() => finish('self-good', judging.input, judging.ms)}>
             J’avais juste
           </button>
           <div className="row">

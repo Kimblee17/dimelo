@@ -467,12 +467,13 @@ label.btn {
   padding: 10px 14px;
   border-radius: 12px;
   background: var(--paper-deep);
-  font-family: var(--font-title);
-  font-size: 1.2rem;
 }
 
+/* La réplique prend la police des titres ; le bouton « Réécouter » garde celle des autres boutons. */
 .npc p {
   margin: 0;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
 }
 
 .prompt-instruction {

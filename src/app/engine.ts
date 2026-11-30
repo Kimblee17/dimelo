@@ -369,6 +369,11 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       const toReview = [...byItem].filter(([, ratings]) => ratings.some((r) => r <= 2)).map(([id]) => summaryItem(id))
 
       const [states, sessions] = await Promise.all([repo.allStates(), repo.allSessions()])
+      // Comme à l'accueil : un état de temps verrouillé n'est jamais proposé, il ne compte pas.
+      const open = states.filter((s) => {
+        const item = content.itemsById.get(s.itemId)
+        return item !== undefined && isOpen(item)
+      })
       const endOfTomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2).getTime()
       return {
         done: reviews.length,
@@ -378,7 +383,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         activeMs: reviews.reduce((sum, r) => sum + r.ms, 0) + newIds.size * DISCOVERY_MS,
         succeeded,
         toReview,
-        dueTomorrow: states.filter((s) => new Date(s.card.dueAt).getTime() < endOfTomorrow).length,
+        dueTomorrow: open.filter((s) => new Date(s.card.dueAt).getTime() < endOfTomorrow).length,
         streak: dayStreak(activeDays(sessions), localDay(now)),
       }
     },

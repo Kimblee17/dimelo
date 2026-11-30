@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-11-30 — M4 : correctifs de la revue finale
+
+- Conjugaison : un verbe pronominal avec la terminaison d'une autre personne (« me llama ») est faux ; indice sur le mot du verbe.
+- Jugement d'une réponse : le focus va sur le bloc qui montre le modèle, plus sur « J'avais juste » (Entrée ne valide plus sans choix).
+- Mots-clés de Madrid élargis (synonymes courants en Espagne), nombres tapés en chiffres acceptés, phrases et réponses acceptées complétées.
+- Réponse dictée coupée à une phrase ou une situation : pas de note, « Réessayer » ou « Corriger au clavier ».
+- Bilan : « à réviser demain » ne compte que les items ouverts ; bouton « Réécouter » pour la réplique ; spec § 4.1 à jour.
+
+---
+
 ## 2026-11-30 — M4 : spec à jour et suivi
 
 - Spec : règle 6 et conjugaison (§ 4.1), personne tirée et erreurs par personne (§ 5.1), `Verb.level` et `Item.verb` (§ 9), items de conjugaison dérivés des verbes (§ 10), jalon M4 (§ 15).

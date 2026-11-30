@@ -1,5 +1,6 @@
 import { checkAnswer, type CheckResult } from './check'
 import { allowedTypos, levenshtein, normalize, stripAccents } from './normalize'
+import { spellNumbers } from './numbers'
 
 /** Résultat d'une production libre (phrase, situation) ; `uncertain` : l'utilisateur juge lui-même. */
 export interface ProductionResult {
@@ -32,9 +33,11 @@ export function missingKeywords(input: string, groups: string[][]): string[] {
 /**
  * Réponse en situation (spec § 4.1, règle 6) : juste si elle correspond au modèle (accents et
  * fautes de frappe tolérés comme ailleurs) ; sinon incertaine si tous les groupes de mots-clés
- * sont présents (l'utilisateur juge en voyant le modèle), fausse s'il en manque.
+ * sont présents (l'utilisateur juge en voyant le modèle), fausse s'il en manque. Les nombres
+ * tapés en chiffres sont lus comme écrits en lettres, comme dans le contenu.
  */
-export function checkSituation(input: string, situation: { keywords: string[][]; modelEs: string }): ProductionResult {
+export function checkSituation(rawInput: string, situation: { keywords: string[][]; modelEs: string }): ProductionResult {
+  const input = spellNumbers(rawInput)
   const typed = checkAnswer(input, { answers: [situation.modelEs] })
   if (typed.correct) return { outcome: typed.outcome, expected: situation.modelEs, missing: [] }
   if (input.trim() === '') return { outcome: 'wrong', expected: situation.modelEs, missing: [] }
@@ -48,9 +51,10 @@ export const SENTENCE_OVERLAP = 0.5
 /**
  * Traduction de phrase (spec § 4.1, règle 6) : juste si elle correspond à une réponse acceptée.
  * Sinon, une phrase qui reprend au moins la moitié des mots d'un modèle est incertaine (une autre
- * tournure peut être correcte) ; en dessous, elle est fausse.
+ * tournure peut être correcte) ; en dessous, elle est fausse. Nombres en chiffres : comme ci-dessus.
  */
-export function checkSentence(input: string, sentence: { es: string; accept: string[] }): ProductionResult {
+export function checkSentence(rawInput: string, sentence: { es: string; accept: string[] }): ProductionResult {
+  const input = spellNumbers(rawInput)
   const answers = [sentence.es, ...sentence.accept]
   const typed = checkAnswer(input, { answers })
   if (typed.correct) return { outcome: typed.outcome, expected: sentence.es, missing: [] }

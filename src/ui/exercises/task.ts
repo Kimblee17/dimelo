@@ -3,7 +3,7 @@ import { normalize, stripAccents } from '../../checker/normalize'
 import { checkSentence, checkSituation } from '../../checker/production'
 import { bestSpoken, type Verdict } from '../../checker/spoken'
 import { fillBlank } from '../../content/fill'
-import type { Item, Person, Verb } from '../../content/types'
+import type { Item, Person, Tense, Verb } from '../../content/types'
 import { conjugated, PERSONS, TENSE_LABELS } from '../../content/verbs'
 import type { ExerciseType } from '../../shared/types'
 
@@ -67,13 +67,32 @@ function targetChecks(target: CheckTarget): Pick<Task, 'check' | 'checkSpoken'> 
   }
 }
 
-/** Formes du même temps aux autres personnes, seules ou précédées d'un pronom : elles sont fausses. */
-function otherPersons(verb: Verb, tense: keyof Verb['forms'], form: string): string[] {
-  const bare = (text: string) => stripAccents(normalize(text))
+const bare = (text: string) => stripAccents(normalize(text))
+const lastWord = (text: string) => text.trim().split(/\s+/).at(-1)!
+
+/**
+ * Formes du même temps aux autres personnes : fausses. Pour un verbe pronominal, le pronom réfléchi
+ * de la forme attendue suivi de la terminaison d'une autre personne (« me llama » pour « me llamo »)
+ * l'est aussi. Chaque forme est refusée seule ou précédée d'un pronom sujet.
+ */
+function otherPersons(verb: Verb, tense: Tense, form: string): string[] {
   const pronouns = PERSONS.flatMap((p) => p.pronouns)
-  return verb.forms[tense]
+  const head = form.trim().split(/\s+/).slice(0, -1)
+  const wrong = verb.forms[tense]
     .filter((other) => bare(other) !== bare(form))
-    .flatMap((other) => [other, ...pronouns.map((pronoun) => `${pronoun} ${other}`)])
+    .flatMap((other) =>
+      bare(lastWord(other)) !== bare(lastWord(form)) && head.length > 0 ? [other, [...head, lastWord(other)].join(' ')] : [other],
+    )
+  return wrong.flatMap((other) => [other, ...pronouns.map((pronoun) => `${pronoun} ${other}`)])
+}
+
+/** Cible de vérification d'une conjugaison : la forme, seule ou avec son pronom ; les autres personnes sont fausses. */
+export function conjugationTarget(verb: Verb, tense: Tense, person: Person): CheckTarget {
+  const { form, pronouns } = conjugated(verb, tense, person)
+  const answers = [form, ...pronouns.map((pronoun) => `${pronoun} ${form}`)]
+  const accepted = new Set(answers.map(bare))
+  // Garde : une réponse acceptée n'est jamais refusée.
+  return { answers, reject: [...new Set(otherPersons(verb, tense, form))].filter((r) => !accepted.has(bare(r))) }
 }
 
 export function buildTask(item: Item, requested: ExerciseType, { verb, person = 0, variant }: TaskOptions): Task {
@@ -81,16 +100,15 @@ export function buildTask(item: Item, requested: ExerciseType, { verb, person = 
 
   if (exercise === 'conjugation') {
     const tense = item.verb!.tense
-    const { form, pronouns } = conjugated(verb!, tense, person)
+    const target = conjugationTarget(verb!, tense, person)
+    const form = target.answers[0]
     return {
       exercise,
       prompt: { kind: 'conjugation', infinitive: verb!.infinitive, person: PERSONS[person].label, tense: TENSE_LABELS[tense], fr: verb!.fr },
       answer: form,
-      hintSource: form,
-      ...targetChecks({
-        answers: [form, ...pronouns.map((pronoun) => `${pronoun} ${form}`)],
-        reject: otherPersons(verb!, tense, form),
-      }),
+      // L'indice porte sur le mot du verbe, pas sur le pronom réfléchi ni l'auxiliaire.
+      hintSource: lastWord(form),
+      ...targetChecks(target),
     }
   }
 

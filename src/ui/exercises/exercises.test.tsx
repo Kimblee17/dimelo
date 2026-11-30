@@ -368,6 +368,17 @@ describe('ExerciseCard — conjugaison, phrase, situation (M4)', () => {
     expect(await screen.findByText('¡Correcto!')).toBeInTheDocument()
   })
 
+  it('jugement : le focus va sur le bloc du modèle, Entrée ne valide pas « J’avais juste »', async () => {
+    const onCheck = rated(3)
+    render(<ExerciseCard item={content.itemsById.get('madrid:la-reserva')!} exercise="sentence" variant={0} onCheck={onCheck} onNext={vi.fn()} />)
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'Yo tengo la reserva{Enter}')
+    const block = screen.getByRole('status')
+    expect(block).toHaveTextContent('Ta réponse diffère du modèle')
+    expect(block).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    expect(onCheck).not.toHaveBeenCalled()
+  })
+
   it('« À peu près » et « Raté » donnent self-hard et wrong', async () => {
     const onCheck = rated(2)
     render(<ExerciseCard item={content.itemsById.get('madrid:la-reserva')!} exercise="sentence" variant={0} onCheck={onCheck} onNext={vi.fn()} />)
@@ -392,6 +403,61 @@ describe('ExerciseCard — conjugaison, phrase, situation (M4)', () => {
     expect(say).toHaveBeenCalledWith('Buenas tardes, ¿qué desea?')
     await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'Quiero una habitación{Enter}')
     expect(await screen.findByRole('status')).toHaveTextContent('Il manquait : « dos noches ».')
+  })
+
+  it('situation : « Réécouter » relit la réplique', async () => {
+    const say = vi.fn()
+    render(
+      <ExerciseCard item={content.itemsById.get('madrid:la-habitacion')!} exercise="situation" variant={0} say={say} onCheck={rated(1)} onNext={vi.fn()} />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Réécouter' }))
+    expect(say).toHaveBeenNthCalledWith(2, 'Buenas tardes, ¿qué desea?')
+  })
+
+  describe('réponse dictée coupée (phrase, situation)', () => {
+    const habitacionItem = content.itemsById.get('madrid:la-habitacion')!
+
+    async function heardTooShort() {
+      const voice = fakeListening()
+      const onCheck = rated(1)
+      render(<ExerciseCard item={habitacionItem} exercise="situation" variant={0} listen={voice.listen} onCheck={onCheck} onNext={vi.fn()} />)
+      await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+      voice.hear('Quiero una habitación')
+      await screen.findByRole('button', { name: 'Réessayer' })
+      return { voice, onCheck }
+    }
+
+    it('fausse : pas de note, la transcription et deux choix', async () => {
+      const { onCheck } = await heardTooShort()
+      expect(onCheck).not.toHaveBeenCalled()
+      expect(screen.getByText(/Entendu :/)).toHaveTextContent('Entendu : « Quiero una habitación »')
+      expect(screen.getByRole('button', { name: 'Corriger au clavier' })).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Je ne sais pas' })).toBeInTheDocument()
+    })
+
+    it('« Corriger au clavier » ouvre le champ prérempli', async () => {
+      const { onCheck } = await heardTooShort()
+      await userEvent.click(screen.getByRole('button', { name: 'Corriger au clavier' }))
+      const input = screen.getByLabelText('Ta réponse en espagnol')
+      expect(input).toHaveValue('Quiero una habitación')
+      await userEvent.type(input, ' para dos noches{Enter}')
+      expect(await screen.findByRole('group', { name: 'Juge ta réponse' })).toBeInTheDocument()
+      expect(onCheck).not.toHaveBeenCalled()
+    })
+
+    it('« Réessayer » relance l’écoute', async () => {
+      const { voice } = await heardTooShort()
+      await userEvent.click(screen.getByRole('button', { name: 'Réessayer' }))
+      expect(voice.listen).toHaveBeenCalledTimes(2)
+    })
+
+    it('un mot dicté faux reste noté', async () => {
+      const { voice, onCheck } = renderVoiceCard({ onCheck: rated(1) })
+      await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
+      voice.hear('la maleta')
+      expect(await screen.findByText('Pas tout à fait…')).toBeInTheDocument()
+      expect(onCheck.mock.calls[0][0]).toMatchObject({ outcome: 'wrong', input: 'voice' })
+    })
   })
 
   it('fiche de découverte d’un verbe : tableau de conjugaison, les 6 formes lues', () => {

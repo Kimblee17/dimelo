@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import { normalize, stripAccents } from '../../checker/normalize'
 import { loadContent } from '../../content'
-import { buildTask, playableExercise } from './task'
+import type { Person } from '../../content/types'
+import { PERSONS, TENSES } from '../../content/verbs'
+import { buildTask, conjugationTarget, playableExercise } from './task'
 
 const content = loadContent()
 const item = (id: string) => content.itemsById.get(id)!
@@ -36,6 +39,65 @@ describe('buildTask — conjugaison', () => {
 
   it('à l’oral, la meilleure transcription est retenue', () => {
     expect(task.checkSpoken(['tenéis', 'tenemos'])).toMatchObject({ outcome: 'exact', heard: 'tenemos' })
+  })
+
+  it('l’indice porte sur le mot du verbe, pas sur l’auxiliaire', () => {
+    expect(buildTask(item('verb:tener:perfecto'), 'conjugation', { verb: tener, person: 0, variant: 0 }).hintSource).toBe('tenido')
+  })
+})
+
+describe('buildTask — verbe pronominal', () => {
+  const llamarse = content.verbsById.get('llamarse')!
+  const at = (person: 0 | 1 | 2) => buildTask(item('verb:llamarse:presente'), 'conjugation', { verb: llamarse, person, variant: 0 })
+
+  it('la terminaison d’une autre personne est fausse, pas une faute de frappe', () => {
+    expect(at(0).check('me llama').outcome).toBe('wrong')
+    expect(at(0).check('yo me llama').outcome).toBe('wrong')
+    expect(at(1).check('te llama').outcome).toBe('wrong')
+    expect(at(2).check('se llamas').outcome).toBe('wrong')
+    expect(at(2).check('se llamo').outcome).toBe('wrong')
+  })
+
+  it('la forme attendue reste juste ; une vraie faute reste une faute de frappe', () => {
+    expect(at(0).check('me llamo').outcome).toBe('exact')
+    expect(at(0).check('yo me llamo').outcome).toBe('exact')
+    expect(at(0).check('me lamo').outcome).toBe('typo')
+  })
+
+  it('l’indice porte sur le verbe, pas sur le pronom', () => {
+    expect(at(0).hintSource).toBe('llamo')
+  })
+})
+
+describe('conjugationTarget — garde', () => {
+  it('aucune réponse refusée n’est égale à une réponse acceptée, pour chaque verbe, temps et personne', () => {
+    const bare = (text: string) => stripAccents(normalize(text))
+    for (const verb of content.verbsById.values()) {
+      for (const tense of TENSES) {
+        PERSONS.forEach((_, person) => {
+          const target = conjugationTarget(verb, tense, person as Person)
+          const accepted = new Set(target.answers.map(bare))
+          const clash = (target.reject ?? []).filter((r) => accepted.has(bare(r)))
+          expect(clash, `${verb.id} ${tense} ${person}`).toEqual([])
+        })
+      }
+    }
+  })
+})
+
+describe('contenu de Madrid — mots-clés et réponses courantes', () => {
+  const situation = (id: string, input: string) => buildTask(item(id), 'situation', { variant: 0 }).check(input).outcome
+
+  it('synonymes courants en Espagne : réponse soumise au jugement, pas fausse', () => {
+    expect(situation('madrid:la-habitacion', 'Un cuarto para dos noches')).toBe('uncertain')
+    expect(situation('madrid:lo-siento', 'Disculpe, no hablo alemán')).toBe('uncertain')
+    expect(situation('madrid:hola', 'Buenas, muy bien')).toBe('uncertain')
+    expect(situation('madrid:estoy-de-vacaciones', 'Estoy de vacaciones')).not.toBe('wrong')
+    expect(situation('madrid:la-maleta', 'He perdido mi maleta')).not.toBe('wrong')
+  })
+
+  it('nombre tapé en chiffres', () => {
+    expect(situation('madrid:la-habitacion', 'Una habitación para 2 noches')).toBe('uncertain')
   })
 })
 

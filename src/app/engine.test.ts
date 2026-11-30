@@ -304,4 +304,13 @@ describe('engine — accueil et temps verrouillés (M4)', () => {
     expect(stats.mastered).toBe(0)
     expect(stats.introduced).toBe(1)
   })
+
+  it('le bilan ne compte pas une conjugaison d’un temps verrouillé dans « à réviser demain »', async () => {
+    const { engine } = await setup()
+    const { sessionId } = await engine.startSession(t0)
+    await engine.discover('madrid:hola', at(1))
+    await engine.discover('verb:ser:perfecto', at(2))
+    const summary = await engine.finishSession(sessionId, at(60))
+    expect(summary.dueTomorrow).toBe(1)
+  })
 })
