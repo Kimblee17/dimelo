@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, type Mock } from 'vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { loadContent } from '../../content'
 import type { Item } from '../../content/types'
 import type { RatingValue } from '../../shared/types'
 import { SpeechError, type Listening, type SpeechFailure } from '../../speech'
@@ -123,7 +124,7 @@ describe('ExerciseCard — mot', () => {
 
 describe('ExerciseCard — phrase à trous', () => {
   it('affiche la phrase, attend le mot seul, montre la phrase complète', async () => {
-    const { onCheck, input } = renderCard({ exercise: 'cloze', clozeIndex: 0 })
+    const { onCheck, input } = renderCard({ exercise: 'cloze', variant: 0 })
     expect(screen.getByText('Tu as le billet d’avion ?')).toBeInTheDocument()
     await userEvent.type(input, 'billete{Enter}')
     expect(onCheck.mock.calls[0][0].outcome).toBe('exact')
@@ -131,7 +132,7 @@ describe('ExerciseCard — phrase à trous', () => {
   })
 
   it('l’indice vient du mot manquant, sans article', async () => {
-    renderCard({ exercise: 'cloze', clozeIndex: 0 })
+    renderCard({ exercise: 'cloze', variant: 0 })
     await userEvent.click(screen.getByRole('button', { name: 'Indice' }))
     expect(screen.getByText('Indice : b…')).toBeInTheDocument()
   })
@@ -139,7 +140,7 @@ describe('ExerciseCard — phrase à trous', () => {
 
 describe('ExerciseCard — phrase à trous entière', () => {
   it('la phrase entière est acceptée aussi', async () => {
-    const { onCheck, input } = renderCard({ exercise: 'cloze', clozeIndex: 0 })
+    const { onCheck, input } = renderCard({ exercise: 'cloze', variant: 0 })
     await userEvent.type(input, 'Tienes el billete de avion{Enter}')
     expect(onCheck.mock.calls[0][0].outcome).toBe('accent')
   })
@@ -238,7 +239,7 @@ describe('ExerciseCard — voix', () => {
   })
 
   it('phrase à trous dictée en entier : acceptée', async () => {
-    const { voice, onCheck } = renderVoiceCard({ exercise: 'cloze', clozeIndex: 0 })
+    const { voice, onCheck } = renderVoiceCard({ exercise: 'cloze', variant: 0 })
     await userEvent.click(screen.getByRole('button', { name: 'Parler' }))
     voice.hear('¿Tienes el billete de avión?')
     expect(await screen.findByText('¡Correcto!')).toBeInTheDocument()
@@ -334,5 +335,70 @@ describe('DiscoverCard', () => {
     expect(say).toHaveBeenCalledWith('el billete')
     await userEvent.click(screen.getByRole('button', { name: 'Écouter' }))
     expect(say).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('ExerciseCard — conjugaison, phrase, situation (M4)', () => {
+  const content = loadContent()
+  const tener = content.verbsById.get('tener')!
+
+  it('conjugaison : consigne avec la personne et le temps ; une autre personne est fausse', async () => {
+    const onCheck = rated(1)
+    render(
+      <ExerciseCard item={content.itemsById.get('verb:tener:presente')!} exercise="conjugation" verb={tener} person={1} onCheck={onCheck} onNext={vi.fn()} />,
+    )
+    expect(screen.getByText('Conjugue')).toBeInTheDocument()
+    expect(screen.getByText('tú')).toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'tiene{Enter}')
+    expect(onCheck.mock.calls[0][0].outcome).toBe('wrong')
+    expect(await screen.findByRole('status')).toHaveTextContent('Réponse : tienes')
+  })
+
+  it('phrase proche du modèle : l’utilisateur se juge, avec le temps de sa réponse', async () => {
+    const onCheck = rated(3)
+    render(
+      <ExerciseCard item={content.itemsById.get('madrid:la-reserva')!} exercise="sentence" variant={0} onCheck={onCheck} onNext={vi.fn()} clock={fakeClock()} />,
+    )
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'Yo tengo la reserva{Enter}')
+    const judge = screen.getByRole('group', { name: 'Juge ta réponse' })
+    expect(judge).toHaveTextContent('Modèle : Tengo una reserva.')
+    expect(onCheck).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: 'J’avais juste' }))
+    expect(onCheck).toHaveBeenCalledWith({ outcome: 'self-good', ms: 3000, hint: 0, input: 'keyboard' })
+    expect(await screen.findByText('¡Correcto!')).toBeInTheDocument()
+  })
+
+  it('« À peu près » et « Raté » donnent self-hard et wrong', async () => {
+    const onCheck = rated(2)
+    render(<ExerciseCard item={content.itemsById.get('madrid:la-reserva')!} exercise="sentence" variant={0} onCheck={onCheck} onNext={vi.fn()} />)
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'Yo tengo la reserva{Enter}')
+    await userEvent.click(screen.getByRole('button', { name: 'À peu près' }))
+    expect(onCheck.mock.calls[0][0].outcome).toBe('self-hard')
+    expect(await screen.findByRole('status')).toHaveTextContent('À peu près : elle reviendra bientôt.')
+    cleanup()
+    const failed = rated(1)
+    render(<ExerciseCard item={content.itemsById.get('madrid:la-reserva')!} exercise="sentence" variant={0} onCheck={failed} onNext={vi.fn()} />)
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'Yo tengo la reserva{Enter}')
+    await userEvent.click(screen.getByRole('button', { name: 'Raté' }))
+    expect(failed.mock.calls[0][0].outcome).toBe('wrong')
+  })
+
+  it('situation : réplique lue à l’affichage ; mot-clé manquant signalé', async () => {
+    const say = vi.fn()
+    render(
+      <ExerciseCard item={content.itemsById.get('madrid:la-habitacion')!} exercise="situation" variant={0} say={say} onCheck={rated(1)} onNext={vi.fn()} />,
+    )
+    expect(screen.getByText('« Buenas tardes, ¿qué desea? »')).toBeInTheDocument()
+    expect(say).toHaveBeenCalledWith('Buenas tardes, ¿qué desea?')
+    await userEvent.type(screen.getByLabelText('Ta réponse en espagnol'), 'Quiero una habitación{Enter}')
+    expect(await screen.findByRole('status')).toHaveTextContent('Il manquait : « dos noches ».')
+  })
+
+  it('fiche de découverte d’un verbe : tableau de conjugaison, les 6 formes lues', () => {
+    const say = vi.fn()
+    render(<DiscoverCard item={content.itemsById.get('verb:tener:presente')!} verb={tener} say={say} onDone={vi.fn()} />)
+    expect(screen.getByText('Nouveau verbe')).toBeInTheDocument()
+    expect(screen.getByRole('table')).toHaveTextContent('nosotrostenemos')
+    expect(say).toHaveBeenCalledWith('tengo, tienes, tiene, tenemos, tenéis, tienen')
   })
 })

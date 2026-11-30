@@ -4,6 +4,7 @@ import { reinsertLater, type SessionStep } from '../../session/compose'
 import { NO_SPEECH, type Speech, type SpeechFailure } from '../../speech'
 import { DiscoverCard } from '../exercises/DiscoverCard'
 import { ExerciseCard, type CardExercise, type ExerciseResult } from '../exercises/ExerciseCard'
+import { playableExercise } from '../exercises/task'
 
 interface Props {
   engine: Engine
@@ -184,7 +185,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
     track(
       (async () => {
         const rating = await engine.answer(
-          { sessionId: session.id, itemId: step.itemId, exercise, ...result },
+          { sessionId: session.id, itemId: step.itemId, exercise, ...result, person: step.kind === 'exercise' ? step.person : undefined },
           now(),
         )
         let steps = session.steps
@@ -197,7 +198,9 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
       })(),
     )
 
-  const exercise: CardExercise = step.kind === 'exercise' && step.exercise === 'cloze' && item.cloze?.length ? 'cloze' : 'word'
+  const verb = item.verb ? engine.content.verbsById.get(item.verb.verbId) : undefined
+  // Exercice jouable : celui de l'étape, ou celui du palier inférieur si le contenu manque.
+  const exercise: CardExercise = step.kind === 'exercise' ? playableExercise(item, step.exercise, verb) : 'word'
   const say = audioRate === null ? undefined : (text: string) => speech.speaker.speak(text, audioRate)
   // On coupe la lecture avant d'écouter : le micro ne doit pas entendre l'app.
   const listen = voice
@@ -221,12 +224,14 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
         </button>
       </div>
       {step.kind === 'discover' ? (
-        <DiscoverCard key={index} item={item} onDone={onDiscovered} say={say} />
+        <DiscoverCard key={index} item={item} onDone={onDiscovered} say={say} verb={verb} />
       ) : (
         <ExerciseCard
           key={index}
           item={item}
           exercise={exercise}
+          verb={verb}
+          person={step.kind === 'exercise' ? step.person : undefined}
           onCheck={onCheck(exercise)}
           onNext={() => void moveOn()}
           nudgeHintAfterMs={session.nudgeHint ? NUDGE_MS : undefined}

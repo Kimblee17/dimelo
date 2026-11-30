@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M4 : cartes de conjugaison, de phrase et de situation
+
+- Conjugaison : infinitif, personne et temps ; forme seule ou avec son pronom. Fiche d'un nouveau verbe : tableau des 6 formes, lues à voix haute.
+- Phrase à traduire et réponse en situation (réplique du personnage lue à l'affichage) ; quand la réponse diffère du modèle sans être fausse, l'utilisateur se juge : « J'avais juste », « À peu près » ou « Raté ». Mots-clés manquants signalés.
+- Un exercice sans contenu redescend vers celui du palier inférieur.
+
+---
+
 ## 2026-11-30 — M4 : conjugaisons dans le moteur
 
 - Le moteur propose les conjugaisons des temps débloqués (le présent tant que seule Madrid est ouverte), tire la personne à la composition de la session et compte les erreurs par personne.

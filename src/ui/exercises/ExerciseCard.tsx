@@ -1,14 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
-import { checkAnswer, type CheckTarget } from '../../checker/check'
 import { hintFor } from '../../checker/hint'
-import { checkSpoken } from '../../checker/spoken'
-import { fillBlank } from '../../content/fill'
-import type { Item } from '../../content/types'
-import type { HintLevel, InputMode, Outcome, RatingValue } from '../../shared/types'
+import type { Item, Person, Verb } from '../../content/types'
+import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../../shared/types'
 import { SpeechError, type Listening, type SpeechFailure } from '../../speech'
 import { AccentBar } from '../components/AccentBar'
+import { buildTask, type Prompt, type TaskVerdict } from './task'
 
-export type CardExercise = 'word' | 'cloze'
+export type { CardExercise } from './task'
 
 export interface ExerciseResult {
   outcome: Outcome
@@ -19,7 +17,8 @@ export interface ExerciseResult {
 
 interface Props {
   item: Item
-  exercise: CardExercise
+  /** Exercice demandé ; la carte redescend d'un palier si le contenu manque. */
+  exercise: ExerciseType
   /** Enregistre la réponse et renvoie la note attribuée, qui décide du message affiché. */
   onCheck: (result: ExerciseResult) => Promise<RatingValue>
   /** Passe à l'étape suivante. */
@@ -34,8 +33,11 @@ interface Props {
   onVoiceFailure?: (reason: SpeechFailure) => void
   /** Prononce un texte espagnol ; absent si l'audio est désactivé ou sans voix es-ES. */
   say?: (text: string) => void
-  /** Phrase à trous à utiliser ; tirée au hasard si absent. */
-  clozeIndex?: number
+  /** Conjugaison : verbe de l'item et personne interrogée. */
+  verb?: Verb
+  person?: Person
+  /** Phrase à trous, phrase ou situation à utiliser ; tirée au hasard si absent. */
+  variant?: number
   /** Horloge en millisecondes (injectable pour les tests). */
   clock?: () => number
 }
@@ -60,14 +62,16 @@ const FALLBACK: Record<Exclude<SpeechFailure, 'aborted'>, string> = {
 function hardReason(result: ExerciseResult): string {
   if (result.outcome === 'typo') return result.input === 'voice' ? 'Attention à la prononciation.' : 'Attention à l’orthographe.'
   if (result.outcome === 'article') return 'Attention à l’article.'
+  if (result.outcome === 'self-hard') return 'À peu près : elle reviendra bientôt.'
   if (result.hint > 0) return 'Trouvé avec un indice : il reviendra bientôt.'
   return 'Un peu lent : il reviendra bientôt.'
 }
 
-function remark(result: ExerciseResult, rating: RatingValue): string | undefined {
+function remark(result: ExerciseResult, rating: RatingValue, missing: string[]): string | undefined {
   if (rating === 2) return hardReason(result)
   if (result.outcome === 'accent') return 'Attention aux accents.'
   if (result.outcome === 'skipped') return 'Voici la réponse. Elle reviendra un peu plus loin.'
+  if (missing.length > 0) return `Il manquait : ${missing.map((word) => `« ${word} »`).join(', ')}.`
   return undefined
 }
 
@@ -86,6 +90,67 @@ function MicIcon() {
   )
 }
 
+/** Consigne de l'exercice. */
+function PromptView({ prompt, say }: { prompt: Prompt; say?: (text: string) => void }) {
+  switch (prompt.kind) {
+    case 'cloze':
+      return (
+        <div>
+          <span className="eyebrow">Complète la phrase</span>
+          <p className="prompt prompt-es" lang="es">
+            {prompt.before}
+            <span className="blank" aria-label="mot manquant" />
+            {prompt.after}
+          </p>
+          <p className="muted">{prompt.fr}</p>
+        </div>
+      )
+    case 'conjugation':
+      return (
+        <div>
+          <span className="eyebrow">Conjugue</span>
+          <p className="prompt prompt-es" lang="es">
+            {prompt.infinitive}
+          </p>
+          <p className="conj-person">
+            <strong lang="es">{prompt.person}</strong> · {prompt.tense}
+          </p>
+          <p className="muted">{prompt.fr}</p>
+        </div>
+      )
+    case 'sentence':
+      return (
+        <div>
+          <span className="eyebrow">Traduis la phrase</span>
+          <p className="prompt">{prompt.fr}</p>
+        </div>
+      )
+    case 'situation':
+      return (
+        <div className="stack-tight">
+          <span className="eyebrow">Réponds</span>
+          <div className="npc">
+            <p lang="es">« {prompt.npc} »</p>
+            {say && (
+              <button type="button" className="btn btn-ghost" onClick={() => say(prompt.npc)}>
+                Écouter
+              </button>
+            )}
+          </div>
+          <p className="prompt prompt-instruction">{prompt.instruction}</p>
+        </div>
+      )
+    default:
+      return (
+        <div>
+          <span className="eyebrow">Dis-le en espagnol</span>
+          <p className="prompt">{prompt.fr}</p>
+          {prompt.withArticle && <p className="muted">avec l’article (el / la)</p>}
+        </div>
+      )
+  }
+}
+
 export function ExerciseCard({
   item,
   exercise,
@@ -96,17 +161,12 @@ export function ExerciseCard({
   startWithKeyboard = false,
   onVoiceFailure,
   say,
-  clozeIndex,
+  verb,
+  person,
+  variant,
   clock = () => performance.now(),
 }: Props) {
-  const [index] = useState(() => clozeIndex ?? Math.floor(Math.random() * (item.cloze?.length ?? 1)))
-  const cloze = exercise === 'cloze' ? item.cloze?.[index] : undefined
-  const clozeAnswers = cloze ? [cloze.answer, ...(cloze.accept ?? [])] : []
-  // Pour une phrase à trous, la phrase entière est acceptée aussi (utile à l'oral).
-  const target: CheckTarget = cloze
-    ? { answers: [...clozeAnswers, ...clozeAnswers.map((answer) => fillBlank(cloze.es, answer))] }
-    : { answers: [item.es, ...item.accept], gender: item.gender }
-  const fullAnswer = cloze ? fillBlank(cloze.es, cloze.answer) : item.es
+  const [task] = useState(() => buildTask(item, exercise, { verb, person, variant: variant ?? Math.floor(Math.random() * 1000) }))
 
   const [startedAt] = useState(() => clock())
   /** Temps perdu en écoutes ratées, retiré du temps de réponse. */
@@ -123,6 +183,9 @@ export function ExerciseCard({
   const [listening, setListening] = useState(false)
   const [heard, setHeard] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  /** Réponse incertaine (phrase, situation) : l'utilisateur se juge en voyant le modèle (spec § 4.1, règle 6). */
+  const [judging, setJudging] = useState<{ ms: number; input: InputMode; given: string } | null>(null)
+  const [missing, setMissing] = useState<string[]>([])
   const listeningRef = useRef<Listening | null>(null)
 
   useLayoutEffect(() => {
@@ -146,17 +209,33 @@ export function ExerciseCard({
   // Quitter la carte arrête l'écoute en cours.
   useEffect(() => () => listeningRef.current?.cancel(), [])
 
-  const finish = (outcome: Outcome, input: InputMode) => {
+  // Une situation fait entendre la réplique du personnage dès l'affichage, ou dès que l'audio est prêt.
+  const canSay = say !== undefined
+  useEffect(() => {
+    if (canSay && task.spokenPrompt) say(task.spokenPrompt)
+  }, [canSay, task])
+
+  const elapsed = () => Math.max(0, Math.round(clock() - startedAt - lostMs.current))
+
+  const finish = (outcome: Outcome, input: InputMode, ms = elapsed()) => {
     if (result) return
-    const ms = Math.max(0, Math.round(clock() - startedAt - lostMs.current))
     const answered: ExerciseResult = { outcome, ms, hint, input }
+    setJudging(null)
     setResult(answered)
-    say?.(fullAnswer)
+    say?.(task.answer)
     onCheck(answered).then(setRating, () => setSaveFailed(true))
   }
+
+  /** Réponse vérifiée : notée tout de suite, ou soumise au jugement de l'utilisateur si elle est incertaine. */
+  const answerWith = (verdict: TaskVerdict, input: InputMode, given: string) => {
+    if (result || judging) return
+    setMissing(verdict.missing ?? [])
+    if (verdict.outcome === 'uncertain') setJudging({ ms: elapsed(), input, given })
+    else finish(verdict.outcome, input)
+  }
   // Le résultat de l'écoute arrive plus tard : il doit voir l'état à jour (indice utilisé, réponse déjà donnée).
-  const finishRef = useRef(finish)
-  finishRef.current = finish
+  const answerRef = useRef(answerWith)
+  answerRef.current = answerWith
 
   const stopListening = () => {
     listeningRef.current?.cancel()
@@ -193,10 +272,10 @@ export function ExerciseCard({
         if (listeningRef.current !== session) return
         listeningRef.current = null
         setListening(false)
-        const spoken = checkSpoken(alternatives, target)
+        const spoken = task.checkSpoken(alternatives)
         if (spoken.heard === '') return failed('silence')
         setHeard(spoken.heard)
-        finishRef.current(spoken.outcome, 'voice')
+        answerRef.current(spoken, 'voice', spoken.heard)
       },
       (error: unknown) => {
         if (listeningRef.current !== session) return
@@ -221,7 +300,7 @@ export function ExerciseCard({
   const submit = (event: FormEvent) => {
     event.preventDefault()
     if (value.trim() === '') return
-    finish(checkAnswer(value, target).outcome, 'keyboard')
+    answerWith(task.check(value), 'keyboard', value)
   }
 
   const insert = (character: string) => {
@@ -233,10 +312,10 @@ export function ExerciseCard({
     input?.focus()
   }
 
-  const [before, after] = cloze ? cloze.es.split('___') : ['', '']
   const showNudge = nudge && hint === 0
+  const answering = result === null && judging === null
 
-  const hintLine = hint > 0 && <p className="hint">Indice : {hintFor(target.answers[0], hint)}</p>
+  const hintLine = hint > 0 && <p className="hint">Indice : {hintFor(task.hintSource, hint)}</p>
   const helpRow = (
     <div className="row">
       <button
@@ -257,25 +336,9 @@ export function ExerciseCard({
 
   return (
     <section className="card stack">
-      {cloze ? (
-        <div>
-          <span className="eyebrow">Complète la phrase</span>
-          <p className="prompt prompt-es" lang="es">
-            {before}
-            <span className="blank" aria-label="mot manquant" />
-            {after}
-          </p>
-          <p className="muted">{cloze.fr}</p>
-        </div>
-      ) : (
-        <div>
-          <span className="eyebrow">Dis-le en espagnol</span>
-          <p className="prompt">{item.fr}</p>
-          {item.gender && <p className="muted">avec l’article (el / la)</p>}
-        </div>
-      )}
+      <PromptView prompt={task.prompt} say={say} />
 
-      {result === null && mode === 'voice' && listen && (
+      {answering && mode === 'voice' && listen && (
         <div className="stack">
           <button
             type="button"
@@ -295,7 +358,7 @@ export function ExerciseCard({
         </div>
       )}
 
-      {result === null && mode === 'keyboard' && (
+      {answering && mode === 'keyboard' && (
         <form className="stack" onSubmit={submit}>
           {notice && (
             <p className="voice-notice" role="status">
@@ -330,11 +393,37 @@ export function ExerciseCard({
         </form>
       )}
 
+      {judging && (
+        <div className="stack" role="group" aria-label="Juge ta réponse">
+          <div className="feedback pending">
+            <strong>Ta réponse diffère du modèle</strong>
+            <p>
+              Ta réponse : « <span lang="es">{judging.given}</span> »
+            </p>
+            <p>
+              Modèle : <strong lang="es">{task.answer}</strong>
+            </p>
+            <p>Avais-tu juste ?</p>
+          </div>
+          <button type="button" className="btn btn-primary btn-block" autoFocus onClick={() => finish('self-good', judging.input, judging.ms)}>
+            J’avais juste
+          </button>
+          <div className="row">
+            <button type="button" className="btn" onClick={() => finish('self-hard', judging.input, judging.ms)}>
+              À peu près
+            </button>
+            <button type="button" className="btn" onClick={() => finish('wrong', judging.input, judging.ms)}>
+              Raté
+            </button>
+          </div>
+        </div>
+      )}
+
       {result !== null && (
         <div className="stack">
           <div className={`feedback ${rating ? TONE[rating] : 'pending'}`} role="status" aria-live="polite">
             {rating && <strong>{TITLES[rating]}</strong>}
-            {rating && remark(result, rating) && <p>{remark(result, rating)}</p>}
+            {rating && remark(result, rating, missing) && <p>{remark(result, rating, missing)}</p>}
             {saveFailed && <p>Réponse non enregistrée : elle ne comptera pas.</p>}
             {heard !== null && (
               <p>
@@ -342,12 +431,12 @@ export function ExerciseCard({
               </p>
             )}
             <p>
-              Réponse : <strong lang="es">{fullAnswer}</strong>
+              Réponse : <strong lang="es">{task.answer}</strong>
             </p>
           </div>
           <div className="row">
             {say && (
-              <button type="button" className="btn" onClick={() => say(fullAnswer)}>
+              <button type="button" className="btn" onClick={() => say(task.answer)}>
                 Écouter
               </button>
             )}
