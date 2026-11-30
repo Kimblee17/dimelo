@@ -8,7 +8,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - [ ] Exécuter le plan du jalon M5c (`docs/superpowers/plans/2026-11-30-m5c-positionnement.md`)
   - [x] Tâche 1 — règles du test et de la jauge
   - [x] Tâche 2 — base en version 5
-  - [ ] Tâche 3 — le test et la jauge dans le moteur
+  - [x] Tâche 3 — le test et la jauge dans le moteur
   - [ ] Tâche 4 — écran du test, offre et jauge
   - [ ] Tâche 5 — spec et suivi
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter

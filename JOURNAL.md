@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M5c : le test et la jauge dans le moteur
+
+- Test de positionnement : questions sur les items pas encore introduits, au temps du point de grammaire de chaque étape ; items déjà connus au palier 2 avec une première révision Good, étapes validées, test journalisé ; refus journalisé.
+- Accueil : offre du test au premier lancement, jauge A1/A2 sur tout le contenu.
+- Session : les nouveautés des étapes validées arrivent en rappel direct.
+
+---
+
 ## 2026-11-30 — M5c : base en version 5
 
 - Table `placementLogs` (tests de positionnement passés ou refusés), lue, exportée et remplacée avec le reste ; une sauvegarde plus ancienne, sans journal, reste lisible.

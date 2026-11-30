@@ -3,7 +3,8 @@ import { loadContent } from '../content'
 import { createSrs } from '../srs/scheduler'
 import { openDb } from '../storage/db'
 import type { ScoredChallenge } from '../challenges/rotation'
-import type { LadderLevel } from '../ladder/ladder'
+import { maxLevelFor, type LadderLevel } from '../ladder/ladder'
+import type { PlacementAnswer, PlacementStage } from '../placement/placement'
 import type { SessionStep } from '../session/compose'
 import type { Repo } from '../storage/repo'
 import { createRepo } from '../storage/repo'
@@ -199,6 +200,8 @@ describe('engine — bilan et accueil', () => {
       backupDue: false,
       targetMin: 12,
       stage: expect.objectContaining({ state: 'open', stage: expect.objectContaining({ id: 'madrid' }) }),
+      placementOffered: true,
+      levels: { A1: { ratio: 0, reached: false }, A2: { ratio: 0, reached: false } },
     })
     await engine.discover('madrid:hola', t0)
     expect(await engine.homeStats(t0)).toMatchObject({ due: 1, newAvailable: total - 1, introduced: 1 })
@@ -538,5 +541,80 @@ describe('engine — défis (M5b)', () => {
     expect(kept.slice(0, 2)).toEqual(steps.slice(0, 2))
     expect(kept.at(-1)?.kind).toBe('challenge')
     expect((await repo.getSession(sessionId))?.steps).toEqual(kept)
+  })
+})
+
+describe('engine — test de positionnement et jauge (M5c)', () => {
+  const allKnown = (plan: PlacementStage[]): PlacementAnswer[] =>
+    plan.flatMap((stage) => stage.questions.map((q) => ({ itemId: q.itemId, exercise: q.exercise, outcome: 'exact' as const, hint: 0 as const, ms: 2000 })))
+
+  it('propose le test au premier lancement, plus après l’avoir refusé', async () => {
+    const { engine } = await setup()
+    expect((await engine.homeStats(t0)).placementOffered).toBe(true)
+    await engine.skipPlacement(t0)
+    expect((await engine.homeStats(t0)).placementOffered).toBe(false)
+  })
+
+  it('le test porte sur les étapes avec du contenu : 5 mots et 1 conjugaison au présent, pas encore introduits', async () => {
+    const { engine } = await setup(() => 0.4)
+    await engine.discover('madrid:hola', t0)
+    const plan = await engine.placementPlan()
+    expect(plan.map((s) => s.stageId)).toEqual(['madrid', 'toledo'])
+    for (const stage of plan) {
+      expect(stage.questions).toHaveLength(6)
+      const verb = stage.questions.at(-1)!
+      expect(verb).toMatchObject({ exercise: 'conjugation' })
+      expect(engine.content.itemsById.get(verb.itemId)?.verb?.tense).toBe('presente')
+      expect(engine.content.itemsById.get(verb.itemId)?.stageId).toBe(stage.stageId)
+    }
+    expect(plan.flatMap((s) => s.questions).some((q) => q.itemId === 'madrid:hola')).toBe(false)
+  })
+
+  it('tout juste : items connus au palier 2 avec une échéance future, étapes validées, test journalisé', async () => {
+    const { engine, repo } = await setup(() => 0.4)
+    const plan = await engine.placementPlan()
+    const result = await engine.finishPlacement(plan, allKnown(plan), t0)
+    expect(result.validatedStages).toEqual(['madrid', 'toledo'])
+    const word = plan[0].questions[0].itemId
+    const state = await repo.getState(word)
+    expect(state?.ladder).toBe(2)
+    expect(new Date(state!.card.dueAt).getTime()).toBeGreaterThan(at(days(1)).getTime())
+    expect((await repo.getState(plan[0].questions[5].itemId))?.ladder).toBe(1)
+    const journey = await engine.journey()
+    expect(journey.stages.slice(0, 2).map((s) => s.state)).toEqual(['done', 'done'])
+    expect(await repo.allPlacementLogs()).toHaveLength(1)
+    expect((await engine.homeStats(t0)).placementOffered).toBe(false)
+  })
+
+  it('étapes validées : leurs items non testés arrivent en rappel direct', async () => {
+    const { engine } = await setup(() => 0.4)
+    const plan = await engine.placementPlan()
+    await engine.finishPlacement(plan, allKnown(plan), t0)
+    const { steps } = await engine.startSession(at(60))
+    const fresh = steps.filter((s) => s.kind === 'exercise' && s.isNew)
+    expect(fresh.length).toBeGreaterThan(0)
+    expect(fresh.every((s) => s.kind === 'exercise' && s.direct === true)).toBe(true)
+    expect(steps.some((s) => s.kind === 'discover')).toBe(false)
+  })
+
+  it('tout faux : rien n’est validé, le voyage reste à Madrid', async () => {
+    const { engine, repo } = await setup(() => 0.4)
+    const plan = await engine.placementPlan()
+    const wrong = allKnown(plan).map((a) => ({ ...a, outcome: 'wrong' as const }))
+    expect(await engine.finishPlacement(plan, wrong, t0)).toMatchObject({ knownItemIds: [], validatedStages: [] })
+    expect(await repo.allStates()).toEqual([])
+    expect((await engine.journey()).current.stage.id).toBe('madrid')
+  })
+
+  it('jauge : part des items A1 maîtrisés', async () => {
+    const { engine, repo } = await setup()
+    const a1 = engine.content.items.filter((i) => i.level === 'A1')
+    await engine.discover('madrid:hola', t0)
+    const state = (await repo.getState('madrid:hola'))!
+    await repo.putState({ ...state, ladder: maxLevelFor(engine.content.itemsById.get('madrid:hola')!), card: { ...state.card, stability: 30 } })
+    const { levels } = await engine.homeStats(t0)
+    expect(levels.A1.ratio).toBeCloseTo(1 / a1.length)
+    expect(levels.A1.reached).toBe(false)
+    expect(levels.A2.ratio).toBe(0)
   })
 })
