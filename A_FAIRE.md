@@ -6,7 +6,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 ## En cours
 
 - [ ] Exécuter le plan du jalon M5b (`docs/superpowers/plans/2026-11-30-m5b-defis.md`)
-  - [ ] Tâche 1 — règles des défis
+  - [x] Tâche 1 — règles des défis
   - [ ] Tâche 2 — base en version 4
   - [ ] Tâche 3 — défi dans la session et le moteur
   - [ ] Tâche 4 — écrans des défis

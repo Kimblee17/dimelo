@@ -8,6 +8,7 @@ import madridJson from './items/madrid.json'
 import toledoJson from './items/toledo.json'
 import scenesJson from './scenes.json'
 import verbsJson from './verbs.json'
+import { THEME_LABELS } from './themes'
 import type { Stage } from './types'
 
 const valid = {
@@ -167,6 +168,13 @@ describe('validateScene', () => {
     expect(validateScene({ ...scene, lines: [scene.lines[0], { ...scene.lines[1], keywords: [] }] })).toMatch(/mots-clés/)
     expect(validateScene({ ...scene, lines: [scene.lines[0]] })).toMatch(/au moins 2 répliques/)
     expect(validateScenes([scene, { ...scene, id: 'test:autre' }]).errors[0]).toMatch(/deuxième scène/)
+  })
+})
+
+describe('contenu livré — thèmes (M5b)', () => {
+  it('chaque thème d’un mot ou d’une expression a un nom affiché', () => {
+    const tags = new Set(loadContent().items.filter((i) => i.kind !== 'verb').flatMap((i) => i.tags))
+    for (const tag of tags) expect(THEME_LABELS[tag], tag).toBeDefined()
   })
 })
 

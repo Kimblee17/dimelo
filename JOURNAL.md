@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M5b : règles des défis
+
+- Module pur `challenges/` : rotation Rafale → Conjugaison → Scène express, défi prévu enregistré avec la session, tirage des 10 formes du contre-la-montre.
+- Scores : rafale (mots du thème, article facultatif, fautes tolérées), contre-la-montre (combo ×2 puis ×3, bonus de temps), scène express (20 s par réplique) ; records et tendance des 7 derniers essais.
+- Conditions d'accès dans `progression/` ; noms affichés des thèmes.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M5b (défis)
 
 - Plan M5b (5 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-30-m5b-defis.md` : règles des défis (rotation, scores, records, accès), base en version 4, défi en fin de session avec son temps réservé et retrait des révisions en cas de retard, écrans de la rafale, du contre-la-montre et de la scène express, spec à jour.
