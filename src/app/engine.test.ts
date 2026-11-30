@@ -183,8 +183,8 @@ describe('engine — bilan et accueil', () => {
 
   it('statistiques de l’accueil', async () => {
     const { engine } = await setup()
-    // Les conjugaisons au passé composé et à l'indefinido attendent leur étape (M5).
-    const total = engine.content.items.filter((i) => !i.verb || i.verb.tense === 'presente').length
+    // Seule Madrid est ouverte au départ, et seul le présent y est introduit.
+    const total = engine.content.items.filter((i) => i.stageId === 'madrid' && (!i.verb || i.verb.tense === 'presente')).length
     expect(await engine.homeStats(t0)).toEqual({
       due: 0,
       newAvailable: total,
@@ -194,6 +194,7 @@ describe('engine — bilan et accueil', () => {
       resumable: false,
       backupDue: false,
       targetMin: 12,
+      stage: expect.objectContaining({ state: 'open', stage: expect.objectContaining({ id: 'madrid' }) }),
     })
     await engine.discover('madrid:hola', t0)
     expect(await engine.homeStats(t0)).toMatchObject({ due: 1, newAvailable: total - 1, introduced: 1 })
@@ -262,7 +263,7 @@ describe('engine — réglages et sauvegarde', () => {
 describe('engine — conjugaison (M4)', () => {
   it('seuls les temps débloqués sont proposés : le présent, avec Madrid', async () => {
     const { engine } = await setup()
-    const open = engine.content.items.filter((i) => !i.verb || i.verb.tense === 'presente').length
+    const open = engine.content.items.filter((i) => i.stageId === 'madrid' && (!i.verb || i.verb.tense === 'presente')).length
     expect((await engine.homeStats(t0)).newAvailable).toBe(open)
     expect(engine.content.itemsById.has('verb:ser:perfecto')).toBe(true)
   })
@@ -312,5 +313,61 @@ describe('engine — accueil et temps verrouillés (M4)', () => {
     await engine.discover('verb:ser:perfecto', at(2))
     const summary = await engine.finishSession(sessionId, at(60))
     expect(summary.dueTomorrow).toBe(1)
+  })
+})
+
+describe('engine — voyage (M5a)', () => {
+  it('au départ : Madrid en cours, Tolède verrouillée, aucune nouveauté de Tolède', async () => {
+    const { engine } = await setup()
+    const journey = await engine.journey()
+    expect(journey.current.stage.id).toBe('madrid')
+    expect(journey.stages.find((s) => s.stage.id === 'toledo')?.state).toBe('locked')
+    const { steps } = await engine.startSession(t0)
+    expect(steps.some((s) => s.itemId.startsWith('toledo:'))).toBe(false)
+  })
+
+  it('la scène de Madrid devient disponible à 70 % des items au palier 2', async () => {
+    const { engine, repo } = await setup()
+    const madrid = engine.content.items.filter((i) => i.stageId === 'madrid' && i.kind !== 'verb')
+    const needed = Math.ceil(madrid.length * 0.7)
+    for (const item of madrid.slice(0, needed - 1)) {
+      await engine.discover(item.id, t0)
+      await repo.putState({ ...(await repo.getState(item.id))!, ladder: 2 })
+    }
+    expect((await engine.journey()).current.sceneAvailable).toBe(false)
+    await engine.discover(madrid[needed - 1].id, t0)
+    await repo.putState({ ...(await repo.getState(madrid[needed - 1].id))!, ladder: 2 })
+    expect((await engine.journey()).current.sceneAvailable).toBe(true)
+  })
+
+  it('scène ratée deux fois sur quatre : rien ne change ; réussie : Tolède s’ouvre et passe en premier', async () => {
+    const { engine } = await setup()
+    expect(await engine.finishScene('madrid', [1, 1, 3, 3], t0)).toBe(false)
+    expect((await engine.journey()).current.stage.id).toBe('madrid')
+
+    expect(await engine.finishScene('madrid', [3, 1, 2, 3], at(60))).toBe(true)
+    const journey = await engine.journey()
+    expect(journey.stages[0]).toMatchObject({ state: 'done', sceneDoneAt: at(60).toISOString() })
+    expect(journey.current.stage.id).toBe('toledo')
+    expect(journey.unlocked).toEqual(['madrid', 'toledo'])
+    const { steps } = await engine.startSession(at(120))
+    expect(steps.find((s) => s.kind === 'discover')?.itemId).toBe('toledo:la-familia')
+  })
+
+  it('une deuxième réussite garde la date de la première ; une étape sans scène est refusée', async () => {
+    const { engine } = await setup()
+    await engine.finishScene('madrid', [3, 3, 3, 3], at(60))
+    await engine.finishScene('madrid', [3, 3, 3, 3], at(600))
+    expect((await engine.journey()).stages[0].sceneDoneAt).toBe(at(60).toISOString())
+    await expect(engine.finishScene('valencia', [3, 3], t0)).rejects.toThrow()
+  })
+
+  it('l’étape réussie voyage avec la sauvegarde', async () => {
+    const source = await setup()
+    await source.engine.finishScene('madrid', [3, 3, 3, 3], at(60))
+    const backup = await source.engine.exportBackup(at(120))
+    const target = await setup()
+    await target.engine.importBackup(backup)
+    expect((await target.engine.journey()).current.stage.id).toBe('toledo')
   })
 })

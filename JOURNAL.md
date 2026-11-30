@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M5a : le voyage dans le moteur
+
+- Le moteur calcule le voyage à partir des paliers et des étapes réussies ; il ne propose que les items des étapes débloquées (l'étape en cours d'abord) et les conjugaisons des temps qu'elles introduisent.
+- Scènes : une réussite (au plus une réplique ratée) est enregistrée et ouvre l'étape suivante. L'accueil connaît l'étape en cours.
+
+---
+
 ## 2026-11-30 — M5a : progression du voyage enregistrée
 
 - Base en version 3 : table `stageProgress` (étapes réussies). Elle est exportée et importée avec la sauvegarde ; une sauvegarde plus ancienne reste lisible.
