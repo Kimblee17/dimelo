@@ -40,6 +40,11 @@ interface Props {
   variant?: number
   /** Horloge en millisecondes (injectable pour les tests). */
   clock?: () => number
+  /**
+   * Entraînement (par défaut) : l'item reviendra, les remarques le disent. À `false` (réplique de
+   * scène), rien ne revient : les remarques ne le promettent pas.
+   */
+  practice?: boolean
 }
 
 const TITLES: Record<RatingValue, string> = {
@@ -59,18 +64,18 @@ const FALLBACK: Record<Exclude<SpeechFailure, 'aborted'>, string> = {
 }
 
 /** Pourquoi une réponse juste est notée Hard (spec § 5.1). */
-function hardReason(result: ExerciseResult): string {
+function hardReason(result: ExerciseResult, practice: boolean): string {
   if (result.outcome === 'typo') return result.input === 'voice' ? 'Attention à la prononciation.' : 'Attention à l’orthographe.'
   if (result.outcome === 'article') return 'Attention à l’article.'
-  if (result.outcome === 'self-hard') return 'À peu près : elle reviendra bientôt.'
-  if (result.hint > 0) return 'Trouvé avec un indice : il reviendra bientôt.'
-  return 'Un peu lent : il reviendra bientôt.'
+  if (result.outcome === 'self-hard') return practice ? 'À peu près : elle reviendra bientôt.' : 'À peu près.'
+  if (result.hint > 0) return practice ? 'Trouvé avec un indice : il reviendra bientôt.' : 'Trouvé avec un indice.'
+  return practice ? 'Un peu lent : il reviendra bientôt.' : 'Un peu lent.'
 }
 
-function remark(result: ExerciseResult, rating: RatingValue, missing: string[]): string | undefined {
-  if (rating === 2) return hardReason(result)
+function remark(result: ExerciseResult, rating: RatingValue, missing: string[], practice: boolean): string | undefined {
+  if (rating === 2) return hardReason(result, practice)
   if (result.outcome === 'accent') return 'Attention aux accents.'
-  if (result.outcome === 'skipped') return 'Voici la réponse. Elle reviendra un peu plus loin.'
+  if (result.outcome === 'skipped') return practice ? 'Voici la réponse. Elle reviendra un peu plus loin.' : 'Voici la réponse.'
   if (missing.length > 0) return `Il manquait : ${missing.map((word) => `« ${word} »`).join(', ')}.`
   return undefined
 }
@@ -165,6 +170,7 @@ export function ExerciseCard({
   person,
   variant,
   clock = () => performance.now(),
+  practice = true,
 }: Props) {
   const [task] = useState(() => buildTask(item, exercise, { verb, person, variant: variant ?? Math.floor(Math.random() * 1000) }))
 
@@ -471,7 +477,7 @@ export function ExerciseCard({
         <div className="stack">
           <div className={`feedback ${rating ? TONE[rating] : 'pending'}`} role="status" aria-live="polite">
             {rating && <strong>{TITLES[rating]}</strong>}
-            {rating && remark(result, rating, missing) && <p>{remark(result, rating, missing)}</p>}
+            {rating && remark(result, rating, missing, practice) && <p>{remark(result, rating, missing, practice)}</p>}
             {saveFailed && <p>Réponse non enregistrée : elle ne comptera pas.</p>}
             {heard !== null && (
               <p>

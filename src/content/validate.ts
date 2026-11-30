@@ -1,4 +1,4 @@
-import type { Item, Verb } from './types'
+import type { Item, Scene, Verb } from './types'
 import { TENSES } from './verbs'
 
 export interface ValidationResult {
@@ -120,4 +120,44 @@ export function validateItems(raws: unknown[]): ValidationResult {
     items.push(item)
   }
   return { items, errors }
+}
+
+const isKeywordGroups = (groups: unknown) =>
+  Array.isArray(groups) && groups.length > 0 && groups.every((g) => isTextList(g) && g.length > 0 && g.every(isText))
+
+/** Renvoie un message d'erreur, ou null si la scène est valide (au moins 2 répliques complètes). */
+export function validateScene(raw: unknown): string | null {
+  if (typeof raw !== 'object' || raw === null) return 'scène qui n’est pas un objet'
+  const r = raw as Record<string, unknown>
+  if (!isText(r.id)) return 'scène sans id'
+  const id = r.id
+  if (!isText(r.stageId) || !isText(r.title) || !isText(r.setting)) return `${id} : étape, titre ou mise en situation manquant`
+  if (!Array.isArray(r.lines) || r.lines.length < 2) return `${id} : il faut au moins 2 répliques`
+  for (const line of r.lines as Record<string, unknown>[]) {
+    if (!isText(line?.npcEs) || !isText(line?.instructionFr) || !isText(line?.modelEs)) return `${id} : réplique incomplète`
+    if (!isKeywordGroups(line.keywords)) return `${id} : réplique sans mots-clés`
+  }
+  return null
+}
+
+/** Valide les scènes : une seule par étape. */
+export function validateScenes(raws: unknown[]): { scenes: Scene[]; errors: string[] } {
+  const scenes: Scene[] = []
+  const errors: string[] = []
+  const stages = new Set<string>()
+  for (const raw of raws) {
+    const error = validateScene(raw)
+    if (error) {
+      errors.push(error)
+      continue
+    }
+    const scene = raw as Scene
+    if (stages.has(scene.stageId)) {
+      errors.push(`${scene.id} : deuxième scène pour l’étape ${scene.stageId}`)
+      continue
+    }
+    stages.add(scene.stageId)
+    scenes.push(scene)
+  }
+  return { scenes, errors }
 }

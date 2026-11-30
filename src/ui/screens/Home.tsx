@@ -1,14 +1,16 @@
 import type { HomeStats } from '../../app/engine'
-import type { Stage } from '../../content/types'
 
 interface Props {
-  stage: Stage
   stats: HomeStats | null
   /** La lecture de la progression a échoué. */
   failed: boolean
   onRetry: () => void
   onStart: () => void
   onSettings: () => void
+  /** Carte du voyage. */
+  onMap: () => void
+  /** Scène de l'étape en cours, quand elle est disponible. */
+  onScene: () => void
   updateAvailable: boolean
   onUpdate: () => void
   /** Faux si la progression n'est gardée qu'en mémoire (IndexedDB indisponible). */
@@ -17,7 +19,9 @@ interface Props {
 
 const days = (n: number) => `${n} jour${n > 1 ? 's' : ''}`
 
-export function Home({ stage, stats, failed, onRetry, onStart, onSettings, updateAvailable, onUpdate, persistent }: Props) {
+export function Home({ stats, failed, onRetry, onStart, onSettings, onMap, onScene, updateAvailable, onUpdate, persistent }: Props) {
+  // L'étape en cours vient de la progression : rien n'est affiché avant de la connaître.
+  const current = stats?.stage
   return (
     <main className="screen">
       <header className="home-top">
@@ -65,11 +69,31 @@ export function Home({ stage, stats, failed, onRetry, onStart, onSettings, updat
       )}
 
       <section className="postcard">
-        <span className="eyebrow">Étape {stage.order}</span>
-        <h2>
-          {stage.city} — {stage.title}
-        </h2>
-        <p>{stage.theme}</p>
+        {current ? (
+          <>
+            <span className="eyebrow">Étape {current.stage.order}</span>
+            <h2>
+              {current.stage.city} — <span lang="es">{current.stage.title}</span>
+            </h2>
+            <p>{current.stage.theme}</p>
+          </>
+        ) : (
+          <p>Chargement de ton voyage…</p>
+        )}
+        {current && current.state === 'open' && !current.sceneAvailable && (
+          <p className="postcard-progress">
+            {current.readyCount} mots sur {current.itemCount} bien installés. La scène s’ouvre à 70 %.
+          </p>
+        )}
+        {current?.state === 'done' && <p className="postcard-progress">Étape réussie. La suite du voyage arrive bientôt.</p>}
+        {current?.sceneAvailable && (
+          <button type="button" className="btn btn-postcard" onClick={onScene}>
+            Jouer la scène de l’étape
+          </button>
+        )}
+        <button type="button" className="btn btn-ghost btn-postcard-link" onClick={onMap}>
+          Carte du voyage
+        </button>
       </section>
 
       <section className="stats" aria-label="Statistiques">

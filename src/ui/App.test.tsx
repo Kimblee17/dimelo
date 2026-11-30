@@ -27,7 +27,7 @@ describe('App', () => {
   it('« Quitter » met la session en pause ; « Reprendre » repart de l’étape suivante', async () => {
     const user = userEvent.setup()
     render(<App engine={await makeEngine()} />)
-    expect(await screen.findByText('Madrid — La llegada')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Madrid — La llegada' })).toBeInTheDocument()
     await startFromHome(user)
 
     // Première étape : découverte de « hola ».

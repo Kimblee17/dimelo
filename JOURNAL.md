@@ -4,6 +4,59 @@
 
 ---
 
+## 2026-11-30 — M5a : correctifs de la revue finale
+
+- Scène : un échec d'enregistrement est annoncé comme tel ; pas de double enregistrement ; « Quitter » seulement pendant la scène ; focus sur « Commencer » ; textes sans promesse de retour de la réplique.
+- Moteur : une scène ne peut être enregistrée que pour une étape ouverte, avec une note par réplique.
+- Contenu : mots-clés de Tolède moins stricts (« En París »), « soy soltero » accepté, réplique de Lucía plus naturelle, petites retouches.
+- Accueil : étape réussie annoncée, plus d'étape 1 affichée pendant le chargement ; contraste de la ligne de progression.
+- Note : une session commencée avant la réussite d'une scène ne contient que l'étape précédente ; les nouveautés de l'étape ouverte arrivent à la session suivante.
+
+---
+
+## 2026-11-30 — M5a : spec à jour et suivi
+
+- Spec : déverrouillage et états des étapes (§ 6), ordre des nouveautés par étape (§ 5.3), `StageProgress` et `Scene` (§ 9), découpage de M5 (§ 15).
+- Suivi : vérification Android de M5a, découpage de M5 et dette technique relevée en M5a dans `A_FAIRE.md`.
+
+---
+
+## 2026-11-30 — M5a : carte du voyage, scènes et accueil
+
+- Carte du voyage : les 10 étapes, leur état, leur grammaire, la progression vers la scène.
+- Scène d'étape : mise en situation, puis chaque réplique jouée comme une réponse en situation (voix, jugement, réessai) ; réussie avec au plus une réplique ratée ; l'étape suivante s'ouvre.
+- Accueil : l'étape en cours, sa progression, « Jouer la scène de l'étape » quand elle est disponible, accès à la carte.
+- La voix (réglages, écoute, lecture, échecs durables) est partagée par la session et les scènes (`useVoice`).
+
+---
+
+## 2026-11-30 — M5a : le voyage dans le moteur
+
+- Le moteur calcule le voyage à partir des paliers et des étapes réussies ; il ne propose que les items des étapes débloquées (l'étape en cours d'abord) et les conjugaisons des temps qu'elles introduisent.
+- Scènes : une réussite (au plus une réplique ratée) est enregistrée et ouvre l'étape suivante. L'accueil connaît l'étape en cours.
+
+---
+
+## 2026-11-30 — M5a : progression du voyage enregistrée
+
+- Base en version 3 : table `stageProgress` (étapes réussies). Elle est exportée et importée avec la sauvegarde ; une sauvegarde plus ancienne reste lisible.
+
+---
+
+## 2026-11-30 — M5a : logique du voyage
+
+- `journey` : état de chaque étape (à venir, verrouillée, en cours, réussie), scène disponible à 70 % des items au palier 2, étape en cours, étapes débloquées ; note d'une réplique de scène et réussite (au plus une réplique ratée).
+
+---
+
+## 2026-11-30 — M5a : étapes, scènes et contenu de Tolède
+
+- Les 10 étapes du voyage, avec leur point de grammaire.
+- Scènes de Madrid (arrivée à l'hôtel) et de Tolède (la famille de Lucía), 4 répliques chacune, validées au chargement.
+- Tolède : 42 items (famille, décrire une personne) avec phrase à trous, phrase à traduire et 28 situations ; verbes hacer, salir, poner, venir, decir, traer.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M5a (voyage)
 
 - M5 découpé : M5a voyage, M5b défis, M5c test de positionnement et jauge A1/A2, puis le contenu des étapes 3 à 10.

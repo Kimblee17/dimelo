@@ -8,6 +8,7 @@ import {
   maxLevelFor,
   type LadderLevel,
 } from '../ladder/ladder'
+import { journeyOf, scenePassed, type Journey, type StageView } from '../journey/journey'
 import { dayStreak, localDay } from '../progression/streak'
 import { unlockedTenses } from '../progression/tenses'
 import { budgetFor, composeSession, DEFAULT_TARGET_MIN, type ReviewCandidate, type SessionStep } from '../session/compose'
@@ -17,7 +18,7 @@ import { weakTags } from '../session/weak'
 import { deduceRating, DEFAULT_MS, referenceMs } from '../srs/rating'
 import { deserializeCard, serializeCard, type Srs } from '../srs/scheduler'
 import { createBackup, type Backup } from '../storage/backup'
-import type { SessionLogRow, TargetMin, TtsRate } from '../storage/db'
+import type { ItemStateRow, SessionLogRow, StageProgressRow, TargetMin, TtsRate } from '../storage/db'
 import type { Repo } from '../storage/repo'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../shared/types'
 
@@ -66,6 +67,8 @@ export interface HomeStats {
   /** Rappel de sauvegarde : jamais faite, ou plus de 7 jours (spec § 12). */
   backupDue: boolean
   targetMin: TargetMin
+  /** Étape en cours du voyage (spec § 6). */
+  stage: StageView
 }
 
 export interface StartedSession {
@@ -105,6 +108,14 @@ export interface Engine {
   updateSettings(patch: SettingsPatch): Promise<void>
   exportBackup(now: Date): Promise<Backup>
   importBackup(backup: Backup): Promise<void>
+  /** État du voyage : étapes, étape en cours, étapes débloquées (spec § 6). */
+  journey(): Promise<Journey>
+  /**
+   * Enregistre une scène jouée : réussie si au plus une réplique est ratée. Une étape réussie
+   * le reste ; la date retenue est celle de la première réussite. Refusée pour une étape
+   * verrouillée ou à venir, ou sans exactement une note par réplique.
+   */
+  finishScene(stageId: string, ratings: RatingValue[], now: Date): Promise<boolean>
 }
 
 export interface EngineDeps {
@@ -128,11 +139,43 @@ const DISCOVERY_MS = DEFAULT_MS.word
 const isFinished = (s: SessionLogRow) => s.endedAt !== undefined && s.done > 0
 
 export function createEngine({ content, repo, srs, newId = () => crypto.randomUUID(), random = Math.random }: EngineDeps): Engine {
-  // Le voyage (M5) débloquera les étapes suivantes ; d'ici là, seule la première est ouverte.
-  const tenses = unlockedTenses(new Set(content.stages.slice(0, 1).map((stage) => stage.id)))
-  /** Une conjugaison n'est proposée que si son temps est débloqué (spec § 5.7). */
-  const isOpen = (item: Item) => item.verb === undefined || tenses.has(item.verb.tense)
-  const introducible = (introduced: Set<string>) => content.items.filter((item) => isOpen(item) && !introduced.has(item.id))
+  /** Items de chaque étape qui comptent pour sa scène (les conjugaisons suivent leur propre logique). */
+  const stageInputs = content.stages.map((stage) => ({
+    stage,
+    itemIds: content.items.filter((item) => item.stageId === stage.id && item.kind !== 'verb').map((item) => item.id),
+    hasScene: content.scenesByStage.has(stage.id),
+  }))
+
+  function journeyFrom(states: ItemStateRow[], records: StageProgressRow[]): Journey {
+    const ladders = new Map(states.map((s) => [s.itemId, s.ladder]))
+    return journeyOf(stageInputs, (itemId) => ladders.get(itemId), records)
+  }
+
+  async function currentJourney(): Promise<{ states: ItemStateRow[]; journey: Journey }> {
+    const [states, records] = await Promise.all([repo.allStates(), repo.allStageProgress()])
+    return { states, journey: journeyFrom(states, records) }
+  }
+
+  /**
+   * Ce qui peut être proposé : les items des étapes débloquées, et les conjugaisons des temps
+   * qu'elles ont introduits (spec § 5.7). Les nouveautés viennent d'abord de l'étape en cours,
+   * puis des autres étapes débloquées, dans l'ordre du voyage (spec § 5.3, étape 3).
+   */
+  function accessOf(journey: Journey) {
+    const unlocked = new Set(journey.unlocked)
+    const tenses = unlockedTenses(unlocked)
+    const isOpen = (item: Item) => unlocked.has(item.stageId) && (item.verb === undefined || tenses.has(item.verb.tense))
+    const introducible = (introduced: Set<string>) => {
+      const fresh = content.items.filter((item) => isOpen(item) && !introduced.has(item.id))
+      const current = journey.current.stage.id
+      return [...fresh.filter((item) => item.stageId === current), ...fresh.filter((item) => item.stageId !== current)]
+    }
+    const isOpenState = (s: ItemStateRow) => {
+      const item = content.itemsById.get(s.itemId)
+      return item !== undefined && isOpen(item)
+    }
+    return { isOpen, introducible, isOpenState }
+  }
 
   const isOpenToday = (s: SessionLogRow, now: Date) =>
     s.endedAt === undefined &&
@@ -206,13 +249,11 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
 
     async homeStats(now) {
       await closeStaleSessions(now)
-      const [states, sessions, settings] = await Promise.all([repo.allStates(), repo.allSessions(), getSettings()])
+      const [{ states, journey }, sessions, settings] = await Promise.all([currentJourney(), repo.allSessions(), getSettings()])
+      const { introducible, isOpenState } = accessOf(journey)
       const introduced = new Set(states.map((s) => s.itemId))
-      // Seuls les items ouverts comptent : un état de temps verrouillé n'est jamais proposé en session.
-      const open = states.filter((s) => {
-        const item = content.itemsById.get(s.itemId)
-        return item !== undefined && isOpen(item)
-      })
+      // Seuls les items ouverts comptent : un état verrouillé (temps, étape) n'est jamais proposé en session.
+      const open = states.filter(isOpenState)
       const mastered = open.filter((s) => isMastered(s, maxLevelFor(content.itemsById.get(s.itemId)!), s.card.stability))
       const lastBackup = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : undefined
       return {
@@ -224,6 +265,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         resumable: sessions.some((s) => isOpenToday(s, now)),
         backupDue: sessions.some(isFinished) && (lastBackup === undefined || now.getTime() - lastBackup > BACKUP_REMINDER_MS),
         targetMin: settings.targetMin,
+        stage: journey.current,
       }
     },
 
@@ -240,7 +282,8 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         .map((s) => ({ success: s.success, reviewSuccess: s.reviewSuccess, reviewCount: s.reviewCount ?? 0 }))
       const policy = sessionPolicy(finished)
       const { targetMin } = await getSettings()
-      const states = await repo.allStates()
+      const { states, journey } = await currentJourney()
+      const { isOpen, introducible } = accessOf(journey)
 
       const stability = new Map<string, number>()
       const reviews: ReviewCandidate[] = states.flatMap((s) => {
@@ -368,12 +411,9 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       const succeeded = [...byItem].filter(([, ratings]) => ratings.every((r) => r >= 3)).map(([id]) => summaryItem(id))
       const toReview = [...byItem].filter(([, ratings]) => ratings.some((r) => r <= 2)).map(([id]) => summaryItem(id))
 
-      const [states, sessions] = await Promise.all([repo.allStates(), repo.allSessions()])
-      // Comme à l'accueil : un état de temps verrouillé n'est jamais proposé, il ne compte pas.
-      const open = states.filter((s) => {
-        const item = content.itemsById.get(s.itemId)
-        return item !== undefined && isOpen(item)
-      })
+      const [{ states, journey }, sessions] = await Promise.all([currentJourney(), repo.allSessions()])
+      // Comme à l'accueil : un état verrouillé n'est jamais proposé, il ne compte pas.
+      const open = states.filter(accessOf(journey).isOpenState)
       const endOfTomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2).getTime()
       return {
         done: reviews.length,
@@ -405,7 +445,32 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         reviewLogs: backup.reviewLogs,
         sessionLogs: backup.sessionLogs,
         settings: backup.settings,
+        stageProgress: backup.stageProgress,
       })
+    },
+
+    async journey() {
+      return (await currentJourney()).journey
+    },
+
+    async finishScene(stageId, ratings, now) {
+      const scene = content.scenesByStage.get(stageId)
+      if (!scene) throw new Error(`Pas de scène pour l'étape ${stageId}`)
+      if (ratings.length !== scene.lines.length) {
+        throw new Error(`Scène ${stageId} : ${ratings.length} notes pour ${scene.lines.length} répliques`)
+      }
+      const [states, records] = await Promise.all([repo.allStates(), repo.allStageProgress()])
+      const view = journeyFrom(states, records).stages.find((s) => s.stage.id === stageId)
+      if (view === undefined || view.state === 'locked' || view.state === 'soon') {
+        throw new Error(`L'étape ${stageId} n'est pas ouverte`)
+      }
+      const passed = scenePassed(ratings)
+      // Une étape déjà réussie le reste : rien à écrire.
+      if (passed && view.state === 'open') {
+        const record = records.find((r) => r.stageId === stageId)
+        await repo.putStageProgress({ ...record, stageId, sceneDoneAt: now.toISOString() })
+      }
+      return passed
     },
   }
 }

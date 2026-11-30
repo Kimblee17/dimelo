@@ -76,5 +76,10 @@ export function parseBackup(text: string): Backup {
   if (raw.settings !== null && !isSettings(raw.settings)) {
     throw new BackupError('Sauvegarde endommagée : réglages invalides.')
   }
-  return raw as unknown as Backup
+  // Progression du voyage (M5a) : absente des sauvegardes plus anciennes, elle vaut alors une liste vide.
+  const stageProgress = raw.stageProgress ?? []
+  checkRows(stageProgress, 'liste des étapes', 'étape', (row) =>
+    isString(row.stageId) && isOptional(row.sceneDoneAt, isString) && isOptional(row.validatedByPlacement, isBoolean),
+  )
+  return { ...raw, stageProgress } as unknown as Backup
 }

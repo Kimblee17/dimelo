@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { validateItem, validateItems, validateVerb } from './validate'
-import { missingKeywords } from '../checker/production'
+import { validateItem, validateItems, validateScene, validateScenes, validateVerb } from './validate'
+import { checkAnswer } from '../checker/check'
+import { checkSituation, missingKeywords } from '../checker/production'
 import { buildContent, loadContent } from './index'
 import stagesJson from './stages.json'
 import madridJson from './items/madrid.json'
+import toledoJson from './items/toledo.json'
+import scenesJson from './scenes.json'
 import verbsJson from './verbs.json'
 import type { Stage } from './types'
 
@@ -50,7 +53,7 @@ describe('validateItems', () => {
 
 describe('contenu livré', () => {
   it('ne contient aucune erreur', () => {
-    const { errors } = buildContent(stagesJson as Stage[], [...madridJson], [...verbsJson])
+    const { errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson], [...verbsJson], [...scenesJson])
     expect(errors).toEqual([])
   })
 
@@ -144,5 +147,61 @@ describe('contenu livré — M4', () => {
     const madrid = content.items.filter((i) => i.stageId === 'madrid' && i.kind !== 'verb')
     expect(madrid.filter((i) => i.sentences?.length).length).toBeGreaterThanOrEqual(40)
     expect(madrid.filter((i) => i.situations?.length).length).toBeGreaterThanOrEqual(30)
+  })
+})
+
+describe('validateScene', () => {
+  const scene = {
+    id: 'test:scene',
+    stageId: 'madrid',
+    title: 'Prueba',
+    setting: 'Une scène de test.',
+    lines: [
+      { npcEs: 'Hola.', instructionFr: 'Salue.', keywords: [['hola']], modelEs: 'Hola.' },
+      { npcEs: '¿Qué tal?', instructionFr: 'Dis que ça va.', keywords: [['bien']], modelEs: 'Muy bien.' },
+    ],
+  }
+
+  it('accepte une scène complète ; refuse une réplique sans mots-clés, une scène d’une réplique, deux scènes pour une étape', () => {
+    expect(validateScene(scene)).toBeNull()
+    expect(validateScene({ ...scene, lines: [scene.lines[0], { ...scene.lines[1], keywords: [] }] })).toMatch(/mots-clés/)
+    expect(validateScene({ ...scene, lines: [scene.lines[0]] })).toMatch(/au moins 2 répliques/)
+    expect(validateScenes([scene, { ...scene, id: 'test:autre' }]).errors[0]).toMatch(/deuxième scène/)
+  })
+})
+
+describe('contenu livré — voyage (M5a)', () => {
+  const content = loadContent()
+
+  it('10 étapes dans l’ordre du voyage, chacune avec sa grammaire', () => {
+    expect(content.stages.map((s) => s.id)).toEqual([
+      'madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla', 'granada', 'malaga',
+    ])
+    expect(content.stages.every((s) => s.grammar.length > 0)).toBe(true)
+  })
+
+  it('Tolède : au moins 40 items avec phrase à trous et phrase, 6 verbes', () => {
+    const toledo = content.items.filter((i) => i.stageId === 'toledo' && i.kind !== 'verb')
+    expect(toledo.length).toBeGreaterThanOrEqual(40)
+    expect(toledo.every((i) => i.cloze?.length && i.sentences?.length)).toBe(true)
+    expect([...content.verbsById.values()].filter((v) => v.stageId === 'toledo')).toHaveLength(6)
+  })
+
+  it('chaque étape qui a du contenu a sa scène ; 4 répliques jusqu’à l’étape 4 ; chaque modèle contient ses mots-clés', () => {
+    for (const stage of content.stages.filter((s) => content.items.some((i) => i.stageId === s.id))) {
+      const scene = content.scenesByStage.get(stage.id)
+      expect(scene, stage.id).toBeDefined()
+      if (stage.order <= 4) expect(scene!.lines, stage.id).toHaveLength(4)
+      for (const line of scene!.lines) expect(missingKeywords(line.modelEs, line.keywords), `${scene!.id} : ${line.modelEs}`).toEqual([])
+    }
+  })
+
+  it('Tolède : « En París. » suffit pour les parents, « soy soltero » est accepté', () => {
+    const sceneLine = content.scenesByStage.get('toledo')!.lines[3]
+    expect(checkSituation('En París.', sceneLine).outcome).not.toBe('wrong')
+    const parents = content.itemsById.get('toledo:los-padres')!
+    expect(checkSituation('En París.', parents.situations![0]).outcome).not.toBe('wrong')
+    const single = content.itemsById.get('toledo:estoy-soltero')!
+    expect(checkAnswer('soy soltero', { answers: [single.es, ...single.accept] }).correct).toBe(true)
   })
 })

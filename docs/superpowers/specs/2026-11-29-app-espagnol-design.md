@@ -138,7 +138,7 @@ Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du j
    - 3 si le taux de réussite des révisions des 3 dernières sessions est inférieur à 80 % ;
    - 8 s'il dépasse 90 % et qu'il ne reste aucune révision reportée ;
    - 0 si des révisions ont été reportées à l'étape 2.
-   - Ordre de choix : items de l'étape courante du voyage, d'abord ceux issus d'Anki (déjà connus en reconnaissance), puis ceux du socle ; ensuite « Mon carnet ». L'étape courante est la première étape non validée (scène non réussie et pas validée par le test de positionnement). Les items non testés des étapes validées par le test sont introduits en **rappel direct** (§ 5.4).
+   - Ordre de choix : uniquement dans les étapes débloquées, d'abord l'étape courante du voyage (d'abord les items issus d'Anki, déjà connus en reconnaissance, puis ceux du socle), puis les autres étapes débloquées dans l'ordre du voyage ; ensuite « Mon carnet ». L'étape courante est la première étape non validée (scène non réussie et pas validée par le test de positionnement). Les items non testés des étapes validées par le test sont introduits en **rappel direct** (§ 5.4).
    - Les items Anki démarrent au palier 1 comme les autres : les reconnaître ne garantit pas de savoir les produire.
 4. **Points faibles** : un tag (thème ou point de grammaire, par exemple `indefinido-irregular` ou `transports`) dont le taux de réussite sur ses 30 dernières réponses est inférieur à 70 % reçoit des items supplémentaires, même non dus (les moins stables d'abord), jusqu'à 15 % du budget. Un tag n'est jugé qu'à partir de 10 réponses, et ces items ne sont ajoutés que si aucune révision due n'est reportée.
 5. **Remplissage** : s'il reste du temps, on ajoute d'abord les révisions dues encore en attente, puis les items dus dans les 24 h.
@@ -213,7 +213,8 @@ Une carte de l'Espagne avec 10 étapes. Chaque étape a un thème, un lot d'item
 | — | Mon carnet | Items Anki ou manuels sans thème reconnu | — |
 
 - **Scène** : un dialogue de 4 à 6 répliques avec un personnage local. À chaque réplique, une consigne en français (« Commande un café au lait et demande l'addition ») ; la réponse attendue est vérifiée par mots-clés (exercice de type 5). Une scène est réussie si au plus une réplique est ratée.
-- **Déverrouillage** de l'étape suivante : au moins 70 % des items de l'étape au palier 2 ou plus, et la scène réussie, ou bien l'étape validée par le test de positionnement (§ 5.4). La scène devient disponible dès que le seuil de 70 % est atteint ; elle est alors proposée comme défi du jour.
+- **Déverrouillage** de l'étape suivante : la scène de l'étape réussie, ou l'étape validée par le test de positionnement (§ 5.4). La scène devient disponible dès qu'au moins 70 % des items de l'étape (hors conjugaisons) sont au palier 2 ou plus ; elle est alors proposée comme défi du jour (M5b) et, en attendant, depuis l'accueil et la carte. Une scène réussie le reste. Elle se joue réplique par réplique comme une réponse en situation (mêmes vérifications, voix, jugement par l'utilisateur) et ne modifie ni FSRS ni les paliers.
+- **États d'une étape** : à venir (pas encore de contenu), verrouillée, en cours, réussie. Une étape sans contenu interrompt le voyage jusqu'à l'arrivée de son contenu. L'étape en cours est la première en cours ; sinon la dernière réussie.
 - L'étape 1 est ouverte d'office. Les étapes visitées restent dans les révisions.
 
 ## 7. Les défis
@@ -297,7 +298,7 @@ interface Verb {
 }
 
 interface Scene {
-  id: string; stageId: StageId; title: string;
+  id: string; stageId: StageId; title: string; setting: string;
   lines: { npcEs: string; instructionFr: string; keywords: string[][]; modelEs: string }[];
 }
 
@@ -314,7 +315,7 @@ interface SessionLog { id: string; startedAt: string; endedAt?: string; targetMi
                        steps?: SessionStep[]; index?: number;       // reprise le même jour (§ 3)
                        challenge?: { kind: string; key: string; score: number } }
 interface ChallengeRecord { key: string; best: number; history: { at: string; score: number }[] }
-interface StageProgress { stageId: StageId; unlockedAt: string; sceneDoneAt?: string;
+interface StageProgress { stageId: StageId; unlockedAt?: string; sceneDoneAt?: string;
                           validatedByPlacement?: boolean }
 interface PlacementLog { at: string; stagesTested: StageId[]; knownItemIds: string[];
                          validatedStages: StageId[] }
@@ -326,6 +327,10 @@ interface Settings { targetMin: 10 | 12 | 15;
                      ai: { enabled: boolean; apiKey?: string; model: 'claude-opus-5-5' | 'claude-haiku-5-5' };
                      lastBackupAt?: string }
 ```
+
+Le déverrouillage d'une étape se calcule à partir des étapes réussies ; seule la première réussite de sa scène est enregistrée (`sceneDoneAt`).
+
+Une étape (`Stage`) a un identifiant, un ordre, une ville, un titre, un thème et un point de grammaire (`grammar`).
 
 `FsrsCard` est le type `Card` de `ts-fsrs`, sérialisé (dates en ISO).
 
@@ -392,6 +397,10 @@ interface Settings { targetMin: 10 | 12 | 15;
 2. **M2, adaptatif complet** : paliers 3-4, composeur complet (§ 5.3), découverte et rappels, points faibles, rampe de démarrage (§ 5.5), sessions allégées (§ 5.6), bilan, série de jours, sauvegarde JSON. Le bilan indique le temps d'exercice, pas le temps écoulé (une session peut être mise en pause).
 3. **M3, voix** : reconnaissance et synthèse vocales, repli clavier, réglages « Voix » (répondre à voix haute, écouter les réponses, vitesse).
 4. **M4, conjugaison et phrases** : verbes (ser, tener, estar, llamarse, hablar, vivir pour Madrid), exercices de type conjugaison, phrase et situation, vérification par mots-clés et jugement par l'utilisateur, contenu de Madrid pour les paliers 3 et 4. Seul le présent est proposé tant que le voyage (M5) n'ouvre pas d'autres étapes.
-5. **M5, voyage et défis** : carte, 10 étapes de contenu, scènes, déverrouillage, 3 défis et records, test de positionnement (§ 5.4), jauge de niveau A1/A2 (§ 5.7).
+5. **M5, voyage et défis**, livré en plusieurs parties :
+   - **M5a, voyage** : carte des 10 étapes, déverrouillage, scènes d'étape, étape en cours sur l'accueil, contenu de Tolède (étape 2) ;
+   - **M5b, défis** : Rafale, Conjugaison, Scène express, records, défi dans la session (§ 5.3, étapes 7 et 8) ;
+   - **M5c** : test de positionnement (§ 5.4) et jauge de niveau A1/A2 (§ 5.7) ;
+   - puis le contenu des étapes 3 à 10, quelques étapes à la fois.
 6. **M6, contenu personnel** : scripts d'import Anki et PDF, curation, « Mon carnet », ajout manuel.
 7. **M7, mode IA** : réglages, conversation, correction fine, retour vers le SRS.

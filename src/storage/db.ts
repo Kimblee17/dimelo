@@ -64,11 +64,21 @@ export interface SettingsRow {
   lastBackupAt?: string
 }
 
+/** Progression du voyage : une ligne par étape réussie (spec § 9). */
+export interface StageProgressRow {
+  stageId: string
+  /** Scène de l'étape réussie. */
+  sceneDoneAt?: string
+  /** Étape validée par le test de positionnement (M5c). */
+  validatedByPlacement?: boolean
+}
+
 export type DimeloDb = Dexie & {
   itemStates: EntityTable<ItemStateRow, 'itemId'>
   reviewLogs: EntityTable<ReviewLogRow, 'id'>
   sessionLogs: EntityTable<SessionLogRow, 'id'>
   settings: EntityTable<SettingsRow, 'id'>
+  stageProgress: EntityTable<StageProgressRow, 'stageId'>
 }
 
 /** `options` permet de fournir une autre implémentation d'IndexedDB (stockage en mémoire). */
@@ -80,5 +90,6 @@ export function openDb(name = 'dimelo', options?: DexieOptions): DimeloDb {
     sessionLogs: 'id, startedAt',
   })
   db.version(2).stores({ settings: 'id' })
+  db.version(3).stores({ stageProgress: 'stageId' })
   return db
 }
