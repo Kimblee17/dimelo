@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M4 : vérification des conjugaisons, phrases et situations
+
+- Conjugaison : une autre personne du même temps est refusée même à une lettre près ; les vraies fautes de frappe restent tolérées.
+- Phrases et situations (`checker/production`) : mots-clés par groupes de synonymes (sans accents, fautes tolérées), réponse incertaine laissée au jugement de l'utilisateur.
+- Réponses dictées : la meilleure transcription est retenue pour toute vérification.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M4
 
 - Plan M4 (6 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-29-m4-conjugaison.md` : vérification des conjugaisons, phrases et situations, verbes de Madrid et items de conjugaison, phrases et situations pour Madrid, temps débloqués, personne tirée et erreurs par personne, moteur, cartes de conjugaison, de phrase et de situation.

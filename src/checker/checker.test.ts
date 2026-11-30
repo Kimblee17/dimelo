@@ -116,3 +116,24 @@ describe('hintFor', () => {
     expect(hintFor('el billete', 0)).toBe('')
   })
 })
+
+describe('checkAnswer — formes refusées (conjugaison)', () => {
+  const tiene: CheckTarget = { answers: ['tiene', 'él tiene'], reject: ['tengo', 'tienes', 'tenemos', 'tenéis', 'tienen'] }
+
+  it('une autre personne du même temps est fausse, même à une lettre près', () => {
+    expect(checkAnswer('tienes', tiene).outcome).toBe('wrong')
+    expect(checkAnswer('tienen', tiene).outcome).toBe('wrong')
+  })
+
+  it('les vraies fautes de frappe et le pronom restent acceptés', () => {
+    expect(checkAnswer('tine', tiene).outcome).toBe('typo')
+    expect(checkAnswer('él tiene', tiene).outcome).toBe('exact')
+    expect(checkAnswer('el tiene', tiene).outcome).toBe('accent')
+  })
+
+  it('comparaison sans accents : « estas » est refusé quand « está » est attendu', () => {
+    const esta: CheckTarget = { answers: ['está'], reject: ['estoy', 'estás', 'estamos', 'estáis', 'están'] }
+    expect(checkAnswer('estas', esta).outcome).toBe('wrong')
+    expect(checkAnswer('esta', esta).outcome).toBe('accent')
+  })
+})

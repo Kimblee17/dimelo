@@ -9,6 +9,11 @@ export interface CheckTarget {
   answers: string[]
   /** Renseigné pour les noms : l'article devient obligatoire. */
   gender?: Gender
+  /**
+   * Réponses fausses même si elles sont proches de l'attendue (conjugaison : les autres
+   * personnes du même temps). Comparées sans accents.
+   */
+  reject?: string[]
 }
 
 export interface CheckResult {
@@ -43,6 +48,7 @@ export function checkAnswer(rawInput: string, target: CheckTarget): CheckResult 
   if (answers.includes(input)) return result('exact')
 
   const bare = stripAccents(input)
+  if (target.reject?.some((r) => stripAccents(normalize(r)) === bare)) return result('wrong')
   const bareAnswers = answers.map(stripAccents)
   if (bareAnswers.includes(bare)) return result('accent')
 
