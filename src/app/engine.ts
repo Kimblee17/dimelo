@@ -405,6 +405,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         reviewLogs: backup.reviewLogs,
         sessionLogs: backup.sessionLogs,
         settings: backup.settings,
+        stageProgress: backup.stageProgress,
       })
     },
   }

@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-30 — M5a : progression du voyage enregistrée
+
+- Base en version 3 : table `stageProgress` (étapes réussies). Elle est exportée et importée avec la sauvegarde ; une sauvegarde plus ancienne reste lisible.
+
+---
+
 ## 2026-11-30 — M5a : logique du voyage
 
 - `journey` : état de chaque étape (à venir, verrouillée, en cours, réussie), scène disponible à 70 % des items au palier 2, étape en cours, étapes débloquées ; note d'une réplique de scène et réussite (au plus une réplique ratée).

@@ -22,6 +22,7 @@ const data: StoredData = {
     { id: 's1', startedAt: '2026-12-01T09:00:00.000Z', targetMin: 12, mode: 'ramp', planned: 1, done: 1, success: 1, reviewSuccess: 1, newCount: 1 },
   ],
   settings: { id: 'settings', targetMin: 12 },
+  stageProgress: [{ stageId: 'madrid', sceneDoneAt: '2026-12-01T10:00:00.000Z' }],
 }
 const now = new Date('2026-12-01T10:00:00Z')
 const backup = createBackup(data, now)
@@ -82,5 +83,16 @@ describe('sauvegarde — erreurs par personne (M4)', () => {
     expect(parseBackup(withErrors([0, 1, 0, 2, 0, 0])).itemStates[0].personErrors).toEqual([0, 1, 0, 2, 0, 0])
     expect(() => parseBackup(withErrors([0, 1]))).toThrow('état n° 1 invalide')
     expect(() => parseBackup(withErrors([0, -1, 0, 0, 0, 0]))).toThrow('état n° 1 invalide')
+  })
+})
+
+describe('sauvegarde — progression du voyage (M5a)', () => {
+  it('garde les étapes réussies ; une sauvegarde plus ancienne, sans voyage, donne une liste vide', () => {
+    expect(parseBackup(JSON.stringify(backup)).stageProgress).toEqual([{ stageId: 'madrid', sceneDoneAt: '2026-12-01T10:00:00.000Z' }])
+    expect(parseBackup(withChange((b) => delete b.stageProgress)).stageProgress).toEqual([])
+  })
+
+  it('refuse une étape endommagée', () => {
+    expect(() => parseBackup(withChange((b) => (b.stageProgress = [{ stageId: 3 }])))).toThrow('Sauvegarde endommagée : étape n° 1 invalide.')
   })
 })
