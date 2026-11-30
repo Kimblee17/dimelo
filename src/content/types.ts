@@ -67,6 +67,25 @@ export interface Stage {
   city: string
   title: string
   theme: string
+  /** Point de grammaire mis en avant (spec § 6). */
+  grammar: string
+}
+
+/** Réplique d'une scène : réponse libre vérifiée par mots-clés, comme une situation (spec § 6). */
+export interface SceneLine {
+  npcEs: string
+  instructionFr: string
+  keywords: string[][]
+  modelEs: string
+}
+
+export interface Scene {
+  id: string
+  stageId: StageId
+  title: string
+  /** Mise en situation, en français. */
+  setting: string
+  lines: SceneLine[]
 }
 
 export interface Content {
@@ -74,4 +93,6 @@ export interface Content {
   items: Item[]
   itemsById: Map<string, Item>
   verbsById: Map<string, Verb>
+  /** Scène de chaque étape qui en a une. */
+  scenesByStage: Map<StageId, Scene>
 }

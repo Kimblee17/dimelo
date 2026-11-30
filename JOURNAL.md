@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M5a : étapes, scènes et contenu de Tolède
+
+- Les 10 étapes du voyage, avec leur point de grammaire.
+- Scènes de Madrid (arrivée à l'hôtel) et de Tolède (la famille de Lucía), 4 répliques chacune, validées au chargement.
+- Tolède : 42 items (famille, décrire une personne) avec phrase à trous, phrase à traduire et 28 situations ; verbes hacer, salir, poner, venir, decir, traer.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M5a (voyage)
 
 - M5 découpé : M5a voyage, M5b défis, M5c test de positionnement et jauge A1/A2, puis le contenu des étapes 3 à 10.

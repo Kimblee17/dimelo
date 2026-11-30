@@ -28,5 +28,35 @@
     "forms": {
       "presente": ["vivo", "vives", "vive", "vivimos", "vivís", "viven"],
       "perfecto": ["he vivido", "has vivido", "ha vivido", "hemos vivido", "habéis vivido", "han vivido"],
-      "indefinido": ["viví", "viviste", "vivió", "vivimos", "vivisteis", "vivieron"] } }
+      "indefinido": ["viví", "viviste", "vivió", "vivimos", "vivisteis", "vivieron"] } },
+  { "id": "hacer", "infinitive": "hacer", "fr": "faire", "irregular": true, "level": "A1", "stageId": "toledo", "tags": ["verbes", "irreguliers-go"],
+    "forms": {
+      "presente": ["hago", "haces", "hace", "hacemos", "hacéis", "hacen"],
+      "perfecto": ["he hecho", "has hecho", "ha hecho", "hemos hecho", "habéis hecho", "han hecho"],
+      "indefinido": ["hice", "hiciste", "hizo", "hicimos", "hicisteis", "hicieron"] } },
+  { "id": "salir", "infinitive": "salir", "fr": "sortir, partir", "irregular": true, "level": "A1", "stageId": "toledo", "tags": ["verbes", "irreguliers-go"],
+    "forms": {
+      "presente": ["salgo", "sales", "sale", "salimos", "salís", "salen"],
+      "perfecto": ["he salido", "has salido", "ha salido", "hemos salido", "habéis salido", "han salido"],
+      "indefinido": ["salí", "saliste", "salió", "salimos", "salisteis", "salieron"] } },
+  { "id": "poner", "infinitive": "poner", "fr": "mettre", "irregular": true, "level": "A1", "stageId": "toledo", "tags": ["verbes", "irreguliers-go"],
+    "forms": {
+      "presente": ["pongo", "pones", "pone", "ponemos", "ponéis", "ponen"],
+      "perfecto": ["he puesto", "has puesto", "ha puesto", "hemos puesto", "habéis puesto", "han puesto"],
+      "indefinido": ["puse", "pusiste", "puso", "pusimos", "pusisteis", "pusieron"] } },
+  { "id": "venir", "infinitive": "venir", "fr": "venir", "irregular": true, "level": "A1", "stageId": "toledo", "tags": ["verbes", "irreguliers-go"],
+    "forms": {
+      "presente": ["vengo", "vienes", "viene", "venimos", "venís", "vienen"],
+      "perfecto": ["he venido", "has venido", "ha venido", "hemos venido", "habéis venido", "han venido"],
+      "indefinido": ["vine", "viniste", "vino", "vinimos", "vinisteis", "vinieron"] } },
+  { "id": "decir", "infinitive": "decir", "fr": "dire", "irregular": true, "level": "A1", "stageId": "toledo", "tags": ["verbes", "irreguliers-go"],
+    "forms": {
+      "presente": ["digo", "dices", "dice", "decimos", "decís", "dicen"],
+      "perfecto": ["he dicho", "has dicho", "ha dicho", "hemos dicho", "habéis dicho", "han dicho"],
+      "indefinido": ["dije", "dijiste", "dijo", "dijimos", "dijisteis", "dijeron"] } },
+  { "id": "traer", "infinitive": "traer", "fr": "apporter", "irregular": true, "level": "A2", "stageId": "toledo", "tags": ["verbes", "irreguliers-go"],
+    "forms": {
+      "presente": ["traigo", "traes", "trae", "traemos", "traéis", "traen"],
+      "perfecto": ["he traído", "has traído", "ha traído", "hemos traído", "habéis traído", "han traído"],
+      "indefinido": ["traje", "trajiste", "trajo", "trajimos", "trajisteis", "trajeron"] } }
 ]

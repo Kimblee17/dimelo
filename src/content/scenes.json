@@ -1,0 +1,16 @@
+[
+  { "id": "madrid:hotel", "stageId": "madrid", "title": "Llegada al hotel", "setting": "Tu arrives à ton hôtel, en plein centre de Madrid.",
+    "lines": [
+      { "npcEs": "Buenas tardes, ¿en qué puedo ayudarle?", "instructionFr": "Salue-le et dis que tu as une réservation.", "keywords": [["buenas tardes", "hola", "buenas"], ["reserva", "reservado", "reservada"]], "modelEs": "Buenas tardes, tengo una reserva." },
+      { "npcEs": "¿A nombre de quién?", "instructionFr": "Dis qu'elle est au nom de Martin.", "keywords": [["martin"]], "modelEs": "A nombre de Martin." },
+      { "npcEs": "Muy bien. ¿Para cuántas noches?", "instructionFr": "Réponds : pour deux nuits.", "keywords": [["dos noches"]], "modelEs": "Para dos noches." },
+      { "npcEs": "Aquí tiene la llave. Habitación doce.", "instructionFr": "Remercie-le et demande si le petit-déjeuner est compris.", "keywords": [["gracias"], ["desayuno"]], "modelEs": "Gracias. ¿El desayuno está incluido?" }
+    ] },
+  { "id": "toledo:familia", "stageId": "toledo", "title": "La familia de Lucía", "setting": "Lucía, une amie de Tolède, te montre des photos de famille et te pose des questions.",
+    "lines": [
+      { "npcEs": "¡Hola! ¿Tienes hermanos?", "instructionFr": "Dis que tu as une sœur et un frère.", "keywords": [["hermana"], ["hermano"]], "modelEs": "Sí, tengo una hermana y un hermano." },
+      { "npcEs": "¿Cuántos años tiene tu hermana?", "instructionFr": "Dis qu'elle a vingt ans.", "keywords": [["veinte"]], "modelEs": "Tiene veinte años." },
+      { "npcEs": "¿Y cómo es?", "instructionFr": "Dis qu'elle est grande et brune.", "keywords": [["alta"], ["morena"]], "modelEs": "Es alta y morena." },
+      { "npcEs": "¿Dónde viven tus padres?", "instructionFr": "Dis que tes parents habitent à Paris.", "keywords": [["viven"], ["paris"]], "modelEs": "Mis padres viven en París." }
+    ] }
+]
