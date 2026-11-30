@@ -59,7 +59,7 @@ describe('test de positionnement', () => {
     expect(await screen.findByText('Étape 1 · Madrid — question 1 sur 6')).toBeInTheDocument()
     for (const stage of plan) for (const question of stage.questions) await answer(user, answerOf(engine, question))
     expect(await screen.findByRole('heading', { name: 'Test terminé' })).toBeInTheDocument()
-    expect(screen.getByText('12 mots déjà connus : rangés dans tes révisions.')).toBeInTheDocument()
+    expect(screen.getByText('12 éléments déjà connus : rangés dans tes révisions.')).toBeInTheDocument()
     expect(screen.getByText(/Étapes validées : Madrid, Toledo\./)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
     expect(await screen.findByText('Étape réussie. La suite du voyage arrive bientôt.')).toBeInTheDocument()
@@ -76,7 +76,7 @@ describe('test de positionnement', () => {
       await user.click(await screen.findByRole('button', { name: 'Je ne sais pas' }))
       await user.click(await screen.findByRole('button', { name: 'Continuer' }))
     }
-    expect(await screen.findByText('Aucun mot n’était encore connu : le voyage commence par le début.')).toBeInTheDocument()
+    expect(await screen.findByText('Aucun nouveau mot n’était déjà connu : ils arriveront en découverte, au fil des sessions.')).toBeInTheDocument()
     expect(screen.queryByText(/Étape validée|Étapes validées/)).not.toBeInTheDocument()
     expect((await engine.journey()).current.stage.id).toBe('madrid')
   })
@@ -98,6 +98,27 @@ describe('test de positionnement', () => {
     render(<App engine={empty} />)
     await user.click(await screen.findByRole('button', { name: 'Faire le test' }))
     expect(await screen.findByRole('heading', { name: 'Rien à tester' })).toBeInTheDocument()
+  })
+
+  it('depuis les réglages, le bouton de sortie ramène aux réglages', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    const empty: Engine = { ...engine, placementPlan: async () => [] }
+    render(<App engine={empty} />)
+    await user.click(await screen.findByRole('button', { name: 'Réglages' }))
+    await user.click(await screen.findByRole('button', { name: 'Refaire le test' }))
+    expect(await screen.findByRole('heading', { name: 'Rien à tester' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Retour aux réglages' }))
+    expect(await screen.findByRole('heading', { name: 'Test de positionnement' })).toBeInTheDocument()
+  })
+
+  it('erreur de préparation : titre neutre', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    const broken: Engine = { ...engine, placementPlan: async () => Promise.reject(new Error('boom')) }
+    render(<App engine={broken} />)
+    await user.click(await screen.findByRole('button', { name: 'Faire le test' }))
+    expect(await screen.findByRole('heading', { name: 'Le test n’a pas pu aboutir' })).toBeInTheDocument()
   })
 })
 

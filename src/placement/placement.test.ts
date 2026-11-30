@@ -62,6 +62,8 @@ describe('isKnown', () => {
     expect(isKnown(answer({ hint: 1 }), defaultMs)).toBe(false)
     expect(isKnown(answer({ outcome: 'wrong' }), defaultMs)).toBe(false)
     expect(isKnown(answer({ outcome: 'skipped' }), defaultMs)).toBe(false)
+    expect(isKnown(answer({ outcome: 'self-hard' }), defaultMs)).toBe(false)
+    expect(isKnown(answer({ outcome: 'self-good' }), defaultMs)).toBe(true)
   })
 })
 

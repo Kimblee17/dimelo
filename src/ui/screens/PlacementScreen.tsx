@@ -11,6 +11,8 @@ interface Props {
   engine: Engine
   /** Test fini ou abandonné : retour à l'écran d'origine. */
   onDone: () => void
+  /** Libellé du bouton de sortie (résultat, erreur, rien à tester). */
+  backLabel?: string
   speech?: Speech
   now?: () => Date
 }
@@ -33,7 +35,7 @@ const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
  * Test de positionnement (spec § 5.4) : quelques questions par étape, dans l'ordre du voyage,
  * sans chrono visible. Il s'arrête après deux étapes ratées d'affilée.
  */
-export function PlacementScreen({ engine, onDone, speech = NO_SPEECH, now = currentDate }: Props) {
+export function PlacementScreen({ engine, onDone, backLabel = 'Retour à l’accueil', speech = NO_SPEECH, now = currentDate }: Props) {
   const [phase, setPhase] = useState<Phase>({ name: 'loading' })
   const [plan, setPlan] = useState<PlacementStage[]>([])
   const answers = useRef<PlacementAnswer[]>([])
@@ -160,7 +162,7 @@ export function PlacementScreen({ engine, onDone, speech = NO_SPEECH, now = curr
           <h1>Rien à tester</h1>
           <p>Tous les mots disponibles sont déjà dans tes révisions.</p>
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
-            Retour
+            {backLabel}
           </button>
         </section>
       )}
@@ -173,8 +175,8 @@ export function PlacementScreen({ engine, onDone, speech = NO_SPEECH, now = curr
           <h1 id="placement-result">Test terminé</h1>
           <p role="status">
             {phase.result.knownItemIds.length > 0
-              ? `${plural(phase.result.knownItemIds.length, 'mot')} déjà ${phase.result.knownItemIds.length > 1 ? 'connus' : 'connu'} : rangés dans tes révisions.`
-              : 'Aucun mot n’était encore connu : le voyage commence par le début.'}
+              ? `${plural(phase.result.knownItemIds.length, 'élément')} déjà ${phase.result.knownItemIds.length > 1 ? 'connus' : 'connu'} : ${phase.result.knownItemIds.length > 1 ? 'rangés' : 'rangé'} dans tes révisions.`
+              : 'Aucun nouveau mot n’était déjà connu : ils arriveront en découverte, au fil des sessions.'}
           </p>
           {phase.result.validatedStages.length > 0 && (
             <p>
@@ -183,7 +185,7 @@ export function PlacementScreen({ engine, onDone, speech = NO_SPEECH, now = curr
             </p>
           )}
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
-            Retour à l’accueil
+            {backLabel}
           </button>
         </section>
       )}
@@ -191,10 +193,10 @@ export function PlacementScreen({ engine, onDone, speech = NO_SPEECH, now = curr
       {phase.name === 'error' && (
         <section className="card stack" role="alert">
           <span className="eyebrow">Test de positionnement</span>
-          <h1>Test non enregistré</h1>
+          <h1>Le test n’a pas pu aboutir</h1>
           <p>Le test n’a pas pu être préparé ou enregistré. Réessaie dans un instant.</p>
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
-            Retour à l’accueil
+            {backLabel}
           </button>
         </section>
       )}

@@ -160,7 +160,7 @@ export function Home({
         </section>
       )}
 
-      {stats !== null && stats.streak > 0 &&<p className="streak">Série : {days(stats.streak)} d’affilée</p>}
+      {stats !== null && stats.streak > 0 && <p className="streak">Série : {days(stats.streak)} d’affilée</p>}
 
       <button type="button" className="btn btn-primary btn-block" onClick={onStart} disabled={stats === null}>
         {stats?.resumable ? 'Reprendre la session' : 'Commencer la session'}

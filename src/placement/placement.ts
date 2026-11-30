@@ -77,9 +77,9 @@ export function buildPlacement(stages: PlacementCandidates[], random: () => numb
   })
 }
 
-/** Juste, sans indice et rapide : l'item est déjà connu. */
+/** Juste, sans indice et rapide : l'item est déjà connu (« à peu près » ne compte pas). */
 export function isKnown(answer: PlacementAnswer, defaultMs: (exercise: PlacementExercise) => number): boolean {
-  const correct = answer.outcome !== 'wrong' && answer.outcome !== 'skipped'
+  const correct = answer.outcome !== 'wrong' && answer.outcome !== 'skipped' && answer.outcome !== 'self-hard'
   return correct && answer.hint === 0 && answer.ms < KNOWN_SLACK * defaultMs(answer.exercise)
 }
 

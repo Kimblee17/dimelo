@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-11-30 — M5c : correctifs de la revue finale
+
+- Résultat du test : texte neutre quand aucun nouveau mot n’était connu (juste aussi pour un test refait depuis les réglages) ; « éléments » au lieu de « mots » (les conjugaisons comptent aussi).
+- Bouton de sortie selon l’origine (`backLabel`) : « Retour aux réglages » quand le test est lancé depuis les réglages ; titre d’erreur neutre « Le test n’a pas pu aboutir ».
+- « À peu près » (`self-hard`) ne compte plus comme « déjà connu » ; espace manquant corrigé dans l’accueil.
+- Suivi : dette technique de M5c ajoutée à `A_FAIRE.md`.
+
+---
+
 ## 2026-11-30 — M5c : spec à jour et suivi
 
 - Spec : offre et abandon du test, choix des questions, items déjà connus, validation en chaîne (§ 5.4) ; affichage de la jauge (§ 5.7) ; `direct` et `PlacementLog.id` (§ 9).

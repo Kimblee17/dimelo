@@ -87,6 +87,14 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **session** : le rognage peut retirer une reprise insérée après « Je ne sais pas »
 - **ui** : « Quitter » pendant la scène d'étape jouée en défi termine la session (bilan) au lieu de la mettre en pause, sans barre de progression de session ; la barre de la scène express n'est pas synchronisée avec le temps compté (écoutes ratées, jugement) et la lecture de la réplique mange le chrono ; réponse tardive de la scène express non testée en UI ; `role="status"` sur toute la carte de résultat ; `now` par défaut de `ChallengeStep` recréé à chaque rendu ; titres h1/h2 incohérents
 
+## Dette technique relevée en M5c
+
+- **placement** : une étape avec 1 ou 2 items restant à tester se valide à 1/1 ou 2/2 (envisager un minimum de questions) ; les expressions sont demandées en « mot » avec la limite de 12 s ; test de la personne tirée sans borne haute
+- **session** : variable `_direct` inutilisée dans `expandFailedDirect` ; après un rappel direct raté, un rappel raté n'est plus réinséré
+- **storage** : `id` des tests de positionnement non validé à l'import ; pas de test de migration v4 → v5
+- **engine** : `tenseOfStage` dépend de l'ordre des clés de `TENSE_STAGE` ; un test refait pendant une session ouverte compte ses items connus dans cette session (et une fiche encore prévue peut faire redescendre l'item) ; `finishPlacement` sans transaction et sans contrôle que les réponses appartiennent aux questions ; tests manquants (`sceneDoneAt` conservé à la validation, étapes déjà réussies au second test, offre après une session finie)
+- **ui** : « Quitter » pendant le test perd toutes les réponses sans confirmation ; « Non merci » sans garde contre le double appui, l'accueil clignote au rechargement ; arrêt anticipé et rappels après un rappel direct raté non testés en UI ; « Refaire le test » testé seulement avec « Plus tard » ; région `aria-label="Niveau"` superflue
+
 ## Idées hors v1
 
 - Saison 2 du voyage pour viser le B1 : imparfait face à l'indefinido, futur simple, conditionnel, pronoms compléments, donner son avis, bases du subjonctif

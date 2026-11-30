@@ -75,7 +75,8 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
   }
   if (screen.name === 'placement') {
     const back = screen.from === 'settings' ? () => setScreen({ name: 'settings' }) : home
-    return <PlacementScreen engine={engine} speech={speech} onDone={back} />
+    const backLabel = screen.from === 'settings' ? 'Retour aux réglages' : undefined
+    return <PlacementScreen engine={engine} speech={speech} onDone={back} backLabel={backLabel} />
   }
   if (screen.name === 'map') {
     return <MapScreen engine={engine} onBack={home} onScene={(stageId) => setScreen({ name: 'scene', stageId })} />
