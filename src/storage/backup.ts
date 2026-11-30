@@ -89,5 +89,11 @@ export function parseBackup(text: string): Backup {
     Array.isArray(row.history) &&
     row.history.every((entry) => isObject(entry) && isString(entry.at) && isNumber(entry.score)),
   )
-  return { ...raw, stageProgress, challengeRecords } as unknown as Backup
+  // Tests de positionnement (M5c) : absents des sauvegardes plus anciennes, ils valent alors une liste vide.
+  const placementLogs = raw.placementLogs ?? []
+  const isStringList = (value: unknown) => Array.isArray(value) && value.every(isString)
+  checkRows(placementLogs, 'liste des tests de positionnement', 'test de positionnement', (row) =>
+    isString(row.at) && isStringList(row.stagesTested) && isStringList(row.knownItemIds) && isStringList(row.validatedStages),
+  )
+  return { ...raw, stageProgress, challengeRecords, placementLogs } as unknown as Backup
 }

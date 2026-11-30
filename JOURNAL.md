@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-30 — M5c : base en version 5
+
+- Table `placementLogs` (tests de positionnement passés ou refusés), lue, exportée et remplacée avec le reste ; une sauvegarde plus ancienne, sans journal, reste lisible.
+
+---
+
 ## 2026-11-30 — M5c : règles du test de positionnement et de la jauge
 
 - Module pur `placement/` : 5 mots et 1 conjugaison par étape, items déjà connus (juste, sans indice, en moins de 1,5 × la durée par défaut), arrêt après 2 étapes à 2/6 ou moins, étapes validées à 5/6 en chaîne.

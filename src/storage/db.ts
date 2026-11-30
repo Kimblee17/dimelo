@@ -82,6 +82,15 @@ export interface StageProgressRow {
 /** Record d'un défi (spec § 9). */
 export type ChallengeRecordRow = ChallengeRecord
 
+/** Un test de positionnement passé ou refusé (spec § 9, `PlacementLog`) ; refusé : listes vides. */
+export interface PlacementLogRow {
+  id?: number
+  at: string
+  stagesTested: string[]
+  knownItemIds: string[]
+  validatedStages: string[]
+}
+
 export type DimeloDb = Dexie & {
   itemStates: EntityTable<ItemStateRow, 'itemId'>
   reviewLogs: EntityTable<ReviewLogRow, 'id'>
@@ -89,6 +98,7 @@ export type DimeloDb = Dexie & {
   settings: EntityTable<SettingsRow, 'id'>
   stageProgress: EntityTable<StageProgressRow, 'stageId'>
   challengeRecords: EntityTable<ChallengeRecordRow, 'key'>
+  placementLogs: EntityTable<PlacementLogRow, 'id'>
 }
 
 /** `options` permet de fournir une autre implémentation d'IndexedDB (stockage en mémoire). */
@@ -102,5 +112,6 @@ export function openDb(name = 'dimelo', options?: DexieOptions): DimeloDb {
   db.version(2).stores({ settings: 'id' })
   db.version(3).stores({ stageProgress: 'stageId' })
   db.version(4).stores({ challengeRecords: 'key' })
+  db.version(5).stores({ placementLogs: '++id' })
   return db
 }

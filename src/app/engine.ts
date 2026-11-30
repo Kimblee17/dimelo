@@ -570,6 +570,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         settings: backup.settings,
         stageProgress: backup.stageProgress,
         challengeRecords: backup.challengeRecords,
+        placementLogs: backup.placementLogs,
       })
     },
 
