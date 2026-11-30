@@ -148,15 +148,15 @@ Entrées : réglages, `ItemState`, `ReviewLog`, progression du voyage, date du j
 
 ### 5.4 Calibrage initial : le test de positionnement
 
-Il est proposé au premier lancement (on peut le passer) et peut être refait depuis les réglages ; il ne porte alors que sur des items pas encore introduits.
+Il est proposé au premier lancement (on peut le passer) et peut être refait depuis les réglages ; il ne porte alors que sur des items pas encore introduits. La proposition est une carte de l'accueil, affichée tant que rien n'est introduit, qu'aucune session n'est terminée et qu'aucun test n'a été passé ni refusé ; un refus est journalisé comme un test vide. Quitter le test en cours n'enregistre rien.
 
 - **Durée** : ~5 min au plus, sans chrono visible ; le temps de réponse est mesuré.
-- **Contenu** : pour chaque étape dans l'ordre du voyage, 5 items tirés au hasard (exercice « traduction de mot ») et 1 conjugaison correspondant au point de grammaire de l'étape. Seules les étapes qui ont du contenu sont testées.
+- **Contenu** : pour chaque étape dans l'ordre du voyage, 5 items tirés au hasard (exercice « traduction de mot ») et 1 conjugaison correspondant au point de grammaire de l'étape : un verbe de l'étape, au dernier temps introduit par elle ou par une étape précédente (§ 5.7), à une personne tirée au hasard. Seules les étapes qui ont du contenu sont testées ; s'il reste moins d'items à tester, l'étape a moins de questions, et une étape sans rien à tester est sautée. Chaque question se joue sur la carte d'exercice habituelle (voix comprise), sans chrono visible.
 - **Arrêt anticipé** : le test s'arrête après 2 étapes consécutives à 2/6 ou moins.
 - **Résultats**
-  - Item juste en moins de 1,5 × la durée par défaut du § 4 → **déjà connu** : il entre directement au palier 2, et sa fiche FSRS reçoit une première révision *Good* (prochaine échéance dans quelques jours).
+  - Item juste, sans indice, en moins de 1,5 × la durée par défaut du § 4 → **déjà connu** : il entre directement au palier 2 (au palier 1 pour une conjugaison, qui n'en a qu'un), et sa fiche FSRS reçoit une première révision *Good* (prochaine échéance dans quelques jours).
   - Item faux ou lent → traité comme une nouveauté ordinaire.
-  - Étape à 5/6 ou plus, si toutes les étapes précédentes le sont aussi → **validée par le test** : débloquée, sa scène n'est pas exigée (elle reste jouable en Scène express).
+  - Étape à 5/6 ou plus (en proportion des questions posées), si toutes les étapes précédentes le sont aussi ou étaient déjà réussies → **validée par le test** : débloquée, sa scène n'est pas exigée (elle reste jouable en Scène express). Une étape non jouée (test arrêté) interrompt la chaîne.
   - Les items non testés d'une étape validée sont introduits en **rappel direct** : pas de fiche de découverte, l'item est demandé tout de suite. S'il est raté, la fiche de découverte s'affiche et l'item suit le parcours normal.
 - **Sans test** : on démarre à Madrid, tout en nouveautés ordinaires.
 
@@ -192,7 +192,7 @@ La difficulté augmente sur cinq axes, toujours déclenchés par les résultats 
 | Longueur | Phrases du palier 3 : 6 mots au plus dans les étapes 1 à 4, 10 au plus ensuite. Scènes : 4 répliques (étapes 1 à 4), 5 (étapes 5 à 7), 6 (étapes 8 à 10) |
 | Rapidité | Les seuils *Easy* et *Hard* suivent la médiane personnelle (§ 5.1) : ils se resserrent à mesure que l'utilisateur va plus vite |
 
-**Jauge de niveau** (écran d'accueil) : « A1 : x % · A2 : y % ». x et y sont la part des items de ce niveau qui sont « maîtrisés » (§ 5.2), tous items confondus : socle, Anki et manuels classés A1 ou A2. Le niveau est atteint en production quand au moins 80 % des items du niveau sont maîtrisés et que les scènes des étapes correspondantes sont réussies : étapes 1 à 5 pour A1, 6 à 10 pour A2.
+**Jauge de niveau** (écran d'accueil, une barre par niveau sous les statistiques, avec la mention « atteint ») : « A1 : x % · A2 : y % ». x et y sont la part des items de ce niveau qui sont « maîtrisés » (§ 5.2), tous items confondus : socle, Anki et manuels classés A1 ou A2. Le niveau est atteint en production quand au moins 80 % des items du niveau sont maîtrisés et que les scènes des étapes correspondantes sont réussies : étapes 1 à 5 pour A1, 6 à 10 pour A2.
 
 ## 6. Le voyage (fil narratif)
 
@@ -318,7 +318,8 @@ interface SessionLog { id: string; startedAt: string; endedAt?: string; targetMi
                        plannedMs?: number;                          // durée prévue du cœur (§ 5.3, étape 7)
                        challenge?: { kind: 'burst' | 'conjugation' | 'express'; key: string; score: number } }
 type SessionStep = { kind: 'discover'; itemId: string }
-                 | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean; person?: Person }
+                 | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean; person?: Person;
+                     direct?: boolean }                                 // rappel direct (§ 5.4)
                  | { kind: 'challenge'; challenge: PlannedChallenge }   // toujours en dernier
 type PlannedChallenge = { kind: 'burst'; tag: string; itemIds: string[]; known: string[] }
                       | { kind: 'conjugation'; forms: { itemId: string; person: Person }[] }
@@ -328,7 +329,7 @@ interface ChallengeRecord { key: string; best: number; history: { at: string; sc
                        // clé : `burst:<thème>`, `conjugation` ou `express:<étape>` ; 50 derniers essais
 interface StageProgress { stageId: StageId; unlockedAt?: string; sceneDoneAt?: string;
                           validatedByPlacement?: boolean }
-interface PlacementLog { at: string; stagesTested: StageId[]; knownItemIds: string[];
+interface PlacementLog { id?: number; at: string; stagesTested: StageId[]; knownItemIds: string[];
                          validatedStages: StageId[] }
 interface UserItem extends Item { source: 'user'; createdAt: string }
 interface Settings { targetMin: 10 | 12 | 15;

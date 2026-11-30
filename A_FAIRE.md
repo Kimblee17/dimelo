@@ -5,12 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M5c (`docs/superpowers/plans/2026-11-30-m5c-positionnement.md`)
-  - [x] Tâche 1 — règles du test et de la jauge
-  - [x] Tâche 2 — base en version 5
-  - [x] Tâche 3 — le test et la jauge dans le moteur
-  - [x] Tâche 4 — écran du test, offre et jauge
-  - [ ] Tâche 5 — spec et suivi
+- [ ] Vérifier M5c sur Chrome Android après la mise en ligne : jauge A1/A2 sur l'accueil, « Refaire le test » depuis les réglages (à la voix et au clavier), résultat du test ; ouvrir aussi l'app avec les données existantes (passage de la base en version 5)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -22,7 +17,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - [ ] **M5 — Voyage et défis**, en plusieurs parties :
   - [x] **M5a — Voyage** : carte des 10 étapes, déverrouillage, scènes, contenu de Tolède
   - [x] **M5b — Défis** : Rafale, Conjugaison, Scène express, records, défi dans la session
-  - [ ] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
+  - [x] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
   - [ ] **Contenu des étapes 3 à 10** (Valencia, Barcelona, Bilbao, Santiago, Salamanca, Sevilla, Granada, Málaga)
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS

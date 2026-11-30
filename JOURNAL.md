@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M5c : spec à jour et suivi
+
+- Spec : offre et abandon du test, choix des questions, items déjà connus, validation en chaîne (§ 5.4) ; affichage de la jauge (§ 5.7) ; `direct` et `PlacementLog.id` (§ 9).
+- Suivi : M5c coché, vérification Android de M5c ajoutée.
+
+---
+
 ## 2026-11-30 — M5c : écran du test, offre et jauge
 
 - Écran du test de positionnement : présentation, questions étape par étape sur la carte d'exercice, arrêt anticipé, résultat (mots déjà connus, étapes validées).
