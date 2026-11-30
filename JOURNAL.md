@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-30 — M5a : logique du voyage
+
+- `journey` : état de chaque étape (à venir, verrouillée, en cours, réussie), scène disponible à 70 % des items au palier 2, étape en cours, étapes débloquées ; note d'une réplique de scène et réussite (au plus une réplique ratée).
+
+---
+
 ## 2026-11-30 — M5a : étapes, scènes et contenu de Tolède
 
 - Les 10 étapes du voyage, avec leur point de grammaire.
