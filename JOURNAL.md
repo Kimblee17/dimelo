@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M5c : règles du test de positionnement et de la jauge
+
+- Module pur `placement/` : 5 mots et 1 conjugaison par étape, items déjà connus (juste, sans indice, en moins de 1,5 × la durée par défaut), arrêt après 2 étapes à 2/6 ou moins, étapes validées à 5/6 en chaîne.
+- Jauge A1/A2 dans `progression/level.ts` : part des items maîtrisés, niveau atteint à 80 % avec les scènes des étapes correspondantes.
+- Composeur : rappel direct des nouveautés des étapes validées ; raté, il devient une découverte normale, avant le défi.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M5c (positionnement et jauge)
 
 - Plan M5c (5 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-30-m5c-positionnement.md` : règles du test de positionnement et de la jauge, rappel direct, base en version 5, test et jauge dans le moteur, écran du test, offre au premier lancement, jauge sur l'accueil, spec à jour.

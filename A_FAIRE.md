@@ -6,7 +6,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 ## En cours
 
 - [ ] Exécuter le plan du jalon M5c (`docs/superpowers/plans/2026-11-30-m5c-positionnement.md`)
-  - [ ] Tâche 1 — règles du test et de la jauge
+  - [x] Tâche 1 — règles du test et de la jauge
   - [ ] Tâche 2 — base en version 5
   - [ ] Tâche 3 — le test et la jauge dans le moteur
   - [ ] Tâche 4 — écran du test, offre et jauge
