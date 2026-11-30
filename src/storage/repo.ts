@@ -1,5 +1,14 @@
 import type { ExerciseType } from '../shared/types'
-import type { ChallengeRecordRow, DimeloDb, ItemStateRow, ReviewLogRow, SessionLogRow, SettingsRow, StageProgressRow } from './db'
+import type {
+  ChallengeRecordRow,
+  DimeloDb,
+  ItemStateRow,
+  PlacementLogRow,
+  ReviewLogRow,
+  SessionLogRow,
+  SettingsRow,
+  StageProgressRow,
+} from './db'
 
 /** Tout le contenu de la base, tel qu'il est sauvegardé (spec § 9). */
 export interface StoredData {
@@ -9,6 +18,7 @@ export interface StoredData {
   settings: SettingsRow | null
   stageProgress: StageProgressRow[]
   challengeRecords: ChallengeRecordRow[]
+  placementLogs: PlacementLogRow[]
 }
 
 export interface Repo {
@@ -32,6 +42,8 @@ export interface Repo {
   allChallengeRecords(): Promise<ChallengeRecordRow[]>
   getChallengeRecord(key: string): Promise<ChallengeRecordRow | undefined>
   putChallengeRecord(row: ChallengeRecordRow): Promise<void>
+  allPlacementLogs(): Promise<PlacementLogRow[]>
+  addPlacementLog(row: Omit<PlacementLogRow, 'id'>): Promise<void>
   exportAll(): Promise<StoredData>
   /** Remplace tout le contenu de la base, en une seule transaction. */
   replaceAll(data: StoredData): Promise<void>
@@ -75,6 +87,10 @@ export function createRepo(db: DimeloDb): Repo {
     putChallengeRecord: async (row) => {
       await db.challengeRecords.put(row)
     },
+    allPlacementLogs: () => db.placementLogs.toArray(),
+    addPlacementLog: async (row) => {
+      await db.placementLogs.add(row)
+    },
     exportAll: async () => ({
       itemStates: await db.itemStates.toArray(),
       reviewLogs: await db.reviewLogs.toArray(),
@@ -82,9 +98,10 @@ export function createRepo(db: DimeloDb): Repo {
       settings: (await db.settings.get('settings')) ?? null,
       stageProgress: await db.stageProgress.toArray(),
       challengeRecords: await db.challengeRecords.toArray(),
+      placementLogs: await db.placementLogs.toArray(),
     }),
     replaceAll: (data) =>
-      db.transaction('rw', [db.itemStates, db.reviewLogs, db.sessionLogs, db.settings, db.stageProgress, db.challengeRecords], async () => {
+      db.transaction('rw', [db.itemStates, db.reviewLogs, db.sessionLogs, db.settings, db.stageProgress, db.challengeRecords, db.placementLogs], async () => {
         await Promise.all([
           db.itemStates.clear(),
           db.reviewLogs.clear(),
@@ -92,6 +109,7 @@ export function createRepo(db: DimeloDb): Repo {
           db.settings.clear(),
           db.stageProgress.clear(),
           db.challengeRecords.clear(),
+          db.placementLogs.clear(),
         ])
         await db.itemStates.bulkPut(data.itemStates)
         await db.reviewLogs.bulkPut(data.reviewLogs)
@@ -99,6 +117,7 @@ export function createRepo(db: DimeloDb): Repo {
         if (data.settings) await db.settings.put(data.settings)
         await db.stageProgress.bulkPut(data.stageProgress)
         await db.challengeRecords.bulkPut(data.challengeRecords)
+        await db.placementLogs.bulkPut(data.placementLogs)
       }),
   }
 }

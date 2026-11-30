@@ -5,12 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Exécuter le plan du jalon M5c (`docs/superpowers/plans/2026-11-30-m5c-positionnement.md`)
-  - [ ] Tâche 1 — règles du test et de la jauge
-  - [ ] Tâche 2 — base en version 5
-  - [ ] Tâche 3 — le test et la jauge dans le moteur
-  - [ ] Tâche 4 — écran du test, offre et jauge
-  - [ ] Tâche 5 — spec et suivi
+- [ ] Vérifier M5c sur Chrome Android après la mise en ligne : jauge A1/A2 sur l'accueil, « Refaire le test » depuis les réglages (à la voix et au clavier), résultat du test ; ouvrir aussi l'app avec les données existantes (passage de la base en version 5)
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -22,7 +17,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - [ ] **M5 — Voyage et défis**, en plusieurs parties :
   - [x] **M5a — Voyage** : carte des 10 étapes, déverrouillage, scènes, contenu de Tolède
   - [x] **M5b — Défis** : Rafale, Conjugaison, Scène express, records, défi dans la session
-  - [ ] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
+  - [x] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
   - [ ] **Contenu des étapes 3 à 10** (Valencia, Barcelona, Bilbao, Santiago, Salamanca, Sevilla, Granada, Málaga)
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
@@ -91,6 +86,14 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - **engine** : `saveProgress` relit les médianes à chaque étape (coût, et dérive par rapport à `plannedMs` figé) : figer les durées à la composition ; temps réel non plafonné par réponse (une carte laissée ouverte fait tout rogner) ; le bilan ne compte pas le temps du défi
 - **session** : le rognage peut retirer une reprise insérée après « Je ne sais pas »
 - **ui** : « Quitter » pendant la scène d'étape jouée en défi termine la session (bilan) au lieu de la mettre en pause, sans barre de progression de session ; la barre de la scène express n'est pas synchronisée avec le temps compté (écoutes ratées, jugement) et la lecture de la réplique mange le chrono ; réponse tardive de la scène express non testée en UI ; `role="status"` sur toute la carte de résultat ; `now` par défaut de `ChallengeStep` recréé à chaque rendu ; titres h1/h2 incohérents
+
+## Dette technique relevée en M5c
+
+- **placement** : une étape avec 1 ou 2 items restant à tester se valide à 1/1 ou 2/2 (envisager un minimum de questions) ; les expressions sont demandées en « mot » avec la limite de 12 s ; test de la personne tirée sans borne haute
+- **session** : variable `_direct` inutilisée dans `expandFailedDirect` ; après un rappel direct raté, un rappel raté n'est plus réinséré
+- **storage** : `id` des tests de positionnement non validé à l'import ; pas de test de migration v4 → v5
+- **engine** : `tenseOfStage` dépend de l'ordre des clés de `TENSE_STAGE` ; un test refait pendant une session ouverte compte ses items connus dans cette session (et une fiche encore prévue peut faire redescendre l'item) ; `finishPlacement` sans transaction et sans contrôle que les réponses appartiennent aux questions ; tests manquants (`sceneDoneAt` conservé à la validation, étapes déjà réussies au second test, offre après une session finie)
+- **ui** : « Quitter » pendant le test perd toutes les réponses sans confirmation ; « Non merci » sans garde contre le double appui, l'accueil clignote au rechargement ; arrêt anticipé et rappels après un rappel direct raté non testés en UI ; « Refaire le test » testé seulement avec « Plus tard » ; région `aria-label="Niveau"` superflue
 
 ## Idées hors v1
 

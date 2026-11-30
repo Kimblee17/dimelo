@@ -4,6 +4,52 @@
 
 ---
 
+## 2026-11-30 — M5c : correctifs de la revue finale
+
+- Résultat du test : texte neutre quand aucun nouveau mot n’était connu (juste aussi pour un test refait depuis les réglages) ; « éléments » au lieu de « mots » (les conjugaisons comptent aussi).
+- Bouton de sortie selon l’origine (`backLabel`) : « Retour aux réglages » quand le test est lancé depuis les réglages ; titre d’erreur neutre « Le test n’a pas pu aboutir ».
+- « À peu près » (`self-hard`) ne compte plus comme « déjà connu » ; espace manquant corrigé dans l’accueil.
+- Suivi : dette technique de M5c ajoutée à `A_FAIRE.md`.
+
+---
+
+## 2026-11-30 — M5c : spec à jour et suivi
+
+- Spec : offre et abandon du test, choix des questions, items déjà connus, validation en chaîne (§ 5.4) ; affichage de la jauge (§ 5.7) ; `direct` et `PlacementLog.id` (§ 9).
+- Suivi : M5c coché, vérification Android de M5c ajoutée.
+
+---
+
+## 2026-11-30 — M5c : écran du test, offre et jauge
+
+- Écran du test de positionnement : présentation, questions étape par étape sur la carte d'exercice, arrêt anticipé, résultat (mots déjà connus, étapes validées).
+- Accueil : offre du test au premier lancement (« Non merci » la retire), jauge A1/A2 ; réglages : « Refaire le test ».
+- Session : un rappel direct raté affiche la fiche de découverte juste après.
+
+---
+
+## 2026-11-30 — M5c : le test et la jauge dans le moteur
+
+- Test de positionnement : questions sur les items pas encore introduits, au temps du point de grammaire de chaque étape ; items déjà connus au palier 2 avec une première révision Good, étapes validées, test journalisé ; refus journalisé.
+- Accueil : offre du test au premier lancement, jauge A1/A2 sur tout le contenu.
+- Session : les nouveautés des étapes validées arrivent en rappel direct.
+
+---
+
+## 2026-11-30 — M5c : base en version 5
+
+- Table `placementLogs` (tests de positionnement passés ou refusés), lue, exportée et remplacée avec le reste ; une sauvegarde plus ancienne, sans journal, reste lisible.
+
+---
+
+## 2026-11-30 — M5c : règles du test de positionnement et de la jauge
+
+- Module pur `placement/` : 5 mots et 1 conjugaison par étape, items déjà connus (juste, sans indice, en moins de 1,5 × la durée par défaut), arrêt après 2 étapes à 2/6 ou moins, étapes validées à 5/6 en chaîne.
+- Jauge A1/A2 dans `progression/level.ts` : part des items maîtrisés, niveau atteint à 80 % avec les scènes des étapes correspondantes.
+- Composeur : rappel direct des nouveautés des étapes validées ; raté, il devient une découverte normale, avant le défi.
+
+---
+
 ## 2026-11-30 — Plan d'implémentation du jalon M5c (positionnement et jauge)
 
 - Plan M5c (5 tâches, code complet et tests) → `docs/superpowers/plans/2026-11-30-m5c-positionnement.md` : règles du test de positionnement et de la jauge, rappel direct, base en version 5, test et jauge dans le moteur, écran du test, offre au premier lancement, jauge sur l'accueil, spec à jour.

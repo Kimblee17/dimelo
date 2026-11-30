@@ -96,6 +96,16 @@ describe('repo — M2', () => {
     expect(data.settings).toEqual({ id: 'settings', targetMin: 10 })
   })
 
+  it('journalise les tests de positionnement, les exporte et les remplace', async () => {
+    const repo = freshRepo()
+    const log = { at: '2026-12-01T09:00:00.000Z', stagesTested: ['madrid'], knownItemIds: ['madrid:hola'], validatedStages: [] }
+    await repo.addPlacementLog(log)
+    expect(await repo.allPlacementLogs()).toEqual([{ ...log, id: 1 }])
+    const other = freshRepo()
+    await other.replaceAll(await repo.exportAll())
+    expect(await other.allPlacementLogs()).toEqual([{ ...log, id: 1 }])
+  })
+
   it('enregistre, relit, exporte et remplace les records des défis', async () => {
     const repo = freshRepo()
     const record = { key: 'burst:famille', best: 9, history: [{ at: '2026-12-01T09:00:00.000Z', score: 9 }] }

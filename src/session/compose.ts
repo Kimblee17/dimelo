@@ -28,7 +28,8 @@ export function budgetFor(targetMin: number, withChallenge = false): number {
 /** Étape du cœur de la session : découverte ou exercice. */
 export type CoreStep =
   | { kind: 'discover'; itemId: string }
-  | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean; person?: Person }
+  /** `direct` : rappel direct d'un item d'une étape validée par le test, sans découverte (spec § 5.4). */
+  | { kind: 'exercise'; itemId: string; exercise: ExerciseType; isNew: boolean; person?: Person; direct?: boolean }
 
 /** Étape de session : celles du cœur, puis le défi, toujours en dernier (spec § 5.3, étape 6). */
 export type SessionStep = CoreStep | { kind: 'challenge'; challenge: PlannedChallenge }
@@ -52,6 +53,11 @@ export interface ComposeInput {
   newPerSession: number
   /** Exercice des rappels d'une nouveauté : « mot » par défaut, conjugaison pour un verbe. */
   recallExerciseOf?: (itemId: string) => ExerciseType
+  /**
+   * Nouveautés introduites en rappel direct (étapes validées par le test de positionnement) :
+   * un seul exercice, sans découverte ni rappels (spec § 5.4).
+   */
+  directItemIds?: ReadonlySet<string>
   /** Items des points faibles, même non dus, les moins stables d'abord (spec § 5.3, étape 4). */
   weakExtras?: ReviewCandidate[]
   durationOf: (exercise: ExerciseType) => number
@@ -77,6 +83,7 @@ const byDueDate = (a: ReviewCandidate, b: ReviewCandidate) => a.dueAt.getTime() 
 export function composeSession(input: ComposeInput): ComposedSession {
   const { now, budgetMs, durationOf } = input
   const recallOf = input.recallExerciseOf ?? (() => 'word')
+  const direct = input.directItemIds ?? new Set<string>()
   const nowMs = now.getTime()
   const selected: ReviewCandidate[] = []
   const chosen = new Set<string>()
@@ -99,7 +106,7 @@ export function composeSession(input: ComposeInput): ComposedSession {
   const newIds: string[] = []
   if (dueIndex === due.length) {
     for (const id of input.newItemIds) {
-      const cost = DISCOVERY_COST * durationOf(recallOf(id))
+      const cost = (direct.has(id) ? 1 : DISCOVERY_COST) * durationOf(recallOf(id))
       if (newIds.length >= input.newPerSession || used + cost > budgetMs) break
       newIds.push(id)
       used += cost
@@ -122,7 +129,7 @@ export function composeSession(input: ComposeInput): ComposedSession {
     for (const review of soon) if (!tryAdd(review, budgetMs)) break
   }
 
-  const steps = orderSteps(selected, newIds, WARMUP_SHARE * budgetMs, durationOf, recallOf)
+  const steps = orderSteps(selected, newIds, WARMUP_SHARE * budgetMs, durationOf, recallOf, direct)
   return { steps, plannedMs: used, newCount: newIds.length, deferredReviews }
 }
 
@@ -148,6 +155,7 @@ function orderSteps(
   warmupMs: number,
   durationOf: (exercise: ExerciseType) => number,
   recallOf: (itemId: string) => ExerciseType,
+  direct: ReadonlySet<string>,
 ): CoreStep[] {
   const steps: CoreStep[] = []
   const queue = [...reviews]
@@ -180,8 +188,12 @@ function orderSteps(
       placeRecall(ready)
     } else if (fresh.length > 0 && (queue.length === 0 || position % 2 === 0)) {
       const itemId = fresh.shift()!
-      steps.push({ kind: 'discover', itemId })
-      pending.push({ itemId, exercise: recallOf(itemId), readyAt: position + NEW_ITEM_GAP + 1, left: 2 })
+      if (direct.has(itemId)) {
+        steps.push({ kind: 'exercise', itemId, exercise: recallOf(itemId), isNew: true, direct: true })
+      } else {
+        steps.push({ kind: 'discover', itemId })
+        pending.push({ itemId, exercise: recallOf(itemId), readyAt: position + NEW_ITEM_GAP + 1, left: 2 })
+      }
     } else if (queue.length > 0) {
       steps.push(reviewStep(takeNextReview(queue, steps)))
     } else {
@@ -195,6 +207,27 @@ function orderSteps(
 
 /** Réinsère un exercice raté quelques étapes plus loin (spec § 4, « Je ne sais pas »). */
 export const REINSERT_GAP = 4
+
+/**
+ * Rappel direct raté (spec § 5.4) : la fiche de découverte s'affiche juste après, puis l'item suit
+ * le parcours normal, deux rappels espacés d'au moins `NEW_ITEM_GAP` étapes, toujours avant le défi.
+ */
+export function expandFailedDirect<S extends SessionStep>(steps: S[], currentIndex: number, step: ExerciseStep): (S | CoreStep)[] {
+  const { direct: _direct, ...rest } = step
+  const recall: CoreStep = { ...rest, isNew: true }
+  const out: (S | CoreStep)[] = [...steps]
+  const end = () => {
+    const challengeAt = out.findIndex((s) => s.kind === 'challenge')
+    return challengeAt === -1 ? out.length : challengeAt
+  }
+  let at = currentIndex + 1
+  out.splice(at, 0, { kind: 'discover', itemId: step.itemId })
+  for (let i = 0; i < 2; i++) {
+    at = Math.min(at + NEW_ITEM_GAP + 1, end())
+    out.splice(at, 0, recall)
+  }
+  return out
+}
 
 export function reinsertLater<S extends SessionStep>(steps: S[], currentIndex: number, step: ExerciseStep): (S | ExerciseStep)[] {
   // Le défi reste en dernier (spec § 5.3, étape 6) : la reprise passe avant lui.

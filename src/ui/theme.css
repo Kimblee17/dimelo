@@ -693,3 +693,38 @@ label.btn {
     display: none;
   }
 }
+
+/* Jauge de niveau (M5c) */
+.levels {
+  display: grid;
+  gap: 8px;
+}
+
+.level {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.level-name {
+  font-weight: 600;
+}
+
+.level-bar {
+  height: 8px;
+  background: var(--paper-deep);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.level-bar > div {
+  height: 100%;
+  background: var(--azulejo);
+}
+
+.level-reached {
+  color: var(--ok);
+  font-weight: 700;
+}

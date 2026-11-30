@@ -8,7 +8,7 @@ import {
   type ScoredChallenge,
 } from '../challenges/rotation'
 import { themeLabel } from '../content/themes'
-import type { Content, Item, Person } from '../content/types'
+import type { Content, Item, Level, Person, Tense } from '../content/types'
 import {
   applyRating,
   askedLevel,
@@ -19,9 +19,17 @@ import {
   type LadderLevel,
 } from '../ladder/ladder'
 import { journeyOf, scenePassed, type Journey, type StageView } from '../journey/journey'
+import {
+  buildPlacement,
+  placementResult,
+  type PlacementAnswer,
+  type PlacementResult,
+  type PlacementStage,
+} from '../placement/placement'
+import { levelGauge, type LevelGauge } from '../progression/level'
 import { burstThemes, conjugationOpen } from '../progression/challenges'
 import { dayStreak, localDay } from '../progression/streak'
-import { unlockedTenses } from '../progression/tenses'
+import { TENSE_STAGE, unlockedTenses } from '../progression/tenses'
 import { budgetFor, composeSession, DEFAULT_TARGET_MIN, type ReviewCandidate, type SessionStep } from '../session/compose'
 import { trimToPace } from '../session/pace'
 import { pickPerson, updatePersonErrors } from '../session/person'
@@ -93,6 +101,10 @@ export interface HomeStats {
   targetMin: TargetMin
   /** Étape en cours du voyage (spec § 6). */
   stage: StageView
+  /** Premier lancement : proposer le test de positionnement (spec § 5.4). */
+  placementOffered: boolean
+  /** Jauge de niveau : part des items maîtrisés et niveau atteint (spec § 5.7). */
+  levels: Record<Level, LevelGauge>
 }
 
 export interface StartedSession {
@@ -147,6 +159,15 @@ export interface Engine {
   finishScene(stageId: string, ratings: RatingValue[], now: Date): Promise<boolean>
   /** Enregistre le score d'un défi : record, historique et défi joué par la session (spec § 7). */
   finishChallenge(sessionId: string, challenge: ScoredChallenge, score: number, now: Date): Promise<ChallengeOutcome>
+  /** Questions du test de positionnement, sur les items pas encore introduits (spec § 5.4). */
+  placementPlan(): Promise<PlacementStage[]>
+  /**
+   * Applique le test : items déjà connus au palier 2 avec une première révision Good, étapes
+   * validées débloquées, test journalisé.
+   */
+  finishPlacement(played: PlacementStage[], answers: PlacementAnswer[], now: Date): Promise<PlacementResult>
+  /** Test refusé au premier lancement : il n'est plus proposé (il reste dans les réglages). */
+  skipPlacement(now: Date): Promise<void>
 }
 
 export interface EngineDeps {
@@ -182,10 +203,16 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
     return journeyOf(stageInputs, (itemId) => ladders.get(itemId), records)
   }
 
-  async function currentJourney(): Promise<{ states: ItemStateRow[]; journey: Journey }> {
+  async function currentJourney(): Promise<{ states: ItemStateRow[]; records: StageProgressRow[]; journey: Journey }> {
     const [states, records] = await Promise.all([repo.allStates(), repo.allStageProgress()])
-    return { states, journey: journeyFrom(states, records) }
+    return { states, records, journey: journeyFrom(states, records) }
   }
+
+  const stageOrder = new Map(content.stages.map((stage) => [stage.id, stage.order]))
+  /** Temps du point de grammaire d'une étape : le dernier introduit par elle ou avant elle (spec § 5.7). */
+  const tenseOfStage = (order: number): Tense =>
+    (Object.keys(TENSE_STAGE) as Tense[]).filter((tense) => (stageOrder.get(TENSE_STAGE[tense]) ?? Infinity) <= order).at(-1) ??
+    'presente'
 
   /**
    * Ce qui peut être proposé : les items des étapes débloquées, et les conjugaisons des temps
@@ -352,13 +379,27 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
 
     async homeStats(now) {
       await closeStaleSessions(now)
-      const [{ states, journey }, sessions, settings] = await Promise.all([currentJourney(), repo.allSessions(), getSettings()])
+      const [{ states, journey }, sessions, settings, placements] = await Promise.all([
+        currentJourney(),
+        repo.allSessions(),
+        getSettings(),
+        repo.allPlacementLogs(),
+      ])
       const { introducible, isOpenState } = accessOf(journey)
       const introduced = new Set(states.map((s) => s.itemId))
       // Seuls les items ouverts comptent : un état verrouillé (temps, étape) n'est jamais proposé en session.
       const open = states.filter(isOpenState)
       const mastered = open.filter((s) => isMastered(s, maxLevelFor(content.itemsById.get(s.itemId)!), s.card.stability))
       const lastBackup = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : undefined
+      // Jauge : tous les items du contenu, ouverts ou non, comptent dans leur niveau.
+      const byItem = new Map(states.map((s) => [s.itemId, s]))
+      const levels = levelGauge(
+        content.items.map((item) => {
+          const state = byItem.get(item.id)
+          return { level: item.level, mastered: state !== undefined && isMastered(state, maxLevelFor(item), state.card.stability) }
+        }),
+        journey.stages.map((view) => ({ order: view.stage.order, done: view.state === 'done' })),
+      )
       return {
         due: open.filter((s) => new Date(s.card.dueAt).getTime() <= now.getTime()).length,
         newAvailable: introducible(introduced).length,
@@ -369,6 +410,8 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         backupDue: sessions.some(isFinished) && (lastBackup === undefined || now.getTime() - lastBackup > BACKUP_REMINDER_MS),
         targetMin: settings.targetMin,
         stage: journey.current,
+        placementOffered: placements.length === 0 && states.length === 0 && !sessions.some(isFinished),
+        levels,
       }
     },
 
@@ -385,7 +428,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         .map((s) => ({ success: s.success, reviewSuccess: s.reviewSuccess, reviewCount: s.reviewCount ?? 0 }))
       const policy = sessionPolicy(finished)
       const { targetMin } = await getSettings()
-      const { states, journey } = await currentJourney()
+      const { states, records, journey } = await currentJourney()
       const { isOpen, introducible } = accessOf(journey)
 
       const stability = new Map<string, number>()
@@ -411,13 +454,17 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
 
       const challenge = await planChallenge(states, journey, sessions)
       const durations = await referenceDurations()
+      const newItemIds = introducible(new Set(states.map((s) => s.itemId))).map((i) => i.id)
+      // Étapes validées par le test : leurs items non testés arrivent en rappel direct (spec § 5.4).
+      const placed = new Set(records.filter((r) => r.validatedByPlacement).map((r) => r.stageId))
       const composed = composeSession({
         now,
         budgetMs: budgetFor(targetMin, challenge !== undefined),
         reviews,
-        newItemIds: introducible(new Set(states.map((s) => s.itemId))).map((i) => i.id),
+        newItemIds,
         newPerSession: policy.newPerSession,
         recallExerciseOf: (itemId) => exerciseFor(content.itemsById.get(itemId)!, 1),
+        directItemIds: new Set(newItemIds.filter((id) => placed.has(content.itemsById.get(id)!.stageId))),
         weakExtras,
         durationOf: (exercise) => durations.get(exercise) ?? DEFAULT_MS[exercise],
       })
@@ -570,6 +617,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         settings: backup.settings,
         stageProgress: backup.stageProgress,
         challengeRecords: backup.challengeRecords,
+        placementLogs: backup.placementLogs,
       })
     },
 
@@ -612,6 +660,53 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         })
       }
       return { score, best: record.best, previousBest: previous?.best, recent: recentScores(record) }
+    },
+
+    async placementPlan() {
+      const { states, journey } = await currentJourney()
+      const introduced = new Set(states.map((s) => s.itemId))
+      const candidates = journey.stages
+        .filter((view) => view.state !== 'soon')
+        .map((view) => {
+          const fresh = content.items.filter((item) => item.stageId === view.stage.id && !introduced.has(item.id))
+          const tense = tenseOfStage(view.stage.order)
+          return {
+            stageId: view.stage.id,
+            words: fresh.filter((item) => item.kind !== 'verb').map((item) => item.id),
+            verbs: fresh.filter((item) => item.verb?.tense === tense).map((item) => item.id),
+          }
+        })
+      return buildPlacement(candidates, random)
+    },
+
+    async finishPlacement(played, answers, now) {
+      const { states, records, journey } = await currentJourney()
+      const done = new Set(journey.stages.filter((view) => view.state === 'done').map((view) => view.stage.id))
+      const order = journey.stages.filter((view) => view.state !== 'soon').map((view) => view.stage.id)
+      const result = placementResult(played, answers, order, done, (exercise) => DEFAULT_MS[exercise])
+      const introduced = new Set(states.map((s) => s.itemId))
+      for (const itemId of result.knownItemIds) {
+        const item = content.itemsById.get(itemId)
+        if (!item || introduced.has(itemId)) continue
+        // Déjà connu : palier 2 (1 pour une conjugaison) et une première révision Good.
+        await repo.putState({
+          itemId,
+          card: serializeCard(srs.review(srs.newCard(now), 3, now)),
+          ladder: Math.min(2, maxLevelFor(item)) as LadderLevel,
+          streakAtLevel: 0,
+          introducedAt: now.toISOString(),
+        })
+      }
+      for (const stageId of result.validatedStages) {
+        const record = records.find((r) => r.stageId === stageId)
+        await repo.putStageProgress({ ...record, stageId, validatedByPlacement: true })
+      }
+      await repo.addPlacementLog({ at: now.toISOString(), ...result })
+      return result
+    },
+
+    async skipPlacement(now) {
+      await repo.addPlacementLog({ at: now.toISOString(), stagesTested: [], knownItemIds: [], validatedStages: [] })
     },
   }
 }

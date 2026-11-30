@@ -4,6 +4,7 @@ import type { ExerciseType } from '../shared/types'
 import {
   budgetFor,
   composeSession,
+  expandFailedDirect,
   NEW_ITEM_GAP,
   reinsertLater,
   type ComposeInput,
@@ -197,5 +198,43 @@ describe('composeSession — rappels de conjugaison', () => {
     expect(recalls).toHaveLength(2)
     expect(recalls.every((s) => s.kind === 'exercise' && s.exercise === 'conjugation')).toBe(true)
     expect(steps.filter((s) => s.kind === 'exercise' && s.itemId === 'w1').every((s) => s.kind === 'exercise' && s.exercise === 'word')).toBe(true)
+  })
+})
+
+describe('composeSession — rappel direct (test de positionnement)', () => {
+  it('une nouveauté d’une étape validée est demandée tout de suite, sans découverte ni rappels', () => {
+    const { steps, newCount } = composeSession(input({ newItemIds: ['direct', 'normal'], directItemIds: new Set(['direct']) }))
+    expect(newCount).toBe(2)
+    expect(steps.filter((s) => s.kind === 'exercise' && s.itemId === 'direct')).toEqual([
+      { kind: 'exercise', itemId: 'direct', exercise: 'word', isNew: true, direct: true },
+    ])
+    expect(steps.some((s) => s.kind === 'discover' && s.itemId === 'direct')).toBe(false)
+    expect(positionsOf(steps, 'normal')).toHaveLength(3)
+  })
+
+  it('un rappel direct coûte un seul exercice dans le budget', () => {
+    const many = ids('n', 6)
+    const budgetMs = 4 * DEFAULT_MS.word
+    expect(composeSession(input({ budgetMs, newItemIds: many })).newCount).toBe(1)
+    expect(composeSession(input({ budgetMs, newItemIds: many, directItemIds: new Set(many) })).newCount).toBe(4)
+  })
+})
+
+describe('expandFailedDirect', () => {
+  const direct = { kind: 'exercise' as const, itemId: 'x', exercise: 'word' as const, isNew: true, direct: true }
+  const others: SessionStep[] = ids('s', 10).map((id) => ({ kind: 'exercise', itemId: id, exercise: 'word', isNew: false }))
+  const names = (steps: SessionStep[]) => steps.map((s) => (s.kind === 'challenge' ? 'défi' : s.kind === 'discover' ? `fiche:${s.itemId}` : s.itemId))
+
+  it('rappel direct raté : la fiche juste après, puis deux rappels espacés', () => {
+    const steps = [direct, ...others]
+    const expanded = expandFailedDirect(steps, 0, direct)
+    expect(names(expanded).slice(0, 11)).toEqual(['x', 'fiche:x', 's0', 's1', 's2', 'x', 's3', 's4', 's5', 'x', 's6'])
+    expect(expanded.filter((s) => s.kind === 'exercise' && s.itemId === 'x' && !s.direct)).toHaveLength(2)
+  })
+
+  it('les rappels restent avant le défi, même rapprochés', () => {
+    const challenge: SessionStep = { kind: 'challenge', challenge: { kind: 'conjugation', forms: [] } }
+    const steps: SessionStep[] = [others[0], direct, others[1], challenge]
+    expect(names(expandFailedDirect(steps, 1, direct))).toEqual(['s0', 'x', 'fiche:x', 's1', 'x', 'x', 'défi'])
   })
 })

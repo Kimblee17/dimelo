@@ -11,6 +11,10 @@ interface Props {
   onMap: () => void
   /** Scène de l'étape en cours, quand elle est disponible. */
   onScene: () => void
+  /** Test de positionnement, proposé au premier lancement. */
+  onPlacement: () => void
+  /** Test refusé : on commence à Madrid. */
+  onSkipPlacement: () => void
   updateAvailable: boolean
   onUpdate: () => void
   /** Faux si la progression n'est gardée qu'en mémoire (IndexedDB indisponible). */
@@ -19,7 +23,20 @@ interface Props {
 
 const days = (n: number) => `${n} jour${n > 1 ? 's' : ''}`
 
-export function Home({ stats, failed, onRetry, onStart, onSettings, onMap, onScene, updateAvailable, onUpdate, persistent }: Props) {
+export function Home({
+  stats,
+  failed,
+  onRetry,
+  onStart,
+  onSettings,
+  onMap,
+  onScene,
+  onPlacement,
+  onSkipPlacement,
+  updateAvailable,
+  onUpdate,
+  persistent,
+}: Props) {
   // L'étape en cours vient de la progression : rien n'est affiché avant de la connaître.
   const current = stats?.stage
   return (
@@ -68,6 +85,19 @@ export function Home({ stats, failed, onRetry, onStart, onSettings, onMap, onSce
         </div>
       )}
 
+      {stats?.placementOffered && (
+        <section className="card stack" aria-labelledby="placement-offer">
+          <h2 id="placement-offer">Tu connais déjà un peu d’espagnol ?</h2>
+          <p>Un test d’environ 5 minutes range les mots que tu connais déjà et ouvre les étapes que tu maîtrises.</p>
+          <button type="button" className="btn btn-primary btn-block" onClick={onPlacement}>
+            Faire le test
+          </button>
+          <button type="button" className="btn btn-ghost" onClick={onSkipPlacement}>
+            Non merci, je commence à Madrid
+          </button>
+        </section>
+      )}
+
       <section className="postcard">
         {current ? (
           <>
@@ -110,6 +140,25 @@ export function Home({ stats, failed, onRetry, onStart, onSettings, onMap, onSce
           <span>maîtrisés</span>
         </div>
       </section>
+
+      {stats && (
+        <section className="levels" aria-label="Niveau">
+          {(['A1', 'A2'] as const).map((level) => {
+            const percent = Math.round(stats.levels[level].ratio * 100)
+            return (
+              <div className="level" key={level}>
+                <span className="level-name">
+                  {level} : {percent} %
+                </span>
+                <div className="level-bar" role="progressbar" aria-label={`Niveau ${level} maîtrisé`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+                  <div style={{ width: `${percent}%` }} />
+                </div>
+                {stats.levels[level].reached && <span className="level-reached">atteint</span>}
+              </div>
+            )
+          })}
+        </section>
+      )}
 
       {stats !== null && stats.streak > 0 && <p className="streak">Série : {days(stats.streak)} d’affilée</p>}
 

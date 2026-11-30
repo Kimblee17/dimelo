@@ -24,6 +24,7 @@ const data: StoredData = {
   settings: { id: 'settings', targetMin: 12 },
   stageProgress: [{ stageId: 'madrid', sceneDoneAt: '2026-12-01T10:00:00.000Z' }],
   challengeRecords: [{ key: 'conjugation', best: 120, history: [{ at: '2026-12-01T09:20:00.000Z', score: 120 }] }],
+  placementLogs: [{ id: 1, at: '2026-12-01T08:50:00.000Z', stagesTested: ['madrid'], knownItemIds: ['madrid:hola'], validatedStages: [] }],
 }
 const now = new Date('2026-12-01T10:00:00Z')
 const backup = createBackup(data, now)
@@ -111,5 +112,18 @@ describe('sauvegarde — records des défis (M5b)', () => {
     expect(() =>
       parseBackup(withChange((b) => (b.challengeRecords = [{ key: 'conjugation', best: 9, history: [{ at: 1, score: 9 }] }]))),
     ).toThrow('record n° 1 invalide')
+  })
+})
+
+describe('sauvegarde — tests de positionnement (M5c)', () => {
+  it('garde les tests ; une sauvegarde plus ancienne, sans tests, donne une liste vide', () => {
+    expect(parseBackup(JSON.stringify(backup)).placementLogs).toEqual(data.placementLogs)
+    expect(parseBackup(withChange((b) => delete b.placementLogs)).placementLogs).toEqual([])
+  })
+
+  it('refuse un test endommagé', () => {
+    expect(() =>
+      parseBackup(withChange((b) => (b.placementLogs = [{ at: '2026-12-01', stagesTested: 'madrid', knownItemIds: [], validatedStages: [] }]))),
+    ).toThrow('Sauvegarde endommagée : test de positionnement n° 1 invalide.')
   })
 })

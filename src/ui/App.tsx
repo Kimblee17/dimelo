@@ -4,6 +4,7 @@ import { NO_SPEECH, type Speech } from '../speech'
 import { DoneScreen } from './screens/DoneScreen'
 import { Home } from './screens/Home'
 import { MapScreen } from './screens/MapScreen'
+import { PlacementScreen } from './screens/PlacementScreen'
 import { SceneScreen } from './screens/SceneScreen'
 import { SessionScreen } from './screens/SessionScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
@@ -15,6 +16,8 @@ type Screen =
   | { name: 'settings' }
   | { name: 'map' }
   | { name: 'scene'; stageId: string }
+  /** `from` : écran où revenir après le test. */
+  | { name: 'placement'; from: 'home' | 'settings' }
 
 interface Props {
   engine: Engine
@@ -61,7 +64,19 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
     return <DoneScreen summary={screen.summary} onHome={home} />
   }
   if (screen.name === 'settings') {
-    return <SettingsScreen engine={engine} speech={speech} onBack={home} />
+    return (
+      <SettingsScreen
+        engine={engine}
+        speech={speech}
+        onBack={home}
+        onPlacement={() => setScreen({ name: 'placement', from: 'settings' })}
+      />
+    )
+  }
+  if (screen.name === 'placement') {
+    const back = screen.from === 'settings' ? () => setScreen({ name: 'settings' }) : home
+    const backLabel = screen.from === 'settings' ? 'Retour aux réglages' : undefined
+    return <PlacementScreen engine={engine} speech={speech} onDone={back} backLabel={backLabel} />
   }
   if (screen.name === 'map') {
     return <MapScreen engine={engine} onBack={home} onScene={(stageId) => setScreen({ name: 'scene', stageId })} />
@@ -78,6 +93,14 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
       onSettings={() => setScreen({ name: 'settings' })}
       onMap={() => setScreen({ name: 'map' })}
       onScene={() => stats && setScreen({ name: 'scene', stageId: stats.stage.stage.id })}
+      onPlacement={() => setScreen({ name: 'placement', from: 'home' })}
+      onSkipPlacement={() => {
+        // En cas d'échec, l'offre reste affichée : rien n'est perdu.
+        void engine.skipPlacement(new Date()).then(
+          () => setAttempt((n) => n + 1),
+          () => {},
+        )
+      }}
       updateAvailable={updateAvailable}
       onUpdate={onUpdate}
       persistent={persistent}
