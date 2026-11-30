@@ -208,13 +208,15 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       await closeStaleSessions(now)
       const [states, sessions, settings] = await Promise.all([repo.allStates(), repo.allSessions(), getSettings()])
       const introduced = new Set(states.map((s) => s.itemId))
-      const mastered = states.filter((s) => {
+      // Seuls les items ouverts comptent : un état de temps verrouillé n'est jamais proposé en session.
+      const open = states.filter((s) => {
         const item = content.itemsById.get(s.itemId)
-        return item !== undefined && isMastered(s, maxLevelFor(item), s.card.stability)
+        return item !== undefined && isOpen(item)
       })
+      const mastered = open.filter((s) => isMastered(s, maxLevelFor(content.itemsById.get(s.itemId)!), s.card.stability))
       const lastBackup = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : undefined
       return {
-        due: states.filter((s) => new Date(s.card.dueAt).getTime() <= now.getTime()).length,
+        due: open.filter((s) => new Date(s.card.dueAt).getTime() <= now.getTime()).length,
         newAvailable: introducible(introduced).length,
         introduced: introduced.size,
         mastered: mastered.length,

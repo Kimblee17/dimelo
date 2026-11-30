@@ -294,3 +294,14 @@ describe('engine — conjugaison (M4)', () => {
     expect((await repo.getState('verb:ser:presente'))?.ladder).toBe(1)
   })
 })
+
+describe('engine — accueil et temps verrouillés (M4)', () => {
+  it('une conjugaison d’un temps verrouillé ne compte ni dans les révisions dues ni dans les maîtrisés', async () => {
+    const { engine } = await setup()
+    await engine.discover('verb:ser:perfecto', t0)
+    const stats = await engine.homeStats(at(days(30)))
+    expect(stats.due).toBe(0)
+    expect(stats.mastered).toBe(0)
+    expect(stats.introduced).toBe(1)
+  })
+})

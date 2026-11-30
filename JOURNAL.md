@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-11-30 — M4 : accueil limité aux temps débloqués
+
+- Accueil : les révisions dues et les items maîtrisés ne comptent plus les états d'un temps verrouillé (ou d'un item retiré du contenu), pour ne pas annoncer des révisions que la session ne propose jamais.
+
+---
+
 ## 2026-11-30 — M4 : cartes de conjugaison, de phrase et de situation
 
 - Conjugaison : infinitif, personne et temps ; forme seule ou avec son pronom. Fiche d'un nouveau verbe : tableau des 6 formes, lues à voix haute.
