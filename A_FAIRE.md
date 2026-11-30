@@ -27,7 +27,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 ## Dette technique relevée en M1
 
 - **outillage** : pas de `.gitattributes` (avertissements CRLF sous Windows) ; vérifier la build sous sous-chemin avec PowerShell plutôt que Git Bash (MSYS réécrit `BASE_PATH`) ; la CI signale que les actions GitHub du déploiement ciblent Node 20 (obsolète, forcé en Node 24) : passer à leurs versions suivantes quand elles sortent
-- **content** : pas de test pour la validation de `cloze.accept` ; valider `sentences` et `situations` (pour M4)
+- **content** : dette soldée en M4 (validation de `cloze.accept`, `sentences` et `situations` testée)
 - **checker** : la regex de ponctuation ne couvre pas les apostrophes ni les guillemets typographiques ; les tests d'article devraient vérifier aussi `correct` et `expected`
 - **srs** : borner la retrievability quand `now` < `lastReviewAt` ; tester qu'un « self-good » lent donne « Difficile »
 - **ladder** : `applyRating` ne borne pas un palier supérieur à `maxLevel`

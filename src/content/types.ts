@@ -24,6 +24,25 @@ export interface Situation {
   modelEs: string
 }
 
+/** Temps verbaux de la v1, dans l'ordre où le voyage les introduit (spec § 5.7). */
+export type Tense = 'presente' | 'perfecto' | 'indefinido'
+
+/** Les 6 personnes : yo, tú, él/ella/usted, nosotros, vosotros, ellos/ellas/ustedes. */
+export type Person = 0 | 1 | 2 | 3 | 4 | 5
+
+export type Forms = [string, string, string, string, string, string]
+
+export interface Verb {
+  id: string
+  infinitive: string
+  fr: string
+  irregular: boolean
+  level: Level
+  stageId: StageId
+  tags: string[]
+  forms: Record<Tense, Forms>
+}
+
 export interface Item {
   id: string
   kind: 'word' | 'phrase' | 'verb'
@@ -38,6 +57,8 @@ export interface Item {
   sentences?: Sentence[]
   situations?: Situation[]
   source: 'core' | 'anki' | 'pdf' | 'user'
+  /** Items de conjugaison : un couple (verbe, temps), par exemple `verb:tener:presente` (spec § 5.1). */
+  verb?: { verbId: string; tense: Tense }
 }
 
 export interface Stage {
@@ -52,4 +73,5 @@ export interface Content {
   stages: Stage[]
   items: Item[]
   itemsById: Map<string, Item>
+  verbsById: Map<string, Verb>
 }

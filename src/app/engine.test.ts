@@ -183,7 +183,8 @@ describe('engine — bilan et accueil', () => {
 
   it('statistiques de l’accueil', async () => {
     const { engine } = await setup()
-    const total = engine.content.items.length
+    // Les items de conjugaison arrivent dans les sessions avec le moteur (tâche 4).
+    const total = engine.content.items.filter((i) => i.kind !== 'verb').length
     expect(await engine.homeStats(t0)).toEqual({
       due: 0,
       newAvailable: total,

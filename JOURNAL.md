@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M4 : verbes et contenu de Madrid
+
+- Verbes (`content/verbs.json`) : ser, tener, estar, llamarse, hablar, vivir, au présent, au passé composé et à l'indefinido. Chaque verbe donne un item de conjugaison par temps, glissé tous les 5 items de son étape.
+- Validation des phrases, des situations et des verbes (6 formes par temps).
+- Madrid : une phrase à traduire pour chacun des 45 items, une situation pour 36 d'entre eux.
+
+---
+
 ## 2026-11-30 — M4 : vérification des conjugaisons, phrases et situations
 
 - Conjugaison : une autre personne du même temps est refusée même à une lettre près ; les vraies fautes de frappe restent tolérées.
