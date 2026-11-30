@@ -4,6 +4,14 @@
 
 ---
 
+## 2026-11-30 — M5b : écrans des défis
+
+- Rafale : 45 s, mots tapés ou dictés un par un, mots trouvés affichés, répétitions et mots hors thème signalés, mots connus non cités montrés à la fin.
+- Contre-la-montre : 10 formes sur la carte de conjugaison, score et combo en direct. Scène express : compte à rebours de 20 s par réplique.
+- Chaque défi se présente (on peut le passer), puis affiche score, record et tendance des derniers essais ; la scène d'étape se joue comme défi du jour ; le bilan rappelle le défi.
+
+---
+
 ## 2026-11-30 — M5b : le défi dans la session
 
 - Défi du jour choisi à la composition : scène de l'étape si elle est disponible, sinon la rotation, en sautant les défis inaccessibles ; il est la dernière étape de la session et réserve 2 min 30 du budget (rendues au cœur sans défi).

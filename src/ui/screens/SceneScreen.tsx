@@ -10,8 +10,10 @@ import { useVoice } from '../useVoice'
 interface Props {
   engine: Engine
   stageId: string
-  /** Retour à l'accueil (la scène est finie ou abandonnée). */
+  /** Scène finie ou abandonnée : retour à l'accueil, ou bilan de la session si elle est le défi du jour. */
   onDone: () => void
+  /** Texte du bouton de sortie une fois la scène jouée. */
+  doneLabel?: string
   speech?: Speech
   now?: () => Date
 }
@@ -44,7 +46,7 @@ type Phase =
 
 const currentDate = () => new Date()
 
-export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now = currentDate }: Props) {
+export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour à l’accueil', speech = NO_SPEECH, now = currentDate }: Props) {
   const scene = engine.content.scenesByStage.get(stageId)
   const [phase, setPhase] = useState<Phase>({ name: 'intro' })
   const ratings = useRef<RatingValue[]>([])
@@ -198,7 +200,7 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
             </button>
           )}
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
-            Retour à l’accueil
+            {doneLabel}
           </button>
         </section>
       )}
@@ -212,7 +214,7 @@ export function SceneScreen({ engine, stageId, onDone, speech = NO_SPEECH, now =
             Rejouer la scène
           </button>
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
-            Retour à l’accueil
+            {doneLabel}
           </button>
         </section>
       )}

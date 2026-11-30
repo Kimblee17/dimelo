@@ -4,6 +4,7 @@ import type { Item, Person, Verb } from '../../content/types'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../../shared/types'
 import { SpeechError, type Listening, type SpeechFailure } from '../../speech'
 import { AccentBar } from '../components/AccentBar'
+import { MicIcon } from '../components/MicIcon'
 import { buildTask, type Prompt, type TaskVerdict } from './task'
 
 export type { CardExercise } from './task'
@@ -83,17 +84,6 @@ function remark(result: ExerciseResult, rating: RatingValue, missing: string[], 
 const TONE: Record<RatingValue, string> = { 4: 'ok', 3: 'ok', 2: 'warn', 1: 'ko' }
 
 const failureOf = (error: unknown): SpeechFailure => (error instanceof SpeechError ? error.reason : 'unavailable')
-
-function MicIcon() {
-  return (
-    <svg className="mic-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.93V21h2v-3.07A7 7 0 0 0 19 11h-2Z"
-      />
-    </svg>
-  )
-}
 
 /** Consigne de l'exercice. */
 function PromptView({ prompt, say }: { prompt: Prompt; say?: (text: string) => void }) {

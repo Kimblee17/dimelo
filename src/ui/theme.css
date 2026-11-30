@@ -561,3 +561,135 @@ label.btn {
 .map-grammar {
   font-size: 0.95rem;
 }
+
+/* Défis (M5b) */
+.challenge-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.challenge-bar strong {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  color: var(--terracotta-deep);
+}
+
+.challenge-clock {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  color: var(--azulejo);
+}
+
+.combo {
+  background: var(--ochre);
+  color: var(--ink);
+  border-radius: 99px;
+  padding: 2px 10px;
+  font-weight: 700;
+}
+
+.countdown {
+  height: 6px;
+  background: var(--paper-deep);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.countdown > div {
+  height: 100%;
+  background: var(--azulejo);
+}
+
+.countdown-run {
+  width: 100%;
+  animation-name: countdown;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes countdown {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0;
+  }
+}
+
+.burst-feedback {
+  margin: 0;
+  font-weight: 600;
+}
+
+.burst-feedback.ok {
+  color: var(--ok);
+}
+
+.burst-feedback.ko {
+  color: var(--ko);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chips li {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-radius: 99px;
+  padding: 4px 10px;
+}
+
+.trend {
+  margin: 0;
+}
+
+.trend ol {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 72px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.trend li {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 2px;
+}
+
+.trend li span {
+  display: block;
+  width: 100%;
+  background: var(--line);
+  border-radius: 4px 4px 0 0;
+}
+
+.trend li.last span {
+  background: var(--terracotta);
+}
+
+.trend small {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-run {
+    animation: none;
+  }
+}
