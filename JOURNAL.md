@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-11-30 — M5b : spec à jour et suivi
+
+- Spec : rythme de la session (§ 5.3, étape 7), scores, règles communes et choix des thèmes et scènes (§ 7), `SessionStep`, `PlannedChallenge`, `plannedMs` et clés des records (§ 9).
+- Suivi : M5b coché, vérification Android de M5b ajoutée.
+
+---
+
 ## 2026-11-30 — M5b : écrans des défis
 
 - Rafale : 45 s, mots tapés ou dictés un par un, mots trouvés affichés, répétitions et mots hors thème signalés, mots connus non cités montrés à la fin.
