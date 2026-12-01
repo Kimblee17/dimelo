@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-**M6 — Contenu personnel** : design validé (`docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) ; prochaines étapes : prototype, plan, exécution (scripts, curation de ~1 000 mots, carnet), vérification.
+**M6 — Contenu personnel** : design (`docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) et plan (`docs/superpowers/plans/2026-12-01-m6-contenu-personnel.md`) écrits, prototype au vert sur la branche locale `m6-proto` ; reste : revue du code, curation des 12 lots, fusion, relecture, vérification.
 
 ## En cours
 

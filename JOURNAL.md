@@ -18,6 +18,14 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-01 — Plan de M6 et prototype
+
+- Prototype complet sur la branche locale `m6-proto` (423 tests, typage et build au vert) : scripts `import-anki.ts`, `extract-pdf.ts` et `merge-curated.ts` (Node 24, TypeScript natif), étape cachée `carnet`, moteur (mots de l'utilisateur, mise de côté, au plus une nouveauté sur trois venant du carnet, A2 à Santiago, jauge sans le carnet), Dexie v6, sauvegarde compatible, écran « Mon carnet ».
+- Plan : `docs/superpowers/plans/2026-12-01-m6-contenu-personnel.md` (revue du prototype, curation de 12 lots de 96 candidats par sous-agents, fusion, relecture, vérification).
+- 4 486 candidats extraits du Top 5000 (hors mots-outils et mots du socle) ; les 1 000 premiers vont jusqu'au rang ~1 270.
+
+---
+
 ## 2026-12-01 — Design de M6 (contenu personnel)
 
 - `docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`, validé avec l'utilisateur : l'export Anki n'a aucune traduction française ; on garde ~1 000 mots fréquents du Top 5000 absents du socle, traduits pendant la curation ; placement mixte (~10 mots par étape quand le thème colle, le reste dans « Mon carnet ») ; PDF lus avec `pdftotext` pour prioriser le vocabulaire seulement.
