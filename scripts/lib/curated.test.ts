@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { appendToJsonArray, mergeCurated, PER_STAGE, type CuratedWord } from './curated.ts'
+import { appendToJsonArray, journeyRules, mergeCurated, PER_STAGE, type CuratedWord } from './curated.ts'
 
 const word = (guid: string, es: string, stage: string | null = null, extra: Partial<CuratedWord> = {}): CuratedWord => ({
   guid,
@@ -31,6 +31,18 @@ describe('fusion des lots curés', () => {
     const result = mergeCurated(words, ranks(2), new Set(['madrid']), new Set(), new Map([['madrid', PER_STAGE - 1]]))
     expect(result.byStage.get('madrid')!.map((i) => i.es)).toEqual(['uno'])
     expect(result.carnet.map((i) => i.es)).toEqual(['dos'])
+  })
+
+  it('règles du voyage : phrases courtes au début, A2 à partir de l’étape 6, sinon le carnet', () => {
+    const rules = journeyRules(new Map([['madrid', 1], ['santiago', 6]]))
+    const words = [
+      word('g0', 'uno', 'madrid', { sentences: [{ fr: 'x', es: 'Uno dos tres cuatro cinco seis siete.', accept: [] }] }),
+      word('g1', 'dos', 'santiago'),
+      word('g2', 'tres', 'santiago', { level: 'A2' }),
+    ]
+    const result = mergeCurated(words, ranks(3), new Set(['madrid', 'santiago']), new Set(), new Map(), rules)
+    expect(result.carnet.map((i) => i.es)).toEqual(['uno', 'dos'])
+    expect(result.byStage.get('santiago')!.map((i) => i.es)).toEqual(['tres'])
   })
 
   it('écarte les mots marqués, les doublons et les mots incomplets, avec un message', () => {

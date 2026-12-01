@@ -45,6 +45,8 @@ export function mergeCurated(
   known: Set<string>,
   /** Mots importés déjà présents dans chaque étape : ils comptent dans le quota. */
   alreadyPlaced: Map<string, number> = new Map(),
+  /** Règles propres à l'étape (niveau, longueur des phrases) ; un mot qui ne les suit pas va dans le carnet. */
+  fitsStage: (word: CuratedWord, stageId: string) => boolean = () => true,
 ): MergeResult {
   const errors: string[] = []
   const seen = new Set(known)
@@ -70,7 +72,7 @@ export function mergeCurated(
     const proposed = word.stage && stageIds.has(word.stage) ? word.stage : undefined
     if (word.stage && !proposed) errors.push(`${word.guid} : étape inconnue « ${word.stage} », mot placé dans le carnet`)
     const full = proposed !== undefined && (alreadyPlaced.get(proposed) ?? 0) + (byStage.get(proposed)?.length ?? 0) >= PER_STAGE
-    const stageId = proposed !== undefined && !full ? proposed : CARNET_ID
+    const stageId = proposed !== undefined && !full && fitsStage(word, proposed) ? proposed : CARNET_ID
     const item: Item = {
       id: `anki:${word.guid}`,
       kind: es.includes(' ') && !/^(el|la|los|las)\s/i.test(es) ? 'phrase' : 'word',
@@ -95,6 +97,19 @@ export function mergeCurated(
     else byStage.set(stageId, [...(byStage.get(stageId) ?? []), item])
   }
   return { byStage, carnet, errors, skipped }
+}
+
+/**
+ * Règles du voyage (spec § 5.7), vérifiées par les tests du contenu : phrases de 6 mots au plus
+ * dans les étapes 1 à 4, mots A2 seulement dans les étapes 6 à 10 (elles doivent rester surtout A2).
+ */
+export function journeyRules(orderOf: Map<string, number>) {
+  return (word: CuratedWord, stageId: string): boolean => {
+    const order = orderOf.get(stageId) ?? 0
+    if (order <= 4 && (word.sentences ?? []).some((s) => s.es.trim().split(/\s+/).length > 6)) return false
+    if (order >= 6 && word.level !== 'A2') return false
+    return true
+  }
 }
 
 /**

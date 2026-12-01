@@ -1731,5 +1731,9 @@
         "modelEs": "No, soy vegetariano."
       }
     ]
-  }
+  },
+  {"id":"anki:vhfT|%@>BV","kind":"word","es":"otro","fr":"autre, un autre","accept":["otra"],"level":"A1","stageId":"valencia","tags":["quantites"],"source":"anki","cloze":[{"es":"¿Me trae ___ café, por favor?","fr":"Vous m'apportez un autre café, s'il vous plaît ?","answer":"otro"}],"sentences":[{"fr":"Je veux une autre bière.","es":"Quiero otra cerveza.","accept":[]}]},
+  {"id":"anki:o[fpldVo)4","kind":"word","es":"atender","fr":"s'occuper de ; servir (un client)","accept":[],"level":"A2","stageId":"valencia","tags":["restaurant"],"source":"anki","cloze":[{"es":"¿Ya le ___? — No, todavía no.","fr":"On s'occupe de vous ? — Non, pas encore.","answer":"atienden"}],"sentences":[{"fr":"Le serveur nous sert très bien.","es":"El camarero nos atiende muy bien.","accept":[]}]},
+  {"id":"anki:bn;O7b2?<=","kind":"word","es":"la silla","fr":"la chaise","gender":"f","accept":[],"level":"A1","stageId":"valencia","tags":["maison","restaurant"],"source":"anki","cloze":[{"es":"Perdone, ¿está libre esta ___?","fr":"Excusez-moi, cette chaise est libre ?","answer":"silla"}],"sentences":[{"fr":"Il manque une chaise.","es":"Falta una silla.","accept":[]}]},
+  {"id":"anki:uBxW.;EUx9","kind":"word","es":"la leche","fr":"le lait","gender":"f","accept":[],"level":"A1","stageId":"valencia","tags":["boissons","nourriture"],"source":"anki","cloze":[{"es":"Un café con ___, por favor.","fr":"Un café au lait, s'il vous plaît.","answer":"leche"}],"sentences":[{"fr":"Je ne bois pas de lait.","es":"No bebo leche.","accept":["No tomo leche."]}]}
 ]

@@ -1601,5 +1601,10 @@
         "modelEs": "Aquí tiene diez euros."
       }
     ]
-  }
+  },
+  {"id":"anki:j[C<`Q%h_6","kind":"word","es":"la mitad","fr":"la moitié","gender":"f","accept":[],"level":"A2","stageId":"sevilla","tags":["quantites"],"source":"anki","cloze":[{"es":"Quiero la ___ de la tarta.","fr":"Je veux la moitié du gâteau.","answer":"mitad"}],"sentences":[{"fr":"Je mange la moitié de la pizza.","es":"Me como la mitad de la pizza.","accept":["Como la mitad de la pizza."]}]},
+  {"id":"anki:k|s>;+<>L%","kind":"word","es":"pesar","fr":"peser","accept":[],"level":"A2","stageId":"sevilla","tags":["marche","quantites"],"source":"anki","cloze":[{"es":"¿Cuánto ___ la maleta?","fr":"Combien pèse la valise ?","answer":"pesa"}],"sentences":[{"fr":"Je pèse soixante-dix kilos.","es":"Peso setenta kilos.","accept":[]}]},
+  {"id":"anki:jr`yPV,ln;","kind":"word","es":"devolver","fr":"rendre ; rembourser","accept":[],"level":"A2","stageId":"sevilla","tags":["marche"],"source":"anki","cloze":[{"es":"¿Me puede ___ el dinero?","fr":"Vous pouvez me rendre l'argent ?","answer":"devolver"}],"sentences":[{"fr":"Je te rends ton livre demain.","es":"Te devuelvo tu libro mañana.","accept":["Mañana te devuelvo tu libro.","Te devuelvo el libro mañana."]}]},
+  {"id":"anki:vnE9x2T^OQ","kind":"word","es":"cobrar","fr":"encaisser ; faire payer","accept":[],"level":"A2","stageId":"sevilla","tags":["argent"],"source":"anki","cloze":[{"es":"¿Me ___, por favor?","fr":"Je peux payer, s'il vous plaît ?","answer":"cobra"}],"sentences":[{"fr":"Ils font payer deux euros pour le sac.","es":"Cobran dos euros por la bolsa.","accept":[]}]},
+  {"id":"anki:h__2/@yX;c","kind":"word","es":"la moneda","fr":"la pièce de monnaie ; la monnaie","gender":"f","accept":[],"level":"A2","stageId":"sevilla","tags":["argent"],"source":"anki","cloze":[{"es":"Tengo una ___ de dos euros.","fr":"J'ai une pièce de deux euros.","answer":"moneda"}],"sentences":[{"fr":"Je n'ai pas de pièces.","es":"No tengo monedas.","accept":["No tengo suelto.","No tengo cambio."]}]}
 ]

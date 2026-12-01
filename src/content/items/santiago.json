@@ -1423,5 +1423,8 @@
         "accept": []
       }
     ]
-  }
+  },
+  {"id":"anki:rS~3SD[`CU","kind":"word","es":"soler","fr":"avoir l'habitude de","accept":[],"level":"A2","stageId":"santiago","tags":["routine"],"source":"anki","cloze":[{"es":"Los domingos ___ comer con mis padres.","fr":"Le dimanche, j'ai l'habitude de déjeuner avec mes parents.","answer":"suelo"}],"sentences":[{"fr":"D'habitude, je me lève à sept heures.","es":"Suelo levantarme a las siete.","accept":["Me suelo levantar a las siete.","Normalmente me levanto a las siete."]}]},
+  {"id":"anki:r42v31men&","kind":"word","es":"la costumbre","fr":"l'habitude ; la coutume","gender":"f","accept":[],"level":"A2","stageId":"santiago","tags":["routine"],"source":"anki","cloze":[{"es":"Tengo la ___ de leer antes de dormir.","fr":"J'ai l'habitude de lire avant de dormir.","answer":"costumbre"}],"sentences":[{"fr":"C'est une coutume espagnole.","es":"Es una costumbre española.","accept":[]}]},
+  {"id":"anki:kfx7XS/@eE","kind":"word","es":"tardar","fr":"mettre (du temps) ; tarder","accept":[],"level":"A2","stageId":"santiago","tags":["heures"],"source":"anki","cloze":[{"es":"¿Cuánto ___ el tren a Sevilla?","fr":"Combien de temps met le train pour Séville ?","answer":"tarda"}],"sentences":[{"fr":"Je mets vingt minutes pour aller au travail.","es":"Tardo veinte minutos en ir al trabajo.","accept":[]}]}
 ]

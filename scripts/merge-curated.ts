@@ -10,13 +10,13 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { normalizeEs } from '../src/content/normalize.ts'
 import type { Item } from '../src/content/types.ts'
-import { appendToJsonArray, mergeCurated, type CuratedWord } from './lib/curated.ts'
+import { appendToJsonArray, journeyRules, mergeCurated, type CuratedWord } from './lib/curated.ts'
 
 const itemsDir = 'src/content/items'
 const lotsDir = 'sources/out/lots'
 const candidates = JSON.parse(readFileSync('sources/out/candidats.json', 'utf8')) as { guid: string; rank: number }[]
 const rankOf = new Map(candidates.map((c) => [c.guid, c.rank]))
-const stages = JSON.parse(readFileSync('src/content/stages.json', 'utf8')) as { id: string }[]
+const stages = JSON.parse(readFileSync('src/content/stages.json', 'utf8')) as { id: string; order: number }[]
 
 const known = new Set<string>()
 const alreadyPlaced = new Map<string, number>()
@@ -32,7 +32,8 @@ const words = readdirSync(lotsDir)
   .filter((f) => f.endsWith('.json'))
   .sort()
   .flatMap((f) => JSON.parse(readFileSync(join(lotsDir, f), 'utf8')) as CuratedWord[])
-const result = mergeCurated(words, rankOf, new Set(stages.map((s) => s.id)), known, alreadyPlaced)
+const rules = journeyRules(new Map(stages.map((s) => [s.id, s.order])))
+const result = mergeCurated(words, rankOf, new Set(stages.map((s) => s.id)), known, alreadyPlaced, rules)
 if (result.errors.length > 0 && !process.argv.includes('--force')) {
   for (const error of result.errors) console.error(error)
   console.error(`${result.errors.length} erreurs : rien n'est écrit (corriger les lots, ou relancer avec --force).`)

@@ -1455,5 +1455,12 @@
         "modelEs": "Sí. ¿Puedo probármelo?"
       }
     ]
-  }
+  },
+  {"id":"anki:hgH8s3zES%","kind":"word","es":"el color","fr":"la couleur","gender":"m","accept":[],"level":"A1","stageId":"bilbao","tags":["couleurs"],"source":"anki","cloze":[{"es":"Me gusta el ___ de tu chaqueta.","fr":"J'aime la couleur de ta veste.","answer":"color"}],"sentences":[{"fr":"Quelle est ta couleur préférée ?","es":"¿Cuál es tu color favorito?","accept":["¿Cuál es tu color preferido?"]}]},
+  {"id":"anki:j$w0*H8-p@","kind":"word","es":"el sol","fr":"le soleil","gender":"m","accept":[],"level":"A1","stageId":"bilbao","tags":["meteo","nature"],"source":"anki","cloze":[{"es":"Me gusta tomar el ___ en la playa.","fr":"J'aime prendre le soleil à la plage.","answer":"sol"}],"sentences":[{"fr":"Le soleil se lève tôt en été.","es":"El sol sale temprano en verano.","accept":[]}]},
+  {"id":"anki:p&*j_lN+J=","kind":"word","es":"oscuro","fr":"foncé ; sombre","accept":["oscura"],"level":"A2","stageId":"bilbao","tags":["couleurs"],"source":"anki","cloze":[{"es":"Busco unos pantalones azul ___.","fr":"Je cherche un pantalon bleu foncé.","answer":"oscuro"}],"sentences":[{"fr":"La chambre est très sombre.","es":"La habitación es muy oscura.","accept":["La habitación está muy oscura."]}]},
+  {"id":"anki:cGHziO{8NR","kind":"word","es":"el verano","fr":"l'été","gender":"m","accept":[],"level":"A1","stageId":"bilbao","tags":["meteo"],"source":"anki","cloze":[{"es":"En ___ hace mucho calor en Sevilla.","fr":"En été, il fait très chaud à Séville.","answer":"verano"}],"sentences":[{"fr":"Cet été, je vais en Espagne.","es":"Este verano voy a España.","accept":["Este verano voy a ir a España."]}]},
+  {"id":"anki:rFW&uq~&;X","kind":"word","es":"frío","fr":"froid","accept":["fría"],"level":"A1","stageId":"bilbao","tags":["meteo"],"source":"anki","cloze":[{"es":"El café está ___.","fr":"Le café est froid.","answer":"frío"}],"sentences":[{"fr":"La soupe est froide.","es":"La sopa está fría.","accept":[]}]},
+  {"id":"anki:oQTOkv7{/}","kind":"word","es":"la moda","fr":"la mode","gender":"f","accept":[],"level":"A2","stageId":"bilbao","tags":["vetements"],"source":"anki","cloze":[{"es":"Esta falda está de ___.","fr":"Cette jupe est à la mode.","answer":"moda"}],"sentences":[{"fr":"Elle aime la mode.","es":"Le gusta la moda.","accept":["A ella le gusta la moda."]}]},
+  {"id":"anki:t*+4{0ck]R","kind":"word","es":"el invierno","fr":"l'hiver","gender":"m","accept":[],"level":"A1","stageId":"bilbao","tags":["meteo","temps"],"source":"anki","cloze":[{"es":"En ___ hace frío en Bilbao.","fr":"En hiver, il fait froid à Bilbao.","answer":"invierno"}],"sentences":[{"fr":"Je n'aime pas l'hiver.","es":"No me gusta el invierno.","accept":[]}]}
 ]

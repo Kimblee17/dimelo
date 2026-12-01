@@ -69,6 +69,13 @@ describe('carnet — contenu importé', () => {
     expect(errors).toEqual([])
   })
 
+  it('le carnet compte au moins 800 mots importés, et chaque étape au plus 10', () => {
+    expect(carnet.filter((item) => item.source === 'anki').length).toBeGreaterThanOrEqual(800)
+    for (const stage of content.stages) {
+      expect(imported.filter((item) => item.stageId === stage.id).length, stage.id).toBeLessThanOrEqual(10)
+    }
+  })
+
   it('les mots importés ont un id anki: et au moins une phrase à trous', () => {
     for (const item of imported) {
       expect(item.id.startsWith('anki:'), item.id).toBe(true)
