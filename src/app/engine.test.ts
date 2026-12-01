@@ -555,16 +555,18 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     expect((await engine.homeStats(t0)).placementOffered).toBe(false)
   })
 
-  it('le test porte sur les étapes avec du contenu : 5 mots et 1 conjugaison au présent, pas encore introduits', async () => {
+  it('le test porte sur les étapes avec du contenu : 5 mots et 1 conjugaison au temps de l’étape, pas encore introduits', async () => {
     const { engine } = await setup(() => 0.4)
     await engine.discover('madrid:hola', t0)
     const plan = await engine.placementPlan()
-    expect(plan.map((s) => s.stageId)).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago'])
+    expect(plan.map((s) => s.stageId)).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla'])
     for (const stage of plan) {
       expect(stage.questions).toHaveLength(6)
       const verb = stage.questions.at(-1)!
       expect(verb).toMatchObject({ exercise: 'conjugation' })
-      expect(engine.content.itemsById.get(verb.itemId)?.verb?.tense).toBe('presente')
+      // Le passé composé arrive avec Salamanca (étape 7) : ses verbes et ceux de Sevilla y sont demandés.
+      const tense = stage.stageId === 'salamanca' || stage.stageId === 'sevilla' ? 'perfecto' : 'presente'
+      expect(engine.content.itemsById.get(verb.itemId)?.verb?.tense, stage.stageId).toBe(tense)
       expect(engine.content.itemsById.get(verb.itemId)?.stageId).toBe(stage.stageId)
     }
     expect(plan.flatMap((s) => s.questions).some((q) => q.itemId === 'madrid:hola')).toBe(false)
@@ -574,14 +576,14 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     const { engine, repo } = await setup(() => 0.4)
     const plan = await engine.placementPlan()
     const result = await engine.finishPlacement(plan, allKnown(plan), t0)
-    expect(result.validatedStages).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago'])
+    expect(result.validatedStages).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla'])
     const word = plan[0].questions[0].itemId
     const state = await repo.getState(word)
     expect(state?.ladder).toBe(2)
     expect(new Date(state!.card.dueAt).getTime()).toBeGreaterThan(at(days(1)).getTime())
     expect((await repo.getState(plan[0].questions[5].itemId))?.ladder).toBe(1)
     const journey = await engine.journey()
-    expect(journey.stages.slice(0, 7).map((s) => s.state)).toEqual(['done', 'done', 'done', 'done', 'done', 'done', 'soon'])
+    expect(journey.stages.slice(0, 9).map((s) => s.state)).toEqual(['done', 'done', 'done', 'done', 'done', 'done', 'done', 'done', 'soon'])
     expect(await repo.allPlacementLogs()).toHaveLength(1)
     expect((await engine.homeStats(t0)).placementOffered).toBe(false)
   })

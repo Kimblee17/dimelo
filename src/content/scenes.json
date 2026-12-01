@@ -42,5 +42,22 @@
       { "npcEs": "¿Trabajas los sábados?", "instructionFr": "Dis non, seulement du lundi au vendredi.", "keywords": [["lunes"], ["viernes"]], "modelEs": "No, solo de lunes a viernes." },
       { "npcEs": "Oye, ¿qué hora es?", "instructionFr": "Dis qu'il est huit heures et demie.", "keywords": [["ocho"], ["media"]], "modelEs": "Son las ocho y media." },
       { "npcEs": "¿Quedamos el domingo por la tarde?", "instructionFr": "Dis oui, à cinq heures.", "keywords": [["cinco"]], "modelEs": "Sí, a las cinco." }
+    ] },
+  { "id": "salamanca:entrevista", "stageId": "salamanca", "title": "Una entrevista en Salamanca", "setting": "Tu cherches un petit boulot pour payer ton cours d'espagnol. Le patron d'un café de la Plaza Mayor te reçoit.",
+    "lines": [
+      { "npcEs": "Hola, siéntate. ¿A qué te dedicas?", "instructionFr": "Dis que tu es étudiant à l'université.", "keywords": [["estudiante", "estudio"], ["universidad"]], "modelEs": "Soy estudiante en la universidad." },
+      { "npcEs": "¿Y qué estudias?", "instructionFr": "Dis que tu étudies l'espagnol.", "keywords": [["espanol"]], "modelEs": "Estudio español." },
+      { "npcEs": "¿Has trabajado alguna vez de camarero?", "instructionFr": "Dis oui, que tu as travaillé deux ans dans un restaurant.", "keywords": [["trabajado"], ["dos"]], "modelEs": "Sí, he trabajado dos años en un restaurante." },
+      { "npcEs": "¿Y has trabajado ya en España?", "instructionFr": "Dis : non, pas encore.", "keywords": [["todavia no", "aun no"]], "modelEs": "No, todavía no." },
+      { "npcEs": "Muy bien. ¿Puedes empezar el lunes?", "instructionFr": "Dis oui, et demande à quelle heure.", "keywords": [["hora"]], "modelEs": "Sí. ¿A qué hora?" }
+    ] },
+  { "id": "sevilla:mercado", "stageId": "sevilla", "title": "En el mercado de Triana", "setting": "Au marché de Triana, à Séville, tu fais les courses pour un pique-nique au bord du Guadalquivir.",
+    "lines": [
+      { "npcEs": "¡Buenos días! ¿Qué te pongo?", "instructionFr": "Demande à combien sont les tomates.", "keywords": [["cuanto"], ["tomates"]], "modelEs": "¿A cuánto están los tomates?" },
+      { "npcEs": "A dos euros el kilo.", "instructionFr": "Demande un kilo de tomates.", "keywords": [["kilo"]], "modelEs": "Póngame un kilo, por favor." },
+      { "npcEs": "Aquí tienes. ¿Algo más?", "instructionFr": "Dis oui : ces pommes-là, à côté de lui.", "keywords": [["esas"], ["manzanas"]], "modelEs": "Sí, esas manzanas, por favor." },
+      { "npcEs": "¿Cuántas quieres?", "instructionFr": "Dis : six.", "keywords": [["seis", "media docena"]], "modelEs": "Seis, por favor." },
+      { "npcEs": "Muy bien. ¿Algo más?", "instructionFr": "Dis que c'est tout et demande combien ça fait.", "keywords": [["nada", "es todo"], ["cuanto"]], "modelEs": "Nada más. ¿Cuánto es?" },
+      { "npcEs": "Son cinco euros con cincuenta.", "instructionFr": "Tends un billet : voici dix euros.", "keywords": [["diez"]], "modelEs": "Aquí tienes diez euros." }
     ] }
 ]

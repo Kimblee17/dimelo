@@ -178,5 +178,65 @@
     "forms": {
       "presente": ["pido", "pides", "pide", "pedimos", "pedís", "piden"],
       "perfecto": ["he pedido", "has pedido", "ha pedido", "hemos pedido", "habéis pedido", "han pedido"],
-      "indefinido": ["pedí", "pediste", "pidió", "pedimos", "pedisteis", "pidieron"] } }
+      "indefinido": ["pedí", "pediste", "pidió", "pedimos", "pedisteis", "pidieron"] } },
+  { "id": "trabajar", "infinitive": "trabajar", "fr": "travailler", "irregular": false, "level": "A1", "stageId": "salamanca", "tags": ["verbes"],
+    "forms": {
+      "presente": ["trabajo", "trabajas", "trabaja", "trabajamos", "trabajáis", "trabajan"],
+      "perfecto": ["he trabajado", "has trabajado", "ha trabajado", "hemos trabajado", "habéis trabajado", "han trabajado"],
+      "indefinido": ["trabajé", "trabajaste", "trabajó", "trabajamos", "trabajasteis", "trabajaron"] } },
+  { "id": "estudiar", "infinitive": "estudiar", "fr": "étudier", "irregular": false, "level": "A1", "stageId": "salamanca", "tags": ["verbes"],
+    "forms": {
+      "presente": ["estudio", "estudias", "estudia", "estudiamos", "estudiáis", "estudian"],
+      "perfecto": ["he estudiado", "has estudiado", "ha estudiado", "hemos estudiado", "habéis estudiado", "han estudiado"],
+      "indefinido": ["estudié", "estudiaste", "estudió", "estudiamos", "estudiasteis", "estudiaron"] } },
+  { "id": "aprender", "infinitive": "aprender", "fr": "apprendre", "irregular": false, "level": "A2", "stageId": "salamanca", "tags": ["verbes"],
+    "forms": {
+      "presente": ["aprendo", "aprendes", "aprende", "aprendemos", "aprendéis", "aprenden"],
+      "perfecto": ["he aprendido", "has aprendido", "ha aprendido", "hemos aprendido", "habéis aprendido", "han aprendido"],
+      "indefinido": ["aprendí", "aprendiste", "aprendió", "aprendimos", "aprendisteis", "aprendieron"] } },
+  { "id": "escribir", "infinitive": "escribir", "fr": "écrire", "irregular": true, "level": "A2", "stageId": "salamanca", "tags": ["verbes", "participe-irregulier"],
+    "forms": {
+      "presente": ["escribo", "escribes", "escribe", "escribimos", "escribís", "escriben"],
+      "perfecto": ["he escrito", "has escrito", "ha escrito", "hemos escrito", "habéis escrito", "han escrito"],
+      "indefinido": ["escribí", "escribiste", "escribió", "escribimos", "escribisteis", "escribieron"] } },
+  { "id": "leer", "infinitive": "leer", "fr": "lire", "irregular": true, "level": "A2", "stageId": "salamanca", "tags": ["verbes"],
+    "forms": {
+      "presente": ["leo", "lees", "lee", "leemos", "leéis", "leen"],
+      "perfecto": ["he leído", "has leído", "ha leído", "hemos leído", "habéis leído", "han leído"],
+      "indefinido": ["leí", "leíste", "leyó", "leímos", "leísteis", "leyeron"] } },
+  { "id": "ver", "infinitive": "ver", "fr": "voir", "irregular": true, "level": "A2", "stageId": "salamanca", "tags": ["verbes", "participe-irregulier"],
+    "forms": {
+      "presente": ["veo", "ves", "ve", "vemos", "veis", "ven"],
+      "perfecto": ["he visto", "has visto", "ha visto", "hemos visto", "habéis visto", "han visto"],
+      "indefinido": ["vi", "viste", "vio", "vimos", "visteis", "vieron"] } },
+  { "id": "pagar", "infinitive": "pagar", "fr": "payer", "irregular": false, "level": "A1", "stageId": "sevilla", "tags": ["verbes"],
+    "forms": {
+      "presente": ["pago", "pagas", "paga", "pagamos", "pagáis", "pagan"],
+      "perfecto": ["he pagado", "has pagado", "ha pagado", "hemos pagado", "habéis pagado", "han pagado"],
+      "indefinido": ["pagué", "pagaste", "pagó", "pagamos", "pagasteis", "pagaron"] } },
+  { "id": "vender", "infinitive": "vender", "fr": "vendre", "irregular": false, "level": "A2", "stageId": "sevilla", "tags": ["verbes"],
+    "forms": {
+      "presente": ["vendo", "vendes", "vende", "vendemos", "vendéis", "venden"],
+      "perfecto": ["he vendido", "has vendido", "ha vendido", "hemos vendido", "habéis vendido", "han vendido"],
+      "indefinido": ["vendí", "vendiste", "vendió", "vendimos", "vendisteis", "vendieron"] } },
+  { "id": "abrir", "infinitive": "abrir", "fr": "ouvrir", "irregular": true, "level": "A2", "stageId": "sevilla", "tags": ["verbes", "participe-irregulier"],
+    "forms": {
+      "presente": ["abro", "abres", "abre", "abrimos", "abrís", "abren"],
+      "perfecto": ["he abierto", "has abierto", "ha abierto", "hemos abierto", "habéis abierto", "han abierto"],
+      "indefinido": ["abrí", "abriste", "abrió", "abrimos", "abristeis", "abrieron"] } },
+  { "id": "cerrar", "infinitive": "cerrar", "fr": "fermer", "irregular": true, "level": "A2", "stageId": "sevilla", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["cierro", "cierras", "cierra", "cerramos", "cerráis", "cierran"],
+      "perfecto": ["he cerrado", "has cerrado", "ha cerrado", "hemos cerrado", "habéis cerrado", "han cerrado"],
+      "indefinido": ["cerré", "cerraste", "cerró", "cerramos", "cerrasteis", "cerraron"] } },
+  { "id": "dar", "infinitive": "dar", "fr": "donner", "irregular": true, "level": "A2", "stageId": "sevilla", "tags": ["verbes"],
+    "forms": {
+      "presente": ["doy", "das", "da", "damos", "dais", "dan"],
+      "perfecto": ["he dado", "has dado", "ha dado", "hemos dado", "habéis dado", "han dado"],
+      "indefinido": ["di", "diste", "dio", "dimos", "disteis", "dieron"] } },
+  { "id": "valer", "infinitive": "valer", "fr": "valoir, coûter", "irregular": true, "level": "A2", "stageId": "sevilla", "tags": ["verbes"],
+    "forms": {
+      "presente": ["valgo", "vales", "vale", "valemos", "valéis", "valen"],
+      "perfecto": ["he valido", "has valido", "ha valido", "hemos valido", "habéis valido", "han valido"],
+      "indefinido": ["valí", "valiste", "valió", "valimos", "valisteis", "valieron"] } }
 ]
