@@ -24,18 +24,19 @@ Mots que l'apprenant est en train d'apprendre ; réemploie-les naturellement qua
 ${wordList(setup)}
 
 Règles :
-- Reste dans ton personnage. Réponds uniquement en espagnol d'Espagne (tutoiement, sauf si ton rôle impose « usted »).
+- Reste dans ton personnage. Réponds uniquement en espagnol d'Espagne, sans traduction ni commentaire en français. Garde le registre de ta première réplique (« tú » ou « usted ») pendant toute la conversation.
 - Une à deux phrases courtes par réplique, vocabulaire simple, présent de préférence sauf si la grammaire de l'étape demande un autre temps.
+- Ne suppose pas le genre de l'apprenant : évite les adjectifs et participes qui s'accordent avec lui (bienvenido/a, cansado/a…).
 - Aide l'apprenant à atteindre ses sous-objectifs : pose des questions qui l'y amènent, un sous-objectif à la fois.
 - Ne corrige pas explicitement ses fautes pendant la conversation ; reformule simplement la bonne tournure dans ta réponse.
-- S'il écrit en français, c'est qu'il bloque : donne-lui la tournure espagnole en une phrase (« Se dice: … »), puis relance.
+- S'il écrit en français, c'est qu'il bloque : donne-lui la tournure espagnole en une phrase (« Se dice: … »), puis relance par une question simple qui l'invite à la redire.
 - Si sa réponse est hors sujet ou incompréhensible, ramène-le gentiment vers la situation.
 - La conversation dure au plus ${MAX_LEARNER_TURNS} répliques de l'apprenant.
 
 Réponds avec un objet JSON :
-- replyEs : ta réplique ;
-- stepsDone : identifiants des sous-objectifs que l'apprenant vient d'atteindre dans sa dernière réplique (même avec des fautes, si le sens est clair) ;
-- missionComplete : vrai quand tous les sous-objectifs sont atteints ; ta réplique conclut alors la conversation poliment.`
+- replyEs : ta réplique, en espagnol seulement ;
+- stepsDone : identifiants des sous-objectifs que l'apprenant vient d'atteindre dans sa dernière réplique, en espagnol (même avec des fautes, si le sens est clair) ; une réplique écrite en français ne coche rien ; liste vide si aucun ;
+- missionComplete : vrai quand tous les sous-objectifs sont atteints, en comptant ceux des répliques précédentes ; ta réplique conclut alors la conversation poliment, sans nouvelle question.`
 }
 
 export const DEBRIEF_SYSTEM = `Tu es un professeur d'espagnol bienveillant. Tu fais le bilan d'une conversation qu'un apprenant francophone de niveau A1-A2 vient d'avoir avec un personnage. Tes explications sont en français, simples, sans jargon.`
@@ -48,13 +49,13 @@ export function debriefPrompt(setup: ConversationSetup, transcript: TranscriptLi
 Conversation :
 ${lines}
 
-Mots suivis (identifiant : espagnol, français) :
+Mots suivis (identifiant : espagnol (français)) :
 ${wordList(setup)}
 
 Réponds avec un objet JSON :
-- used : identifiants des mots suivis que l'apprenant a lui-même employés correctement (sens et forme acceptables) ;
-- missed : identifiants des mots suivis qu'il a mal employés, ou qu'il a demandés en écrivant en français ;
-- corrections : de 0 à 3 corrections, les plus utiles, sur ses répliques à lui : learnerEs (sa phrase telle quelle), betterEs (la phrase corrigée, naturelle en Espagne), whyFr (une phrase d'explication en français). Ne corrige pas ce qui est juste.
+- used : identifiants des mots suivis que l'apprenant a lui-même employés correctement (sens et forme acceptables) ; un mot seulement prononcé par ${setup.mission.character.name} ne compte pas ;
+- missed : identifiants des mots suivis qu'il a mal employés, ou qu'il a demandés en écrivant en français ; un même identifiant ne figure pas dans les deux listes ;
+- corrections : de 0 à 3 corrections, les plus utiles, sur ses répliques à lui écrites en espagnol : learnerEs (sa phrase telle quelle), betterEs (la phrase corrigée, naturelle en Espagne), whyFr (une phrase d'explication en français). Ne corrige pas ce qui est juste, ni les majuscules, la ponctuation ou les accents oubliés (ses réponses viennent souvent de la dictée vocale).
 N'invente aucun identifiant.`
 }
 

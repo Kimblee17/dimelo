@@ -16,7 +16,7 @@
       { "id": "describir", "fr": "Décrire une personne de ta famille" },
       { "id": "preguntar", "fr": "Demander à Javier s’il a des enfants" }
     ],
-    "openingEs": "¡Hola! Soy Javier, el vecino del segundo. ¿Tienes familia aquí en España?" },
+    "openingEs": "¡Hola! Soy Javier, el vecino del segundo. Oye, ¿tienes hermanos?" },
   { "id": "valencia:mision", "stageId": "valencia", "character": { "name": "Lucía", "roleFr": "serveuse" },
     "settingFr": "Midi, sur une terrasse près de la plage de Valence.",
     "goalFr": "Déjeune au restaurant.",
@@ -26,18 +26,18 @@
       { "id": "cuenta", "fr": "Demander l’addition" }
     ],
     "openingEs": "¡Buenas! ¿Ya sabes qué quieres comer?" },
-  { "id": "barcelona:mision", "stageId": "barcelona", "character": { "name": "Marc", "roleFr": "un passant serviable" },
-    "settingFr": "Tu es perdu dans une rue de Barcelone, ton plan à la main.",
-    "goalFr": "Trouve le chemin du musée.",
+  { "id": "barcelona:mision", "stageId": "barcelona", "character": { "name": "Marc", "roleFr": "passant serviable" },
+    "settingFr": "Près de la cathédrale de Barcelone, ton plan à la main, tu ne trouves pas ton chemin.",
+    "goalFr": "Trouve le chemin du musée Picasso.",
     "steps": [
-      { "id": "pedir", "fr": "Demander poliment où est le musée" },
+      { "id": "pedir", "fr": "Demander poliment où est le musée Picasso" },
       { "id": "lejos", "fr": "Demander si c’est loin" },
       { "id": "transporte", "fr": "Demander quel métro ou quel bus prendre" }
     ],
     "openingEs": "Hola, ¿necesitas ayuda? ¿Buscas algo?" },
   { "id": "bilbao:mision", "stageId": "bilbao", "character": { "name": "Ane", "roleFr": "vendeuse dans une boutique de vêtements" },
     "settingFr": "Il pleut à verse sur Bilbao. Tu entres dans une boutique pour t’abriter.",
-    "goalFr": "Achète un vêtement pour la pluie.",
+    "goalFr": "Trouve un vêtement pour la pluie.",
     "steps": [
       { "id": "tiempo", "fr": "Parler du temps qu’il fait" },
       { "id": "prenda", "fr": "Dire quel vêtement tu cherches" },
@@ -66,7 +66,7 @@
     "settingFr": "Au marché de Triana, à Séville, devant un étal de fruits.",
     "goalFr": "Fais tes courses au marché.",
     "steps": [
-      { "id": "precio", "fr": "Demander le prix d’un fruit" },
+      { "id": "precio", "fr": "Demander le prix des fruits que tu montres (« estas naranjas »…)" },
       { "id": "cantidad", "fr": "Demander une quantité (un kilo, deux…)" },
       { "id": "pagar", "fr": "Demander combien tu dois et dire au revoir" }
     ],
@@ -80,12 +80,12 @@
       { "id": "cuando", "fr": "Fixer le jour ou l’heure" }
     ],
     "openingEs": "¡Hola! ¿Qué vas a hacer este fin de semana?" },
-  { "id": "malaga:mision", "stageId": "malaga", "character": { "name": "la doctora Ruiz", "roleFr": "médecin" },
+  { "id": "malaga:mision", "stageId": "malaga", "character": { "name": "Isabel", "roleFr": "médecin" },
     "settingFr": "Dernier jour à Málaga : tu t’es fait mal et tu consultes un médecin.",
     "goalFr": "Explique au médecin ce qui t’est arrivé.",
     "steps": [
       { "id": "dolor", "fr": "Dire où tu as mal" },
-      { "id": "relato", "fr": "Raconter ce qui s’est passé (passé simple)" },
+      { "id": "relato", "fr": "Raconter ce qui s’est passé (indefinido : me caí, fui…)" },
       { "id": "consejo", "fr": "Demander ce que tu dois faire" }
     ],
     "openingEs": "Buenas tardes. Siéntese, por favor. ¿Qué le ha pasado?" }
