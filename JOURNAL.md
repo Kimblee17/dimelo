@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-01 — Bilbao et Santiago vérifiées sur Android
+
+- Contenu des étapes 5 et 6 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne.
+
+---
+
 ## 2026-12-01 — Contenu des étapes 5 et 6 : Bilbao et Santiago
 
 - Bilbao (A1, la météo et les vêtements) : 41 mots et expressions (météo, vêtements, couleurs), 20 situations ; verbes llevar, comprar, necesitar, buscar, costar, probarse ; scène « De compras en Bilbao » (5 répliques).

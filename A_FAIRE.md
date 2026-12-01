@@ -5,7 +5,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
-- [ ] Vérifier Bilbao et Santiago sur Chrome Android après la mise en ligne : carte du voyage, nouveaux mots, verbes pronominaux en conjugaison, scènes de 5 répliques
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
