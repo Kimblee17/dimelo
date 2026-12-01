@@ -26,5 +26,21 @@
       { "npcEs": "Sigue todo recto y gira a la izquierda. ¿Vas al centro?", "instructionFr": "Dis non, que tu vas à la plage.", "keywords": [["playa"]], "modelEs": "No, voy a la playa." },
       { "npcEs": "Entonces coge la línea cuatro.", "instructionFr": "Demande si c'est loin.", "keywords": [["lejos"]], "modelEs": "¿Está lejos?" },
       { "npcEs": "No, está a quince minutos en metro.", "instructionFr": "Remercie-la et dis au revoir.", "keywords": [["gracias"], ["adios", "hasta luego", "hasta pronto", "chao", "chau"]], "modelEs": "Muchas gracias. ¡Adiós!" }
+    ] },
+  { "id": "bilbao:tienda", "stageId": "bilbao", "title": "De compras en Bilbao", "setting": "Il pleut sur Bilbao et tu as froid : tu entres dans une boutique de vêtements près du Guggenheim.",
+    "lines": [
+      { "npcEs": "Hola, ¿qué buscas?", "instructionFr": "Dis que tu cherches une veste.", "keywords": [["chaqueta", "cazadora", "abrigo"]], "modelEs": "Busco una chaqueta." },
+      { "npcEs": "Muy bien. ¿De qué color?", "instructionFr": "Dis : noire.", "keywords": [["negra", "negro"]], "modelEs": "Negra, por favor." },
+      { "npcEs": "¿Qué talla usas?", "instructionFr": "Dis que tu fais du 40.", "keywords": [["cuarenta"]], "modelEs": "La cuarenta." },
+      { "npcEs": "Aquí tienes. ¿Qué tal te queda?", "instructionFr": "Dis qu'elle est un peu grande pour toi.", "keywords": [["grande"]], "modelEs": "Me queda un poco grande." },
+      { "npcEs": "Esta es una treinta y ocho.", "instructionFr": "Dis qu'elle te va bien et que tu l'achètes.", "keywords": [["llevo", "compro"]], "modelEs": "Me queda bien. Me la llevo." }
+    ] },
+  { "id": "santiago:rutina", "stageId": "santiago", "title": "Un día en Santiago", "setting": "Tu partages un appartement à Saint-Jacques-de-Compostelle avec Uxía, qui veut organiser la semaine.",
+    "lines": [
+      { "npcEs": "Cuéntame tu mañana: ¿qué haces primero?", "instructionFr": "Dis que tu te lèves à sept heures.", "keywords": [["levanto"], ["siete"]], "modelEs": "Me levanto a las siete." },
+      { "npcEs": "¿Y qué haces después?", "instructionFr": "Dis que tu te douches et que tu prends le petit-déjeuner.", "keywords": [["ducho"], ["desayuno"]], "modelEs": "Me ducho y desayuno." },
+      { "npcEs": "¿Trabajas los sábados?", "instructionFr": "Dis non, seulement du lundi au vendredi.", "keywords": [["lunes"], ["viernes"]], "modelEs": "No, solo de lunes a viernes." },
+      { "npcEs": "Oye, ¿qué hora es?", "instructionFr": "Dis qu'il est huit heures et demie.", "keywords": [["ocho"], ["media"]], "modelEs": "Son las ocho y media." },
+      { "npcEs": "¿Quedamos el domingo por la tarde?", "instructionFr": "Dis oui, à cinq heures.", "keywords": [["cinco"]], "modelEs": "Sí, a las cinco." }
     ] }
 ]

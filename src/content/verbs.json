@@ -118,5 +118,65 @@
     "forms": {
       "presente": ["bajo", "bajas", "baja", "bajamos", "bajáis", "bajan"],
       "perfecto": ["he bajado", "has bajado", "ha bajado", "hemos bajado", "habéis bajado", "han bajado"],
-      "indefinido": ["bajé", "bajaste", "bajó", "bajamos", "bajasteis", "bajaron"] } }
+      "indefinido": ["bajé", "bajaste", "bajó", "bajamos", "bajasteis", "bajaron"] } },
+  { "id": "llevar", "infinitive": "llevar", "fr": "porter (un vêtement) / emporter", "irregular": false, "level": "A1", "stageId": "bilbao", "tags": ["verbes"],
+    "forms": {
+      "presente": ["llevo", "llevas", "lleva", "llevamos", "lleváis", "llevan"],
+      "perfecto": ["he llevado", "has llevado", "ha llevado", "hemos llevado", "habéis llevado", "han llevado"],
+      "indefinido": ["llevé", "llevaste", "llevó", "llevamos", "llevasteis", "llevaron"] } },
+  { "id": "comprar", "infinitive": "comprar", "fr": "acheter", "irregular": false, "level": "A1", "stageId": "bilbao", "tags": ["verbes"],
+    "forms": {
+      "presente": ["compro", "compras", "compra", "compramos", "compráis", "compran"],
+      "perfecto": ["he comprado", "has comprado", "ha comprado", "hemos comprado", "habéis comprado", "han comprado"],
+      "indefinido": ["compré", "compraste", "compró", "compramos", "comprasteis", "compraron"] } },
+  { "id": "necesitar", "infinitive": "necesitar", "fr": "avoir besoin de", "irregular": false, "level": "A1", "stageId": "bilbao", "tags": ["verbes"],
+    "forms": {
+      "presente": ["necesito", "necesitas", "necesita", "necesitamos", "necesitáis", "necesitan"],
+      "perfecto": ["he necesitado", "has necesitado", "ha necesitado", "hemos necesitado", "habéis necesitado", "han necesitado"],
+      "indefinido": ["necesité", "necesitaste", "necesitó", "necesitamos", "necesitasteis", "necesitaron"] } },
+  { "id": "buscar", "infinitive": "buscar", "fr": "chercher", "irregular": false, "level": "A1", "stageId": "bilbao", "tags": ["verbes"],
+    "forms": {
+      "presente": ["busco", "buscas", "busca", "buscamos", "buscáis", "buscan"],
+      "perfecto": ["he buscado", "has buscado", "ha buscado", "hemos buscado", "habéis buscado", "han buscado"],
+      "indefinido": ["busqué", "buscaste", "buscó", "buscamos", "buscasteis", "buscaron"] } },
+  { "id": "costar", "infinitive": "costar", "fr": "coûter", "irregular": true, "level": "A1", "stageId": "bilbao", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["cuesto", "cuestas", "cuesta", "costamos", "costáis", "cuestan"],
+      "perfecto": ["he costado", "has costado", "ha costado", "hemos costado", "habéis costado", "han costado"],
+      "indefinido": ["costé", "costaste", "costó", "costamos", "costasteis", "costaron"] } },
+  { "id": "probarse", "infinitive": "probarse", "fr": "essayer (un vêtement)", "irregular": true, "level": "A1", "stageId": "bilbao", "tags": ["verbes", "diphtongue", "pronominaux"],
+    "forms": {
+      "presente": ["me pruebo", "te pruebas", "se prueba", "nos probamos", "os probáis", "se prueban"],
+      "perfecto": ["me he probado", "te has probado", "se ha probado", "nos hemos probado", "os habéis probado", "se han probado"],
+      "indefinido": ["me probé", "te probaste", "se probó", "nos probamos", "os probasteis", "se probaron"] } },
+  { "id": "levantarse", "infinitive": "levantarse", "fr": "se lever", "irregular": false, "level": "A2", "stageId": "santiago", "tags": ["verbes", "pronominaux"],
+    "forms": {
+      "presente": ["me levanto", "te levantas", "se levanta", "nos levantamos", "os levantáis", "se levantan"],
+      "perfecto": ["me he levantado", "te has levantado", "se ha levantado", "nos hemos levantado", "os habéis levantado", "se han levantado"],
+      "indefinido": ["me levanté", "te levantaste", "se levantó", "nos levantamos", "os levantasteis", "se levantaron"] } },
+  { "id": "despertarse", "infinitive": "despertarse", "fr": "se réveiller", "irregular": true, "level": "A2", "stageId": "santiago", "tags": ["verbes", "pronominaux", "diphtongue"],
+    "forms": {
+      "presente": ["me despierto", "te despiertas", "se despierta", "nos despertamos", "os despertáis", "se despiertan"],
+      "perfecto": ["me he despertado", "te has despertado", "se ha despertado", "nos hemos despertado", "os habéis despertado", "se han despertado"],
+      "indefinido": ["me desperté", "te despertaste", "se despertó", "nos despertamos", "os despertasteis", "se despertaron"] } },
+  { "id": "acostarse", "infinitive": "acostarse", "fr": "se coucher", "irregular": true, "level": "A2", "stageId": "santiago", "tags": ["verbes", "pronominaux", "diphtongue"],
+    "forms": {
+      "presente": ["me acuesto", "te acuestas", "se acuesta", "nos acostamos", "os acostáis", "se acuestan"],
+      "perfecto": ["me he acostado", "te has acostado", "se ha acostado", "nos hemos acostado", "os habéis acostado", "se han acostado"],
+      "indefinido": ["me acosté", "te acostaste", "se acostó", "nos acostamos", "os acostasteis", "se acostaron"] } },
+  { "id": "ducharse", "infinitive": "ducharse", "fr": "se doucher", "irregular": false, "level": "A2", "stageId": "santiago", "tags": ["verbes", "pronominaux"],
+    "forms": {
+      "presente": ["me ducho", "te duchas", "se ducha", "nos duchamos", "os ducháis", "se duchan"],
+      "perfecto": ["me he duchado", "te has duchado", "se ha duchado", "nos hemos duchado", "os habéis duchado", "se han duchado"],
+      "indefinido": ["me duché", "te duchaste", "se duchó", "nos duchamos", "os duchasteis", "se ducharon"] } },
+  { "id": "vestirse", "infinitive": "vestirse", "fr": "s'habiller", "irregular": true, "level": "A2", "stageId": "santiago", "tags": ["verbes", "pronominaux", "e-i"],
+    "forms": {
+      "presente": ["me visto", "te vistes", "se viste", "nos vestimos", "os vestís", "se visten"],
+      "perfecto": ["me he vestido", "te has vestido", "se ha vestido", "nos hemos vestido", "os habéis vestido", "se han vestido"],
+      "indefinido": ["me vestí", "te vestiste", "se vistió", "nos vestimos", "os vestisteis", "se vistieron"] } },
+  { "id": "pedir", "infinitive": "pedir", "fr": "demander / commander", "irregular": true, "level": "A2", "stageId": "santiago", "tags": ["verbes", "e-i"],
+    "forms": {
+      "presente": ["pido", "pides", "pide", "pedimos", "pedís", "piden"],
+      "perfecto": ["he pedido", "has pedido", "ha pedido", "hemos pedido", "habéis pedido", "han pedido"],
+      "indefinido": ["pedí", "pediste", "pidió", "pedimos", "pedisteis", "pidieron"] } }
 ]

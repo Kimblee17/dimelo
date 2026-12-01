@@ -3,6 +3,8 @@ import madridJson from './items/madrid.json'
 import toledoJson from './items/toledo.json'
 import valenciaJson from './items/valencia.json'
 import barcelonaJson from './items/barcelona.json'
+import bilbaoJson from './items/bilbao.json'
+import santiagoJson from './items/santiago.json'
 import scenesJson from './scenes.json'
 import verbsJson from './verbs.json'
 import { validateItems, validateScenes, validateVerbs } from './validate'
@@ -57,7 +59,7 @@ export function buildContent(
 }
 
 export function loadContent(): Content {
-  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson], [...verbsJson], [...scenesJson])
+  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson], [...verbsJson], [...scenesJson])
   for (const error of errors) console.warn(`[contenu] ${error}`)
   return content
 }

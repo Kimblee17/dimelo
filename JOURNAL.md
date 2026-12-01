@@ -4,6 +4,17 @@
 
 ---
 
+## 2026-12-01 — Contenu des étapes 5 et 6 : Bilbao et Santiago
+
+- Bilbao (A1, la météo et les vêtements) : 41 mots et expressions (météo, vêtements, couleurs), 20 situations ; verbes llevar, comprar, necesitar, buscar, costar, probarse ; scène « De compras en Bilbao » (5 répliques).
+- Santiago (surtout A2, le quotidien) : 41 mots et expressions (jours, heures, routine), 19 situations ; verbes pronominaux levantarse, despertarse, acostarse, ducharse, vestirse, et pedir ; scène « Un día en Santiago » (5 répliques).
+- Les phrases à trous acceptent désormais des réponses alternatives générées (« me lo quedo », « pronto », « luego »…).
+- Nouveaux thèmes de rafale : météo, vêtements, couleurs, jours, heures, routine.
+- Relecture de l'espagnol : aucune faute, verbes justes aux trois temps ; réponses naturelles ajoutées, mots-clés élargis, questions reformulées pour appeler une phrase complète.
+- Tests : scènes de 5 répliques et phrases de 10 mots au plus à partir de l'étape 5, Santiago surtout A2, réponses de la relecture ; tests de carte, d'accueil et de positionnement adaptés à six étapes avec du contenu. 387 tests au vert.
+
+---
+
 ## 2026-12-01 — Valencia et Barcelona vérifiées sur Android
 
 - Contenu des étapes 3 et 4 mis en ligne (déploiement GitHub Pages réussi après le correctif des tests) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne.

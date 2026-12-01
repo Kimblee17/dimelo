@@ -17,6 +17,12 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   boissons: 'Les boissons',
   lieux: 'Les lieux de la ville',
   directions: 'Les directions',
+  meteo: 'La météo',
+  vetements: 'Les vêtements',
+  couleurs: 'Les couleurs',
+  jours: 'Les jours de la semaine',
+  heures: 'Les heures',
+  routine: 'La routine',
 }
 
 export function themeLabel(tag: string): string {

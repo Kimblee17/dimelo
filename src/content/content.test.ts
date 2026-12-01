@@ -135,6 +135,20 @@ describe('contenu livré — M4', () => {
     }
   })
 
+  it('phrases de 10 mots au plus à partir de l’étape 5 (spec § 5.7)', () => {
+    const late = new Set(content.stages.filter((s) => s.order > 4).map((s) => s.id))
+    for (const item of content.items.filter((i) => late.has(i.stageId))) {
+      for (const sentence of item.sentences ?? []) {
+        expect(sentence.es.split(/\s+/).length, `${item.id} : ${sentence.es}`).toBeLessThanOrEqual(10)
+      }
+    }
+  })
+
+  it('Santiago est surtout A2 (étapes 6 à 10, spec § 5.7)', () => {
+    const santiago = content.items.filter((i) => i.stageId === 'santiago' && i.kind !== 'verb')
+    expect(santiago.filter((i) => i.level === 'A2').length * 2).toBeGreaterThanOrEqual(santiago.length - 1)
+  })
+
   it('phrases de 6 mots au plus dans les étapes 1 à 4 (spec § 5.7)', () => {
     const early = new Set(content.stages.filter((s) => s.order <= 4).map((s) => s.id))
     for (const item of content.items.filter((i) => early.has(i.stageId))) {
@@ -200,12 +214,13 @@ describe('contenu livré — voyage (M5a)', () => {
       const scene = content.scenesByStage.get(stage.id)
       expect(scene, stage.id).toBeDefined()
       if (stage.order <= 4) expect(scene!.lines, stage.id).toHaveLength(4)
+      else if (stage.order <= 7) expect(scene!.lines, stage.id).toHaveLength(5)
       for (const line of scene!.lines) expect(missingKeywords(line.modelEs, line.keywords), `${scene!.id} : ${line.modelEs}`).toEqual([])
     }
   })
 
-  it('Valencia et Barcelona : au moins 40 items avec phrase à trous et phrase, 6 verbes chacune', () => {
-    for (const stageId of ['valencia', 'barcelona']) {
+  it('Valencia, Barcelona, Bilbao et Santiago : au moins 40 items avec phrase à trous et phrase, 6 verbes chacune', () => {
+    for (const stageId of ['valencia', 'barcelona', 'bilbao', 'santiago']) {
       const items = content.items.filter((i) => i.stageId === stageId && i.kind !== 'verb')
       expect(items.length, stageId).toBeGreaterThanOrEqual(40)
       expect(items.every((i) => i.cloze?.length && i.sentences?.length), stageId).toBe(true)
@@ -222,6 +237,20 @@ describe('contenu livré — voyage (M5a)', () => {
     expect(checkSituation('¿Cómo se va a la playa?', llego.situations![0]).outcome).not.toBe('wrong')
     const fruta = content.itemsById.get('valencia:la-fruta')!
     expect(checkAnswer('las frutas', { answers: [fruta.es, ...fruta.accept], gender: fruta.gender }).correct).toBe(true)
+  })
+
+  it('Bilbao et Santiago : les réponses naturelles relevées à la relecture passent, « Me queda bien » seul ne suffit pas', () => {
+    const shop = content.scenesByStage.get('bilbao')!.lines[4]
+    expect(checkSituation('Me queda bien.', shop).outcome).toBe('wrong')
+    expect(checkSituation('Me queda bien, me la llevo.', shop).outcome).not.toBe('wrong')
+    const take = content.itemsById.get('bilbao:me-lo-llevo')!
+    expect(checkSituation('Vale, me lo quedo.', take.situations![0]).outcome).not.toBe('wrong')
+    const tryOn = content.itemsById.get('bilbao:puedo-probarmelo')!
+    expect(checkSituation('Sí, ¿puedo probarlo?', tryOn.situations![0]).outcome).not.toBe('wrong')
+    const weekend = content.itemsById.get('santiago:el-fin-de-semana')!
+    expect(checkSituation('Este finde.', weekend.situations![0]).outcome).not.toBe('wrong')
+    const one = content.itemsById.get('santiago:es-la-una')!
+    expect(checkSituation('Es la 1.', one.situations![0]).outcome).not.toBe('wrong')
   })
 
   it('Tolède : « En París. » suffit pour les parents, « soy soltero » est accepté', () => {

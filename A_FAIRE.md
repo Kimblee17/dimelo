@@ -5,6 +5,7 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## En cours
 
+- [ ] Vérifier Bilbao et Santiago sur Chrome Android après la mise en ligne : carte du voyage, nouveaux mots, verbes pronominaux en conjugaison, scènes de 5 répliques
 - [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
 
 ## Jalons v1
@@ -19,7 +20,8 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
   - [x] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
   - [ ] **Contenu des étapes 3 à 10**, quelques étapes à la fois
     - [x] Valencia et Barcelona (étapes 3 et 4)
-    - [ ] Bilbao, Santiago, Salamanca, Sevilla, Granada, Málaga
+    - [x] Bilbao et Santiago (étapes 5 et 6)
+    - [ ] Salamanca, Sevilla, Granada, Málaga
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
 
