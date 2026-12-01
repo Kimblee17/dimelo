@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-**M7 — Mode IA** (spec § 11 et § 15) : design validé (`docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) ; prochaine étape : prototype puis plan.
+**M7 — Mode IA** (spec § 11 et § 15) : prototype sur la branche `m7-proto`, plan `docs/superpowers/plans/2026-12-01-m7-mode-ia.md` ; prochaine étape : revue, relecture de l'espagnol, correctifs, fusion.
 
 ## En cours
 

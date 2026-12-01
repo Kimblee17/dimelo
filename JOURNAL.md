@@ -19,6 +19,14 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-01 — Plan de M7 et prototype
+
+- Prototype complet sur la branche locale `m7-proto` (458 tests, typage et build au vert) : 10 missions de conversation, Dexie en version 7 (table `secrets` hors sauvegarde), réglages « Mode IA » (clé, test, modèle Opus 5.5 ou Haiku 5.5, dépense estimée), module pur `mission/`, couche `ai/` (SDK `@anthropic-ai/sdk` 1.9.0 chargé à la demande, sorties structurées, fausse IA), écran de conversation, correction fine des réponses incertaines.
+- Vérifié dans le navigateur intégré en taille téléphone avec la fausse IA ; deux bugs corrigés au passage (écran blanc dû à `scrollIntoView` dans un effet, clavier qui se fermait à chaque réplique).
+- Plan : `docs/superpowers/plans/2026-12-01-m7-mode-ia.md` (revue du code, relecture de l'espagnol, correctifs, fusion, vérification, essai réel sur Android).
+
+---
+
 ## 2026-12-01 — Design de M7 (mode IA)
 
 - `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`, validé avec l'utilisateur : clé Anthropic saisie dans les réglages (table `secrets`, hors sauvegarde), Opus 5.5 par défaut ou Haiku 5.5, dépense estimée ; conversation à mission (une mission écrite par étape, 2 ou 3 sous-objectifs, 10 échanges au plus, bilan et retour vers le SRS) ; correction fine automatique des réponses incertaines avec repli local ; fausse IA pour les tests et la vérification.
