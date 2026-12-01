@@ -9,15 +9,18 @@ import salamancaJson from './items/salamanca.json'
 import sevillaJson from './items/sevilla.json'
 import granadaJson from './items/granada.json'
 import malagaJson from './items/malaga.json'
+import carnetJson from './items/carnet.json'
 import scenesJson from './scenes.json'
 import verbsJson from './verbs.json'
+import { CARNET_ID } from './carnet'
 import { validateItems, validateScenes, validateVerbs } from './validate'
 import { interleave, TENSES, verbItems } from './verbs'
 import type { Content, Item, Stage } from './types'
 
 /**
  * Valide et assemble le contenu. Les items de conjugaison (un par verbe et par temps) sont
- * intercalés parmi les items de leur étape, dans l'ordre des étapes.
+ * intercalés parmi les items de leur étape, dans l'ordre des étapes. Les items de « Mon carnet »
+ * (hors voyage) viennent ensuite, dans l'ordre du fichier (fréquence).
  */
 export function buildContent(
   stages: Stage[],
@@ -37,10 +40,11 @@ export function buildContent(
     return false
   }
   const verbs = validated.verbs.filter(known)
-  const words = items.filter(known)
+  // Seuls des mots peuvent aller dans « Mon carnet » : ni verbe conjugué, ni scène.
+  const words = items.filter((item) => item.stageId === CARNET_ID || known(item))
   const scenes = checkedScenes.scenes.filter(known)
   const sortedStages = [...stages].sort((a, b) => a.order - b.order)
-  const ordered: Item[] = sortedStages.flatMap((stage) =>
+  const journeyItems: Item[] = sortedStages.flatMap((stage) =>
     interleave(
       words.filter((item) => item.stageId === stage.id),
       // Les temps dans l'ordre du voyage : tous les verbes au présent d'abord (tri stable).
@@ -50,6 +54,7 @@ export function buildContent(
         .sort((a, b) => TENSES.indexOf(a.verb!.tense) - TENSES.indexOf(b.verb!.tense)),
     ),
   )
+  const ordered = [...journeyItems, ...words.filter((item) => item.stageId === CARNET_ID)]
   return {
     content: {
       stages: sortedStages,
@@ -63,7 +68,7 @@ export function buildContent(
 }
 
 export function loadContent(): Content {
-  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson], [...verbsJson], [...scenesJson])
+  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson, ...carnetJson], [...verbsJson], [...scenesJson])
   for (const error of errors) console.warn(`[contenu] ${error}`)
   return content
 }

@@ -728,3 +728,96 @@ label.btn {
   color: var(--ok);
   font-weight: 700;
 }
+
+/* Mon carnet */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.field .answer-input {
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.field-help {
+  margin: -4px 0 0;
+  font-size: 0.9rem;
+}
+
+.btn-danger {
+  background: var(--ko);
+  color: #fff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 6px 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chip-on {
+  background: var(--azulejo);
+  border-color: var(--azulejo);
+  color: #fff;
+}
+
+.carnet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.carnet-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.carnet-list li > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.carnet-list .btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+.carnet-es {
+  font-weight: 600;
+}
+
+.carnet-status {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.carnet-mastered {
+  color: var(--ok);
+}
+
+.carnet-learning {
+  color: var(--azulejo);
+}

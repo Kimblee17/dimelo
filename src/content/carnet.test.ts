@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest'
+import { loadContent } from '.'
+import { normalizeEs } from './normalize'
+import { CARNET_ID, clozeFrom, exampleOf, makeUserItem, mixWithCarnet, withUserItems } from './carnet'
+import { maxLevelFor } from '../ladder/ladder'
+
+describe('carnet — mots de l’utilisateur', () => {
+  it('trouve le mot dans la phrase, avec ou sans article, sans tenir compte de la casse', () => {
+    expect(clozeFrom('Tengo un perro negro.', 'el perro')).toEqual({ es: 'Tengo un ___ negro.', answer: 'perro' })
+    expect(clozeFrom('Mañana voy.', 'mañana')).toEqual({ es: '___ voy.', answer: 'Mañana' })
+    expect(clozeFrom('Me gusta el mar.', 'el mar')).toEqual({ es: 'Me gusta ___.', answer: 'el mar' })
+    // Pas de correspondance au milieu d'un mot.
+    expect(clozeFrom('Una marca nueva.', 'mar')).toBeUndefined()
+  })
+
+  it('construit un mot : A2 et carnet par défaut, phrase à trous si l’exemple contient le mot', () => {
+    const item = makeUserItem({ es: ' el perro ', fr: 'le chien', example: 'Tengo un perro.' }, 'user:1', '2026-12-01T09:00:00Z')
+    expect(item).toMatchObject({ id: 'user:1', kind: 'word', es: 'el perro', level: 'A2', stageId: CARNET_ID, source: 'user', tags: [] })
+    expect(item.cloze).toEqual([{ es: 'Tengo un ___.', fr: 'le chien', answer: 'perro' }])
+    expect(maxLevelFor(item)).toBe(2)
+    expect(exampleOf(item)).toBe('Tengo un perro.')
+  })
+
+  it('sans exemple utilisable, le mot reste au palier 1 ; thème et niveau sont repris', () => {
+    const item = makeUserItem({ es: 'tener prisa', fr: 'être pressé', tag: 'expressions', level: 'A1', example: 'Hola.' }, 'user:2', 'x')
+    expect(item).toMatchObject({ kind: 'phrase', level: 'A1', tags: ['expressions'] })
+    expect(item.cloze).toBeUndefined()
+    expect(maxLevelFor(item)).toBe(1)
+  })
+
+  it('ajoute les mots de l’utilisateur au contenu', () => {
+    const base = loadContent()
+    const item = makeUserItem({ es: 'el gato', fr: 'le chat' }, 'user:3', 'x')
+    const content = withUserItems(base, [item])
+    expect(content.items.at(-1)).toBe(item)
+    expect(content.itemsById.get('user:3')).toBe(item)
+    expect(withUserItems(base, [])).toBe(base)
+  })
+})
+
+describe('carnet — mélange des nouveautés', () => {
+  it('au plus une sur trois vient du carnet tant que le voyage en a, puis le carnet prend le relais', () => {
+    expect(mixWithCarnet(['a', 'b', 'c', 'd', 'e'], ['X', 'Y'])).toEqual(['a', 'b', 'X', 'c', 'd', 'Y', 'e'])
+    expect(mixWithCarnet(['a'], ['X', 'Y', 'Z'])).toEqual(['a', 'X', 'Y', 'Z'])
+    expect(mixWithCarnet([], ['X'])).toEqual(['X'])
+  })
+})
+
+describe('carnet — contenu importé', () => {
+  const content = loadContent()
+  const carnet = content.items.filter((item) => item.stageId === CARNET_ID)
+  const imported = content.items.filter((item) => item.source === 'anki')
+
+  it('les mots importés ont un id anki: et au moins une phrase à trous', () => {
+    for (const item of imported) {
+      expect(item.id.startsWith('anki:'), item.id).toBe(true)
+      expect(item.cloze?.length ?? 0, item.id).toBeGreaterThan(0)
+    }
+  })
+
+  it('les mots importés dans une étape ont aussi une phrase complète', () => {
+    for (const item of imported.filter((i) => i.stageId !== CARNET_ID)) expect(item.sentences?.length ?? 0, item.id).toBeGreaterThan(0)
+  })
+
+  it('aucun mot importé ne double un mot du socle', () => {
+    const core = new Set(content.items.filter((i) => i.source === 'core').map((i) => normalizeEs(i.es)))
+    for (const item of imported) expect(core.has(normalizeEs(item.es)), item.es).toBe(false)
+    expect(new Set(imported.map((i) => normalizeEs(i.es))).size).toBe(imported.length)
+  })
+
+  it('le carnet ne contient que des mots ou expressions, après les étapes du voyage', () => {
+    for (const item of carnet) expect(item.kind === 'verb').toBe(false)
+    const first = content.items.findIndex((item) => item.stageId === CARNET_ID)
+    if (first !== -1) expect(content.items.slice(first).every((item) => item.stageId === CARNET_ID)).toBe(true)
+  })
+})

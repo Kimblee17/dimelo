@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Engine, HomeStats, SessionSummary } from '../app/engine'
 import { NO_SPEECH, type Speech } from '../speech'
+import { CarnetScreen } from './screens/CarnetScreen'
 import { DoneScreen } from './screens/DoneScreen'
 import { Home } from './screens/Home'
 import { MapScreen } from './screens/MapScreen'
@@ -15,6 +16,7 @@ type Screen =
   | { name: 'done'; summary: SessionSummary }
   | { name: 'settings' }
   | { name: 'map' }
+  | { name: 'carnet' }
   | { name: 'scene'; stageId: string }
   /** `from` : écran où revenir après le test. */
   | { name: 'placement'; from: 'home' | 'settings' }
@@ -81,6 +83,9 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
   if (screen.name === 'map') {
     return <MapScreen engine={engine} onBack={home} onScene={(stageId) => setScreen({ name: 'scene', stageId })} />
   }
+  if (screen.name === 'carnet') {
+    return <CarnetScreen engine={engine} onBack={home} />
+  }
   if (screen.name === 'scene') {
     return <SceneScreen engine={engine} speech={speech} stageId={screen.stageId} onDone={home} />
   }
@@ -92,6 +97,7 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
       onStart={() => setScreen({ name: 'session' })}
       onSettings={() => setScreen({ name: 'settings' })}
       onMap={() => setScreen({ name: 'map' })}
+      onCarnet={() => setScreen({ name: 'carnet' })}
       onScene={() => stats && setScreen({ name: 'scene', stageId: stats.stage.stage.id })}
       onPlacement={() => setScreen({ name: 'placement', from: 'home' })}
       onSkipPlacement={() => {

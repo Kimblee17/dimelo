@@ -95,5 +95,20 @@ export function parseBackup(text: string): Backup {
   checkRows(placementLogs, 'liste des tests de positionnement', 'test de positionnement', (row) =>
     isString(row.at) && isStringList(row.stagesTested) && isStringList(row.knownItemIds) && isStringList(row.validatedStages),
   )
-  return { ...raw, stageProgress, challengeRecords, placementLogs } as unknown as Backup
+  // Carnet (M6) : mots de l'utilisateur et mots mis de côté, absents des sauvegardes plus anciennes.
+  const userItems = raw.userItems ?? []
+  checkRows(userItems, 'liste des mots du carnet', 'mot du carnet', (row) =>
+    isString(row.id) &&
+    row.id.startsWith('user:') &&
+    isString(row.es) &&
+    isString(row.fr) &&
+    (row.level === 'A1' || row.level === 'A2') &&
+    row.source === 'user' &&
+    isString(row.createdAt) &&
+    isStringList(row.tags) &&
+    isStringList(row.accept),
+  )
+  const hiddenItems = raw.hiddenItems ?? []
+  checkRows(hiddenItems, 'liste des mots mis de côté', 'mot mis de côté', (row) => isString(row.itemId) && isString(row.hiddenAt))
+  return { ...raw, stageProgress, challengeRecords, placementLogs, userItems, hiddenItems } as unknown as Backup
 }

@@ -9,6 +9,8 @@ interface Props {
   onSettings: () => void
   /** Carte du voyage. */
   onMap: () => void
+  /** « Mon carnet » : mots importés et ajoutés. */
+  onCarnet: () => void
   /** Scène de l'étape en cours, quand elle est disponible. */
   onScene: () => void
   /** Test de positionnement, proposé au premier lancement. */
@@ -30,6 +32,7 @@ export function Home({
   onStart,
   onSettings,
   onMap,
+  onCarnet,
   onScene,
   onPlacement,
   onSkipPlacement,
@@ -165,6 +168,10 @@ export function Home({
           })}
         </section>
       )}
+
+      <button type="button" className="btn btn-block" onClick={onCarnet}>
+        Mon carnet
+      </button>
 
       {stats !== null && stats.streak > 0 && <p className="streak">Série : {days(stats.streak)} d’affilée</p>}
 

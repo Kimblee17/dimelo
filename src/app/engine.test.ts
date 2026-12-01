@@ -188,8 +188,10 @@ describe('engine — bilan et accueil', () => {
 
   it('statistiques de l’accueil', async () => {
     const { engine } = await setup()
-    // Seule Madrid est ouverte au départ, et seul le présent y est introduit.
-    const total = engine.content.items.filter((i) => i.stageId === 'madrid' && (!i.verb || i.verb.tense === 'presente')).length
+    // Seule Madrid est ouverte au départ, et seul le présent y est introduit ; s'y ajoutent les mots A1 du carnet.
+    const total =
+      engine.content.items.filter((i) => i.stageId === 'madrid' && (!i.verb || i.verb.tense === 'presente')).length +
+      engine.content.items.filter((i) => i.stageId === 'carnet' && i.level === 'A1').length
     expect(await engine.homeStats(t0)).toEqual({
       due: 0,
       newAvailable: total,
@@ -271,7 +273,9 @@ describe('engine — réglages et sauvegarde', () => {
 describe('engine — conjugaison (M4)', () => {
   it('seuls les temps débloqués sont proposés : le présent, avec Madrid', async () => {
     const { engine } = await setup()
-    const open = engine.content.items.filter((i) => i.stageId === 'madrid' && (!i.verb || i.verb.tense === 'presente')).length
+    const open =
+      engine.content.items.filter((i) => i.stageId === 'madrid' && (!i.verb || i.verb.tense === 'presente')).length +
+      engine.content.items.filter((i) => i.stageId === 'carnet' && i.level === 'A1').length
     expect((await engine.homeStats(t0)).newAvailable).toBe(open)
     expect(engine.content.itemsById.has('verb:ser:perfecto')).toBe(true)
   })
@@ -595,10 +599,13 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     const plan = await engine.placementPlan()
     await engine.finishPlacement(plan, allKnown(plan), t0)
     const { steps } = await engine.startSession(at(60))
-    const fresh = steps.filter((s) => s.kind === 'exercise' && s.isNew)
+    // Les mots du carnet, hors voyage, ne sont pas concernés : ils sont découverts comme d'habitude.
+    const inJourney = (s: SessionStep) => 'itemId' in s && engine.content.itemsById.get(s.itemId)!.stageId !== 'carnet'
+    const fresh = steps.filter((s) => s.kind === 'exercise' && s.isNew && inJourney(s))
     expect(fresh.length).toBeGreaterThan(0)
     expect(fresh.every((s) => s.kind === 'exercise' && s.direct === true)).toBe(true)
-    expect(steps.some((s) => s.kind === 'discover')).toBe(false)
+    const discovered = steps.flatMap((s) => (s.kind === 'discover' ? [engine.content.itemsById.get(s.itemId)!.stageId] : []))
+    expect(discovered.every((stageId) => stageId === 'carnet')).toBe(true)
   })
 
   it('tout faux : rien n’est validé, le voyage reste à Madrid', async () => {
