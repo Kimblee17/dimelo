@@ -14,7 +14,7 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ## Reprendre le projet (lire ceci d'abord)
 
-**État au 2026-12-01** : jalons M1 à M5 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 391 tests). **Prochaine étape : M6 — Contenu personnel** (import Anki/PDF, curation, « Mon carnet », ajout manuel ; spec § 10 et § 15). Les sources sont déjà dans `sources/`.
+**État au 2026-12-01** : jalons M1 à M5 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes). M6 (contenu personnel : 959 mots importés d'Anki, « Mon carnet », ajout manuel ; design `docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) fusionné, 430 tests ; mise en ligne et vérification Android à faire. **Prochaine étape ensuite : M7 — Mode IA** (spec § 11 et § 15).
 
 **Quoi lire, dans l'ordre, et seulement si utile** :
 1. `A_FAIRE.md` (court) : prochaine étape et tâches ouvertes.
@@ -30,11 +30,12 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ### Carte du code (`src/`)
 
-- `content/` : contenu pédagogique en JSON (`items/<étape>.json`, `verbs.json`, `scenes.json`, `stages.json`), thèmes de rafale (`themes.ts`), validation (`validate.ts`), phrases à trous (`fill.ts`).
+- `content/` : contenu pédagogique en JSON (`items/<étape>.json`, `items/carnet.json` pour « Mon carnet », `verbs.json`, `scenes.json`, `stages.json`), thèmes de rafale (`themes.ts`), validation (`validate.ts`), phrases à trous (`fill.ts`), carnet et mots de l'utilisateur (`carnet.ts`), normalisation (`normalize.ts`).
 - Logique pure : `checker/` (vérification des réponses), `srs/` (FSRS), `ladder/` (paliers 1-4), `session/` (composeur), `challenges/` (défis), `journey/` (voyage), `placement/` (test de positionnement), `progression/` (série, jauge).
-- `storage/` : Dexie/IndexedDB (base en version 5), sauvegarde JSON. `speech/` : voix du navigateur.
+- `storage/` : Dexie/IndexedDB (base en version 6), sauvegarde JSON. `speech/` : voix du navigateur.
 - `app/engine.ts` : orchestre logique et stockage pour l'interface ; `app/bootstrap.ts`.
-- `ui/` : `screens/` (Home, Session, Map, Scene, Placement, Settings, Done), `exercises/`, `challenges/`, `components/`.
+- `ui/` : `screens/` (Home, Session, Map, Scene, Placement, Settings, Done, Carnet), `exercises/`, `challenges/`, `components/`.
+- `scripts/` (hors `src/`, Node 24) : `import-anki.ts`, `extract-pdf.ts`, `merge-curated.ts` ; sorties et lots curés dans `sources/out/` (jamais commités).
 
 ### Méthode de travail par jalon
 

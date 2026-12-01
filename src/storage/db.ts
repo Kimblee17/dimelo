@@ -5,6 +5,7 @@ import type { LadderLevel } from '../ladder/ladder'
 import type { SessionMode } from '../session/policy'
 import type { SessionStep } from '../session/compose'
 import type { SerializedCard } from '../srs/scheduler'
+import type { UserItem } from '../content/carnet'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../shared/types'
 
 export interface ItemStateRow {
@@ -91,6 +92,15 @@ export interface PlacementLogRow {
   validatedStages: string[]
 }
 
+/** Mot ajouté par l'utilisateur dans « Mon carnet » (spec § 9, `UserItem`). */
+export type UserItemRow = UserItem
+
+/** Mot importé mis de côté par l'utilisateur : il n'est plus proposé (spec M6 § 3). */
+export interface HiddenItemRow {
+  itemId: string
+  hiddenAt: string
+}
+
 export type DimeloDb = Dexie & {
   itemStates: EntityTable<ItemStateRow, 'itemId'>
   reviewLogs: EntityTable<ReviewLogRow, 'id'>
@@ -99,6 +109,8 @@ export type DimeloDb = Dexie & {
   stageProgress: EntityTable<StageProgressRow, 'stageId'>
   challengeRecords: EntityTable<ChallengeRecordRow, 'key'>
   placementLogs: EntityTable<PlacementLogRow, 'id'>
+  userItems: EntityTable<UserItemRow, 'id'>
+  hiddenItems: EntityTable<HiddenItemRow, 'itemId'>
 }
 
 /** `options` permet de fournir une autre implémentation d'IndexedDB (stockage en mémoire). */
@@ -113,5 +125,6 @@ export function openDb(name = 'dimelo', options?: DexieOptions): DimeloDb {
   db.version(3).stores({ stageProgress: 'stageId' })
   db.version(4).stores({ challengeRecords: 'key' })
   db.version(5).stores({ placementLogs: '++id' })
+  db.version(6).stores({ userItems: 'id', hiddenItems: 'itemId' })
   return db
 }

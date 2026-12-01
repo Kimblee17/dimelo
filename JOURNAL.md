@@ -13,8 +13,20 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M4 | Conjugaison, phrases, situations, mots-clés | ✅ 2026-11-30 | idem |
 | M5a/b/c | Voyage (10 étapes, scènes), défis (Rafale, Conjugaison, Scène express), positionnement et jauge A1/A2 | ✅ 2026-11-30 | idem |
 | Étapes 3-10 | Contenu de Valencia à Málaga (60 verbes en tout) | ✅ 2026-12-01 | ci-dessous |
+| M6 | Contenu personnel : import Anki/PDF, 959 mots importés, « Mon carnet », ajout manuel | fusionné le 2026-12-01, à vérifier sur Android | ci-dessous |
 
 Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 391 tests au vert au dernier commit de contenu.
+
+---
+
+## 2026-12-01 — Fusion de M6 : contenu personnel et « Mon carnet »
+
+- **Scripts** (`scripts/`, Node 24) : `import-anki.ts` (4 486 candidats du Top 5000, hors mots-outils et mots du socle), `extract-pdf.ts` (liste des mots des deux PDF, aucune phrase), `merge-curated.ts` (fusion des lots curés : 10 mots au plus par étape, règles du voyage, rien n'est écrit en cas d'erreur, fichier de relecture). Fonctions pures testées dans `scripts/lib/`.
+- **Contenu** : 959 mots importés (sur 1 158 candidats curés, 199 écartés), traduits en français, avec genre, niveau, thème, une phrase à trous et une phrase complète originales chacun, relus pour l'espagnol d'Espagne ; 78 dans les étapes du voyage, 881 dans `items/carnet.json`. Nouveaux thèmes : petits mots, verbes du quotidien, adjectifs, idées, maison, corps, nature, société, sentiments, parler et échanger.
+- **Moteur** : étape cachée `carnet` ; au plus une nouveauté sur trois venant du carnet tant que le voyage en a ; mots A1 du carnet ouverts d'emblée, A2 à partir de Santiago ; mots de l'utilisateur toujours ouverts et prioritaires ; mots mis de côté exclus partout, y compris d'une session reprise ; jauge A1/A2 sans le carnet.
+- **Stockage** : Dexie en version 6 (`userItems`, `hiddenItems`), sauvegarde compatible avec les anciennes.
+- **Écran « Mon carnet »** (bouton sur l'accueil) : liste, recherche sans accents, filtres (nouveaux, en cours, acquis, de côté), ajout (phrase d'exemple → phrase à trous, genre déduit de l'article, thème parmi ceux des rafales), modification, suppression avec confirmation, mise de côté avec « Annuler ».
+- Revue du code par un sous-agent : correctifs appliqués (reprise de session, genre, double tap, annulation, thèmes, fusion) ; dette dans `docs/dette-technique.md` (M6). 430 tests au vert.
 
 ---
 

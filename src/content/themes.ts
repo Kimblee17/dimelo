@@ -37,6 +37,17 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   recit: 'Raconter son voyage',
   sante: 'La santé',
   imprevus: 'Les imprévus',
+  // Thèmes des mots importés (M6), surtout dans « Mon carnet ».
+  liens: 'Les petits mots',
+  actions: 'Les verbes du quotidien',
+  qualites: 'Les adjectifs',
+  notions: 'Les idées',
+  maison: 'La maison',
+  corps: 'Le corps',
+  nature: 'La nature',
+  societe: 'La société',
+  sentiments: 'Les sentiments',
+  communication: 'Parler et échanger',
 }
 
 export function themeLabel(tag: string): string {

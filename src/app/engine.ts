@@ -7,6 +7,7 @@ import {
   type PlannedChallenge,
   type ScoredChallenge,
 } from '../challenges/rotation'
+import { CARNET_A2_STAGE, CARNET_ID, makeUserItem, mixWithCarnet, withUserItems, type UserItem, type UserItemInput } from '../content/carnet'
 import { themeLabel } from '../content/themes'
 import type { Content, Item, Level, Person, Tense } from '../content/types'
 import {
@@ -133,7 +134,16 @@ export type SettingsPatch = Partial<Pick<Settings, 'targetMin' | 'voice' | 'audi
 
 export const DEFAULT_TTS_RATE: TtsRate = 0.9
 
+/** Un mot de « Mon carnet » et où en est l'utilisateur (spec M6 § 5). */
+export interface CarnetEntry {
+  item: Item
+  /** Ajouté par l'utilisateur (modifiable, supprimable) ; sinon importé (peut être mis de côté). */
+  mine: boolean
+  status: 'new' | 'learning' | 'mastered' | 'hidden'
+}
+
 export interface Engine {
+  /** Contenu, mots de l'utilisateur compris (à jour après tout appel asynchrone du moteur). */
   readonly content: Content
   homeStats(now: Date): Promise<HomeStats>
   /** Reprend la session du jour si elle n'est pas finie, sinon en compose une nouvelle. */
@@ -170,6 +180,15 @@ export interface Engine {
   finishPlacement(played: PlacementStage[], answers: PlacementAnswer[], now: Date): Promise<PlacementResult>
   /** Test refusé au premier lancement : il n'est plus proposé (il reste dans les réglages). */
   skipPlacement(now: Date): Promise<void>
+  /** Mots de « Mon carnet » : ceux de l'utilisateur (récents d'abord), puis les importés. */
+  carnet(): Promise<CarnetEntry[]>
+  /** Ajoute un mot au carnet ; lève une erreur si l'espagnol ou le français manque. */
+  addUserItem(input: UserItemInput, now: Date): Promise<UserItem>
+  updateUserItem(id: string, input: UserItemInput): Promise<UserItem>
+  /** Supprime un mot de l'utilisateur et sa progression. */
+  deleteUserItem(id: string): Promise<void>
+  /** Met de côté (ou reprend) un mot importé du carnet : il n'est plus proposé. */
+  setHidden(itemId: string, hidden: boolean, now: Date): Promise<void>
 }
 
 export interface EngineDeps {
@@ -192,12 +211,41 @@ const DISCOVERY_MS = DEFAULT_MS.word
 
 const isFinished = (s: SessionLogRow) => s.endedAt !== undefined && s.done > 0
 
-export function createEngine({ content, repo, srs, newId = () => crypto.randomUUID(), random = Math.random }: EngineDeps): Engine {
+function checkInput(input: UserItemInput): void {
+  if (input.es.trim() === '' || input.fr.trim() === '') throw new Error('Il faut le mot en espagnol et sa traduction.')
+}
+
+export function createEngine({ content: base, repo, srs, newId = () => crypto.randomUUID(), random = Math.random }: EngineDeps): Engine {
+  /** Contenu courant : le contenu livré, plus les mots de l'utilisateur (chargés à la demande). */
+  let content = base
+  /** Mots importés mis de côté : ni nouveautés, ni révisions, ni défis. */
+  let hidden = new Set<string>()
+  let personal: Promise<void> | undefined
+  /** Charge (une fois) les mots de l'utilisateur et les mots mis de côté. */
+  function sync(): Promise<void> {
+    personal ??= Promise.all([repo.allUserItems(), repo.allHiddenItems()]).then(
+      ([userItems, hiddenRows]) => {
+        content = withUserItems(base, [...userItems].sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
+        hidden = new Set(hiddenRows.map((row) => row.itemId))
+      },
+      (cause: unknown) => {
+        personal = undefined
+        throw cause
+      },
+    )
+    return personal
+  }
+  /** À appeler après toute modification du carnet. */
+  function resync(): Promise<void> {
+    personal = undefined
+    return sync()
+  }
+
   /** Items de chaque étape qui comptent pour sa scène (les conjugaisons suivent leur propre logique). */
-  const stageInputs = content.stages.map((stage) => ({
+  const stageInputs = base.stages.map((stage) => ({
     stage,
-    itemIds: content.items.filter((item) => item.stageId === stage.id && item.kind !== 'verb').map((item) => item.id),
-    hasScene: content.scenesByStage.has(stage.id),
+    itemIds: base.items.filter((item) => item.stageId === stage.id && item.kind !== 'verb').map((item) => item.id),
+    hasScene: base.scenesByStage.has(stage.id),
   }))
 
   function journeyFrom(states: ItemStateRow[], records: StageProgressRow[]): Journey {
@@ -206,11 +254,12 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
   }
 
   async function currentJourney(): Promise<{ states: ItemStateRow[]; records: StageProgressRow[]; journey: Journey }> {
+    await sync()
     const [states, records] = await Promise.all([repo.allStates(), repo.allStageProgress()])
     return { states, records, journey: journeyFrom(states, records) }
   }
 
-  const stageOrder = new Map(content.stages.map((stage) => [stage.id, stage.order]))
+  const stageOrder = new Map(base.stages.map((stage) => [stage.id, stage.order]))
   /** Temps du point de grammaire d'une étape : le dernier introduit par elle ou avant elle (spec § 5.7). */
   const tenseOfStage = (order: number): Tense =>
     (Object.keys(TENSE_STAGE) as Tense[]).filter((tense) => (stageOrder.get(TENSE_STAGE[tense]) ?? Infinity) <= order).at(-1) ??
@@ -219,16 +268,28 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
   /**
    * Ce qui peut être proposé : les items des étapes débloquées, et les conjugaisons des temps
    * qu'elles ont introduits (spec § 5.7). Les nouveautés viennent d'abord de l'étape en cours,
-   * puis des autres étapes débloquées, dans l'ordre du voyage (spec § 5.3, étape 3).
+   * puis des autres étapes débloquées, dans l'ordre du voyage (spec § 5.3, étape 3). « Mon carnet »
+   * fournit au plus une nouveauté sur trois tant que le voyage en a (spec M6 § 3) : ses mots A1 et
+   * ceux de l'utilisateur sont toujours ouverts, ses mots A2 à partir de Santiago.
    */
   function accessOf(journey: Journey) {
     const unlocked = new Set(journey.unlocked)
     const tenses = unlockedTenses(unlocked)
-    const isOpen = (item: Item) => unlocked.has(item.stageId) && (item.verb === undefined || tenses.has(item.verb.tense))
+    const isOpen = (item: Item) => {
+      if (hidden.has(item.id)) return false
+      if (item.stageId === CARNET_ID) return item.source === 'user' || item.level === 'A1' || unlocked.has(CARNET_A2_STAGE)
+      return unlocked.has(item.stageId) && (item.verb === undefined || tenses.has(item.verb.tense))
+    }
     const introducible = (introduced: Set<string>) => {
       const fresh = content.items.filter((item) => isOpen(item) && !introduced.has(item.id))
       const current = journey.current.stage.id
-      return [...fresh.filter((item) => item.stageId === current), ...fresh.filter((item) => item.stageId !== current)]
+      const inJourney = fresh.filter((item) => item.stageId !== CARNET_ID)
+      const carnet = fresh.filter((item) => item.stageId === CARNET_ID)
+      return mixWithCarnet(
+        [...inJourney.filter((item) => item.stageId === current), ...inJourney.filter((item) => item.stageId !== current)],
+        // Mots de l'utilisateur d'abord (le contenu les range du plus récent au plus ancien).
+        [...carnet.filter((item) => item.source === 'user'), ...carnet.filter((item) => item.source !== 'user')],
+      )
     }
     const isOpenState = (s: ItemStateRow) => {
       const item = content.itemsById.get(s.itemId)
@@ -377,7 +438,9 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
   }
 
   return {
-    content,
+    get content() {
+      return content
+    },
 
     async homeStats(now) {
       await closeStaleSessions(now)
@@ -393,10 +456,10 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       const open = states.filter(isOpenState)
       const mastered = open.filter((s) => isMastered(s, maxLevelFor(content.itemsById.get(s.itemId)!), s.card.stability))
       const lastBackup = settings.lastBackupAt ? new Date(settings.lastBackupAt).getTime() : undefined
-      // Jauge : tous les items du contenu, ouverts ou non, comptent dans leur niveau.
+      // Jauge : tous les items du voyage, ouverts ou non, comptent dans leur niveau (pas ceux du carnet).
       const byItem = new Map(states.map((s) => [s.itemId, s]))
       const levels = levelGauge(
-        content.items.map((item) => {
+        content.items.filter((item) => item.stageId !== CARNET_ID).map((item) => {
           const state = byItem.get(item.id)
           return { level: item.level, mastered: state !== undefined && isMastered(state, maxLevelFor(item), state.card.stability) }
         }),
@@ -423,7 +486,19 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
       const sessions = await repo.allSessions()
       const open = sessions.find((s) => isOpenToday(s, now))
       if (open) {
-        return { sessionId: open.id, steps: open.steps!, index: open.index ?? 0, nudgeHint: open.mode === 'light' || open.ramp === true }
+        // Un mot supprimé ou mis de côté pendant la pause ne doit plus être proposé.
+        await sync()
+        const index = open.index ?? 0
+        const playable = (step: SessionStep) => step.kind === 'challenge' || (content.itemsById.has(step.itemId) && !hidden.has(step.itemId))
+        const steps = open.steps!.flatMap((step): SessionStep[] => {
+          if (step.kind !== 'challenge' || step.challenge.kind !== 'burst') return playable(step) ? [step] : []
+          const keep = (id: string) => content.itemsById.has(id) && !hidden.has(id)
+          const burst = step.challenge
+          return [{ ...step, challenge: { ...burst, itemIds: burst.itemIds.filter(keep), known: burst.known.filter(keep) } }]
+        })
+        const resumeAt = index - open.steps!.slice(0, index).filter((step) => !playable(step)).length
+        if (steps.length !== open.steps!.length) await repo.putSession({ ...open, steps, index: resumeAt })
+        return { sessionId: open.id, steps, index: resumeAt, nudgeHint: open.mode === 'light' || open.ramp === true }
       }
 
       const finished: FinishedSession[] = sessions
@@ -516,7 +591,8 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
     },
 
     async discover(itemId, now) {
-      if (await repo.getState(itemId)) return
+      await sync()
+      if (!content.itemsById.has(itemId) || (await repo.getState(itemId))) return
       await repo.putState({
         itemId,
         card: serializeCard(srs.newCard(now)),
@@ -527,6 +603,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
     },
 
     async answer(input, now) {
+      await sync()
       const item = content.itemsById.get(input.itemId)
       if (!item) throw new Error(`Item inconnu : ${input.itemId}`)
       const state = (await repo.getState(input.itemId)) ?? {
@@ -566,6 +643,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
     },
 
     async finishSession(sessionId, now) {
+      await sync()
       const session = await repo.getSession(sessionId)
       if (!session) throw new Error(`Session inconnue : ${sessionId}`)
       const { reviews, newIds, correct } = await finalize(session, now)
@@ -621,7 +699,10 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         stageProgress: backup.stageProgress,
         challengeRecords: backup.challengeRecords,
         placementLogs: backup.placementLogs,
+        userItems: backup.userItems,
+        hiddenItems: backup.hiddenItems,
       })
+      await resync()
     },
 
     async journey() {
@@ -710,6 +791,58 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
 
     async skipPlacement(now) {
       await repo.addPlacementLog({ at: now.toISOString(), stagesTested: [], knownItemIds: [], validatedStages: [] })
+    },
+
+    async carnet() {
+      await sync()
+      const states = new Map((await repo.allStates()).map((s) => [s.itemId, s]))
+      const entries = content.items.filter((item) => item.stageId === CARNET_ID)
+      const ordered = [...entries.filter((item) => item.source === 'user'), ...entries.filter((item) => item.source !== 'user')]
+      return ordered.map((item) => {
+        const state = states.get(item.id)
+        const status: CarnetEntry['status'] = hidden.has(item.id)
+          ? 'hidden'
+          : state === undefined
+            ? 'new'
+            : isMastered(state, maxLevelFor(item), state.card.stability)
+              ? 'mastered'
+              : 'learning'
+        return { item, mine: item.source === 'user', status }
+      })
+    },
+
+    async addUserItem(input, now) {
+      checkInput(input)
+      const item = makeUserItem(input, `user:${newId()}`, now.toISOString())
+      await repo.putUserItem(item)
+      await resync()
+      return item
+    },
+
+    async updateUserItem(id, input) {
+      checkInput(input)
+      await sync()
+      const previous = content.itemsById.get(id)
+      if (previous?.source !== 'user') throw new Error(`Mot de l'utilisateur inconnu : ${id}`)
+      const item = makeUserItem({ level: previous.level, ...input }, id, (previous as UserItem).createdAt)
+      await repo.putUserItem(item)
+      await resync()
+      return item
+    },
+
+    async deleteUserItem(id) {
+      if (!id.startsWith('user:')) throw new Error(`Mot de l'utilisateur inconnu : ${id}`)
+      await repo.deleteUserItem(id)
+      await resync()
+    },
+
+    async setHidden(itemId, isHidden, now) {
+      await sync()
+      const item = content.itemsById.get(itemId)
+      if (item?.stageId !== CARNET_ID || item.source === 'user') throw new Error(`Mot importé du carnet inconnu : ${itemId}`)
+      if (isHidden) await repo.putHiddenItem({ itemId, hiddenAt: now.toISOString() })
+      else await repo.deleteHiddenItem(itemId)
+      await resync()
     },
   }
 }

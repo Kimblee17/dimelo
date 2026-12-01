@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-**M6 — Contenu personnel** : design (`docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) et plan (`docs/superpowers/plans/2026-12-01-m6-contenu-personnel.md`) écrits, prototype au vert sur la branche locale `m6-proto` ; reste : revue du code, curation des 12 lots, fusion, relecture, vérification.
+**M6 — Contenu personnel** : fusionné en local et vérifié dans le navigateur ; reste à pousser (avec l'accord de l'utilisateur) puis à vérifier sur Android. Ensuite : **M7 — Mode IA**.
 
 ## En cours
 
@@ -19,7 +19,8 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 - [x] **M3 — Voix**
 - [x] **M4 — Conjugaison et phrases**
 - [x] **M5 — Voyage et défis** (M5a voyage, M5b défis, M5c positionnement et jauge, contenu des 10 étapes)
-- [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
+- [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots (fusionné, vérification Android à faire)
+- [ ] Relire à l'usage les mots du carnet (`sources/out/relecture.md`, régénéré par `node scripts/merge-curated.ts`) et signaler les traductions ou phrases à revoir
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
 
 ## Fourni par l'utilisateur (pour M6)

@@ -25,6 +25,13 @@ const data: StoredData = {
   stageProgress: [{ stageId: 'madrid', sceneDoneAt: '2026-12-01T10:00:00.000Z' }],
   challengeRecords: [{ key: 'conjugation', best: 120, history: [{ at: '2026-12-01T09:20:00.000Z', score: 120 }] }],
   placementLogs: [{ id: 1, at: '2026-12-01T08:50:00.000Z', stagesTested: ['madrid'], knownItemIds: ['madrid:hola'], validatedStages: [] }],
+  userItems: [
+    {
+      id: 'user:1', kind: 'word', es: 'el gato', fr: 'le chat', accept: [], level: 'A2', stageId: 'carnet', tags: [],
+      source: 'user', createdAt: '2026-12-01T08:00:00.000Z',
+    },
+  ],
+  hiddenItems: [{ itemId: 'anki:abc', hiddenAt: '2026-12-01T08:10:00.000Z' }],
 }
 const now = new Date('2026-12-01T10:00:00Z')
 const backup = createBackup(data, now)
@@ -125,5 +132,26 @@ describe('sauvegarde — tests de positionnement (M5c)', () => {
     expect(() =>
       parseBackup(withChange((b) => (b.placementLogs = [{ at: '2026-12-01', stagesTested: 'madrid', knownItemIds: [], validatedStages: [] }]))),
     ).toThrow('Sauvegarde endommagée : test de positionnement n° 1 invalide.')
+  })
+})
+
+describe('sauvegarde — carnet (M6)', () => {
+  it('garde les mots du carnet ; une sauvegarde plus ancienne donne des listes vides', () => {
+    const parsed = parseBackup(JSON.stringify(backup))
+    expect(parsed.userItems).toEqual(data.userItems)
+    expect(parsed.hiddenItems).toEqual(data.hiddenItems)
+    const old = parseBackup(withChange((b) => {
+      delete b.userItems
+      delete b.hiddenItems
+    }))
+    expect(old.userItems).toEqual([])
+    expect(old.hiddenItems).toEqual([])
+  })
+
+  it('refuse un mot du carnet endommagé', () => {
+    expect(() => parseBackup(withChange((b) => (b.userItems = [{ id: 'madrid:hola', es: 'x', fr: 'y' }])))).toThrow(
+      'Sauvegarde endommagée : mot du carnet n° 1 invalide.',
+    )
+    expect(() => parseBackup(withChange((b) => (b.hiddenItems = [{ itemId: 3 }])))).toThrow('mot mis de côté n° 1 invalide')
   })
 })
