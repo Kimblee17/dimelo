@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-01 — Granada et Málaga vérifiées sur Android
+
+- Contenu des étapes 9 et 10 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne. M5 est terminé et vérifié.
+
+---
+
 ## 2026-12-01 — Contenu des étapes 9 et 10 : Granada et Málaga, le voyage est complet
 
 - Granada (surtout A2, loisirs et sorties) : 41 mots et expressions (loisirs, goûts avec gustar/encantar/apetecer, invitations, projets au futur proche : voy a salir, ¿qué vas a hacer?…), 28 situations ; verbes jugar, bailar, quedar, invitar, conocer, volver ; scène « Planes en Granada » (6 répliques).
