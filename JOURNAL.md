@@ -19,6 +19,12 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-01 — Design de M7 (mode IA)
+
+- `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`, validé avec l'utilisateur : clé Anthropic saisie dans les réglages (table `secrets`, hors sauvegarde), Opus 5.5 par défaut ou Haiku 5.5, dépense estimée ; conversation à mission (une mission écrite par étape, 2 ou 3 sous-objectifs, 10 échanges au plus, bilan et retour vers le SRS) ; correction fine automatique des réponses incertaines avec repli local ; fausse IA pour les tests et la vérification.
+
+---
+
 ## 2026-12-01 — M6 vérifié sur Android
 
 - M6 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne. M6 est terminé.
