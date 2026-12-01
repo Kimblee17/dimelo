@@ -26,6 +26,13 @@ describe('fusion des lots curés', () => {
     expect(result.carnet[0]).toMatchObject({ source: 'anki', kind: 'word', level: 'A1' })
   })
 
+  it('compte dans le quota les mots déjà importés dans l’étape', () => {
+    const words = [word('g0', 'uno', 'madrid'), word('g1', 'dos', 'madrid')]
+    const result = mergeCurated(words, ranks(2), new Set(['madrid']), new Set(), new Map([['madrid', PER_STAGE - 1]]))
+    expect(result.byStage.get('madrid')!.map((i) => i.es)).toEqual(['uno'])
+    expect(result.carnet.map((i) => i.es)).toEqual(['dos'])
+  })
+
   it('écarte les mots marqués, les doublons et les mots incomplets, avec un message', () => {
     const result = mergeCurated(
       [

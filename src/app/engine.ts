@@ -486,7 +486,19 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
       const sessions = await repo.allSessions()
       const open = sessions.find((s) => isOpenToday(s, now))
       if (open) {
-        return { sessionId: open.id, steps: open.steps!, index: open.index ?? 0, nudgeHint: open.mode === 'light' || open.ramp === true }
+        // Un mot supprimé ou mis de côté pendant la pause ne doit plus être proposé.
+        await sync()
+        const index = open.index ?? 0
+        const playable = (step: SessionStep) => step.kind === 'challenge' || (content.itemsById.has(step.itemId) && !hidden.has(step.itemId))
+        const steps = open.steps!.flatMap((step): SessionStep[] => {
+          if (step.kind !== 'challenge' || step.challenge.kind !== 'burst') return playable(step) ? [step] : []
+          const keep = (id: string) => content.itemsById.has(id) && !hidden.has(id)
+          const burst = step.challenge
+          return [{ ...step, challenge: { ...burst, itemIds: burst.itemIds.filter(keep), known: burst.known.filter(keep) } }]
+        })
+        const resumeAt = index - open.steps!.slice(0, index).filter((step) => !playable(step)).length
+        if (steps.length !== open.steps!.length) await repo.putSession({ ...open, steps, index: resumeAt })
+        return { sessionId: open.id, steps, index: resumeAt, nudgeHint: open.mode === 'light' || open.ramp === true }
       }
 
       const finished: FinishedSession[] = sessions
@@ -579,7 +591,8 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
     },
 
     async discover(itemId, now) {
-      if (await repo.getState(itemId)) return
+      await sync()
+      if (!content.itemsById.has(itemId) || (await repo.getState(itemId))) return
       await repo.putState({
         itemId,
         card: serializeCard(srs.newCard(now)),
@@ -811,18 +824,22 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
       await sync()
       const previous = content.itemsById.get(id)
       if (previous?.source !== 'user') throw new Error(`Mot de l'utilisateur inconnu : ${id}`)
-      const item = makeUserItem(input, id, (previous as UserItem).createdAt)
+      const item = makeUserItem({ level: previous.level, ...input }, id, (previous as UserItem).createdAt)
       await repo.putUserItem(item)
       await resync()
       return item
     },
 
     async deleteUserItem(id) {
+      if (!id.startsWith('user:')) throw new Error(`Mot de l'utilisateur inconnu : ${id}`)
       await repo.deleteUserItem(id)
       await resync()
     },
 
     async setHidden(itemId, isHidden, now) {
+      await sync()
+      const item = content.itemsById.get(itemId)
+      if (item?.stageId !== CARNET_ID || item.source === 'user') throw new Error(`Mot importé du carnet inconnu : ${itemId}`)
       if (isHidden) await repo.putHiddenItem({ itemId, hiddenAt: now.toISOString() })
       else await repo.deleteHiddenItem(itemId)
       await resync()

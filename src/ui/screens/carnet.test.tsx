@@ -55,12 +55,12 @@ describe('écran Mon carnet', () => {
     expect(screen.getByText(/ne contient pas le mot/)).toBeInTheDocument()
     await user.type(screen.getByLabelText(/Phrase d’exemple/), ' tiene un gato.')
     expect(screen.getByText(/aussi révisé en phrase à trous/)).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'A1' }))
+    await user.selectOptions(screen.getByLabelText(/Thème/), 'Les sentiments')
     await user.click(screen.getByRole('button', { name: 'Enregistrer' }))
 
     expect(await screen.findByText('« el gato » est ajouté à ton carnet.')).toBeInTheDocument()
     const added = (await engine.carnet()).find((entry) => entry.mine)!
-    expect(added.item).toMatchObject({ es: 'el gato', fr: 'le chat', level: 'A1' })
+    expect(added.item).toMatchObject({ es: 'el gato', fr: 'le chat', gender: 'm', level: 'A2', tags: ['sentiments'] })
     expect(added.item.cloze?.[0].es).toBe('Mi casa tiene un ___.')
 
     await user.click(screen.getByRole('button', { name: 'Modifier el gato' }))
@@ -83,6 +83,13 @@ describe('écran Mon carnet', () => {
     const engine = await makeEngine()
     render(<CarnetScreen engine={engine} onBack={() => {}} />)
     await user.click(await screen.findByRole('button', { name: 'Mettre de côté la ventana' }))
+    expect(await screen.findByText('« la ventana » est mis de côté.')).toBeInTheDocument()
+    expect(screen.queryByText('la ventana')).not.toBeInTheDocument()
+    // Annuler reprend le mot tout de suite.
+    await user.click(screen.getByRole('button', { name: 'Annuler' }))
+    expect(await screen.findByText('la ventana')).toBeInTheDocument()
+    expect(await screen.findByText('« la ventana » est repris.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Mettre de côté la ventana' }))
     await waitFor(() => expect(screen.queryByText('la ventana')).not.toBeInTheDocument())
     await user.click(screen.getByRole('button', { name: 'De côté' }))
     const list = await screen.findByRole('list')

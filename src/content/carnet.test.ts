@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { loadContent } from '.'
+import { buildContent, loadContent } from '.'
+import scenesJson from './scenes.json'
+import stagesJson from './stages.json'
+import type { Stage } from './types'
+import verbsJson from './verbs.json'
 import { normalizeEs } from './normalize'
 import { CARNET_ID, clozeFrom, exampleOf, makeUserItem, mixWithCarnet, withUserItems } from './carnet'
 import { maxLevelFor } from '../ladder/ladder'
@@ -15,10 +19,18 @@ describe('carnet — mots de l’utilisateur', () => {
 
   it('construit un mot : A2 et carnet par défaut, phrase à trous si l’exemple contient le mot', () => {
     const item = makeUserItem({ es: ' el perro ', fr: 'le chien', example: 'Tengo un perro.' }, 'user:1', '2026-12-01T09:00:00Z')
-    expect(item).toMatchObject({ id: 'user:1', kind: 'word', es: 'el perro', level: 'A2', stageId: CARNET_ID, source: 'user', tags: [] })
+    expect(item).toMatchObject({ id: 'user:1', kind: 'word', es: 'el perro', gender: 'm', level: 'A2', stageId: CARNET_ID, source: 'user', tags: [] })
     expect(item.cloze).toEqual([{ es: 'Tengo un ___.', fr: 'le chien', answer: 'perro' }])
     expect(maxLevelFor(item)).toBe(2)
     expect(exampleOf(item)).toBe('Tengo un perro.')
+  })
+
+  it('déduit le genre de l’article défini ; avec un article indéfini, accepte la forme nue', () => {
+    expect(makeUserItem({ es: 'la mesa', fr: 'la table' }, 'u', 'x').gender).toBe('f')
+    const item = makeUserItem({ es: 'una silla', fr: 'une chaise' }, 'u', 'x')
+    expect(item.gender).toBeUndefined()
+    expect(item.accept).toEqual(['silla'])
+    expect(makeUserItem({ es: 'hablar', fr: 'parler' }, 'u', 'x').gender).toBeUndefined()
   })
 
   it('sans exemple utilisable, le mot reste au palier 1 ; thème et niveau sont repris', () => {
@@ -50,6 +62,12 @@ describe('carnet — contenu importé', () => {
   const content = loadContent()
   const carnet = content.items.filter((item) => item.stageId === CARNET_ID)
   const imported = content.items.filter((item) => item.source === 'anki')
+
+  it('tout le contenu livré se valide sans erreur', () => {
+    const files = import.meta.glob<{ default: unknown[] }>('./items/*.json', { eager: true })
+    const { errors } = buildContent(stagesJson as Stage[], Object.values(files).flatMap((file) => file.default), [...verbsJson], [...scenesJson])
+    expect(errors).toEqual([])
+  })
 
   it('les mots importés ont un id anki: et au moins une phrase à trous', () => {
     for (const item of imported) {

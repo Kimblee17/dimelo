@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import type { CarnetEntry, Engine } from '../../app/engine'
 import { clozeFrom, exampleOf, type UserItemInput } from '../../content/carnet'
 import { normalizeEs } from '../../content/normalize'
-import type { Level } from '../../content/types'
+import { THEME_LABELS } from '../../content/themes'
 
 interface Props {
   engine: Engine
@@ -31,10 +31,16 @@ const PAGE = 40
 
 const plain = (value: string) => normalizeEs(value).normalize('NFD').replace(/[̀-ͯ]/g, '')
 
-/** Formulaire : `editing` absent pour un ajout, sinon le mot modifié. */
-type FormState = { editing?: CarnetEntry; es: string; fr: string; example: string; tag: string; level: Level }
+/** Thèmes proposés : ceux des rafales, pour que le mot y entre (spec § 7). */
+const THEMES = Object.entries(THEME_LABELS).sort(([, a], [, b]) => a.localeCompare(b, 'fr'))
 
-const emptyForm = (): FormState => ({ es: '', fr: '', example: '', tag: '', level: 'A2' })
+/**
+ * Formulaire : `editing` absent pour un ajout, sinon le mot modifié. Pas de niveau : les mots de
+ * l'utilisateur sont toujours ouverts et le carnet ne compte pas dans la jauge.
+ */
+type FormState = { editing?: CarnetEntry; es: string; fr: string; example: string; tag: string }
+
+const emptyForm = (): FormState => ({ es: '', fr: '', example: '', tag: '' })
 
 function formOf(entry: CarnetEntry): FormState {
   return {
@@ -43,7 +49,6 @@ function formOf(entry: CarnetEntry): FormState {
     fr: entry.item.fr,
     example: exampleOf(entry.item) ?? '',
     tag: entry.item.tags[0] ?? '',
-    level: entry.item.level,
   }
 }
 
@@ -57,6 +62,10 @@ export function CarnetScreen({ engine, onBack }: Props) {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
+  /** Mot importé qu'on vient de mettre de côté : l'action peut être annulée. */
+  const [undo, setUndo] = useState<CarnetEntry | null>(null)
+  /** Écriture en cours : les boutons sont désactivés (double tap sur mobile). */
+  const [busy, setBusy] = useState(false)
 
   const reload = () =>
     engine.carnet().then(
@@ -93,14 +102,15 @@ export function CarnetScreen({ engine, onBack }: Props) {
 
   async function save(event: FormEvent) {
     event.preventDefault()
-    if (!form) return
+    if (!form || busy) return
     const input: UserItemInput = {
       es: form.es,
       fr: form.fr,
       tag: form.tag || undefined,
-      level: form.level,
+      ...(form.editing && { level: form.editing.item.level }),
       example: form.example || undefined,
     }
+    setBusy(true)
     try {
       if (form.editing) await engine.updateUserItem(form.editing.item.id, input)
       else await engine.addUserItem(input, new Date())
@@ -110,11 +120,14 @@ export function CarnetScreen({ engine, onBack }: Props) {
       await reload()
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Enregistrement impossible.')
+    } finally {
+      setBusy(false)
     }
   }
 
   async function remove() {
-    if (!form?.editing) return
+    if (!form?.editing || busy) return
+    setBusy(true)
     try {
       await engine.deleteUserItem(form.editing.item.id)
       setNotice(`« ${form.editing.item.es} » est supprimé.`)
@@ -122,15 +135,39 @@ export function CarnetScreen({ engine, onBack }: Props) {
       await reload()
     } catch {
       setError('Suppression impossible.')
+    } finally {
+      setBusy(false)
     }
   }
 
   async function toggleHidden(entry: CarnetEntry) {
+    if (busy) return
+    const hide = entry.status !== 'hidden'
+    setBusy(true)
     try {
-      await engine.setHidden(entry.item.id, entry.status !== 'hidden', new Date())
+      await engine.setHidden(entry.item.id, hide, new Date())
+      setUndo(hide ? entry : null)
+      setNotice(hide ? `« ${entry.item.es} » est mis de côté.` : `« ${entry.item.es} » est repris.`)
       await reload()
     } catch {
-      setError('Modification impossible.')
+      setNotice('Modification impossible.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function cancelHide() {
+    if (!undo || busy) return
+    setBusy(true)
+    try {
+      await engine.setHidden(undo.item.id, false, new Date())
+      setNotice(`« ${undo.item.es} » est repris.`)
+      setUndo(null)
+      await reload()
+    } catch {
+      setNotice('Modification impossible.')
+    } finally {
+      setBusy(false)
     }
   }
 
@@ -174,32 +211,28 @@ export function CarnetScreen({ engine, onBack }: Props) {
             <span>
               Thème <span className="muted">(facultatif)</span>
             </span>
-            <input className="answer-input" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} />
+            <select className="answer-input" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })}>
+              <option value="">Aucun</option>
+              {/* Un ancien thème libre reste proposé tel quel. */}
+              {form.tag !== '' && !(form.tag in THEME_LABELS) && <option value={form.tag}>{form.tag}</option>}
+              {THEMES.map(([tag, label]) => (
+                <option key={tag} value={tag}>
+                  {label}
+                </option>
+              ))}
+            </select>
           </label>
-          <div className="row" role="group" aria-label="Niveau">
-            {(['A1', 'A2'] as const).map((level) => (
-              <button
-                key={level}
-                type="button"
-                className={form.level === level ? 'btn btn-primary' : 'btn'}
-                aria-pressed={form.level === level}
-                onClick={() => setForm({ ...form, level })}
-              >
-                {level}
-              </button>
-            ))}
-          </div>
           {error && (
             <p className="notice notice-error" role="alert">
               {error}
             </p>
           )}
-          <button type="submit" className="btn btn-primary btn-block">
+          <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
             Enregistrer
           </button>
           {form.editing &&
             (confirmDelete ? (
-              <button type="button" className="btn btn-block btn-danger" onClick={() => void remove()}>
+              <button type="button" className="btn btn-block btn-danger" disabled={busy} onClick={() => void remove()}>
                 Confirmer : supprimer le mot et sa progression
               </button>
             ) : (
@@ -232,9 +265,14 @@ export function CarnetScreen({ engine, onBack }: Props) {
         </p>
       )}
       {notice && (
-        <p className="notice" role="status">
-          {notice}
-        </p>
+        <div className="notice notice-row" role="status">
+          <span>{notice}</span>
+          {undo && (
+            <button type="button" className="btn" disabled={busy} onClick={() => void cancelHide()}>
+              Annuler
+            </button>
+          )}
+        </div>
       )}
 
       <button
@@ -245,6 +283,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
           setConfirmDelete(false)
           setError(null)
           setNotice(null)
+          setUndo(null)
         }}
       >
         Ajouter un mot
@@ -302,6 +341,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
                   setConfirmDelete(false)
                   setError(null)
                   setNotice(null)
+                  setUndo(null)
                 }}
               >
                 Modifier
@@ -310,6 +350,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
               <button
                 type="button"
                 className="btn"
+                disabled={busy}
                 aria-label={entry.status === 'hidden' ? `Reprendre ${entry.item.es}` : `Mettre de côté ${entry.item.es}`}
                 onClick={() => void toggleHidden(entry)}
               >

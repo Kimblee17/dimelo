@@ -762,7 +762,7 @@ label.btn {
   appearance: none;
   border: 1px solid var(--line);
   border-radius: 999px;
-  min-height: 40px;
+  min-height: 48px;
   padding: 6px 14px;
   font: inherit;
   font-size: 0.95rem;
@@ -801,8 +801,14 @@ label.btn {
 
 .carnet-list .btn {
   flex-shrink: 0;
-  min-height: 40px;
   padding: 8px 12px;
+}
+
+.notice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .carnet-es {

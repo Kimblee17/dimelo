@@ -43,6 +43,8 @@ export function mergeCurated(
   rankOf: Map<string, number>,
   stageIds: Set<string>,
   known: Set<string>,
+  /** Mots importés déjà présents dans chaque étape : ils comptent dans le quota. */
+  alreadyPlaced: Map<string, number> = new Map(),
 ): MergeResult {
   const errors: string[] = []
   const seen = new Set(known)
@@ -67,7 +69,7 @@ export function mergeCurated(
     }
     const proposed = word.stage && stageIds.has(word.stage) ? word.stage : undefined
     if (word.stage && !proposed) errors.push(`${word.guid} : étape inconnue « ${word.stage} », mot placé dans le carnet`)
-    const full = proposed !== undefined && (byStage.get(proposed)?.length ?? 0) >= PER_STAGE
+    const full = proposed !== undefined && (alreadyPlaced.get(proposed) ?? 0) + (byStage.get(proposed)?.length ?? 0) >= PER_STAGE
     const stageId = proposed !== undefined && !full ? proposed : CARNET_ID
     const item: Item = {
       id: `anki:${word.guid}`,

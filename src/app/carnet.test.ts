@@ -74,7 +74,33 @@ describe('engine — Mon carnet (M6)', () => {
     expect(await repo.getState(item.id)).toBeUndefined()
     expect(engine.content.itemsById.has(item.id)).toBe(false)
     await expect(engine.updateUserItem('anki:a1', { es: 'x', fr: 'y' })).rejects.toThrow('inconnu')
+    await expect(engine.deleteUserItem('madrid:hola')).rejects.toThrow('inconnu')
+    await expect(engine.setHidden('madrid:hola', true, t0)).rejects.toThrow('inconnu')
   })
+
+  for (const change of ['supprimé', 'mis de côté'] as const) {
+    it(`une session reprise ne propose plus un mot ${change} pendant la pause`, async () => {
+      const { engine, repo } = await setup()
+      const id = change === 'supprimé' ? (await engine.addUserItem({ es: 'el gato', fr: 'le chat' }, t0)).id : 'anki:a1'
+      const first = await engine.startSession(t0)
+      const mentions = (steps: typeof first.steps) => steps.some((s) => 'itemId' in s && s.itemId === id)
+      expect(mentions(first.steps)).toBe(true)
+      // L'utilisateur a passé la première étape, puis fait une pause.
+      await engine.saveProgress(first.sessionId, first.steps, 1)
+      if (change === 'supprimé') await engine.deleteUserItem(id)
+      else await engine.setHidden(id, true, t0)
+      const resumed = await engine.startSession(new Date(t0.getTime() + 60_000))
+      expect(resumed.sessionId).toBe(first.sessionId)
+      expect(mentions(resumed.steps)).toBe(false)
+      expect(resumed.index).toBe(1)
+      expect((await repo.getSession(first.sessionId))?.steps).toEqual(resumed.steps)
+      if (change === 'supprimé') {
+        // Une découverte d'un mot qui n'existe plus n'écrit rien.
+        await engine.discover(id, t0)
+        expect(await repo.getState(id)).toBeUndefined()
+      }
+    })
+  }
 
   it('un mot mis de côté n’est plus proposé, ni en nouveauté ni en révision, puis peut être repris', async () => {
     const { engine } = await setup()

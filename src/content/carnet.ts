@@ -47,12 +47,17 @@ export function makeUserItem(input: UserItemInput, id: string, createdAt: string
   const fr = input.fr.trim()
   const cloze = input.example ? clozeFrom(input.example, es) : undefined
   const tag = input.tag?.trim()
+  const article = /^(\S+)\s/.exec(es)?.[1].toLowerCase()
+  const gender = article === 'el' || article === 'los' ? 'm' : article === 'la' || article === 'las' ? 'f' : undefined
+  // Article indéfini : la consigne ne le demande pas, la forme nue est donc acceptée.
+  const bare = es.replace(/^(un|una|unos|unas)\s+/i, '')
   return {
     id,
     kind: es.includes(' ') && !ARTICLE.test(es) ? 'phrase' : 'word',
     es,
     fr,
-    accept: [],
+    ...(gender && { gender }),
+    accept: bare !== es ? [bare] : [],
     level: input.level ?? 'A2',
     stageId: CARNET_ID,
     tags: tag ? [tag] : [],

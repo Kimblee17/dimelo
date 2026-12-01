@@ -69,3 +69,8 @@ Points relevés lors des revues de fin de jalon, à traiter au fil de l'eau quan
 - **tests** : regrouper les aides de test d'interface (`readyButton`, `makeEngine`, écoute factice) dans un module partagé
 - **ui** : « Quitter » pendant le test perd toutes les réponses sans confirmation ; « Non merci » sans garde contre le double appui, l'accueil clignote au rechargement ; arrêt anticipé et rappels après un rappel direct raté non testés en UI ; « Refaire le test » testé seulement avec « Plus tard » ; région `aria-label="Niveau"` superflue
 
+## Dette technique relevée en M6
+
+- **content** : un nom féminin en « el » (`el agua`, `el alma`) ne peut pas porter `gender: 'f'` (la validation exige la/las) : il reste sans genre ; à l'ajout manuel, « el agua » est enregistré au masculin
+- **storage** : `deleteUserItem` garde les `reviewLogs` du mot (sans effet, `weakTags` ignore les items inconnus, mais ils restent dans la sauvegarde) ; `parseBackup` ne vérifie des mots du carnet ni `kind`, ni `stageId`, ni la forme des phrases à trous
+- **ui** : une phrase d'exemple qui ne contient pas le mot n'est pas conservée (elle disparaît à la modification) ; pas d'avertissement quand on ajoute un mot déjà présent dans l'app ; focus non géré entre la liste du carnet et le formulaire (retour en haut de la liste)
