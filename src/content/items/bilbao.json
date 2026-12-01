@@ -1,0 +1,1459 @@
+[
+  {
+    "id": "bilbao:hace-calor",
+    "kind": "phrase",
+    "es": "hace calor",
+    "fr": "il fait chaud",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En agosto ___ en Sevilla.",
+        "fr": "En août, il fait chaud à Séville.",
+        "answer": "hace calor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Aujourd'hui, il fait très chaud.",
+        "es": "Hoy hace mucho calor.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tiempo hace en Sevilla?",
+        "promptFr": "Dis qu'il fait très chaud.",
+        "keywords": [
+          [
+            "calor"
+          ]
+        ],
+        "modelEs": "Hace mucho calor."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:hace-frio",
+    "kind": "phrase",
+    "es": "hace frío",
+    "fr": "il fait froid",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En invierno ___ en Burgos.",
+        "fr": "En hiver, il fait froid à Burgos.",
+        "answer": "hace frío"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il fait froid ce matin.",
+        "es": "Hace frío esta mañana.",
+        "accept": [
+          "Esta mañana hace frío."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Salimos a pasear?",
+        "promptFr": "Dis non, qu'il fait trop froid.",
+        "keywords": [
+          [
+            "frio"
+          ]
+        ],
+        "modelEs": "No, hace demasiado frío."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:hace-sol",
+    "kind": "phrase",
+    "es": "hace sol",
+    "fr": "il y a du soleil",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy ___ y vamos a la playa.",
+        "fr": "Aujourd'hui, il y a du soleil et nous allons à la plage.",
+        "answer": "hace sol"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y a du soleil à Bilbao.",
+        "es": "Hace sol en Bilbao.",
+        "accept": [
+          "En Bilbao hace sol."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tiempo hace hoy?",
+        "promptFr": "Dis qu'il y a du soleil.",
+        "keywords": [
+          [
+            "sol"
+          ]
+        ],
+        "modelEs": "Hoy hace sol."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:hace-viento",
+    "kind": "phrase",
+    "es": "hace viento",
+    "fr": "il y a du vent",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En la playa ___.",
+        "fr": "Sur la plage, il y a du vent.",
+        "answer": "hace viento"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Aujourd'hui, il y a beaucoup de vent.",
+        "es": "Hoy hace mucho viento.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:hace-buen-tiempo",
+    "kind": "phrase",
+    "es": "hace buen tiempo",
+    "fr": "il fait beau",
+    "accept": [
+      "hace bueno"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Si ___, vamos al monte.",
+        "fr": "S'il fait beau, nous allons à la montagne.",
+        "answer": "hace buen tiempo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il fait beau en mai.",
+        "es": "En mayo hace buen tiempo.",
+        "accept": [
+          "Hace buen tiempo en mayo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos a la playa mañana?",
+        "promptFr": "Dis oui, s'il fait beau.",
+        "keywords": [
+          [
+            "buen tiempo",
+            "hace bueno",
+            "sol"
+          ]
+        ],
+        "modelEs": "Sí, si hace buen tiempo."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:hace-mal-tiempo",
+    "kind": "phrase",
+    "es": "hace mal tiempo",
+    "fr": "il fait mauvais",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy ___: llueve mucho.",
+        "fr": "Aujourd'hui, il fait mauvais : il pleut beaucoup.",
+        "answer": "hace mal tiempo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il fait mauvais à Bilbao.",
+        "es": "Hace mal tiempo en Bilbao.",
+        "accept": [
+          "En Bilbao hace mal tiempo."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bilbao:llueve",
+    "kind": "phrase",
+    "es": "llueve",
+    "fr": "il pleut",
+    "accept": [
+      "está lloviendo"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En Bilbao ___ mucho.",
+        "fr": "À Bilbao, il pleut beaucoup.",
+        "answer": "llueve"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il pleut beaucoup en hiver.",
+        "es": "En invierno llueve mucho.",
+        "accept": [
+          "Llueve mucho en invierno."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Necesito paraguas?",
+        "promptFr": "Dis oui, qu'il pleut.",
+        "keywords": [
+          [
+            "llueve",
+            "lloviendo"
+          ]
+        ],
+        "modelEs": "Sí, llueve."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:nieva",
+    "kind": "phrase",
+    "es": "nieva",
+    "fr": "il neige",
+    "accept": [
+      "está nevando"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En los Pirineos ___ en invierno.",
+        "fr": "Dans les Pyrénées, il neige en hiver.",
+        "answer": "nieva"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il neige à la montagne.",
+        "es": "Nieva en la montaña.",
+        "accept": [
+          "En la montaña nieva."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bilbao:esta-nublado",
+    "kind": "phrase",
+    "es": "está nublado",
+    "fr": "le ciel est nuageux",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No hace sol, ___.",
+        "fr": "Il ne fait pas soleil, le ciel est nuageux.",
+        "answer": "está nublado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Aujourd'hui, le ciel est nuageux.",
+        "es": "Hoy está nublado.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Hace sol?",
+        "promptFr": "Dis non, que le ciel est nuageux.",
+        "keywords": [
+          [
+            "nublado",
+            "nubes"
+          ]
+        ],
+        "modelEs": "No, está nublado."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:que-tiempo-hace",
+    "kind": "phrase",
+    "es": "¿qué tiempo hace?",
+    "fr": "quel temps fait-il ?",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hola, Jon. ¿___ en Bilbao?",
+        "fr": "Salut, Jon. Quel temps fait-il à Bilbao ?",
+        "answer": "qué tiempo hace"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quel temps fait-il à Madrid ?",
+        "es": "¿Qué tiempo hace en Madrid?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana voy a Bilbao.",
+        "promptFr": "Demande-lui quel temps il fait là-bas.",
+        "keywords": [
+          [
+            "tiempo"
+          ]
+        ],
+        "modelEs": "¿Qué tiempo hace allí?"
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-lluvia",
+    "kind": "word",
+    "es": "la lluvia",
+    "fr": "la pluie",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No salgo con esta ___.",
+        "fr": "Je ne sors pas avec cette pluie.",
+        "answer": "lluvia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n'aime pas la pluie.",
+        "es": "No me gusta la lluvia.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:el-paraguas",
+    "kind": "word",
+    "es": "el paraguas",
+    "fr": "le parapluie",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Llueve: coge el ___.",
+        "fr": "Il pleut : prends le parapluie.",
+        "answer": "paraguas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n'ai pas de parapluie.",
+        "es": "No tengo paraguas.",
+        "accept": [
+          "No tengo un paraguas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Está lloviendo mucho.",
+        "promptFr": "Demande-lui si elle a un parapluie.",
+        "keywords": [
+          [
+            "paraguas"
+          ]
+        ],
+        "modelEs": "¿Tienes un paraguas?"
+      }
+    ]
+  },
+  {
+    "id": "bilbao:los-grados",
+    "kind": "word",
+    "es": "los grados",
+    "fr": "les degrés",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy estamos a veinte ___.",
+        "fr": "Aujourd'hui, il fait vingt degrés.",
+        "answer": "grados"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il fait trente degrés.",
+        "es": "Hace treinta grados.",
+        "accept": [
+          "Estamos a treinta grados.",
+          "Hay treinta grados."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuántos grados hace?",
+        "promptFr": "Dis qu'il fait quinze degrés.",
+        "keywords": [
+          [
+            "quince"
+          ]
+        ],
+        "modelEs": "Hace quince grados."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-ropa",
+    "kind": "word",
+    "es": "la ropa",
+    "fr": "les vêtements",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Necesito comprar ___ de invierno.",
+        "fr": "J'ai besoin d'acheter des vêtements d'hiver.",
+        "answer": "ropa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes vêtements sont dans la valise.",
+        "es": "Mi ropa está en la maleta.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:el-abrigo",
+    "kind": "word",
+    "es": "el abrigo",
+    "fr": "le manteau",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hace frío, ponte el ___.",
+        "fr": "Il fait froid, mets ton manteau.",
+        "answer": "abrigo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon manteau est noir.",
+        "es": "Mi abrigo es negro.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hace mucho frío fuera.",
+        "promptFr": "Dis que tu prends ton manteau.",
+        "keywords": [
+          [
+            "abrigo"
+          ]
+        ],
+        "modelEs": "Cojo el abrigo."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-chaqueta",
+    "kind": "word",
+    "es": "la chaqueta",
+    "fr": "la veste",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta ___ es muy bonita.",
+        "fr": "Cette veste est très jolie.",
+        "answer": "chaqueta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je cherche une veste bleue.",
+        "es": "Busco una chaqueta azul.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-camiseta",
+    "kind": "word",
+    "es": "la camiseta",
+    "fr": "le t-shirt",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Llevo una ___ blanca.",
+        "fr": "Je porte un t-shirt blanc.",
+        "answer": "camiseta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le t-shirt est trop petit.",
+        "es": "La camiseta es demasiado pequeña.",
+        "accept": [
+          "La camiseta me queda pequeña."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te pones hoy?",
+        "promptFr": "Dis : un t-shirt et un jean.",
+        "keywords": [
+          [
+            "camiseta"
+          ],
+          [
+            "vaqueros",
+            "pantalones",
+            "pantalon"
+          ]
+        ],
+        "modelEs": "Una camiseta y unos vaqueros."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-camisa",
+    "kind": "word",
+    "es": "la camisa",
+    "fr": "la chemise",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi padre lleva una ___ azul.",
+        "fr": "Mon père porte une chemise bleue.",
+        "answer": "camisa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette chemise coûte trente euros.",
+        "es": "Esta camisa cuesta treinta euros.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:los-pantalones",
+    "kind": "word",
+    "es": "los pantalones",
+    "fr": "le pantalon",
+    "gender": "m",
+    "accept": [
+      "el pantalón"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estos ___ son muy largos.",
+        "fr": "Ce pantalon est très long.",
+        "answer": "pantalones"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je porte un pantalon gris.",
+        "es": "Llevo unos pantalones grises.",
+        "accept": [
+          "Llevo un pantalón gris.",
+          "Llevo pantalones grises."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bilbao:los-vaqueros",
+    "kind": "word",
+    "es": "los vaqueros",
+    "fr": "le jean",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Siempre llevo ___.",
+        "fr": "Je porte toujours un jean.",
+        "answer": "vaqueros"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon jean est bleu.",
+        "es": "Mis vaqueros son azules.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-falda",
+    "kind": "word",
+    "es": "la falda",
+    "fr": "la jupe",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ roja cuesta veinte euros.",
+        "fr": "La jupe rouge coûte vingt euros.",
+        "answer": "falda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma sœur porte une jupe verte.",
+        "es": "Mi hermana lleva una falda verde.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:el-vestido",
+    "kind": "word",
+    "es": "el vestido",
+    "fr": "la robe",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero probarme este ___.",
+        "fr": "Je veux essayer cette robe.",
+        "answer": "vestido"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La robe est très jolie.",
+        "es": "El vestido es muy bonito.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te vas a poner para la boda?",
+        "promptFr": "Dis : une robe rouge.",
+        "keywords": [
+          [
+            "vestido"
+          ],
+          [
+            "rojo"
+          ]
+        ],
+        "modelEs": "Un vestido rojo."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:los-zapatos",
+    "kind": "word",
+    "es": "los zapatos",
+    "fr": "les chaussures",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estos ___ son muy cómodos.",
+        "fr": "Ces chaussures sont très confortables.",
+        "answer": "zapatos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes chaussures sont noires.",
+        "es": "Mis zapatos son negros.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué buscas?",
+        "promptFr": "Dis que tu cherches des chaussures.",
+        "keywords": [
+          [
+            "zapatos",
+            "zapatillas"
+          ]
+        ],
+        "modelEs": "Busco unos zapatos."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:las-zapatillas",
+    "kind": "word",
+    "es": "las zapatillas",
+    "fr": "les baskets",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Para correr necesito ___.",
+        "fr": "Pour courir, j'ai besoin de baskets.",
+        "answer": "zapatillas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes baskets sont blanches.",
+        "es": "Mis zapatillas son blancas.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:el-jersey",
+    "kind": "word",
+    "es": "el jersey",
+    "fr": "le pull",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hace fresco, llevo un ___.",
+        "fr": "Il fait frais, je porte un pull.",
+        "answer": "jersey"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce pull est trop grand.",
+        "es": "Este jersey es demasiado grande.",
+        "accept": [
+          "Este jersey me queda grande."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-bufanda",
+    "kind": "word",
+    "es": "la bufanda",
+    "fr": "l'écharpe",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En invierno llevo ___.",
+        "fr": "En hiver, je porte une écharpe.",
+        "answer": "bufanda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon écharpe est grise.",
+        "es": "Mi bufanda es gris.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-talla",
+    "kind": "word",
+    "es": "la talla",
+    "fr": "la taille (d'un vêtement)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué ___ usas?",
+        "fr": "Quelle taille fais-tu ?",
+        "answer": "talla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Vous avez une taille plus grande ?",
+        "es": "¿Tiene una talla más grande?",
+        "accept": [
+          "¿Tienen una talla más grande?",
+          "¿Hay una talla más grande?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te queda bien?",
+        "promptFr": "Dis non, et demande une autre taille.",
+        "keywords": [
+          [
+            "talla"
+          ]
+        ],
+        "modelEs": "No. ¿Tiene otra talla?"
+      }
+    ]
+  },
+  {
+    "id": "bilbao:la-tienda",
+    "kind": "word",
+    "es": "la tienda",
+    "fr": "le magasin",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta ___ tiene ropa barata.",
+        "fr": "Ce magasin a des vêtements bon marché.",
+        "answer": "tienda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le magasin ferme le dimanche.",
+        "es": "La tienda cierra los domingos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Adónde vas?",
+        "promptFr": "Dis que tu vas au magasin.",
+        "keywords": [
+          [
+            "tienda"
+          ]
+        ],
+        "modelEs": "Voy a la tienda."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:rojo",
+    "kind": "word",
+    "es": "rojo",
+    "fr": "rouge",
+    "accept": [
+      "roja"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero la camiseta ___.",
+        "fr": "Je veux le t-shirt rouge.",
+        "answer": "roja"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le pantalon est rouge.",
+        "es": "El pantalón es rojo.",
+        "accept": [
+          "Los pantalones son rojos."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bilbao:azul",
+    "kind": "word",
+    "es": "azul",
+    "fr": "bleu",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El cielo está ___ hoy.",
+        "fr": "Le ciel est bleu aujourd'hui.",
+        "answer": "azul"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes yeux sont bleus.",
+        "es": "Mis ojos son azules.",
+        "accept": [
+          "Tengo los ojos azules."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿De qué color es tu coche?",
+        "promptFr": "Dis qu'elle est bleue.",
+        "keywords": [
+          [
+            "azul"
+          ]
+        ],
+        "modelEs": "Es azul."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:verde",
+    "kind": "word",
+    "es": "verde",
+    "fr": "vert",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Busco una falda ___.",
+        "fr": "Je cherche une jupe verte.",
+        "answer": "verde"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le parc est très vert.",
+        "es": "El parque está muy verde.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:amarillo",
+    "kind": "word",
+    "es": "amarillo",
+    "fr": "jaune",
+    "accept": [
+      "amarilla"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Llevo un jersey ___.",
+        "fr": "Je porte un pull jaune.",
+        "answer": "amarillo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La chemise est jaune.",
+        "es": "La camisa es amarilla.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:negro",
+    "kind": "word",
+    "es": "negro",
+    "fr": "noir",
+    "accept": [
+      "negra"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Busco unos zapatos ___.",
+        "fr": "Je cherche des chaussures noires.",
+        "answer": "negros"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma veste est noire.",
+        "es": "Mi chaqueta es negra.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿De qué color quieres el abrigo?",
+        "promptFr": "Dis : noir.",
+        "keywords": [
+          [
+            "negro"
+          ]
+        ],
+        "modelEs": "Negro."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:blanco",
+    "kind": "word",
+    "es": "blanco",
+    "fr": "blanc",
+    "accept": [
+      "blanca"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La camisa ___ cuesta veinte euros.",
+        "fr": "La chemise blanche coûte vingt euros.",
+        "answer": "blanca"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les murs sont blancs.",
+        "es": "Las paredes son blancas.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:gris",
+    "kind": "word",
+    "es": "gris",
+    "fr": "gris",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy el cielo está ___.",
+        "fr": "Aujourd'hui, le ciel est gris.",
+        "answer": "gris"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai un manteau gris.",
+        "es": "Tengo un abrigo gris.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:marron",
+    "kind": "word",
+    "es": "marrón",
+    "fr": "marron",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Llevo unos zapatos ___.",
+        "fr": "Je porte des chaussures marron.",
+        "answer": "marrones"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes yeux sont marron.",
+        "es": "Mis ojos son marrones.",
+        "accept": [
+          "Tengo los ojos marrones.",
+          "Tengo los ojos castaños.",
+          "Mis ojos son castaños."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bilbao:rosa",
+    "kind": "word",
+    "es": "rosa",
+    "fr": "rose",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La camiseta ___ es de mi hija.",
+        "fr": "Le t-shirt rose est à ma fille.",
+        "answer": "rosa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Elle a une robe rose.",
+        "es": "Tiene un vestido rosa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:de-que-color",
+    "kind": "phrase",
+    "es": "¿de qué color?",
+    "fr": "de quelle couleur ?",
+    "accept": [],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "couleurs",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ es tu coche?",
+        "fr": "De quelle couleur est ta voiture ?",
+        "answer": "de qué color"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "De quelle couleur est ta veste ?",
+        "es": "¿De qué color es tu chaqueta?",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "bilbao:me-queda-grande",
+    "kind": "phrase",
+    "es": "me queda grande",
+    "fr": "c'est trop grand pour moi",
+    "accept": [
+      "me está grande"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este abrigo ___.",
+        "fr": "Ce manteau est trop grand pour moi.",
+        "answer": "me queda grande",
+        "accept": [
+          "me está grande"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le pantalon est trop petit pour moi.",
+        "es": "El pantalón me queda pequeño.",
+        "accept": [
+          "Los pantalones me quedan pequeños."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal la chaqueta?",
+        "promptFr": "Dis qu'elle est trop grande pour toi.",
+        "keywords": [
+          [
+            "grande"
+          ]
+        ],
+        "modelEs": "Me queda grande."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:me-lo-llevo",
+    "kind": "phrase",
+    "es": "me lo llevo",
+    "fr": "je le prends",
+    "accept": [
+      "me lo quedo"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es perfecto, ___.",
+        "fr": "C'est parfait, je le prends.",
+        "answer": "me lo llevo",
+        "accept": [
+          "me lo quedo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je prends la robe.",
+        "es": "Me llevo el vestido.",
+        "accept": [
+          "Me quedo el vestido.",
+          "Me quedo con el vestido."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Son cuarenta euros.",
+        "promptFr": "Dis que tu le prends.",
+        "keywords": [
+          [
+            "llevo",
+            "quedo",
+            "compro"
+          ]
+        ],
+        "modelEs": "Vale, me lo llevo."
+      }
+    ]
+  },
+  {
+    "id": "bilbao:puedo-probarmelo",
+    "kind": "phrase",
+    "es": "¿puedo probármelo?",
+    "fr": "je peux l'essayer ?",
+    "accept": [
+      "¿me lo puedo probar?"
+    ],
+    "level": "A1",
+    "stageId": "bilbao",
+    "tags": [
+      "vetements",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este jersey es bonito. ¿___?",
+        "fr": "Ce pull est joli. Je peux l'essayer ?",
+        "answer": "puedo probármelo",
+        "accept": [
+          "me lo puedo probar"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Où sont les cabines d'essayage ?",
+        "es": "¿Dónde están los probadores?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te gusta este abrigo?",
+        "promptFr": "Dis oui, et demande si tu peux l'essayer.",
+        "keywords": [
+          [
+            "probar",
+            "probarmelo",
+            "probarme",
+            "probarlo"
+          ]
+        ],
+        "modelEs": "Sí. ¿Puedo probármelo?"
+      }
+    ]
+  }
+]

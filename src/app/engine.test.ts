@@ -559,7 +559,7 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     const { engine } = await setup(() => 0.4)
     await engine.discover('madrid:hola', t0)
     const plan = await engine.placementPlan()
-    expect(plan.map((s) => s.stageId)).toEqual(['madrid', 'toledo', 'valencia', 'barcelona'])
+    expect(plan.map((s) => s.stageId)).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago'])
     for (const stage of plan) {
       expect(stage.questions).toHaveLength(6)
       const verb = stage.questions.at(-1)!
@@ -574,14 +574,14 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     const { engine, repo } = await setup(() => 0.4)
     const plan = await engine.placementPlan()
     const result = await engine.finishPlacement(plan, allKnown(plan), t0)
-    expect(result.validatedStages).toEqual(['madrid', 'toledo', 'valencia', 'barcelona'])
+    expect(result.validatedStages).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago'])
     const word = plan[0].questions[0].itemId
     const state = await repo.getState(word)
     expect(state?.ladder).toBe(2)
     expect(new Date(state!.card.dueAt).getTime()).toBeGreaterThan(at(days(1)).getTime())
     expect((await repo.getState(plan[0].questions[5].itemId))?.ladder).toBe(1)
     const journey = await engine.journey()
-    expect(journey.stages.slice(0, 5).map((s) => s.state)).toEqual(['done', 'done', 'done', 'done', 'soon'])
+    expect(journey.stages.slice(0, 7).map((s) => s.state)).toEqual(['done', 'done', 'done', 'done', 'done', 'done', 'soon'])
     expect(await repo.allPlacementLogs()).toHaveLength(1)
     expect((await engine.homeStats(t0)).placementOffered).toBe(false)
   })

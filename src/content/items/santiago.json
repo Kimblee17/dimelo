@@ -1,0 +1,1427 @@
+[
+  {
+    "id": "santiago:el-lunes",
+    "kind": "word",
+    "es": "el lunes",
+    "fr": "le lundi",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ empiezo a trabajar.",
+        "fr": "Lundi, je commence à travailler.",
+        "answer": "lunes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le lundi, je vais à la piscine.",
+        "es": "Los lunes voy a la piscina.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo empiezas?",
+        "promptFr": "Dis : lundi.",
+        "keywords": [
+          [
+            "lunes"
+          ]
+        ],
+        "modelEs": "El lunes."
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-martes",
+    "kind": "word",
+    "es": "el martes",
+    "fr": "le mardi",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ tengo clase de español.",
+        "fr": "Mardi, j'ai cours d'espagnol.",
+        "answer": "martes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le mardi, je travaille à la maison.",
+        "es": "Los martes trabajo en casa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-miercoles",
+    "kind": "word",
+    "es": "el miércoles",
+    "fr": "le mercredi",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Nos vemos el ___ por la tarde.",
+        "fr": "On se voit mercredi après-midi.",
+        "answer": "miércoles"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le mercredi, le musée ferme.",
+        "es": "Los miércoles cierra el museo.",
+        "accept": [
+          "Los miércoles el museo cierra."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-jueves",
+    "kind": "word",
+    "es": "el jueves",
+    "fr": "le jeudi",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ ceno con mis padres.",
+        "fr": "Jeudi, je dîne avec mes parents.",
+        "answer": "jueves"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Jeudi, il y a un concert.",
+        "es": "El jueves hay un concierto.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-viernes",
+    "kind": "word",
+    "es": "el viernes",
+    "fr": "le vendredi",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ salgo con mis amigos.",
+        "fr": "Vendredi, je sors avec mes amis.",
+        "answer": "viernes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le vendredi, je finis à trois heures.",
+        "es": "Los viernes termino a las tres.",
+        "accept": [
+          "Los viernes acabo a las tres."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué día vienes?",
+        "promptFr": "Dis : vendredi.",
+        "keywords": [
+          [
+            "viernes"
+          ]
+        ],
+        "modelEs": "El viernes."
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-sabado",
+    "kind": "word",
+    "es": "el sábado",
+    "fr": "le samedi",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ no trabajo.",
+        "fr": "Samedi, je ne travaille pas.",
+        "answer": "sábado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Samedi, nous allons à la plage.",
+        "es": "El sábado vamos a la playa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-domingo",
+    "kind": "word",
+    "es": "el domingo",
+    "fr": "le dimanche",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ como con mi familia.",
+        "fr": "Dimanche, je déjeune avec ma famille.",
+        "answer": "domingo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le dimanche, les magasins ferment.",
+        "es": "Los domingos cierran las tiendas.",
+        "accept": [
+          "Los domingos las tiendas cierran."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué día tienes libre?",
+        "promptFr": "Dis : le dimanche.",
+        "keywords": [
+          [
+            "domingo",
+            "domingos"
+          ]
+        ],
+        "modelEs": "Los domingos."
+      }
+    ]
+  },
+  {
+    "id": "santiago:la-semana",
+    "kind": "word",
+    "es": "la semana",
+    "fr": "la semaine",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Trabajo cinco días a la ___.",
+        "fr": "Je travaille cinq jours par semaine.",
+        "answer": "semana"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La semaine prochaine, je vais à Saint-Jacques.",
+        "es": "La semana que viene voy a Santiago.",
+        "accept": [
+          "La próxima semana voy a Santiago."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuántos días trabajas?",
+        "promptFr": "Dis : cinq jours par semaine.",
+        "keywords": [
+          [
+            "cinco"
+          ],
+          [
+            "semana"
+          ]
+        ],
+        "modelEs": "Cinco días a la semana."
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-fin-de-semana",
+    "kind": "word",
+    "es": "el fin de semana",
+    "fr": "le week-end",
+    "gender": "m",
+    "accept": [
+      "el finde"
+    ],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "jours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué haces el ___?",
+        "fr": "Qu'est-ce que tu fais le week-end ?",
+        "answer": "fin de semana"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le week-end, je me lève tard.",
+        "es": "El fin de semana me levanto tarde.",
+        "accept": [
+          "Los fines de semana me levanto tarde."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo vamos a la playa?",
+        "promptFr": "Dis : ce week-end.",
+        "keywords": [
+          [
+            "fin de semana",
+            "finde"
+          ]
+        ],
+        "modelEs": "Este fin de semana."
+      }
+    ]
+  },
+  {
+    "id": "santiago:la-hora",
+    "kind": "word",
+    "es": "la hora",
+    "fr": "l'heure",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿A qué ___ abre el banco?",
+        "fr": "À quelle heure ouvre la banque ?",
+        "answer": "hora"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "C'est l'heure de manger.",
+        "es": "Es la hora de comer.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:que-hora-es",
+    "kind": "phrase",
+    "es": "¿qué hora es?",
+    "fr": "quelle heure est-il ?",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdone, ¿___?",
+        "fr": "Pardon, quelle heure est-il ?",
+        "answer": "qué hora es"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu sais quelle heure il est ?",
+        "es": "¿Sabes qué hora es?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Llegamos tarde, ¿no?",
+        "promptFr": "Demande quelle heure il est.",
+        "keywords": [
+          [
+            "hora"
+          ]
+        ],
+        "modelEs": "¿Qué hora es?"
+      }
+    ]
+  },
+  {
+    "id": "santiago:es-la-una",
+    "kind": "phrase",
+    "es": "es la una",
+    "fr": "il est une heure",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ y tengo hambre.",
+        "fr": "Il est une heure et j'ai faim.",
+        "answer": "es la una"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il est une heure et demie.",
+        "es": "Es la una y media.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hora es?",
+        "promptFr": "Dis qu'il est une heure.",
+        "keywords": [
+          [
+            "una",
+            "uno"
+          ]
+        ],
+        "modelEs": "Es la una."
+      }
+    ]
+  },
+  {
+    "id": "santiago:son-las-tres",
+    "kind": "phrase",
+    "es": "son las tres",
+    "fr": "il est trois heures",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ya ___ de la tarde.",
+        "fr": "Il est déjà trois heures de l'après-midi.",
+        "answer": "son las tres"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il est déjà dix heures.",
+        "es": "Ya son las diez.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Perdona, ¿qué hora es?",
+        "promptFr": "Dis qu'il est trois heures.",
+        "keywords": [
+          [
+            "tres"
+          ]
+        ],
+        "modelEs": "Son las tres."
+      }
+    ]
+  },
+  {
+    "id": "santiago:y-media",
+    "kind": "phrase",
+    "es": "y media",
+    "fr": "et demie",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Son las cuatro ___.",
+        "fr": "Il est quatre heures et demie.",
+        "answer": "y media"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le train part à six heures et demie.",
+        "es": "El tren sale a las seis y media.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:y-cuarto",
+    "kind": "phrase",
+    "es": "y cuarto",
+    "fr": "et quart",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Son las nueve ___.",
+        "fr": "Il est neuf heures et quart.",
+        "answer": "y cuarto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'arrive à huit heures et quart.",
+        "es": "Llego a las ocho y cuarto.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué hora llegas?",
+        "promptFr": "Dis : à sept heures et quart.",
+        "keywords": [
+          [
+            "siete"
+          ],
+          [
+            "cuarto"
+          ]
+        ],
+        "modelEs": "A las siete y cuarto."
+      }
+    ]
+  },
+  {
+    "id": "santiago:menos-cuarto",
+    "kind": "phrase",
+    "es": "menos cuarto",
+    "fr": "moins le quart",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Son las dos ___.",
+        "fr": "Il est deux heures moins le quart.",
+        "answer": "menos cuarto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le cours commence à dix heures moins le quart.",
+        "es": "La clase empieza a las diez menos cuarto.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:a-las-ocho",
+    "kind": "phrase",
+    "es": "a las ocho",
+    "fr": "à huit heures",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Desayuno ___.",
+        "fr": "Je prends le petit-déjeuner à huit heures.",
+        "answer": "a las ocho"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le magasin ouvre à neuf heures.",
+        "es": "La tienda abre a las nueve.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué hora cenas?",
+        "promptFr": "Dis : à neuf heures.",
+        "keywords": [
+          [
+            "nueve"
+          ]
+        ],
+        "modelEs": "A las nueve."
+      }
+    ]
+  },
+  {
+    "id": "santiago:por-la-manana",
+    "kind": "phrase",
+    "es": "por la mañana",
+    "fr": "le matin",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Trabajo ___ y estudio por la tarde.",
+        "fr": "Je travaille le matin et j'étudie l'après-midi.",
+        "answer": "por la mañana"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le matin, je bois un café.",
+        "es": "Por la mañana tomo un café.",
+        "accept": [
+          "Por la mañana bebo un café."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo vas al gimnasio?",
+        "promptFr": "Dis : le matin.",
+        "keywords": [
+          [
+            "manana"
+          ]
+        ],
+        "modelEs": "Por la mañana."
+      }
+    ]
+  },
+  {
+    "id": "santiago:por-la-tarde",
+    "kind": "phrase",
+    "es": "por la tarde",
+    "fr": "l'après-midi",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ voy al gimnasio.",
+        "fr": "L'après-midi, je vais à la salle de sport.",
+        "answer": "por la tarde"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On se voit cet après-midi ?",
+        "es": "¿Nos vemos esta tarde?",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:por-la-noche",
+    "kind": "phrase",
+    "es": "por la noche",
+    "fr": "le soir",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ leo un libro.",
+        "fr": "Le soir, je lis un livre.",
+        "answer": "por la noche"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le soir, je regarde la télé.",
+        "es": "Por la noche veo la tele.",
+        "accept": [
+          "Por la noche veo la televisión."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-mediodia",
+    "kind": "word",
+    "es": "el mediodía",
+    "fr": "midi",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "santiago",
+    "tags": [
+      "heures"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Comemos al ___.",
+        "fr": "Nous déjeunons à midi.",
+        "answer": "mediodía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le magasin ferme à midi.",
+        "es": "La tienda cierra al mediodía.",
+        "accept": [
+          "La tienda cierra a mediodía."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santiago:me-levanto",
+    "kind": "phrase",
+    "es": "me levanto",
+    "fr": "je me lève",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ a las siete todos los días.",
+        "fr": "Je me lève à sept heures tous les jours.",
+        "answer": "me levanto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le dimanche, je me lève tard.",
+        "es": "Los domingos me levanto tarde.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces por la mañana?",
+        "promptFr": "Dis que tu te lèves à six heures.",
+        "keywords": [
+          [
+            "levanto"
+          ],
+          [
+            "seis"
+          ]
+        ],
+        "modelEs": "Me levanto a las seis."
+      }
+    ]
+  },
+  {
+    "id": "santiago:me-ducho",
+    "kind": "phrase",
+    "es": "me ducho",
+    "fr": "je me douche",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Por la mañana ___ y desayuno.",
+        "fr": "Le matin, je me douche et je prends le petit-déjeuner.",
+        "answer": "me ducho"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me douche le soir.",
+        "es": "Me ducho por la noche.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces antes de desayunar?",
+        "promptFr": "Dis que tu te douches.",
+        "keywords": [
+          [
+            "ducho"
+          ]
+        ],
+        "modelEs": "Me ducho."
+      }
+    ]
+  },
+  {
+    "id": "santiago:me-visto",
+    "kind": "phrase",
+    "es": "me visto",
+    "fr": "je m'habille",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ y salgo de casa.",
+        "fr": "Je m'habille et je sors de chez moi.",
+        "answer": "me visto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je m'habille vite.",
+        "es": "Me visto rápido.",
+        "accept": [
+          "Me visto deprisa."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santiago:me-acuesto",
+    "kind": "phrase",
+    "es": "me acuesto",
+    "fr": "je me couche",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Entre semana ___ a las once.",
+        "fr": "En semaine, je me couche à onze heures.",
+        "answer": "me acuesto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me couche tard le samedi.",
+        "es": "Los sábados me acuesto tarde.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces por la noche?",
+        "promptFr": "Dis que tu te couches à minuit.",
+        "keywords": [
+          [
+            "acuesto"
+          ],
+          [
+            "doce",
+            "medianoche"
+          ]
+        ],
+        "modelEs": "Me acuesto a medianoche."
+      }
+    ]
+  },
+  {
+    "id": "santiago:me-despierto",
+    "kind": "phrase",
+    "es": "me despierto",
+    "fr": "je me réveille",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ muy temprano.",
+        "fr": "Je me réveille très tôt.",
+        "answer": "me despierto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me réveille à six heures.",
+        "es": "Me despierto a las seis.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:desayuno",
+    "kind": "phrase",
+    "es": "desayuno",
+    "fr": "je prends le petit-déjeuner",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ a las ocho y media.",
+        "fr": "Je prends le petit-déjeuner à huit heures et demie.",
+        "answer": "desayuno"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je prends le petit-déjeuner à la maison.",
+        "es": "Desayuno en casa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:la-comida",
+    "kind": "word",
+    "es": "la comida",
+    "fr": "le déjeuner / le repas",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ es a las dos.",
+        "fr": "Le déjeuner est à deux heures.",
+        "answer": "comida"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le repas est sur la table.",
+        "es": "La comida está en la mesa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:la-cena",
+    "kind": "word",
+    "es": "la cena",
+    "fr": "le dîner",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ es a las nueve y media.",
+        "fr": "Le dîner est à neuf heures et demie.",
+        "answer": "cena"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le dîner est prêt.",
+        "es": "La cena está lista.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:pido-un-cafe",
+    "kind": "phrase",
+    "es": "pido un café",
+    "fr": "je commande un café",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Siempre ___ con leche.",
+        "fr": "Je commande toujours un café au lait.",
+        "answer": "pido un café"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous commandons une pizza.",
+        "es": "Pedimos una pizza.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Estamos en el bar. ¿Qué haces?",
+        "promptFr": "Dis que tu commandes un café.",
+        "keywords": [
+          [
+            "pido",
+            "tomo"
+          ],
+          [
+            "cafe"
+          ]
+        ],
+        "modelEs": "Pido un café."
+      }
+    ]
+  },
+  {
+    "id": "santiago:siempre",
+    "kind": "word",
+    "es": "siempre",
+    "fr": "toujours",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ desayuno en casa.",
+        "fr": "Je prends toujours le petit-déjeuner à la maison.",
+        "answer": "siempre"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il arrive toujours en retard.",
+        "es": "Siempre llega tarde.",
+        "accept": [
+          "Llega siempre tarde."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santiago:nunca",
+    "kind": "word",
+    "es": "nunca",
+    "fr": "jamais",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ como carne.",
+        "fr": "Je ne mange jamais de viande.",
+        "answer": "nunca"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne bois jamais de café.",
+        "es": "Nunca bebo café.",
+        "accept": [
+          "No bebo nunca café.",
+          "No bebo café nunca."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Ves la tele por la mañana?",
+        "promptFr": "Dis non, jamais.",
+        "keywords": [
+          [
+            "nunca"
+          ]
+        ],
+        "modelEs": "No, nunca."
+      }
+    ]
+  },
+  {
+    "id": "santiago:a-veces",
+    "kind": "phrase",
+    "es": "a veces",
+    "fr": "parfois",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ voy al trabajo en bici.",
+        "fr": "Parfois, je vais au travail à vélo.",
+        "answer": "a veces"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Parfois, je cuisine le dimanche.",
+        "es": "A veces cocino los domingos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Haces deporte?",
+        "promptFr": "Dis : parfois.",
+        "keywords": [
+          [
+            "veces"
+          ]
+        ],
+        "modelEs": "A veces."
+      }
+    ]
+  },
+  {
+    "id": "santiago:todos-los-dias",
+    "kind": "phrase",
+    "es": "todos los días",
+    "fr": "tous les jours",
+    "accept": [
+      "cada día"
+    ],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Leo el periódico ___.",
+        "fr": "Je lis le journal tous les jours.",
+        "answer": "todos los días",
+        "accept": [
+          "cada día"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je marche tous les jours.",
+        "es": "Camino todos los días.",
+        "accept": [
+          "Camino cada día.",
+          "Ando todos los días.",
+          "Ando cada día."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santiago:normalmente",
+    "kind": "word",
+    "es": "normalmente",
+    "fr": "d'habitude",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ como a las dos.",
+        "fr": "D'habitude, je déjeune à deux heures.",
+        "answer": "normalmente"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "D'habitude, je travaille à la maison.",
+        "es": "Normalmente trabajo en casa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde comes?",
+        "promptFr": "Dis que d'habitude tu manges au travail.",
+        "keywords": [
+          [
+            "normalmente",
+            "normal",
+            "siempre",
+            "generalmente",
+            "habitualmente",
+            "por lo general"
+          ],
+          [
+            "trabajo"
+          ]
+        ],
+        "modelEs": "Normalmente como en el trabajo."
+      }
+    ]
+  },
+  {
+    "id": "santiago:temprano",
+    "kind": "word",
+    "es": "temprano",
+    "fr": "tôt",
+    "accept": [
+      "pronto"
+    ],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana me levanto muy ___.",
+        "fr": "Demain, je me lève très tôt.",
+        "answer": "temprano",
+        "accept": [
+          "pronto"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le train part tôt.",
+        "es": "El tren sale temprano.",
+        "accept": [
+          "El tren sale pronto."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "santiago:tarde",
+    "kind": "word",
+    "es": "tarde",
+    "fr": "tard",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es muy ___, me voy a casa.",
+        "fr": "Il est très tard, je rentre à la maison.",
+        "answer": "tarde"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon frère arrive tard.",
+        "es": "Mi hermano llega tarde.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:despues",
+    "kind": "word",
+    "es": "después",
+    "fr": "après / ensuite",
+    "accept": [
+      "luego"
+    ],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Primero me ducho y ___ desayuno.",
+        "fr": "D'abord je me douche, et ensuite je prends le petit-déjeuner.",
+        "answer": "después",
+        "accept": [
+          "luego"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Après le travail, je vais au parc.",
+        "es": "Después del trabajo voy al parque.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:antes",
+    "kind": "word",
+    "es": "antes",
+    "fr": "avant",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me ducho ___ de desayunar.",
+        "fr": "Je me douche avant de prendre le petit-déjeuner.",
+        "answer": "antes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me lave les mains avant de manger.",
+        "es": "Me lavo las manos antes de comer.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santiago:la-cita",
+    "kind": "word",
+    "es": "la cita",
+    "fr": "le rendez-vous",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tengo una ___ con el médico.",
+        "fr": "J'ai un rendez-vous chez le médecin.",
+        "answer": "cita"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le rendez-vous est à cinq heures.",
+        "es": "La cita es a las cinco.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Estás libre el jueves?",
+        "promptFr": "Dis non, que tu as un rendez-vous.",
+        "keywords": [
+          [
+            "cita"
+          ]
+        ],
+        "modelEs": "No, tengo una cita."
+      }
+    ]
+  },
+  {
+    "id": "santiago:el-despertador",
+    "kind": "word",
+    "es": "el despertador",
+    "fr": "le réveil",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "santiago",
+    "tags": [
+      "routine"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ suena a las siete.",
+        "fr": "Le réveil sonne à sept heures.",
+        "answer": "despertador"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon réveil ne marche pas.",
+        "es": "Mi despertador no funciona.",
+        "accept": []
+      }
+    ]
+  }
+]
