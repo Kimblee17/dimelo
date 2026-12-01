@@ -5,6 +5,8 @@ import { sceneLineRating } from '../../journey/journey'
 import type { RatingValue } from '../../shared/types'
 import { NO_SPEECH, type Speech } from '../../speech'
 import { ExerciseCard, type ExerciseResult } from '../exercises/ExerciseCard'
+import type { AiConnector } from '../../ai/types'
+import { useAi } from '../useAi'
 import { useVoice } from '../useVoice'
 
 interface Props {
@@ -16,6 +18,8 @@ interface Props {
   doneLabel?: string
   speech?: Speech
   now?: () => Date
+  /** Mode IA : correction fine des réponses incertaines, si une clé est enregistrée. */
+  connectAi?: AiConnector
 }
 
 /** Une réplique de scène jouée comme une réponse en situation (même carte, mêmes vérifications). */
@@ -46,13 +50,14 @@ type Phase =
 
 const currentDate = () => new Date()
 
-export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour à l’accueil', speech = NO_SPEECH, now = currentDate }: Props) {
+export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour à l’accueil', speech = NO_SPEECH, now = currentDate, connectAi }: Props) {
   const scene = engine.content.scenesByStage.get(stageId)
   const [phase, setPhase] = useState<Phase>({ name: 'intro' })
   const ratings = useRef<RatingValue[]>([])
   /** Enregistrement en cours : un second appui sur « Continuer » ne relance rien. */
   const finishing = useRef(false)
   const voice = useVoice(engine, speech)
+  const { ai } = useAi(engine, connectAi)
 
   // « Commencer » est désactivé tant que les réglages ne sont pas lus : il prend le focus en devenant actif.
   const startRef = useRef<HTMLButtonElement>(null)
@@ -168,6 +173,7 @@ export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour à l�
           onVoiceFailure={voice.onVoiceFailure}
           say={voice.say}
           practice={false}
+          judge={ai?.judge}
         />
       )}
 

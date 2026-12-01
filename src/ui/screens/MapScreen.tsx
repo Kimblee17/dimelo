@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Engine } from '../../app/engine'
+import type { Engine, MissionView } from '../../app/engine'
 import type { Journey, StageView } from '../../journey/journey'
 
 interface Props {
@@ -7,6 +7,8 @@ interface Props {
   onBack: () => void
   /** Ouvre la scène d'une étape. */
   onScene: (stageId: string) => void
+  /** Ouvre la conversation d'une étape (mode IA) ; absent : pas de bouton. */
+  onConversation?: (stageId: string) => void
 }
 
 const formatDate = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })
@@ -34,9 +36,25 @@ const STATE_LABEL: Record<StageView['state'], string> = {
   soon: 'Bientôt',
 }
 
-export function MapScreen({ engine, onBack, onScene }: Props) {
+export function MapScreen({ engine, onBack, onScene, onConversation }: Props) {
   const [journey, setJourney] = useState<Journey | null>(null)
   const [failed, setFailed] = useState(false)
+  /** Missions de conversation, seulement si une clé est enregistrée. */
+  const [missions, setMissions] = useState<Map<string, MissionView>>(new Map())
+
+  useEffect(() => {
+    if (!onConversation) return
+    let active = true
+    Promise.all([engine.apiKey(), engine.missions()]).then(
+      ([apiKey, views]) => {
+        if (active && apiKey) setMissions(new Map(views.map((view) => [view.stage.id, view])))
+      },
+      () => {}, // Sans missions lisibles, la carte reste utilisable.
+    )
+    return () => {
+      active = false
+    }
+  }, [engine, onConversation])
 
   useEffect(() => {
     let active = true
@@ -101,6 +119,18 @@ export function MapScreen({ engine, onBack, onScene }: Props) {
                     Jouer la scène
                   </button>
                 )}
+                {(() => {
+                  const mission = missions.get(view.stage.id)
+                  if (!mission?.available || !onConversation) return null
+                  return (
+                    <>
+                      {mission.doneAt && <p className="muted">Mission réussie le {formatDate(mission.doneAt)}.</p>}
+                      <button type="button" className="btn" onClick={() => onConversation(view.stage.id)}>
+                        Parler avec {mission.mission.character.name}
+                      </button>
+                    </>
+                  )
+                })()}
               </div>
             </li>
           ))}

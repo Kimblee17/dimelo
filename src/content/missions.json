@@ -1,0 +1,92 @@
+[
+  { "id": "madrid:mision", "stageId": "madrid", "character": { "name": "Carmen", "roleFr": "réceptionniste de l’auberge" },
+    "settingFr": "Tu arrives à ton auberge de jeunesse, près de la Puerta del Sol.",
+    "goalFr": "Fais ton arrivée à l’auberge.",
+    "steps": [
+      { "id": "saludar", "fr": "Saluer et dire ton prénom" },
+      { "id": "origen", "fr": "Dire d’où tu viens" },
+      { "id": "desayuno", "fr": "Demander à quelle heure est le petit-déjeuner" }
+    ],
+    "openingEs": "¡Hola, buenas tardes! ¿En qué puedo ayudarte?" },
+  { "id": "toledo:mision", "stageId": "toledo", "character": { "name": "Javier", "roleFr": "ton voisin, très bavard" },
+    "settingFr": "Dans l’escalier de ton immeuble à Tolède, ton voisin engage la conversation.",
+    "goalFr": "Parle de ta famille avec ton voisin.",
+    "steps": [
+      { "id": "hermanos", "fr": "Dire si tu as des frères et sœurs" },
+      { "id": "describir", "fr": "Décrire une personne de ta famille" },
+      { "id": "preguntar", "fr": "Demander à Javier s’il a des enfants" }
+    ],
+    "openingEs": "¡Hola! Soy Javier, el vecino del segundo. ¿Tienes familia aquí en España?" },
+  { "id": "valencia:mision", "stageId": "valencia", "character": { "name": "Lucía", "roleFr": "serveuse" },
+    "settingFr": "Midi, sur une terrasse près de la plage de Valence.",
+    "goalFr": "Déjeune au restaurant.",
+    "steps": [
+      { "id": "plato", "fr": "Commander un plat" },
+      { "id": "bebida", "fr": "Commander une boisson" },
+      { "id": "cuenta", "fr": "Demander l’addition" }
+    ],
+    "openingEs": "¡Buenas! ¿Ya sabes qué quieres comer?" },
+  { "id": "barcelona:mision", "stageId": "barcelona", "character": { "name": "Marc", "roleFr": "un passant serviable" },
+    "settingFr": "Tu es perdu dans une rue de Barcelone, ton plan à la main.",
+    "goalFr": "Trouve le chemin du musée.",
+    "steps": [
+      { "id": "pedir", "fr": "Demander poliment où est le musée" },
+      { "id": "lejos", "fr": "Demander si c’est loin" },
+      { "id": "transporte", "fr": "Demander quel métro ou quel bus prendre" }
+    ],
+    "openingEs": "Hola, ¿necesitas ayuda? ¿Buscas algo?" },
+  { "id": "bilbao:mision", "stageId": "bilbao", "character": { "name": "Ane", "roleFr": "vendeuse dans une boutique de vêtements" },
+    "settingFr": "Il pleut à verse sur Bilbao. Tu entres dans une boutique pour t’abriter.",
+    "goalFr": "Achète un vêtement pour la pluie.",
+    "steps": [
+      { "id": "tiempo", "fr": "Parler du temps qu’il fait" },
+      { "id": "prenda", "fr": "Dire quel vêtement tu cherches" },
+      { "id": "color", "fr": "Dire quelle couleur tu préfères" }
+    ],
+    "openingEs": "¡Hola! Hoy hace un tiempo horrible, ¿verdad? ¿Qué buscas?" },
+  { "id": "santiago:mision", "stageId": "santiago", "character": { "name": "Diego", "roleFr": "ton colocataire" },
+    "settingFr": "Le soir, dans la cuisine de ta colocation à Saint-Jacques-de-Compostelle.",
+    "goalFr": "Organise les matinées avec ton colocataire.",
+    "steps": [
+      { "id": "levantarse", "fr": "Dire à quelle heure tu te lèves" },
+      { "id": "rutina", "fr": "Dire quand tu te douches ou prends le petit-déjeuner" },
+      { "id": "acuerdo", "fr": "Proposer un horaire pour la salle de bains" }
+    ],
+    "openingEs": "Oye, ¿a qué hora te levantas normalmente? Mañana tengo que salir muy pronto." },
+  { "id": "salamanca:mision", "stageId": "salamanca", "character": { "name": "Elena", "roleFr": "responsable d’une librairie" },
+    "settingFr": "Tu passes un court entretien pour un petit boulot d’été à Salamanque.",
+    "goalFr": "Réussis ton entretien d’embauche.",
+    "steps": [
+      { "id": "ocupacion", "fr": "Dire ce que tu fais dans la vie" },
+      { "id": "experiencia", "fr": "Dire ce que tu as déjà fait (passé composé)" },
+      { "id": "motivo", "fr": "Dire pourquoi ce travail t’intéresse" }
+    ],
+    "openingEs": "Buenos días, siéntate, por favor. Cuéntame, ¿a qué te dedicas?" },
+  { "id": "sevilla:mision", "stageId": "sevilla", "character": { "name": "Rocío", "roleFr": "marchande de fruits" },
+    "settingFr": "Au marché de Triana, à Séville, devant un étal de fruits.",
+    "goalFr": "Fais tes courses au marché.",
+    "steps": [
+      { "id": "precio", "fr": "Demander le prix d’un fruit" },
+      { "id": "cantidad", "fr": "Demander une quantité (un kilo, deux…)" },
+      { "id": "pagar", "fr": "Demander combien tu dois et dire au revoir" }
+    ],
+    "openingEs": "¡Buenos días! ¿Qué te pongo hoy?" },
+  { "id": "granada:mision", "stageId": "granada", "character": { "name": "Pablo", "roleFr": "un ami de Grenade" },
+    "settingFr": "Pablo t’appelle pour parler du week-end.",
+    "goalFr": "Organise une sortie pour le week-end.",
+    "steps": [
+      { "id": "gustos", "fr": "Dire ce que tu aimes faire" },
+      { "id": "proponer", "fr": "Proposer une activité" },
+      { "id": "cuando", "fr": "Fixer le jour ou l’heure" }
+    ],
+    "openingEs": "¡Hola! ¿Qué vas a hacer este fin de semana?" },
+  { "id": "malaga:mision", "stageId": "malaga", "character": { "name": "la doctora Ruiz", "roleFr": "médecin" },
+    "settingFr": "Dernier jour à Málaga : tu t’es fait mal et tu consultes un médecin.",
+    "goalFr": "Explique au médecin ce qui t’est arrivé.",
+    "steps": [
+      { "id": "dolor", "fr": "Dire où tu as mal" },
+      { "id": "relato", "fr": "Raconter ce qui s’est passé (passé simple)" },
+      { "id": "consejo", "fr": "Demander ce que tu dois faire" }
+    ],
+    "openingEs": "Buenas tardes. Siéntese, por favor. ¿Qué le ha pasado?" }
+]

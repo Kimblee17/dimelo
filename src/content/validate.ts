@@ -1,4 +1,4 @@
-import type { Item, Scene, Verb } from './types'
+import type { Item, Mission, Scene, Verb } from './types'
 import { TENSES } from './verbs'
 
 export interface ValidationResult {
@@ -160,4 +160,47 @@ export function validateScenes(raws: unknown[]): { scenes: Scene[]; errors: stri
     scenes.push(scene)
   }
   return { scenes, errors }
+}
+
+/** Renvoie un message d'erreur, ou null si la mission est valide (2 ou 3 sous-objectifs distincts). */
+export function validateMission(raw: unknown): string | null {
+  if (typeof raw !== 'object' || raw === null) return 'mission qui n’est pas un objet'
+  const r = raw as Record<string, unknown>
+  if (!isText(r.id)) return 'mission sans id'
+  const id = r.id
+  if (!isText(r.stageId) || !isText(r.settingFr) || !isText(r.goalFr) || !isText(r.openingEs)) {
+    return `${id} : étape, décor, objectif ou première réplique manquant`
+  }
+  const character = r.character as Record<string, unknown> | undefined
+  if (!isText(character?.name) || !isText(character?.roleFr)) return `${id} : personnage incomplet`
+  if (!Array.isArray(r.steps) || r.steps.length < 2 || r.steps.length > 3) return `${id} : il faut 2 ou 3 sous-objectifs`
+  const ids = new Set<string>()
+  for (const step of r.steps as Record<string, unknown>[]) {
+    if (!isText(step?.id) || !isText(step?.fr)) return `${id} : sous-objectif incomplet`
+    if (ids.has(step.id)) return `${id} : sous-objectif en double « ${step.id} »`
+    ids.add(step.id)
+  }
+  return null
+}
+
+/** Valide les missions : une seule par étape. */
+export function validateMissions(raws: unknown[]): { missions: Mission[]; errors: string[] } {
+  const missions: Mission[] = []
+  const errors: string[] = []
+  const stages = new Set<string>()
+  for (const raw of raws) {
+    const error = validateMission(raw)
+    if (error) {
+      errors.push(error)
+      continue
+    }
+    const mission = raw as Mission
+    if (stages.has(mission.stageId)) {
+      errors.push(`${mission.id} : deuxième mission pour l’étape ${mission.stageId}`)
+      continue
+    }
+    stages.add(mission.stageId)
+    missions.push(mission)
+  }
+  return { missions, errors }
 }

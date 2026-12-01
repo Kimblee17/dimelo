@@ -6,6 +6,8 @@ import { ChallengeStep } from '../challenges/ChallengeStep'
 import { DiscoverCard } from '../exercises/DiscoverCard'
 import { ExerciseCard, type CardExercise, type ExerciseResult } from '../exercises/ExerciseCard'
 import { playableExercise } from '../exercises/task'
+import type { AiConnector } from '../../ai/types'
+import { useAi } from '../useAi'
 import { useVoice } from '../useVoice'
 import { SceneScreen } from './SceneScreen'
 
@@ -17,6 +19,8 @@ interface Props {
   /** Reconnaissance et synthèse vocales (absentes par défaut). */
   speech?: Speech
   now?: () => Date
+  /** Mode IA : correction fine des réponses incertaines, si une clé est enregistrée. */
+  connectAi?: AiConnector
 }
 
 interface RunningSession {
@@ -30,7 +34,7 @@ export const NUDGE_MS = 5_000
 
 const currentDate = () => new Date()
 
-export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, now = currentDate }: Props) {
+export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, now = currentDate, connectAi }: Props) {
   const [session, setSession] = useState<RunningSession | null>(null)
   const [index, setIndex] = useState(0)
   const [failed, setFailed] = useState(false)
@@ -43,6 +47,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   const nextSteps = useRef<SessionStep[] | null>(null)
   const reinserted = useRef(new Set<string>())
   const voice = useVoice(engine, speech)
+  const { ai } = useAi(engine, connectAi)
 
   useEffect(() => {
     if (started.current) return
@@ -168,6 +173,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
         onDone={() => void moveOn()}
         doneLabel="Voir le bilan"
         now={now}
+        connectAi={connectAi}
       />
     )
   }
@@ -258,6 +264,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
           startWithKeyboard={voice.voiceBlocked}
           onVoiceFailure={voice.onVoiceFailure}
           say={voice.say}
+          judge={ai?.judge}
         />
       )}
     </main>

@@ -222,7 +222,7 @@ describe('engine — bilan et accueil', () => {
 describe('engine — réglages et sauvegarde', () => {
   it('réglages par défaut : 12 min, voix et audio activés, vitesse normale', async () => {
     const { engine } = await setup()
-    expect(await engine.getSettings()).toEqual({ targetMin: 12, voice: true, audio: true, ttsRate: 0.9, lastBackupAt: undefined })
+    expect(await engine.getSettings()).toEqual({ targetMin: 12, voice: true, audio: true, ttsRate: 0.9, lastBackupAt: undefined, aiModel: 'opus', aiSpend: undefined })
   })
 
   it('les réglages vocaux sont enregistrés sans toucher aux autres', async () => {

@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
+import { verdictOutcome } from '../../ai/parse'
+import type { JudgeRequest, JudgeResult } from '../../ai/types'
 import { hintFor } from '../../checker/hint'
 import type { Item, Person, Verb } from '../../content/types'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../../shared/types'
@@ -46,6 +48,21 @@ interface Props {
    * scène), rien ne revient : les remarques ne le promettent pas.
    */
   practice?: boolean
+  /**
+   * Correction fine (mode IA) : juge une réponse incertaine à la place de l'utilisateur. En cas
+   * d'échec ou de délai dépassé, l'utilisateur juge lui-même (design M7 § 4).
+   */
+  judge?: (request: JudgeRequest) => Promise<JudgeResult>
+}
+
+/** Au-delà, on n'attend plus l'IA. */
+export const JUDGE_WAIT_MS = 12_000
+
+/** Consigne telle que l'utilisateur l'a vue, pour l'IA. */
+function taskDescription(prompt: Prompt): string {
+  if (prompt.kind === 'sentence') return `Traduire en espagnol : « ${prompt.fr} »`
+  if (prompt.kind === 'situation') return `Le personnage dit : « ${prompt.npc} ». Consigne : ${prompt.instruction}`
+  return 'Répondre en espagnol.'
 }
 
 const TITLES: Record<RatingValue, string> = {
@@ -161,6 +178,7 @@ export function ExerciseCard({
   variant,
   clock = () => performance.now(),
   practice = true,
+  judge,
 }: Props) {
   const [task] = useState(() => buildTask(item, exercise, { verb, person, variant: variant ?? Math.floor(Math.random() * 1000) }))
 
@@ -188,6 +206,18 @@ export function ExerciseCard({
    */
   const [retry, setRetry] = useState<string | null>(null)
   const listeningRef = useRef<Listening | null>(null)
+  /** L'IA juge la réponse incertaine. */
+  const [aiChecking, setAiChecking] = useState(false)
+  const [aiFeedback, setAiFeedback] = useState<JudgeResult | null>(null)
+  /** L'IA n'a pas pu juger : l'utilisateur juge lui-même. */
+  const [aiFailed, setAiFailed] = useState(false)
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
 
   useLayoutEffect(() => {
     if (caret.current === null) return
@@ -234,12 +264,38 @@ export function ExerciseCard({
     onCheck(answered).then(setRating, () => setSaveFailed(true))
   }
 
-  /** Réponse vérifiée : notée tout de suite, ou soumise au jugement de l'utilisateur si elle est incertaine. */
+  const finishRef = useRef(finish)
+  finishRef.current = finish
+
+  /** Correction fine : le temps d'attente de l'IA n'entre pas dans le temps de réponse (déjà figé). */
+  const askJudge = (pending: { ms: number; input: InputMode; given: string }) => {
+    if (!judge) return
+    setAiChecking(true)
+    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('délai')), JUDGE_WAIT_MS))
+    Promise.race([judge({ taskFr: taskDescription(task.prompt), answer: pending.given, model: task.answer }), timeout]).then(
+      (verdict) => {
+        if (!mounted.current) return
+        setAiChecking(false)
+        setAiFeedback(verdict)
+        finishRef.current(verdictOutcome(verdict.verdict), pending.input, pending.ms)
+      },
+      () => {
+        if (!mounted.current) return
+        setAiChecking(false)
+        setAiFailed(true)
+        setJudging(pending)
+      },
+    )
+  }
+
+  /** Réponse vérifiée : notée tout de suite, ou soumise au jugement (IA ou utilisateur) si elle est incertaine. */
   const answerWith = (verdict: TaskVerdict, input: InputMode, given: string) => {
-    if (result || judging) return
+    if (result || judging || aiChecking) return
     setMissing(verdict.missing ?? [])
-    if (verdict.outcome === 'uncertain') setJudging({ ms: elapsed(), input, given })
-    else finish(verdict.outcome, input)
+    if (verdict.outcome !== 'uncertain') return finish(verdict.outcome, input)
+    const pending = { ms: elapsed(), input, given }
+    if (judge) askJudge(pending)
+    else setJudging(pending)
   }
   // Le résultat de l'écoute arrive plus tard : il doit voir l'état à jour (indice utilisé, réponse déjà donnée).
   const answerRef = useRef(answerWith)
@@ -337,7 +393,7 @@ export function ExerciseCard({
   }
 
   const showNudge = nudge && hint === 0
-  const answering = result === null && judging === null
+  const answering = result === null && judging === null && !aiChecking
 
   const hintLine = hint > 0 && <p className="hint">Indice : {hintFor(task.hintSource, hint)}</p>
   const helpRow = (
@@ -437,9 +493,16 @@ export function ExerciseCard({
         </form>
       )}
 
+      {aiChecking && (
+        <div className="feedback pending" role="status" aria-live="polite">
+          <p>L’IA vérifie ta réponse…</p>
+        </div>
+      )}
+
       {judging && (
         <div className="stack" role="group" aria-label="Juge ta réponse">
           <div ref={judgeRef} className="feedback pending" tabIndex={-1} role="status" aria-live="polite">
+            {aiFailed && <p>L’IA n’a pas pu vérifier : juge toi-même.</p>}
             <strong>Ta réponse diffère du modèle</strong>
             <p>
               Ta réponse : « <span lang="es">{judging.given}</span> »
@@ -468,6 +531,17 @@ export function ExerciseCard({
           <div className={`feedback ${rating ? TONE[rating] : 'pending'}`} role="status" aria-live="polite">
             {rating && <strong>{TITLES[rating]}</strong>}
             {rating && remark(result, rating, missing, practice) && <p>{remark(result, rating, missing, practice)}</p>}
+            {aiFeedback && (
+              <div className="ai-feedback">
+                <span className="eyebrow">Vérifié par l’IA</span>
+                {aiFeedback.correction && (
+                  <p>
+                    Correction : <strong lang="es">{aiFeedback.correction}</strong>
+                  </p>
+                )}
+                {aiFeedback.explicationFr && <p>{aiFeedback.explicationFr}</p>}
+              </div>
+            )}
             {saveFailed && <p>Réponse non enregistrée : elle ne comptera pas.</p>}
             {heard !== null && (
               <p>
