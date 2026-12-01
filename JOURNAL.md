@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-01 — Valencia et Barcelona vérifiées sur Android
+
+- Contenu des étapes 3 et 4 mis en ligne (déploiement GitHub Pages réussi après le correctif des tests) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne.
+
+---
+
 ## 2026-12-01 — Tests d'interface : attendre que « Continuer » soit actif
 
 - Le déploiement de Valencia et Barcelona a échoué sur un test instable : sur la machine de GitHub, plus lente, le test cliquait sur « Continuer » avant que la réponse soit notée (bouton encore désactivé). Le site en ligne n'a pas changé.
