@@ -23,6 +23,13 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   jours: 'Les jours de la semaine',
   heures: 'Les heures',
   routine: 'La routine',
+  metiers: 'Les métiers',
+  etudes: 'Les études',
+  parcours: 'Raconter son parcours',
+  nombres: 'Les nombres',
+  marche: 'Au marché',
+  quantites: 'Les quantités',
+  demonstratifs: 'Les démonstratifs',
 }
 
 export function themeLabel(tag: string): string {

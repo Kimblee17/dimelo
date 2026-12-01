@@ -4,6 +4,15 @@
 
 ---
 
+## 2026-12-01 — Contenu des étapes 7 et 8 : Salamanca et Sevilla
+
+- Salamanca (surtout A2, études et travail) : 42 mots et expressions (métiers, études, raconter son parcours au passé composé : he trabajado, ya, todavía no, alguna vez…), 26 situations ; verbes trabajar, estudiar, aprender, escribir, leer, ver ; scène « Una entrevista en Salamanca » (5 répliques). Le passé composé s'ouvre avec cette étape : les conjugaisons au passé composé de tous les verbes vus arrivent alors dans les révisions.
+- Sevilla (surtout A2, le marché) : 46 mots et expressions (nombres de 40 à 1 000, argent, marché, quantités, démonstratifs este/esta/estos/estas/ese/esa, « ¿a cuánto está? », « póngame »…), 23 situations ; verbes pagar, vender, abrir, cerrar, dar, valer ; scène « En el mercado de Triana » (6 répliques).
+- Nouveaux thèmes de rafale : métiers, études, parcours, nombres, marché, quantités, démonstratifs.
+- Tests : scènes de 6 répliques à partir de l'étape 8, Salamanca et Sevilla surtout A2, au moins 40 items et 6 verbes, réponses naturelles des scènes (« Ponme un kilo », « Eso es todo », prix en chiffres), démonstratifs non confondus ; le test de positionnement demande le passé composé pour Salamanca et Sevilla ; tests de carte, d'accueil et de positionnement adaptés à huit étapes avec du contenu. 389 tests au vert.
+
+---
+
 ## 2026-12-01 — Bilbao et Santiago vérifiées sur Android
 
 - Contenu des étapes 5 et 6 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne.

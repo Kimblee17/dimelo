@@ -1,0 +1,1605 @@
+[
+  {
+    "id": "sevilla:cuarenta",
+    "kind": "word",
+    "es": "cuarenta",
+    "fr": "quarante",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Son ___ euros.",
+        "fr": "Ça fait quarante euros.",
+        "answer": "cuarenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon père a quarante ans.",
+        "es": "Mi padre tiene cuarenta años.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuántos años tiene tu madre?",
+        "promptFr": "Dis : quarante ans.",
+        "keywords": [
+          [
+            "cuarenta"
+          ]
+        ],
+        "modelEs": "Cuarenta años."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:cincuenta",
+    "kind": "word",
+    "es": "cincuenta",
+    "fr": "cinquante",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El billete cuesta ___ euros.",
+        "fr": "Le billet coûte cinquante euros.",
+        "answer": "cincuenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y a cinquante personnes au marché.",
+        "es": "Hay cincuenta personas en el mercado.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:sesenta",
+    "kind": "word",
+    "es": "sesenta",
+    "fr": "soixante",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una hora tiene ___ minutos.",
+        "fr": "Une heure a soixante minutes.",
+        "answer": "sesenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon grand-père a soixante ans.",
+        "es": "Mi abuelo tiene sesenta años.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:setenta",
+    "kind": "word",
+    "es": "setenta",
+    "fr": "soixante-dix",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi abuela tiene ___ años.",
+        "fr": "Ma grand-mère a soixante-dix ans.",
+        "answer": "setenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La chambre coûte soixante-dix euros.",
+        "es": "La habitación cuesta setenta euros.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuánto cuesta la habitación?",
+        "promptFr": "Dis : soixante-dix euros la nuit.",
+        "keywords": [
+          [
+            "setenta"
+          ]
+        ],
+        "modelEs": "Setenta euros la noche."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:ochenta",
+    "kind": "word",
+    "es": "ochenta",
+    "fr": "quatre-vingts",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hay ___ estudiantes en el curso.",
+        "fr": "Il y a quatre-vingts étudiants dans la formation.",
+        "answer": "ochenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le vélo coûte quatre-vingts euros.",
+        "es": "La bicicleta cuesta ochenta euros.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:noventa",
+    "kind": "word",
+    "es": "noventa",
+    "fr": "quatre-vingt-dix",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Son ___ céntimos.",
+        "fr": "Ça fait quatre-vingt-dix centimes.",
+        "answer": "noventa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le pain coûte quatre-vingt-dix centimes.",
+        "es": "El pan cuesta noventa céntimos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuánto es el pan?",
+        "promptFr": "Dis : quatre-vingt-dix centimes.",
+        "keywords": [
+          [
+            "noventa"
+          ]
+        ],
+        "modelEs": "Noventa céntimos."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:cien",
+    "kind": "word",
+    "es": "cien",
+    "fr": "cent",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tengo ___ euros.",
+        "fr": "J'ai cent euros.",
+        "answer": "cien"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La veste coûte cent euros.",
+        "es": "La chaqueta cuesta cien euros.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:doscientos",
+    "kind": "word",
+    "es": "doscientos",
+    "fr": "deux cents",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El hotel cuesta ___ euros.",
+        "fr": "L'hôtel coûte deux cents euros.",
+        "answer": "doscientos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La valise coûte deux cents euros.",
+        "es": "La maleta cuesta doscientos euros.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:quinientos",
+    "kind": "word",
+    "es": "quinientos",
+    "fr": "cinq cents",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ordenador cuesta ___ euros.",
+        "fr": "L'ordinateur coûte cinq cents euros.",
+        "answer": "quinientos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je paie cinq cents euros pour l'appartement.",
+        "es": "Pago quinientos euros por el piso.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:mil",
+    "kind": "word",
+    "es": "mil",
+    "fr": "mille",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "nombres"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El viaje cuesta ___ euros.",
+        "fr": "Le voyage coûte mille euros.",
+        "answer": "mil"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le salaire est de mille euros.",
+        "es": "El sueldo es de mil euros.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuánto cuesta el viaje?",
+        "promptFr": "Dis : mille euros.",
+        "keywords": [
+          [
+            "mil"
+          ]
+        ],
+        "modelEs": "Mil euros."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-euro",
+    "kind": "word",
+    "es": "el euro",
+    "fr": "l'euro",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "argent"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Son dos ___.",
+        "fr": "Ça fait deux euros.",
+        "answer": "euros"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Un café coûte un euro.",
+        "es": "Un café cuesta un euro.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-centimo",
+    "kind": "word",
+    "es": "el céntimo",
+    "fr": "le centime",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "argent"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me faltan diez ___.",
+        "fr": "Il me manque dix centimes.",
+        "answer": "céntimos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça fait deux euros cinquante centimes.",
+        "es": "Son dos euros con cincuenta céntimos.",
+        "accept": [
+          "Son dos euros cincuenta céntimos."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-precio",
+    "kind": "word",
+    "es": "el precio",
+    "fr": "le prix",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "argent"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Cuál es el ___ del melón?",
+        "fr": "Quel est le prix du melon ?",
+        "answer": "precio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les prix sont bas au marché.",
+        "es": "Los precios son bajos en el mercado.",
+        "accept": [
+          "En el mercado los precios son bajos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no compras aquí?",
+        "promptFr": "Dis que le prix est très élevé.",
+        "keywords": [
+          [
+            "precio",
+            "caro"
+          ]
+        ],
+        "modelEs": "El precio es muy alto."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-vuelta",
+    "kind": "word",
+    "es": "la vuelta",
+    "fr": "la monnaie (rendue)",
+    "gender": "f",
+    "accept": [
+      "el cambio"
+    ],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "argent"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Aquí tiene la ___.",
+        "fr": "Voici votre monnaie.",
+        "answer": "vuelta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La monnaie, s'il vous plaît.",
+        "es": "La vuelta, por favor.",
+        "accept": [
+          "El cambio, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Gracias, ¡adiós!",
+        "promptFr": "Le vendeur oublie ta monnaie : réclame-la poliment.",
+        "keywords": [
+          [
+            "vuelta",
+            "cambio"
+          ]
+        ],
+        "modelEs": "Perdone, ¿y la vuelta?"
+      }
+    ]
+  },
+  {
+    "id": "sevilla:barato",
+    "kind": "word",
+    "es": "barato",
+    "fr": "bon marché, pas cher",
+    "accept": [
+      "barata"
+    ],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "argent"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este mercado es muy ___.",
+        "fr": "Ce marché est très bon marché.",
+        "answer": "barato"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Aujourd'hui, les fraises ne sont pas chères.",
+        "es": "Hoy las fresas están baratas.",
+        "accept": [
+          "Hoy las fresas son baratas.",
+          "Las fresas son baratas hoy.",
+          "Las fresas están baratas hoy."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué compras aquí?",
+        "promptFr": "Dis que ce n'est pas cher.",
+        "keywords": [
+          [
+            "barato",
+            "barata"
+          ]
+        ],
+        "modelEs": "Porque es barato."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:caro",
+    "kind": "word",
+    "es": "caro",
+    "fr": "cher",
+    "accept": [
+      "cara"
+    ],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "argent"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El jamón es muy ___.",
+        "fr": "Le jambon est très cher.",
+        "answer": "caro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette veste est très chère.",
+        "es": "Esta chaqueta es muy cara.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Esta chaqueta cuesta doscientos euros.",
+        "promptFr": "Dis que c'est très cher.",
+        "keywords": [
+          [
+            "caro",
+            "cara"
+          ]
+        ],
+        "modelEs": "¡Es muy cara!"
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-mercado",
+    "kind": "word",
+    "es": "el mercado",
+    "fr": "le marché",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Compro la fruta en el ___.",
+        "fr": "J'achète les fruits au marché.",
+        "answer": "mercado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le marché ouvre à huit heures.",
+        "es": "El mercado abre a las ocho.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde compras el pescado?",
+        "promptFr": "Dis : au marché.",
+        "keywords": [
+          [
+            "mercado"
+          ]
+        ],
+        "modelEs": "En el mercado."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-puesto",
+    "kind": "word",
+    "es": "el puesto",
+    "fr": "l'étal (au marché)",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ de fruta está al final.",
+        "fr": "L'étal de fruits est au bout.",
+        "answer": "puesto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cet étal vend du fromage.",
+        "es": "Este puesto vende queso.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-fruteria",
+    "kind": "word",
+    "es": "la frutería",
+    "fr": "le marchand de fruits et légumes",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Compro manzanas en la ___.",
+        "fr": "J'achète des pommes chez le marchand de fruits.",
+        "answer": "frutería"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le marchand de fruits est en face de la boulangerie.",
+        "es": "La frutería está enfrente de la panadería.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-panaderia",
+    "kind": "word",
+    "es": "la panadería",
+    "fr": "la boulangerie",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Voy a la ___ a comprar pan.",
+        "fr": "Je vais à la boulangerie acheter du pain.",
+        "answer": "panadería"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La boulangerie ouvre à sept heures.",
+        "es": "La panadería abre a las siete.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde compro el pan?",
+        "promptFr": "Dis : à la boulangerie, à droite.",
+        "keywords": [
+          [
+            "panaderia"
+          ]
+        ],
+        "modelEs": "En la panadería, a la derecha."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-tomate",
+    "kind": "word",
+    "es": "el tomate",
+    "fr": "la tomate",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero un kilo de ___.",
+        "fr": "Je veux un kilo de tomates.",
+        "answer": "tomates"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les tomates d'ici sont très bonnes.",
+        "es": "Los tomates de aquí son muy buenos.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-manzana",
+    "kind": "word",
+    "es": "la manzana",
+    "fr": "la pomme",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me como una ___ todos los días.",
+        "fr": "Je mange une pomme tous les jours.",
+        "answer": "manzana"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les pommes sont vertes.",
+        "es": "Las manzanas son verdes.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-platano",
+    "kind": "word",
+    "es": "el plátano",
+    "fr": "la banane",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Dos kilos de ___, por favor.",
+        "fr": "Deux kilos de bananes, s'il vous plaît.",
+        "answer": "plátanos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je mange une banane au petit-déjeuner.",
+        "es": "Como un plátano en el desayuno.",
+        "accept": [
+          "Desayuno un plátano."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-patata",
+    "kind": "word",
+    "es": "la patata",
+    "fr": "la pomme de terre",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La tortilla lleva huevos y ___.",
+        "fr": "L'omelette contient des œufs et des pommes de terre.",
+        "answer": "patatas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'achète deux kilos de pommes de terre.",
+        "es": "Compro dos kilos de patatas.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-cebolla",
+    "kind": "word",
+    "es": "la cebolla",
+    "fr": "l'oignon",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿La tortilla con o sin ___?",
+        "fr": "L'omelette, avec ou sans oignon ?",
+        "answer": "cebolla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne mange pas d'oignon.",
+        "es": "No como cebolla.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué le pongo a la ensalada?",
+        "promptFr": "Dis : de la tomate et de l'oignon.",
+        "keywords": [
+          [
+            "tomate"
+          ],
+          [
+            "cebolla"
+          ]
+        ],
+        "modelEs": "Tomate y cebolla."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:los-huevos",
+    "kind": "word",
+    "es": "los huevos",
+    "fr": "les œufs",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una docena de ___, por favor.",
+        "fr": "Une douzaine d'œufs, s'il vous plaît.",
+        "answer": "huevos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je mange deux œufs au petit-déjeuner.",
+        "es": "Desayuno dos huevos.",
+        "accept": [
+          "Como dos huevos en el desayuno."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-aceite",
+    "kind": "word",
+    "es": "el aceite",
+    "fr": "l'huile",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En Andalucía hay mucho ___ de oliva.",
+        "fr": "En Andalousie, il y a beaucoup d'huile d'olive.",
+        "answer": "aceite"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'achète une bouteille d'huile.",
+        "es": "Compro una botella de aceite.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-bolsa",
+    "kind": "word",
+    "es": "la bolsa",
+    "fr": "le sac (de courses)",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Quiere una ___?",
+        "fr": "Vous voulez un sac ?",
+        "answer": "bolsa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n'ai pas besoin de sac.",
+        "es": "No necesito bolsa.",
+        "accept": [
+          "No necesito una bolsa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Le pongo una bolsa?",
+        "promptFr": "Dis non merci, que tu en as une.",
+        "keywords": [
+          [
+            "tengo"
+          ]
+        ],
+        "modelEs": "No, gracias, tengo una."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-kilo",
+    "kind": "word",
+    "es": "el kilo",
+    "fr": "le kilo",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "quantites"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un ___ de naranjas, por favor.",
+        "fr": "Un kilo d'oranges, s'il vous plaît.",
+        "answer": "kilo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les tomates coûtent deux euros le kilo.",
+        "es": "Los tomates cuestan dos euros el kilo.",
+        "accept": [
+          "Los tomates están a dos euros el kilo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuántas naranjas quiere?",
+        "promptFr": "Dis : un kilo.",
+        "keywords": [
+          [
+            "kilo"
+          ]
+        ],
+        "modelEs": "Un kilo, por favor."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:medio-kilo",
+    "kind": "phrase",
+    "es": "medio kilo",
+    "fr": "un demi-kilo",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "quantites"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Póngame ___ de queso.",
+        "fr": "Mettez-moi un demi-kilo de fromage.",
+        "answer": "medio kilo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Un demi-kilo de fraises, s'il vous plaît.",
+        "es": "Medio kilo de fresas, por favor.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuánto jamón quiere?",
+        "promptFr": "Dis : un demi-kilo.",
+        "keywords": [
+          [
+            "medio kilo"
+          ]
+        ],
+        "modelEs": "Medio kilo."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-docena",
+    "kind": "word",
+    "es": "la docena",
+    "fr": "la douzaine",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "quantites"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una ___ de huevos cuesta dos euros.",
+        "fr": "Une douzaine d'œufs coûte deux euros.",
+        "answer": "docena"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux une demi-douzaine d'œufs.",
+        "es": "Quiero media docena de huevos.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:la-botella",
+    "kind": "word",
+    "es": "la botella",
+    "fr": "la bouteille",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "quantites"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una ___ de agua, por favor.",
+        "fr": "Une bouteille d'eau, s'il vous plaît.",
+        "answer": "botella"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La bouteille d'huile coûte cinq euros.",
+        "es": "La botella de aceite cuesta cinco euros.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:el-paquete",
+    "kind": "word",
+    "es": "el paquete",
+    "fr": "le paquet",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "quantites"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un ___ de arroz, por favor.",
+        "fr": "Un paquet de riz, s'il vous plaît.",
+        "answer": "paquete"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'achète deux paquets de café.",
+        "es": "Compro dos paquetes de café.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:un-poco",
+    "kind": "phrase",
+    "es": "un poco",
+    "fr": "un peu",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "quantites"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero ___ de queso.",
+        "fr": "Je veux un peu de fromage.",
+        "answer": "un poco"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je parle un peu espagnol.",
+        "es": "Hablo un poco de español.",
+        "accept": [
+          "Hablo un poco español."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quieres más paella?",
+        "promptFr": "Dis : oui, un peu.",
+        "keywords": [
+          [
+            "un poco"
+          ]
+        ],
+        "modelEs": "Sí, un poco."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:este",
+    "kind": "word",
+    "es": "este",
+    "fr": "ce, celui-ci (près de moi)",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "demonstratifs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Cuánto cuesta ___ melón?",
+        "fr": "Combien coûte ce melon ?",
+        "answer": "este"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux ce fromage.",
+        "es": "Quiero este queso.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué queso quieres?",
+        "promptFr": "Montre celui qui est près de toi : celui-ci.",
+        "keywords": [
+          [
+            "este"
+          ]
+        ],
+        "modelEs": "Este, por favor."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:esta",
+    "kind": "word",
+    "es": "esta",
+    "fr": "cette, celle-ci (près de moi)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "demonstratifs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ naranja es de Valencia.",
+        "fr": "Cette orange vient de Valence.",
+        "answer": "esta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette boulangerie est très bonne.",
+        "es": "Esta panadería es muy buena.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:estos",
+    "kind": "word",
+    "es": "estos",
+    "fr": "ces, ceux-ci (masculin, près de moi)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "demonstratifs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿A cuánto están ___ tomates?",
+        "fr": "À combien sont ces tomates ?",
+        "answer": "estos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ces bananes viennent des Canaries.",
+        "es": "Estos plátanos son de Canarias.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tomates quieres?",
+        "promptFr": "Montre ceux qui sont près de toi : ceux-ci.",
+        "keywords": [
+          [
+            "estos"
+          ]
+        ],
+        "modelEs": "Estos, por favor."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:estas",
+    "kind": "word",
+    "es": "estas",
+    "fr": "ces, celles-ci (féminin, près de moi)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "demonstratifs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ manzanas son muy buenas.",
+        "fr": "Ces pommes sont très bonnes.",
+        "answer": "estas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je prends ces pommes de terre.",
+        "es": "Me llevo estas patatas.",
+        "accept": [
+          "Quiero estas patatas."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sevilla:ese",
+    "kind": "word",
+    "es": "ese",
+    "fr": "ce …-là, celui-là (près de toi)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "demonstratifs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Me da ___ queso de ahí?",
+        "fr": "Vous me donnez ce fromage-là ?",
+        "answer": "ese"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cet étal-là est moins cher.",
+        "es": "Ese puesto es más barato.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué melón quieres?",
+        "promptFr": "Montre celui qui est près du vendeur : celui-là.",
+        "keywords": [
+          [
+            "ese"
+          ]
+        ],
+        "modelEs": "Ese, por favor."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:esa",
+    "kind": "word",
+    "es": "esa",
+    "fr": "cette …-là, celle-là (près de toi)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "demonstratifs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero ___ botella de ahí.",
+        "fr": "Je veux cette bouteille-là.",
+        "answer": "esa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette femme-là est la patronne.",
+        "es": "Esa mujer es la jefa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "sevilla:a-cuanto-esta",
+    "kind": "phrase",
+    "es": "¿a cuánto está?",
+    "fr": "à combien est-ce ? (prix du jour)",
+    "accept": [
+      "¿a cuánto están?"
+    ],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ el kilo de fresas?",
+        "fr": "À combien est le kilo de fraises ?",
+        "answer": "a cuánto está"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À combien sont les oranges aujourd'hui ?",
+        "es": "¿A cuánto están hoy las naranjas?",
+        "accept": [
+          "¿A cuánto están las naranjas hoy?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenos días, ¿qué le pongo?",
+        "promptFr": "Demande à combien sont les fraises.",
+        "keywords": [
+          [
+            "cuanto"
+          ],
+          [
+            "fresas"
+          ]
+        ],
+        "modelEs": "¿A cuánto están las fresas?"
+      }
+    ]
+  },
+  {
+    "id": "sevilla:cuanto-es",
+    "kind": "phrase",
+    "es": "¿cuánto es?",
+    "fr": "ça fait combien ?",
+    "accept": [],
+    "level": "A1",
+    "stageId": "sevilla",
+    "tags": [
+      "argent",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Muy bien, ¿___?",
+        "fr": "Très bien, ça fait combien ?",
+        "answer": "cuánto es"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça fait combien en tout ?",
+        "es": "¿Cuánto es en total?",
+        "accept": [
+          "¿Cuánto es todo?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Aquí tiene sus tomates.",
+        "promptFr": "Demande combien ça fait.",
+        "keywords": [
+          [
+            "cuanto"
+          ]
+        ],
+        "modelEs": "¿Cuánto es?"
+      }
+    ]
+  },
+  {
+    "id": "sevilla:pongame",
+    "kind": "phrase",
+    "es": "póngame",
+    "fr": "mettez-moi, donnez-moi (au marché)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ un kilo de tomates, por favor.",
+        "fr": "Mettez-moi un kilo de tomates, s'il vous plaît.",
+        "answer": "póngame"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mettez-moi deux kilos d'oranges.",
+        "es": "Póngame dos kilos de naranjas.",
+        "accept": [
+          "Póngame dos kilos de naranjas, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué le pongo?",
+        "promptFr": "Demande un kilo de pommes.",
+        "keywords": [
+          [
+            "kilo"
+          ],
+          [
+            "manzanas"
+          ]
+        ],
+        "modelEs": "Póngame un kilo de manzanas."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:algo-mas",
+    "kind": "phrase",
+    "es": "¿algo más?",
+    "fr": "autre chose ?",
+    "accept": [],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___? —No, nada más.",
+        "fr": "Autre chose ? — Non, rien d'autre.",
+        "answer": "algo más"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Vous voulez autre chose ?",
+        "es": "¿Quiere algo más?",
+        "accept": [
+          "¿Desea algo más?",
+          "¿Algo más?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sevilla:nada-mas",
+    "kind": "phrase",
+    "es": "nada más",
+    "fr": "c'est tout, rien d'autre",
+    "accept": [
+      "eso es todo"
+    ],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No, gracias, ___.",
+        "fr": "Non merci, c'est tout.",
+        "answer": "nada más",
+        "accept": [
+          "eso es todo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Rien d'autre, merci.",
+        "es": "Nada más, gracias.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Algo más?",
+        "promptFr": "Dis que c'est tout, merci.",
+        "keywords": [
+          [
+            "nada",
+            "es todo"
+          ]
+        ],
+        "modelEs": "Nada más, gracias."
+      }
+    ]
+  },
+  {
+    "id": "sevilla:aqui-tiene",
+    "kind": "phrase",
+    "es": "aquí tiene",
+    "fr": "voici, tenez (en vouvoyant)",
+    "accept": [
+      "aquí tienes"
+    ],
+    "level": "A2",
+    "stageId": "sevilla",
+    "tags": [
+      "marche"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ su bolsa.",
+        "fr": "Voici votre sac.",
+        "answer": "aquí tiene"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Voici dix euros.",
+        "es": "Aquí tiene diez euros.",
+        "accept": [
+          "Aquí tienes diez euros."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Son ocho euros.",
+        "promptFr": "Donne un billet : voici dix euros.",
+        "keywords": [
+          [
+            "diez"
+          ]
+        ],
+        "modelEs": "Aquí tiene diez euros."
+      }
+    ]
+  }
+]

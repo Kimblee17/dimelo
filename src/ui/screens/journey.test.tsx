@@ -51,8 +51,8 @@ describe('MapScreen', () => {
     expect(stages[0]).toHaveAttribute('aria-current', 'step')
     expect(screen.getByRole('progressbar', { name: 'Mots bien installés' })).toHaveAttribute('aria-valuemax', '45')
     expect(stages[1]).toHaveTextContent('Verrouillée')
-    expect(stages[5]).toHaveTextContent('Verrouillée')
-    expect(stages[6]).toHaveTextContent('Bientôt')
+    expect(stages[7]).toHaveTextContent('Verrouillée')
+    expect(stages[8]).toHaveTextContent('Bientôt')
     expect(screen.queryByRole('button', { name: 'Jouer la scène' })).not.toBeInTheDocument()
   })
 
@@ -84,9 +84,11 @@ describe('accueil — carte postale', () => {
     await engine.finishScene('barcelona', [3, 3, 3, 3], t0)
     await engine.finishScene('bilbao', [3, 3, 3, 3, 3], t0)
     await engine.finishScene('santiago', [3, 3, 3, 3, 3], t0)
+    await engine.finishScene('salamanca', [3, 3, 3, 3, 3], t0)
+    await engine.finishScene('sevilla', [3, 3, 3, 3, 3, 3], t0)
     render(<App engine={engine} />)
     expect(await screen.findByText('Étape réussie. La suite du voyage arrive bientôt.')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Santiago — El día a día' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Sevilla — El mercado' })).toBeInTheDocument()
   })
 })
 

@@ -1,0 +1,1596 @@
+[
+  {
+    "id": "salamanca:el-trabajo",
+    "kind": "word",
+    "es": "el trabajo",
+    "fr": "le travail",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tengo un ___ nuevo.",
+        "fr": "J'ai un nouveau travail.",
+        "answer": "trabajo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon travail est près de chez moi.",
+        "es": "Mi trabajo está cerca de casa.",
+        "accept": [
+          "Mi trabajo está cerca de mi casa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué estás tan contento?",
+        "promptFr": "Dis que tu as un nouveau travail.",
+        "keywords": [
+          [
+            "trabajo"
+          ]
+        ],
+        "modelEs": "¡Tengo un trabajo nuevo!"
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-profesor",
+    "kind": "word",
+    "es": "el profesor",
+    "fr": "le professeur",
+    "gender": "m",
+    "accept": [
+      "la profesora"
+    ],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi madre es ___ de inglés.",
+        "fr": "Ma mère est professeure d'anglais.",
+        "answer": "profesora"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le professeur parle très vite.",
+        "es": "El profesor habla muy rápido.",
+        "accept": [
+          "La profesora habla muy rápido.",
+          "El profesor habla muy deprisa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hace tu padre?",
+        "promptFr": "Dis qu'il est professeur.",
+        "keywords": [
+          [
+            "profesor"
+          ]
+        ],
+        "modelEs": "Es profesor."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-medico",
+    "kind": "word",
+    "es": "el médico",
+    "fr": "le médecin",
+    "gender": "m",
+    "accept": [
+      "la médica"
+    ],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Necesito ir al ___.",
+        "fr": "Je dois aller chez le médecin.",
+        "answer": "médico"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma sœur est médecin à Salamanque.",
+        "es": "Mi hermana es médica en Salamanca.",
+        "accept": [
+          "Mi hermana es médico en Salamanca."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No me encuentro bien.",
+        "promptFr": "Conseille-lui d'aller chez le médecin.",
+        "keywords": [
+          [
+            "medico",
+            "medica"
+          ]
+        ],
+        "modelEs": "¿Por qué no vas al médico?"
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-enfermero",
+    "kind": "word",
+    "es": "el enfermero",
+    "fr": "l'infirmier",
+    "gender": "m",
+    "accept": [
+      "la enfermera"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ trabaja de noche.",
+        "fr": "L'infirmière travaille de nuit.",
+        "answer": "enfermera"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon frère est infirmier à l'hôpital.",
+        "es": "Mi hermano es enfermero en el hospital.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-abogado",
+    "kind": "word",
+    "es": "el abogado",
+    "fr": "l'avocat",
+    "gender": "m",
+    "accept": [
+      "la abogada"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi tía es ___.",
+        "fr": "Ma tante est avocate.",
+        "answer": "abogada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'avocat travaille dans un grand bureau.",
+        "es": "El abogado trabaja en una oficina grande.",
+        "accept": [
+          "El abogado trabaja en un despacho grande."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué se dedica tu tía?",
+        "promptFr": "Dis qu'elle est avocate.",
+        "keywords": [
+          [
+            "abogada"
+          ]
+        ],
+        "modelEs": "Es abogada."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-ingeniero",
+    "kind": "word",
+    "es": "el ingeniero",
+    "fr": "l'ingénieur",
+    "gender": "m",
+    "accept": [
+      "la ingeniera"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero ser ___.",
+        "fr": "Je veux être ingénieur.",
+        "answer": "ingeniero",
+        "accept": [
+          "ingeniera"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon père est ingénieur dans une entreprise.",
+        "es": "Mi padre es ingeniero en una empresa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-cocinero",
+    "kind": "word",
+    "es": "el cocinero",
+    "fr": "le cuisinier",
+    "gender": "m",
+    "accept": [
+      "la cocinera"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ prepara la paella.",
+        "fr": "Le cuisinier prépare la paella.",
+        "answer": "cocinero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le cuisinier de ce restaurant est très bon.",
+        "es": "El cocinero de este restaurante es muy bueno.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces en el restaurante?",
+        "promptFr": "Dis que tu es cuisinier.",
+        "keywords": [
+          [
+            "cocinero",
+            "cocinera"
+          ]
+        ],
+        "modelEs": "Soy cocinero."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-empleado",
+    "kind": "word",
+    "es": "el empleado",
+    "fr": "l'employé",
+    "gender": "m",
+    "accept": [
+      "la empleada"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Soy ___ de banco.",
+        "fr": "Je suis employé de banque.",
+        "answer": "empleado",
+        "accept": [
+          "empleada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'entreprise a vingt employés.",
+        "es": "La empresa tiene veinte empleados.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-jefe",
+    "kind": "word",
+    "es": "el jefe",
+    "fr": "le chef, le patron",
+    "gender": "m",
+    "accept": [
+      "la jefa"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi ___ es muy simpático.",
+        "fr": "Mon patron est très sympathique.",
+        "answer": "jefe"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La patronne arrive à neuf heures.",
+        "es": "La jefa llega a las nueve.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Con quién hablas por teléfono?",
+        "promptFr": "Dis : avec mon patron.",
+        "keywords": [
+          [
+            "jefe",
+            "jefa"
+          ]
+        ],
+        "modelEs": "Con mi jefe."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-periodista",
+    "kind": "word",
+    "es": "el periodista",
+    "fr": "le journaliste",
+    "gender": "m",
+    "accept": [
+      "la periodista"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ella es ___ y escribe en un periódico.",
+        "fr": "Elle est journaliste et écrit dans un journal.",
+        "answer": "periodista"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le journaliste travaille à Madrid.",
+        "es": "El periodista trabaja en Madrid.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-dependiente",
+    "kind": "word",
+    "es": "el dependiente",
+    "fr": "le vendeur (en magasin)",
+    "gender": "m",
+    "accept": [
+      "la dependienta"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ me ayuda a buscar una talla.",
+        "fr": "La vendeuse m'aide à chercher une taille.",
+        "answer": "dependienta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je travaille comme vendeur dans une boutique.",
+        "es": "Trabajo de dependiente en una tienda.",
+        "accept": [
+          "Soy dependiente en una tienda.",
+          "Trabajo como dependiente en una tienda."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-empresa",
+    "kind": "word",
+    "es": "la empresa",
+    "fr": "l'entreprise",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Trabajo en una ___ pequeña.",
+        "fr": "Je travaille dans une petite entreprise.",
+        "answer": "empresa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'entreprise est à Salamanque.",
+        "es": "La empresa está en Salamanca.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde trabajas?",
+        "promptFr": "Dis que tu travailles dans une entreprise française.",
+        "keywords": [
+          [
+            "empresa"
+          ],
+          [
+            "francesa"
+          ]
+        ],
+        "modelEs": "Trabajo en una empresa francesa."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-oficina",
+    "kind": "word",
+    "es": "la oficina",
+    "fr": "le bureau (le lieu)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Voy a la ___ en autobús.",
+        "fr": "Je vais au bureau en bus.",
+        "answer": "oficina"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bureau ferme à six heures.",
+        "es": "La oficina cierra a las seis.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-sueldo",
+    "kind": "word",
+    "es": "el sueldo",
+    "fr": "le salaire",
+    "gender": "m",
+    "accept": [
+      "el salario"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ no es muy alto.",
+        "fr": "Le salaire n'est pas très élevé.",
+        "answer": "sueldo",
+        "accept": [
+          "salario"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux un meilleur salaire.",
+        "es": "Quiero un sueldo mejor.",
+        "accept": [
+          "Quiero un mejor sueldo.",
+          "Quiero un salario mejor.",
+          "Quiero un mejor salario."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-entrevista",
+    "kind": "word",
+    "es": "la entrevista",
+    "fr": "l'entretien (d'embauche)",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana tengo una ___ de trabajo.",
+        "fr": "Demain, j'ai un entretien d'embauche.",
+        "answer": "entrevista"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'entretien est à dix heures.",
+        "es": "La entrevista es a las diez.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué estás nervioso?",
+        "promptFr": "Dis que tu as un entretien demain.",
+        "keywords": [
+          [
+            "entrevista"
+          ]
+        ],
+        "modelEs": "Mañana tengo una entrevista."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-experiencia",
+    "kind": "word",
+    "es": "la experiencia",
+    "fr": "l'expérience",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No tengo ___ en este trabajo.",
+        "fr": "Je n'ai pas d'expérience dans ce travail.",
+        "answer": "experiencia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Elle a beaucoup d'expérience.",
+        "es": "Tiene mucha experiencia.",
+        "accept": [
+          "Ella tiene mucha experiencia."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has trabajado en un hotel?",
+        "promptFr": "Dis non, que tu n'as pas d'expérience.",
+        "keywords": [
+          [
+            "experiencia"
+          ]
+        ],
+        "modelEs": "No, no tengo experiencia."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:trabajo-de-camarero",
+    "kind": "phrase",
+    "es": "trabajo de camarero",
+    "fr": "je travaille comme serveur",
+    "accept": [
+      "trabajo como camarero"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ en un bar del centro.",
+        "fr": "Je travaille comme serveur dans un bar du centre.",
+        "answer": "trabajo de camarero",
+        "accept": [
+          "trabajo como camarero"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Elle travaille comme guide à Salamanque.",
+        "es": "Trabaja de guía en Salamanca.",
+        "accept": [
+          "Trabaja como guía en Salamanca.",
+          "Ella trabaja de guía en Salamanca.",
+          "Ella trabaja como guía en Salamanca."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y tú qué haces?",
+        "promptFr": "Dis que tu travailles comme serveur.",
+        "keywords": [
+          [
+            "camarero",
+            "camarera"
+          ]
+        ],
+        "modelEs": "Trabajo de camarero."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:a-que-te-dedicas",
+    "kind": "phrase",
+    "es": "¿a qué te dedicas?",
+    "fr": "qu'est-ce que tu fais dans la vie ?",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Y tú, ¿___?",
+        "fr": "Et toi, qu'est-ce que tu fais dans la vie ?",
+        "answer": "a qué te dedicas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu'est-ce que vous faites dans la vie ?",
+        "es": "¿A qué se dedica usted?",
+        "accept": [
+          "¿A qué se dedica?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Encantado. Me llamo Pablo.",
+        "promptFr": "Demande-lui ce qu'il fait dans la vie.",
+        "keywords": [
+          [
+            "dedicas",
+            "dedica",
+            "en que trabajas"
+          ]
+        ],
+        "modelEs": "¿A qué te dedicas?"
+      }
+    ]
+  },
+  {
+    "id": "salamanca:estoy-en-paro",
+    "kind": "phrase",
+    "es": "estoy en paro",
+    "fr": "je suis au chômage",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ahora ___ y busco trabajo.",
+        "fr": "En ce moment, je suis au chômage et je cherche du travail.",
+        "answer": "estoy en paro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon cousin est au chômage.",
+        "es": "Mi primo está en paro.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Trabajas ahora?",
+        "promptFr": "Dis non, que tu es au chômage.",
+        "keywords": [
+          [
+            "paro"
+          ]
+        ],
+        "modelEs": "No, estoy en paro."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:busco-trabajo",
+    "kind": "phrase",
+    "es": "busco trabajo",
+    "fr": "je cherche du travail",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "metiers"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ en un hotel.",
+        "fr": "Je cherche du travail dans un hôtel.",
+        "answer": "busco trabajo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous cherchons du travail à Salamanque.",
+        "es": "Buscamos trabajo en Salamanca.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-universidad",
+    "kind": "word",
+    "es": "la universidad",
+    "fr": "l'université",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estudio en la ___ de Salamanca.",
+        "fr": "J'étudie à l'université de Salamanque.",
+        "answer": "universidad"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'université est très ancienne.",
+        "es": "La universidad es muy antigua.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde estudias?",
+        "promptFr": "Dis : à l'université.",
+        "keywords": [
+          [
+            "universidad"
+          ]
+        ],
+        "modelEs": "En la universidad."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-estudiante",
+    "kind": "word",
+    "es": "el estudiante",
+    "fr": "l'étudiant",
+    "gender": "m",
+    "accept": [
+      "la estudiante"
+    ],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Soy ___ de español.",
+        "fr": "Je suis étudiant en espagnol.",
+        "answer": "estudiante"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y a beaucoup d'étudiants à Salamanque.",
+        "es": "Hay muchos estudiantes en Salamanca.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Trabajas o estudias?",
+        "promptFr": "Dis que tu es étudiant.",
+        "keywords": [
+          [
+            "estudiante",
+            "estudio"
+          ]
+        ],
+        "modelEs": "Soy estudiante."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-clase",
+    "kind": "word",
+    "es": "la clase",
+    "fr": "le cours (la classe)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ empieza a las nueve.",
+        "fr": "Le cours commence à neuf heures.",
+        "answer": "clase"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Aujourd'hui, je n'ai pas cours.",
+        "es": "Hoy no tengo clase.",
+        "accept": [
+          "Hoy no tengo clases."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-examen",
+    "kind": "word",
+    "es": "el examen",
+    "fr": "l'examen",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana tengo un ___ de historia.",
+        "fr": "Demain, j'ai un examen d'histoire.",
+        "answer": "examen"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'examen a été très difficile.",
+        "es": "El examen ha sido muy difícil.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vienes al cine esta tarde?",
+        "promptFr": "Dis non, que tu as un examen demain.",
+        "keywords": [
+          [
+            "examen"
+          ]
+        ],
+        "modelEs": "No, mañana tengo un examen."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-asignatura",
+    "kind": "word",
+    "es": "la asignatura",
+    "fr": "la matière (scolaire)",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi ___ favorita es la historia.",
+        "fr": "Ma matière préférée, c'est l'histoire.",
+        "answer": "asignatura"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette année, j'ai six matières.",
+        "es": "Este año tengo seis asignaturas.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-carrera",
+    "kind": "word",
+    "es": "la carrera",
+    "fr": "les études (universitaires)",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estudio la ___ de Medicina.",
+        "fr": "Je fais des études de médecine.",
+        "answer": "carrera"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Elle a fini ses études cette année.",
+        "es": "Ha terminado la carrera este año.",
+        "accept": [
+          "Este año ha terminado la carrera.",
+          "Ha acabado la carrera este año.",
+          "Este año ha acabado la carrera."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-curso",
+    "kind": "word",
+    "es": "el curso",
+    "fr": "le cours, la formation",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hago un ___ de español en verano.",
+        "fr": "Je suis un cours d'espagnol en été.",
+        "answer": "curso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La formation dure trois semaines.",
+        "es": "El curso dura tres semanas.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces en Salamanca?",
+        "promptFr": "Dis que tu suis un cours d'espagnol.",
+        "keywords": [
+          [
+            "curso",
+            "clase",
+            "clases"
+          ],
+          [
+            "espanol"
+          ]
+        ],
+        "modelEs": "Hago un curso de español."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-biblioteca",
+    "kind": "word",
+    "es": "la biblioteca",
+    "fr": "la bibliothèque",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estudio en la ___ por la tarde.",
+        "fr": "J'étudie à la bibliothèque l'après-midi.",
+        "answer": "biblioteca"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La bibliothèque ferme à huit heures.",
+        "es": "La biblioteca cierra a las ocho.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde estudias para el examen?",
+        "promptFr": "Dis : à la bibliothèque.",
+        "keywords": [
+          [
+            "biblioteca"
+          ]
+        ],
+        "modelEs": "En la biblioteca."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:los-deberes",
+    "kind": "word",
+    "es": "los deberes",
+    "fr": "les devoirs",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hago los ___ después de clase.",
+        "fr": "Je fais mes devoirs après le cours.",
+        "answer": "deberes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes enfants font leurs devoirs.",
+        "es": "Mis hijos hacen los deberes.",
+        "accept": [
+          "Mis hijos hacen sus deberes."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salamanca:la-nota",
+    "kind": "word",
+    "es": "la nota",
+    "fr": "la note",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "He sacado una buena ___.",
+        "fr": "J'ai eu une bonne note.",
+        "answer": "nota"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quelle note as-tu eue ?",
+        "es": "¿Qué nota has sacado?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el examen?",
+        "promptFr": "Dis que tu as eu une très bonne note.",
+        "keywords": [
+          [
+            "nota"
+          ]
+        ],
+        "modelEs": "He sacado muy buena nota."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-titulo",
+    "kind": "word",
+    "es": "el título",
+    "fr": "le diplôme",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ya tengo el ___ de la universidad.",
+        "fr": "J'ai déjà mon diplôme universitaire.",
+        "answer": "título"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il n'a pas encore son diplôme.",
+        "es": "Todavía no tiene el título.",
+        "accept": [
+          "Aún no tiene el título."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salamanca:el-idioma",
+    "kind": "word",
+    "es": "el idioma",
+    "fr": "la langue (que l'on parle)",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "etudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hablo tres ___.",
+        "fr": "Je parle trois langues.",
+        "answer": "idiomas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'espagnol est une très belle langue.",
+        "es": "El español es un idioma muy bonito.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Hablas otros idiomas?",
+        "promptFr": "Dis que tu parles français et un peu d'espagnol.",
+        "keywords": [
+          [
+            "frances"
+          ],
+          [
+            "espanol"
+          ]
+        ],
+        "modelEs": "Hablo francés y un poco de español."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:he-trabajado",
+    "kind": "phrase",
+    "es": "he trabajado",
+    "fr": "j'ai travaillé",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy ___ mucho.",
+        "fr": "Aujourd'hui, j'ai beaucoup travaillé.",
+        "answer": "he trabajado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai travaillé dans un hôtel.",
+        "es": "He trabajado en un hotel.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el día?",
+        "promptFr": "Dis que tu as beaucoup travaillé aujourd'hui.",
+        "keywords": [
+          [
+            "trabajado"
+          ]
+        ],
+        "modelEs": "Hoy he trabajado mucho."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:he-estudiado",
+    "kind": "phrase",
+    "es": "he estudiado",
+    "fr": "j'ai étudié",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta semana ___ todos los días.",
+        "fr": "Cette semaine, j'ai étudié tous les jours.",
+        "answer": "he estudiado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous avons étudié à Salamanque.",
+        "es": "Hemos estudiado en Salamanca.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Estás preparado para el examen?",
+        "promptFr": "Dis oui, que tu as beaucoup étudié.",
+        "keywords": [
+          [
+            "estudiado"
+          ]
+        ],
+        "modelEs": "Sí, he estudiado mucho."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:he-aprendido",
+    "kind": "phrase",
+    "es": "he aprendido",
+    "fr": "j'ai appris",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este año ___ mucho español.",
+        "fr": "Cette année, j'ai appris beaucoup d'espagnol.",
+        "answer": "he aprendido"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu'as-tu appris aujourd'hui ?",
+        "es": "¿Qué has aprendido hoy?",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:he-terminado",
+    "kind": "phrase",
+    "es": "he terminado",
+    "fr": "j'ai fini",
+    "accept": [
+      "he acabado"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ya ___ los deberes.",
+        "fr": "J'ai déjà fini mes devoirs.",
+        "answer": "he terminado",
+        "accept": [
+          "he acabado"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Elle a fini le travail.",
+        "es": "Ha terminado el trabajo.",
+        "accept": [
+          "Ha acabado el trabajo.",
+          "Ella ha terminado el trabajo.",
+          "Ella ha acabado el trabajo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vienes a tomar algo?",
+        "promptFr": "Dis oui, que tu as fini.",
+        "keywords": [
+          [
+            "terminado",
+            "acabado"
+          ]
+        ],
+        "modelEs": "Sí, ya he terminado."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:he-aprobado",
+    "kind": "phrase",
+    "es": "he aprobado",
+    "fr": "j'ai réussi (un examen)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¡___ el examen!",
+        "fr": "J'ai réussi l'examen !",
+        "answer": "he aprobado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tous mes amis ont réussi.",
+        "es": "Todos mis amigos han aprobado.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el examen de conducir?",
+        "promptFr": "Annonce que tu as réussi.",
+        "keywords": [
+          [
+            "aprobado"
+          ]
+        ],
+        "modelEs": "¡He aprobado!"
+      }
+    ]
+  },
+  {
+    "id": "salamanca:he-suspendido",
+    "kind": "phrase",
+    "es": "he suspendido",
+    "fr": "j'ai raté (un examen)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ el examen de historia.",
+        "fr": "J'ai raté l'examen d'histoire.",
+        "answer": "he suspendido"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il a raté l'examen de français.",
+        "es": "Ha suspendido el examen de francés.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "salamanca:ya",
+    "kind": "word",
+    "es": "ya",
+    "fr": "déjà",
+    "accept": [],
+    "level": "A1",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ has comido?",
+        "fr": "Tu as déjà mangé ?",
+        "answer": "ya"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai déjà vu la cathédrale.",
+        "es": "Ya he visto la catedral.",
+        "accept": [
+          "He visto ya la catedral."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quieres visitar la Plaza Mayor?",
+        "promptFr": "Dis que tu l'as déjà vue.",
+        "keywords": [
+          [
+            "ya"
+          ],
+          [
+            "visto"
+          ]
+        ],
+        "modelEs": "Ya la he visto."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:todavia-no",
+    "kind": "phrase",
+    "es": "todavía no",
+    "fr": "pas encore",
+    "accept": [
+      "aún no"
+    ],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ he terminado la carrera.",
+        "fr": "Je n'ai pas encore fini mes études.",
+        "answer": "todavía no",
+        "accept": [
+          "aún no"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous n'avons pas encore mangé.",
+        "es": "Todavía no hemos comido.",
+        "accept": [
+          "Aún no hemos comido."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has visto la universidad?",
+        "promptFr": "Dis : pas encore.",
+        "keywords": [
+          [
+            "todavia no",
+            "aun no"
+          ]
+        ],
+        "modelEs": "Todavía no."
+      }
+    ]
+  },
+  {
+    "id": "salamanca:alguna-vez",
+    "kind": "phrase",
+    "es": "alguna vez",
+    "fr": "déjà (dans une question : une fois dans ta vie)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Has estado ___ en Salamanca?",
+        "fr": "Tu es déjà allé à Salamanque ?",
+        "answer": "alguna vez"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "As-tu déjà travaillé dans un bar ?",
+        "es": "¿Has trabajado alguna vez en un bar?",
+        "accept": [
+          "¿Alguna vez has trabajado en un bar?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana voy a Sevilla.",
+        "promptFr": "Demande-lui s'il y est déjà allé.",
+        "keywords": [
+          [
+            "alguna vez",
+            "ya"
+          ],
+          [
+            "estado"
+          ]
+        ],
+        "modelEs": "¿Has estado alguna vez en Sevilla?"
+      }
+    ]
+  },
+  {
+    "id": "salamanca:este-ano",
+    "kind": "phrase",
+    "es": "este año",
+    "fr": "cette année",
+    "accept": [],
+    "level": "A2",
+    "stageId": "salamanca",
+    "tags": [
+      "parcours"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ he empezado la universidad.",
+        "fr": "Cette année, j'ai commencé l'université.",
+        "answer": "este año"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette année, j'ai beaucoup voyagé.",
+        "es": "Este año he viajado mucho.",
+        "accept": []
+      }
+    ]
+  }
+]

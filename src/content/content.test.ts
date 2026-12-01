@@ -144,9 +144,11 @@ describe('contenu livré — M4', () => {
     }
   })
 
-  it('Santiago est surtout A2 (étapes 6 à 10, spec § 5.7)', () => {
-    const santiago = content.items.filter((i) => i.stageId === 'santiago' && i.kind !== 'verb')
-    expect(santiago.filter((i) => i.level === 'A2').length * 2).toBeGreaterThanOrEqual(santiago.length - 1)
+  it('Santiago, Salamanca et Sevilla sont surtout A2 (étapes 6 à 10, spec § 5.7)', () => {
+    for (const stageId of ['santiago', 'salamanca', 'sevilla']) {
+      const items = content.items.filter((i) => i.stageId === stageId && i.kind !== 'verb')
+      expect(items.filter((i) => i.level === 'A2').length * 2, stageId).toBeGreaterThanOrEqual(items.length - 1)
+    }
   })
 
   it('phrases de 6 mots au plus dans les étapes 1 à 4 (spec § 5.7)', () => {
@@ -215,12 +217,13 @@ describe('contenu livré — voyage (M5a)', () => {
       expect(scene, stage.id).toBeDefined()
       if (stage.order <= 4) expect(scene!.lines, stage.id).toHaveLength(4)
       else if (stage.order <= 7) expect(scene!.lines, stage.id).toHaveLength(5)
+      else expect(scene!.lines, stage.id).toHaveLength(6)
       for (const line of scene!.lines) expect(missingKeywords(line.modelEs, line.keywords), `${scene!.id} : ${line.modelEs}`).toEqual([])
     }
   })
 
-  it('Valencia, Barcelona, Bilbao et Santiago : au moins 40 items avec phrase à trous et phrase, 6 verbes chacune', () => {
-    for (const stageId of ['valencia', 'barcelona', 'bilbao', 'santiago']) {
+  it('étapes 3 à 8 : au moins 40 items avec phrase à trous et phrase, 6 verbes chacune', () => {
+    for (const stageId of ['valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla']) {
       const items = content.items.filter((i) => i.stageId === stageId && i.kind !== 'verb')
       expect(items.length, stageId).toBeGreaterThanOrEqual(40)
       expect(items.every((i) => i.cloze?.length && i.sentences?.length), stageId).toBe(true)
@@ -251,6 +254,33 @@ describe('contenu livré — voyage (M5a)', () => {
     expect(checkSituation('Este finde.', weekend.situations![0]).outcome).not.toBe('wrong')
     const one = content.itemsById.get('santiago:es-la-una')!
     expect(checkSituation('Es la 1.', one.situations![0]).outcome).not.toBe('wrong')
+  })
+
+  it('Salamanca : participes irréguliers au passé composé, réponses naturelles de la scène', () => {
+    expect(content.verbsById.get('escribir')!.forms.perfecto[0]).toBe('he escrito')
+    expect(content.verbsById.get('ver')!.forms.perfecto[1]).toBe('has visto')
+    const scene = content.scenesByStage.get('salamanca')!
+    expect(checkSituation('Estudio en la universidad.', scene.lines[0]).outcome).not.toBe('wrong')
+    expect(checkSituation('Sí, he trabajado en un restaurante dos años.', scene.lines[2]).outcome).not.toBe('wrong')
+    expect(checkSituation('Sí, en un restaurante.', scene.lines[2]).outcome).toBe('wrong')
+    expect(checkSituation('Aún no.', scene.lines[3]).outcome).not.toBe('wrong')
+    const done = content.itemsById.get('salamanca:he-terminado')!
+    expect(checkSituation('Sí, ya he acabado.', done.situations![0]).outcome).not.toBe('wrong')
+    const job = content.itemsById.get('salamanca:a-que-te-dedicas')!
+    expect(checkSituation('¿En qué trabajas?', job.situations![0]).outcome).not.toBe('wrong')
+  })
+
+  it('Sevilla : démonstratifs distincts, prix en chiffres, réponses naturelles de la scène', () => {
+    const este = content.itemsById.get('sevilla:este')!
+    expect(checkAnswer('esta', { answers: [este.es, ...este.accept] }).correct).toBe(false)
+    const scene = content.scenesByStage.get('sevilla')!
+    expect(checkSituation('Ponme un kilo.', scene.lines[1]).outcome).not.toBe('wrong')
+    expect(checkSituation('Sí, estas manzanas.', scene.lines[2]).outcome).toBe('wrong')
+    expect(checkSituation('Media docena.', scene.lines[3]).outcome).not.toBe('wrong')
+    expect(checkSituation('Eso es todo. ¿Cuánto es?', scene.lines[4]).outcome).not.toBe('wrong')
+    expect(checkSituation('Aquí tienes 10 euros.', scene.lines[5]).outcome).not.toBe('wrong')
+    const forty = content.itemsById.get('sevilla:cuarenta')!
+    expect(checkSituation('40 años.', forty.situations![0]).outcome).not.toBe('wrong')
   })
 
   it('Tolède : « En París. » suffit pour les parents, « soy soltero » est accepté', () => {
