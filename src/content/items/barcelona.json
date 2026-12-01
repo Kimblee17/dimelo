@@ -1,0 +1,1512 @@
+[
+  {
+    "id": "barcelona:la-plaza",
+    "kind": "word",
+    "es": "la plaza",
+    "fr": "la place",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El bar está en la ___.",
+        "fr": "Le bar est sur la place.",
+        "answer": "plaza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La place est très grande.",
+        "es": "La plaza es muy grande.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde quedamos?",
+        "promptFr": "Dis : sur la place.",
+        "keywords": [
+          [
+            "plaza"
+          ]
+        ],
+        "modelEs": "En la plaza."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-museo",
+    "kind": "word",
+    "es": "el museo",
+    "fr": "le musée",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ abre a las diez.",
+        "fr": "Le musée ouvre à dix heures.",
+        "answer": "museo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le musée ferme le lundi.",
+        "es": "El museo cierra los lunes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué quieres visitar?",
+        "promptFr": "Dis que tu veux voir le musée Picasso.",
+        "keywords": [
+          [
+            "museo"
+          ]
+        ],
+        "modelEs": "Quiero ver el museo Picasso."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-playa",
+    "kind": "word",
+    "es": "la playa",
+    "fr": "la plage",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Vamos a la ___ en metro.",
+        "fr": "Nous allons à la plage en métro.",
+        "answer": "playa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je vais à la plage.",
+        "es": "Voy a la playa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Adónde vas?",
+        "promptFr": "Dis que tu vas à la plage.",
+        "keywords": [
+          [
+            "playa"
+          ]
+        ],
+        "modelEs": "Voy a la playa."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-iglesia",
+    "kind": "word",
+    "es": "la iglesia",
+    "fr": "l'église",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ es muy antigua.",
+        "fr": "L'église est très ancienne.",
+        "answer": "iglesia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'église est sur la place.",
+        "es": "La iglesia está en la plaza.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-parque",
+    "kind": "word",
+    "es": "el parque",
+    "fr": "le parc",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Los niños juegan en el ___.",
+        "fr": "Les enfants jouent dans le parc.",
+        "answer": "parque"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le parc est très beau.",
+        "es": "El parque es muy bonito.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está tu hotel?",
+        "promptFr": "Dis qu'il est à côté du parc.",
+        "keywords": [
+          [
+            "lado",
+            "junto"
+          ],
+          [
+            "parque"
+          ]
+        ],
+        "modelEs": "Está al lado del parque."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-puerto",
+    "kind": "word",
+    "es": "el puerto",
+    "fr": "le port",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Los barcos están en el ___.",
+        "fr": "Les bateaux sont au port.",
+        "answer": "puerto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le port est loin ?",
+        "es": "¿Está lejos el puerto?",
+        "accept": [
+          "¿El puerto está lejos?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-farmacia",
+    "kind": "word",
+    "es": "la farmacia",
+    "fr": "la pharmacie",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ está en la esquina.",
+        "fr": "La pharmacie est au coin.",
+        "answer": "farmacia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La pharmacie est ouverte.",
+        "es": "La farmacia está abierta.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te puedo ayudar?",
+        "promptFr": "Dis oui, et demande s'il y a une pharmacie près d'ici.",
+        "keywords": [
+          [
+            "farmacia"
+          ]
+        ],
+        "modelEs": "Sí, ¿hay una farmacia cerca?"
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-banco",
+    "kind": "word",
+    "es": "el banco",
+    "fr": "la banque",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Necesito ir al ___.",
+        "fr": "J'ai besoin d'aller à la banque.",
+        "answer": "banco"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La banque ferme à deux heures.",
+        "es": "El banco cierra a las dos.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-supermercado",
+    "kind": "word",
+    "es": "el supermercado",
+    "fr": "le supermarché",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Compro agua en el ___.",
+        "fr": "J'achète de l'eau au supermarché.",
+        "answer": "supermercado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le supermarché est fermé.",
+        "es": "El supermercado está cerrado.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Adónde vas ahora?",
+        "promptFr": "Dis que tu vas au supermarché.",
+        "keywords": [
+          [
+            "supermercado"
+          ]
+        ],
+        "modelEs": "Voy al supermercado."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-barrio",
+    "kind": "word",
+    "es": "el barrio",
+    "fr": "le quartier",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Vivo en un ___ tranquilo.",
+        "fr": "J'habite dans un quartier tranquille.",
+        "answer": "barrio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce quartier est très joli.",
+        "es": "Este barrio es muy bonito.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Conoces el barrio Gótico?",
+        "promptFr": "Dis oui, que c'est un très joli quartier.",
+        "keywords": [
+          [
+            "barrio"
+          ]
+        ],
+        "modelEs": "Sí, es un barrio muy bonito."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-puente",
+    "kind": "word",
+    "es": "el puente",
+    "fr": "le pont",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cruzamos el ___ a pie.",
+        "fr": "Nous traversons le pont à pied.",
+        "answer": "puente"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le pont est très long.",
+        "es": "El puente es muy largo.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-avenida",
+    "kind": "word",
+    "es": "la avenida",
+    "fr": "l'avenue",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El hotel está en la ___ Diagonal.",
+        "fr": "L'hôtel est sur l'avenue Diagonal.",
+        "answer": "avenida"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'avenue est très longue.",
+        "es": "La avenida es muy larga.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-entrada",
+    "kind": "word",
+    "es": "la entrada",
+    "fr": "l'entrée",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ del museo está a la derecha.",
+        "fr": "L'entrée du musée est à droite.",
+        "answer": "entrada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Où est l'entrée ?",
+        "es": "¿Dónde está la entrada?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué buscas?",
+        "promptFr": "Dis que tu cherches l'entrée.",
+        "keywords": [
+          [
+            "entrada"
+          ]
+        ],
+        "modelEs": "Busco la entrada."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-oficina-de-turismo",
+    "kind": "word",
+    "es": "la oficina de turismo",
+    "fr": "l'office de tourisme",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "lieux"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En la ___ tienen mapas.",
+        "fr": "À l'office de tourisme, ils ont des plans.",
+        "answer": "oficina de turismo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'office de tourisme est fermé.",
+        "es": "La oficina de turismo está cerrada.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué necesitas?",
+        "promptFr": "Demande où est l'office de tourisme.",
+        "keywords": [
+          [
+            "oficina"
+          ],
+          [
+            "turismo"
+          ]
+        ],
+        "modelEs": "¿Dónde está la oficina de turismo?"
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-metro",
+    "kind": "word",
+    "es": "el metro",
+    "fr": "le métro",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ es muy rápido.",
+        "fr": "Le métro est très rapide.",
+        "answer": "metro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je prends le métro.",
+        "es": "Cojo el metro.",
+        "accept": [
+          "Tomo el metro."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo vas al trabajo?",
+        "promptFr": "Dis que tu y vas en métro.",
+        "keywords": [
+          [
+            "metro"
+          ]
+        ],
+        "modelEs": "Voy en metro."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-autobus",
+    "kind": "word",
+    "es": "el autobús",
+    "fr": "le bus",
+    "gender": "m",
+    "accept": [
+      "el bus"
+    ],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ pasa cada diez minutos.",
+        "fr": "Le bus passe toutes les dix minutes.",
+        "answer": "autobús"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bus arrive.",
+        "es": "Llega el autobús.",
+        "accept": [
+          "El autobús llega.",
+          "Viene el autobús."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo vamos al parque?",
+        "promptFr": "Dis : en bus.",
+        "keywords": [
+          [
+            "autobus",
+            "bus"
+          ]
+        ],
+        "modelEs": "En autobús."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-parada",
+    "kind": "word",
+    "es": "la parada",
+    "fr": "l'arrêt (de bus)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ del autobús está allí.",
+        "fr": "L'arrêt de bus est là-bas.",
+        "answer": "parada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Où est l'arrêt ?",
+        "es": "¿Dónde está la parada?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué buscas?",
+        "promptFr": "Dis que tu cherches l'arrêt de bus.",
+        "keywords": [
+          [
+            "parada"
+          ]
+        ],
+        "modelEs": "Busco la parada del autobús."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-bicicleta",
+    "kind": "word",
+    "es": "la bicicleta",
+    "fr": "le vélo",
+    "gender": "f",
+    "accept": [
+      "la bici"
+    ],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Voy al trabajo en ___.",
+        "fr": "Je vais au travail à vélo.",
+        "answer": "bicicleta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon vélo est neuf.",
+        "es": "Mi bicicleta es nueva.",
+        "accept": [
+          "Mi bici es nueva."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-coche",
+    "kind": "word",
+    "es": "el coche",
+    "fr": "la voiture",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No tengo ___.",
+        "fr": "Je n'ai pas de voiture.",
+        "answer": "coche"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La voiture est dans la rue.",
+        "es": "El coche está en la calle.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-linea",
+    "kind": "word",
+    "es": "la línea",
+    "fr": "la ligne (de métro, de bus)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Coge la ___ tres del metro.",
+        "fr": "Prends la ligne trois du métro.",
+        "answer": "línea"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quelle ligne va à la plage ?",
+        "es": "¿Qué línea va a la playa?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vas al puerto?",
+        "promptFr": "Dis oui, et demande quelle ligne prendre.",
+        "keywords": [
+          [
+            "linea"
+          ]
+        ],
+        "modelEs": "Sí, ¿qué línea cojo?"
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-aparcamiento",
+    "kind": "word",
+    "es": "el aparcamiento",
+    "fr": "le parking",
+    "gender": "m",
+    "accept": [
+      "el parking"
+    ],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ está lleno.",
+        "fr": "Le parking est plein.",
+        "answer": "aparcamiento"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le parking est gratuit.",
+        "es": "El aparcamiento es gratis.",
+        "accept": [
+          "El parking es gratis.",
+          "El aparcamiento es gratuito."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-horario",
+    "kind": "word",
+    "es": "el horario",
+    "fr": "les horaires",
+    "gender": "m",
+    "accept": [
+      "los horarios"
+    ],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Tiene el ___ de los trenes?",
+        "fr": "Vous avez les horaires des trains ?",
+        "answer": "horario"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les horaires sont sur la porte.",
+        "es": "El horario está en la puerta.",
+        "accept": [
+          "Los horarios están en la puerta."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-esquina",
+    "kind": "word",
+    "es": "la esquina",
+    "fr": "le coin (de la rue)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El banco está en la ___.",
+        "fr": "La banque est au coin.",
+        "answer": "esquina"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tourne au coin de la rue.",
+        "es": "Gira en la esquina.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está la farmacia?",
+        "promptFr": "Dis qu'elle est au coin.",
+        "keywords": [
+          [
+            "esquina"
+          ]
+        ],
+        "modelEs": "Está en la esquina."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-semaforo",
+    "kind": "word",
+    "es": "el semáforo",
+    "fr": "le feu (de circulation)",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Gira a la derecha en el ___.",
+        "fr": "Tourne à droite au feu.",
+        "answer": "semáforo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le feu est rouge.",
+        "es": "El semáforo está en rojo.",
+        "accept": [
+          "El semáforo está rojo."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:el-mapa",
+    "kind": "word",
+    "es": "el mapa",
+    "fr": "le plan (de la ville) / la carte (géographique)",
+    "gender": "m",
+    "accept": [
+      "el plano"
+    ],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Busco Girona en el ___ de España.",
+        "fr": "Je cherche Gérone sur la carte de l'Espagne.",
+        "answer": "mapa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je regarde le plan.",
+        "es": "Miro el mapa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te has perdido?",
+        "promptFr": "Dis oui, et demande s'il a un plan.",
+        "keywords": [
+          [
+            "mapa",
+            "plano"
+          ]
+        ],
+        "modelEs": "Sí. ¿Tienes un mapa?"
+      }
+    ]
+  },
+  {
+    "id": "barcelona:cerca",
+    "kind": "word",
+    "es": "cerca",
+    "fr": "près",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El hotel está muy ___.",
+        "fr": "L'hôtel est tout près.",
+        "answer": "cerca"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le métro est près d'ici.",
+        "es": "El metro está cerca de aquí.",
+        "accept": [
+          "El metro está cerca."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El museo está lejos?",
+        "promptFr": "Dis non, que c'est tout près.",
+        "keywords": [
+          [
+            "cerca"
+          ]
+        ],
+        "modelEs": "No, está muy cerca."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:lejos",
+    "kind": "word",
+    "es": "lejos",
+    "fr": "loin",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El puerto está ___ del hotel.",
+        "fr": "Le port est loin de l'hôtel.",
+        "answer": "lejos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma maison est loin.",
+        "es": "Mi casa está lejos.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:a-la-derecha",
+    "kind": "phrase",
+    "es": "a la derecha",
+    "fr": "à droite",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Gira ___ en el semáforo.",
+        "fr": "Tourne à droite au feu.",
+        "answer": "a la derecha"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le musée est à droite.",
+        "es": "El museo está a la derecha.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está la parada?",
+        "promptFr": "Dis qu'il est à droite.",
+        "keywords": [
+          [
+            "derecha"
+          ]
+        ],
+        "modelEs": "Está a la derecha."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:a-la-izquierda",
+    "kind": "phrase",
+    "es": "a la izquierda",
+    "fr": "à gauche",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La farmacia está ___.",
+        "fr": "La pharmacie est à gauche.",
+        "answer": "a la izquierda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tourne à gauche.",
+        "es": "Gira a la izquierda.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por dónde voy?",
+        "promptFr": "Dis de tourner à gauche.",
+        "keywords": [
+          [
+            "izquierda"
+          ]
+        ],
+        "modelEs": "Gira a la izquierda."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:todo-recto",
+    "kind": "phrase",
+    "es": "todo recto",
+    "fr": "tout droit",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Sigue ___ hasta la plaza.",
+        "fr": "Continue tout droit jusqu'à la place.",
+        "answer": "todo recto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Continue tout droit jusqu'au port.",
+        "es": "Sigue todo recto hasta el puerto.",
+        "accept": [
+          "Ve todo recto hasta el puerto."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo llego al puerto?",
+        "promptFr": "Dis de continuer tout droit.",
+        "keywords": [
+          [
+            "recto"
+          ]
+        ],
+        "modelEs": "Sigue todo recto."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:al-lado-de",
+    "kind": "phrase",
+    "es": "al lado de",
+    "fr": "à côté de",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El banco está ___ la farmacia.",
+        "fr": "La banque est à côté de la pharmacie.",
+        "answer": "al lado de"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'habite à côté du parc.",
+        "es": "Vivo al lado del parque.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:enfrente-de",
+    "kind": "phrase",
+    "es": "enfrente de",
+    "fr": "en face de",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El hotel está ___ la estación.",
+        "fr": "L'hôtel est en face de la gare.",
+        "answer": "enfrente de"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La banque est en face.",
+        "es": "El banco está enfrente.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está el museo?",
+        "promptFr": "Dis qu'il est en face de l'église.",
+        "keywords": [
+          [
+            "enfrente"
+          ],
+          [
+            "iglesia"
+          ]
+        ],
+        "modelEs": "Está enfrente de la iglesia."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:al-final-de-la-calle",
+    "kind": "phrase",
+    "es": "al final de la calle",
+    "fr": "au bout de la rue",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La parada está ___.",
+        "fr": "L'arrêt est au bout de la rue.",
+        "answer": "al final de la calle"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "C'est au bout de la rue.",
+        "es": "Está al final de la calle.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está el metro?",
+        "promptFr": "Dis que c'est au bout de la rue.",
+        "keywords": [
+          [
+            "final"
+          ],
+          [
+            "calle"
+          ]
+        ],
+        "modelEs": "Está al final de la calle."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:la-primera-a-la-derecha",
+    "kind": "phrase",
+    "es": "la primera a la derecha",
+    "fr": "la première à droite",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Coge ___ y sigue recto.",
+        "fr": "Prends la première à droite et continue tout droit.",
+        "answer": "la primera a la derecha"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Prends la deuxième à gauche.",
+        "es": "Coge la segunda a la izquierda.",
+        "accept": [
+          "Toma la segunda a la izquierda."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:como-llego-al-centro",
+    "kind": "phrase",
+    "es": "¿cómo llego al centro?",
+    "fr": "comment je vais au centre-ville ?",
+    "accept": [
+      "¿cómo voy al centro?"
+    ],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdone, ¿___?",
+        "fr": "Pardon, comment je vais au centre-ville ?",
+        "answer": "cómo llego al centro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Comment je vais au port ?",
+        "es": "¿Cómo llego al puerto?",
+        "accept": [
+          "¿Cómo voy al puerto?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hola, ¿necesitas ayuda?",
+        "promptFr": "Dis oui, et demande comment aller à la plage.",
+        "keywords": [
+          [
+            "llego",
+            "llegar",
+            "voy",
+            "va",
+            "ir"
+          ],
+          [
+            "playa"
+          ]
+        ],
+        "modelEs": "Sí, ¿cómo llego a la playa?"
+      }
+    ]
+  },
+  {
+    "id": "barcelona:esta-lejos",
+    "kind": "phrase",
+    "es": "¿está lejos?",
+    "fr": "c'est loin ?",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El museo, ¿___?",
+        "fr": "Le musée, c'est loin ?",
+        "answer": "está lejos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La plage est loin ?",
+        "es": "¿Está lejos la playa?",
+        "accept": [
+          "¿La playa está lejos?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:por-aqui",
+    "kind": "phrase",
+    "es": "por aquí",
+    "fr": "par ici / dans le coin",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Hay un banco ___?",
+        "fr": "Il y a une banque dans le coin ?",
+        "answer": "por aquí"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y a un métro par ici ?",
+        "es": "¿Hay metro por aquí?",
+        "accept": [
+          "¿Hay un metro por aquí?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "barcelona:a-pie",
+    "kind": "phrase",
+    "es": "a pie",
+    "fr": "à pied",
+    "accept": [
+      "andando"
+    ],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Vamos al museo ___.",
+        "fr": "Nous allons au musée à pied.",
+        "answer": "a pie"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "C'est à dix minutes à pied.",
+        "es": "Está a diez minutos a pie.",
+        "accept": [
+          "Está a diez minutos andando."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos en metro?",
+        "promptFr": "Dis non, à pied.",
+        "keywords": [
+          [
+            "pie",
+            "andando"
+          ]
+        ],
+        "modelEs": "No, a pie."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:en-metro",
+    "kind": "phrase",
+    "es": "en metro",
+    "fr": "en métro",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Voy al trabajo ___.",
+        "fr": "Je vais au travail en métro.",
+        "answer": "en metro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous allons à la plage en métro.",
+        "es": "Vamos a la playa en metro.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "barcelona:ida-y-vuelta",
+    "kind": "phrase",
+    "es": "ida y vuelta",
+    "fr": "aller-retour",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "transports"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un billete de ___, por favor.",
+        "fr": "Un billet aller-retour, s'il vous plaît.",
+        "answer": "ida y vuelta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Un aller-retour, s'il vous plaît.",
+        "es": "Ida y vuelta, por favor.",
+        "accept": [
+          "Un billete de ida y vuelta, por favor.",
+          "De ida y vuelta, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Solo ida?",
+        "promptFr": "Dis non, aller-retour.",
+        "keywords": [
+          [
+            "ida"
+          ],
+          [
+            "vuelta"
+          ]
+        ],
+        "modelEs": "No, de ida y vuelta."
+      }
+    ]
+  },
+  {
+    "id": "barcelona:a-diez-minutos",
+    "kind": "phrase",
+    "es": "a diez minutos",
+    "fr": "à dix minutes",
+    "accept": [],
+    "level": "A1",
+    "stageId": "barcelona",
+    "tags": [
+      "directions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La playa está ___ de aquí.",
+        "fr": "La plage est à dix minutes d'ici.",
+        "answer": "a diez minutos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le métro est à dix minutes.",
+        "es": "El metro está a diez minutos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Está lejos el hotel?",
+        "promptFr": "Dis non, qu'il est à dix minutes.",
+        "keywords": [
+          [
+            "diez"
+          ],
+          [
+            "minutos"
+          ]
+        ],
+        "modelEs": "No, está a diez minutos."
+      }
+    ]
+  }
+]

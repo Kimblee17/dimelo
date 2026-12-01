@@ -12,6 +12,11 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   argent: 'L’argent',
   famille: 'La famille',
   description: 'Décrire une personne',
+  restaurant: 'Au restaurant',
+  nourriture: 'La nourriture',
+  boissons: 'Les boissons',
+  lieux: 'Les lieux de la ville',
+  directions: 'Les directions',
 }
 
 export function themeLabel(tag: string): string {

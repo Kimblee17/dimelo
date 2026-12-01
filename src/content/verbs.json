@@ -58,5 +58,65 @@
     "forms": {
       "presente": ["traigo", "traes", "trae", "traemos", "traéis", "traen"],
       "perfecto": ["he traído", "has traído", "ha traído", "hemos traído", "habéis traído", "han traído"],
-      "indefinido": ["traje", "trajiste", "trajo", "trajimos", "trajisteis", "trajeron"] } }
+      "indefinido": ["traje", "trajiste", "trajo", "trajimos", "trajisteis", "trajeron"] } },
+  { "id": "querer", "infinitive": "querer", "fr": "vouloir / aimer", "irregular": true, "level": "A1", "stageId": "valencia", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["quiero", "quieres", "quiere", "queremos", "queréis", "quieren"],
+      "perfecto": ["he querido", "has querido", "ha querido", "hemos querido", "habéis querido", "han querido"],
+      "indefinido": ["quise", "quisiste", "quiso", "quisimos", "quisisteis", "quisieron"] } },
+  { "id": "poder", "infinitive": "poder", "fr": "pouvoir", "irregular": true, "level": "A1", "stageId": "valencia", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["puedo", "puedes", "puede", "podemos", "podéis", "pueden"],
+      "perfecto": ["he podido", "has podido", "ha podido", "hemos podido", "habéis podido", "han podido"],
+      "indefinido": ["pude", "pudiste", "pudo", "pudimos", "pudisteis", "pudieron"] } },
+  { "id": "preferir", "infinitive": "preferir", "fr": "préférer", "irregular": true, "level": "A1", "stageId": "valencia", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["prefiero", "prefieres", "prefiere", "preferimos", "preferís", "prefieren"],
+      "perfecto": ["he preferido", "has preferido", "ha preferido", "hemos preferido", "habéis preferido", "han preferido"],
+      "indefinido": ["preferí", "preferiste", "prefirió", "preferimos", "preferisteis", "prefirieron"] } },
+  { "id": "comer", "infinitive": "comer", "fr": "manger", "irregular": false, "level": "A1", "stageId": "valencia", "tags": ["verbes"],
+    "forms": {
+      "presente": ["como", "comes", "come", "comemos", "coméis", "comen"],
+      "perfecto": ["he comido", "has comido", "ha comido", "hemos comido", "habéis comido", "han comido"],
+      "indefinido": ["comí", "comiste", "comió", "comimos", "comisteis", "comieron"] } },
+  { "id": "beber", "infinitive": "beber", "fr": "boire", "irregular": false, "level": "A1", "stageId": "valencia", "tags": ["verbes"],
+    "forms": {
+      "presente": ["bebo", "bebes", "bebe", "bebemos", "bebéis", "beben"],
+      "perfecto": ["he bebido", "has bebido", "ha bebido", "hemos bebido", "habéis bebido", "han bebido"],
+      "indefinido": ["bebí", "bebiste", "bebió", "bebimos", "bebisteis", "bebieron"] } },
+  { "id": "tomar", "infinitive": "tomar", "fr": "prendre (à manger, à boire)", "irregular": false, "level": "A1", "stageId": "valencia", "tags": ["verbes"],
+    "forms": {
+      "presente": ["tomo", "tomas", "toma", "tomamos", "tomáis", "toman"],
+      "perfecto": ["he tomado", "has tomado", "ha tomado", "hemos tomado", "habéis tomado", "han tomado"],
+      "indefinido": ["tomé", "tomaste", "tomó", "tomamos", "tomasteis", "tomaron"] } },
+  { "id": "ir", "infinitive": "ir", "fr": "aller", "irregular": true, "level": "A1", "stageId": "barcelona", "tags": ["verbes"],
+    "forms": {
+      "presente": ["voy", "vas", "va", "vamos", "vais", "van"],
+      "perfecto": ["he ido", "has ido", "ha ido", "hemos ido", "habéis ido", "han ido"],
+      "indefinido": ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"] } },
+  { "id": "seguir", "infinitive": "seguir", "fr": "suivre / continuer", "irregular": true, "level": "A1", "stageId": "barcelona", "tags": ["verbes"],
+    "forms": {
+      "presente": ["sigo", "sigues", "sigue", "seguimos", "seguís", "siguen"],
+      "perfecto": ["he seguido", "has seguido", "ha seguido", "hemos seguido", "habéis seguido", "han seguido"],
+      "indefinido": ["seguí", "seguiste", "siguió", "seguimos", "seguisteis", "siguieron"] } },
+  { "id": "girar", "infinitive": "girar", "fr": "tourner", "irregular": false, "level": "A1", "stageId": "barcelona", "tags": ["verbes"],
+    "forms": {
+      "presente": ["giro", "giras", "gira", "giramos", "giráis", "giran"],
+      "perfecto": ["he girado", "has girado", "ha girado", "hemos girado", "habéis girado", "han girado"],
+      "indefinido": ["giré", "giraste", "giró", "giramos", "girasteis", "giraron"] } },
+  { "id": "cruzar", "infinitive": "cruzar", "fr": "traverser", "irregular": false, "level": "A1", "stageId": "barcelona", "tags": ["verbes"],
+    "forms": {
+      "presente": ["cruzo", "cruzas", "cruza", "cruzamos", "cruzáis", "cruzan"],
+      "perfecto": ["he cruzado", "has cruzado", "ha cruzado", "hemos cruzado", "habéis cruzado", "han cruzado"],
+      "indefinido": ["crucé", "cruzaste", "cruzó", "cruzamos", "cruzasteis", "cruzaron"] } },
+  { "id": "coger", "infinitive": "coger", "fr": "prendre (le bus, le métro)", "irregular": false, "level": "A1", "stageId": "barcelona", "tags": ["verbes"],
+    "forms": {
+      "presente": ["cojo", "coges", "coge", "cogemos", "cogéis", "cogen"],
+      "perfecto": ["he cogido", "has cogido", "ha cogido", "hemos cogido", "habéis cogido", "han cogido"],
+      "indefinido": ["cogí", "cogiste", "cogió", "cogimos", "cogisteis", "cogieron"] } },
+  { "id": "bajar", "infinitive": "bajar", "fr": "descendre", "irregular": false, "level": "A1", "stageId": "barcelona", "tags": ["verbes"],
+    "forms": {
+      "presente": ["bajo", "bajas", "baja", "bajamos", "bajáis", "bajan"],
+      "perfecto": ["he bajado", "has bajado", "ha bajado", "hemos bajado", "habéis bajado", "han bajado"],
+      "indefinido": ["bajé", "bajaste", "bajó", "bajamos", "bajasteis", "bajaron"] } }
 ]
