@@ -21,7 +21,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
     - [x] Valencia et Barcelona (étapes 3 et 4)
     - [x] Bilbao et Santiago (étapes 5 et 6)
     - [x] Salamanca et Sevilla (étapes 7 et 8)
-    - [ ] Vérifier Salamanca et Sevilla sur Android
     - [ ] Granada et Málaga (étapes 9 et 10)
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS

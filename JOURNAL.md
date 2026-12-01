@@ -4,6 +4,12 @@
 
 ---
 
+## 2026-12-01 — Salamanca et Sevilla vérifiées sur Android
+
+- Contenu des étapes 7 et 8 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne.
+
+---
+
 ## 2026-12-01 — Contenu des étapes 7 et 8 : Salamanca et Sevilla
 
 - Salamanca (surtout A2, études et travail) : 42 mots et expressions (métiers, études, raconter son parcours au passé composé : he trabajado, ya, todavía no, alguna vez…), 26 situations ; verbes trabajar, estudiar, aprender, escribir, leer, ver ; scène « Una entrevista en Salamanca » (5 répliques). Le passé composé s'ouvre avec cette étape : les conjugaisons au passé composé de tous les verbes vus arrivent alors dans les révisions.
