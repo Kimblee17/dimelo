@@ -13,15 +13,16 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 - [x] **M2 — Adaptatif complet** : paliers 3-4, composeur de session, découverte et rappels, points faibles, rampe de démarrage, sessions allégées, bilan, série de jours, sauvegarde JSON
 - [x] **M3 — Voix** : reconnaissance et synthèse vocales es-ES, repli clavier, réglages « Voix »
 - [x] **M4 — Conjugaison et phrases** : verbes, exercices de type conjugaison, phrase et situation, vérification par mots-clés
-- [ ] **M5 — Voyage et défis**, en plusieurs parties :
+- [x] **M5 — Voyage et défis**, en plusieurs parties :
   - [x] **M5a — Voyage** : carte des 10 étapes, déverrouillage, scènes, contenu de Tolède
   - [x] **M5b — Défis** : Rafale, Conjugaison, Scène express, records, défi dans la session
   - [x] **M5c — Positionnement et jauge** : test de positionnement, jauge A1/A2
-  - [ ] **Contenu des étapes 3 à 10**, quelques étapes à la fois
+  - [x] **Contenu des étapes 3 à 10**, quelques étapes à la fois
     - [x] Valencia et Barcelona (étapes 3 et 4)
     - [x] Bilbao et Santiago (étapes 5 et 6)
     - [x] Salamanca et Sevilla (étapes 7 et 8)
-    - [ ] Granada et Málaga (étapes 9 et 10)
+    - [x] Granada et Málaga (étapes 9 et 10)
+    - [ ] Vérifier Granada et Málaga sur Android
 - [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
 
@@ -64,7 +65,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 
 ## Dette technique relevée en M4
 
-- **content** : verbes de Madrid seulement ; les autres étapes apporteront leurs verbes (M5)
 - **checker** : le seuil de 50 % des mots pour juger une phrase « incertaine » est à confirmer à l'usage
 - **checker** : chevauchement de 50 % atteint par des mots-outils (articles, pronoms) ; pronom à une lettre près accepté (« vosotros tenemos ») ; en phrase, une terminaison d'une autre personne passe en faute de frappe (« Quiere una habitación ») ; formes identiques sans accents entre temps (« hablo » / « habló ») à refuser quand d'autres temps s'ouvriront (M5)
 - **content** : chaînes vides acceptées dans les listes (isTextList) ; pas de contrôle de collision entre id de verbe et id d'item ; certaines phrases emploient des mots jamais vus en fiche (funciona, abierta, roja, allí)
@@ -75,7 +75,6 @@ Le détail de chaque jalon est dans `docs/superpowers/specs/2026-11-29-app-espag
 ## Dette technique relevée en M5a
 
 - **journey** : `unlockedAt` non enregistré (calculé) ; le défi du jour (M5b) devra proposer la scène disponible
-- **content** : Tolède seule ajoutée ; les étapes 3 à 10 sont « à venir »
 - **journey** : une étape réussie dont le contenu disparaîtrait repasserait « à venir » ; un item sans phrase à trous ne peut pas atteindre le palier 2 (exiger une phrase à trous pour les items d'étape, ou compter min(2, palier maximum)) ; tests manquants (validation par le test plus loin dans la chaîne, typo/article dans une scène)
 - **content** : genre non imposé par les mots-clés (fautes tolérées : « hermano » passe pour « hermana ») ; isKeywordGroups à réutiliser pour les situations ; unicité des id de scène non vérifiée ; tests de validateScene incomplets ; décompte des situations non testé
 - **storage** : pas de test du passage v2 → v3 ni de replaceAll avec une progression vide ; une sauvegarde M5a importée dans une app M4 perd son voyage sans avertissement

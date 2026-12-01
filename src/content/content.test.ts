@@ -144,8 +144,8 @@ describe('contenu livré — M4', () => {
     }
   })
 
-  it('Santiago, Salamanca et Sevilla sont surtout A2 (étapes 6 à 10, spec § 5.7)', () => {
-    for (const stageId of ['santiago', 'salamanca', 'sevilla']) {
+  it('les étapes 6 à 10 sont surtout A2 (spec § 5.7)', () => {
+    for (const stageId of ['santiago', 'salamanca', 'sevilla', 'granada', 'malaga']) {
       const items = content.items.filter((i) => i.stageId === stageId && i.kind !== 'verb')
       expect(items.filter((i) => i.level === 'A2').length * 2, stageId).toBeGreaterThanOrEqual(items.length - 1)
     }
@@ -222,8 +222,8 @@ describe('contenu livré — voyage (M5a)', () => {
     }
   })
 
-  it('étapes 3 à 8 : au moins 40 items avec phrase à trous et phrase, 6 verbes chacune', () => {
-    for (const stageId of ['valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla']) {
+  it('étapes 3 à 10 : au moins 40 items avec phrase à trous et phrase, 6 verbes chacune', () => {
+    for (const stageId of ['valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla', 'granada', 'malaga']) {
       const items = content.items.filter((i) => i.stageId === stageId && i.kind !== 'verb')
       expect(items.length, stageId).toBeGreaterThanOrEqual(40)
       expect(items.every((i) => i.cloze?.length && i.sentences?.length), stageId).toBe(true)
@@ -281,6 +281,30 @@ describe('contenu livré — voyage (M5a)', () => {
     expect(checkSituation('Aquí tienes 10 euros.', scene.lines[5]).outcome).not.toBe('wrong')
     const forty = content.itemsById.get('sevilla:cuarenta')!
     expect(checkSituation('40 años.', forty.situations![0]).outcome).not.toBe('wrong')
+  })
+
+  it('Granada : gustar et futur proche, réponses naturelles de la scène', () => {
+    const scene = content.scenesByStage.get('granada')!
+    expect(checkSituation('No voy a hacer nada.', scene.lines[0]).outcome).not.toBe('wrong')
+    expect(checkSituation('¡Sí, me encanta!', scene.lines[1]).outcome).not.toBe('wrong')
+    expect(checkSituation('A las 8 y media.', scene.lines[3]).outcome).not.toBe('wrong')
+    expect(checkSituation('Vale, hasta luego.', scene.lines[5]).outcome).toBe('wrong')
+    const also = content.itemsById.get('granada:a-mi-tambien')!
+    expect(checkSituation('Yo también.', also.situations![0]).outcome).not.toBe('wrong')
+    const meet = content.itemsById.get('granada:quedamos')!
+    expect(checkSituation('¿Nos vemos el jueves?', meet.situations![0]).outcome).not.toBe('wrong')
+  })
+
+  it('Málaga : indefinido irrégulier, réponses naturelles de la scène', () => {
+    expect(content.verbsById.get('ir')!.forms.indefinido[0]).toBe('fui')
+    expect(content.verbsById.get('romper')!.forms.perfecto[0]).toBe('he roto')
+    const scene = content.scenesByStage.get('malaga')!
+    expect(checkSituation('¡Genial!', scene.lines[0]).outcome).not.toBe('wrong')
+    expect(checkSituation('He perdido el móvil.', scene.lines[4]).outcome).not.toBe('wrong')
+    expect(checkSituation('No importa, gracias.', scene.lines[5]).outcome).not.toBe('wrong')
+    expect(checkSituation('Fui a Granada.', scene.lines[1]).outcome).toBe('wrong')
+    const ill = content.itemsById.get('malaga:estoy-enfermo')!
+    expect(checkSituation('Porque estoy enferma.', ill.situations![0]).outcome).not.toBe('wrong')
   })
 
   it('Tolède : « En París. » suffit pour les parents, « soy soltero » est accepté', () => {

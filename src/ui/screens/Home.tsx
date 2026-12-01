@@ -115,7 +115,13 @@ export function Home({
             {current.readyCount} mots sur {current.itemCount} bien installés. La scène s’ouvre à 70 %.
           </p>
         )}
-        {current?.state === 'done' && <p className="postcard-progress">Étape réussie. La suite du voyage arrive bientôt.</p>}
+        {current?.state === 'done' && (
+          <p className="postcard-progress">
+            {stats?.journeyDone
+              ? 'Voyage terminé, ¡enhorabuena ! Tes révisions continuent chaque jour.'
+              : 'Étape réussie. La suite du voyage arrive bientôt.'}
+          </p>
+        )}
         {current?.sceneAvailable && (
           <button type="button" className="btn btn-postcard" onClick={onScene}>
             Jouer la scène de l’étape

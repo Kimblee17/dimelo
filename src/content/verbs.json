@@ -238,5 +238,65 @@
     "forms": {
       "presente": ["valgo", "vales", "vale", "valemos", "valéis", "valen"],
       "perfecto": ["he valido", "has valido", "ha valido", "hemos valido", "habéis valido", "han valido"],
-      "indefinido": ["valí", "valiste", "valió", "valimos", "valisteis", "valieron"] } }
+      "indefinido": ["valí", "valiste", "valió", "valimos", "valisteis", "valieron"] } },
+  { "id": "jugar", "infinitive": "jugar", "fr": "jouer", "irregular": true, "level": "A1", "stageId": "granada", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["juego", "juegas", "juega", "jugamos", "jugáis", "juegan"],
+      "perfecto": ["he jugado", "has jugado", "ha jugado", "hemos jugado", "habéis jugado", "han jugado"],
+      "indefinido": ["jugué", "jugaste", "jugó", "jugamos", "jugasteis", "jugaron"] } },
+  { "id": "bailar", "infinitive": "bailar", "fr": "danser", "irregular": false, "level": "A1", "stageId": "granada", "tags": ["verbes"],
+    "forms": {
+      "presente": ["bailo", "bailas", "baila", "bailamos", "bailáis", "bailan"],
+      "perfecto": ["he bailado", "has bailado", "ha bailado", "hemos bailado", "habéis bailado", "han bailado"],
+      "indefinido": ["bailé", "bailaste", "bailó", "bailamos", "bailasteis", "bailaron"] } },
+  { "id": "quedar", "infinitive": "quedar", "fr": "se donner rendez-vous", "irregular": false, "level": "A2", "stageId": "granada", "tags": ["verbes"],
+    "forms": {
+      "presente": ["quedo", "quedas", "queda", "quedamos", "quedáis", "quedan"],
+      "perfecto": ["he quedado", "has quedado", "ha quedado", "hemos quedado", "habéis quedado", "han quedado"],
+      "indefinido": ["quedé", "quedaste", "quedó", "quedamos", "quedasteis", "quedaron"] } },
+  { "id": "invitar", "infinitive": "invitar", "fr": "inviter", "irregular": false, "level": "A2", "stageId": "granada", "tags": ["verbes"],
+    "forms": {
+      "presente": ["invito", "invitas", "invita", "invitamos", "invitáis", "invitan"],
+      "perfecto": ["he invitado", "has invitado", "ha invitado", "hemos invitado", "habéis invitado", "han invitado"],
+      "indefinido": ["invité", "invitaste", "invitó", "invitamos", "invitasteis", "invitaron"] } },
+  { "id": "conocer", "infinitive": "conocer", "fr": "connaître", "irregular": true, "level": "A2", "stageId": "granada", "tags": ["verbes"],
+    "forms": {
+      "presente": ["conozco", "conoces", "conoce", "conocemos", "conocéis", "conocen"],
+      "perfecto": ["he conocido", "has conocido", "ha conocido", "hemos conocido", "habéis conocido", "han conocido"],
+      "indefinido": ["conocí", "conociste", "conoció", "conocimos", "conocisteis", "conocieron"] } },
+  { "id": "volver", "infinitive": "volver", "fr": "revenir, rentrer", "irregular": true, "level": "A2", "stageId": "granada", "tags": ["verbes", "diphtongue", "participe-irregulier"],
+    "forms": {
+      "presente": ["vuelvo", "vuelves", "vuelve", "volvemos", "volvéis", "vuelven"],
+      "perfecto": ["he vuelto", "has vuelto", "ha vuelto", "hemos vuelto", "habéis vuelto", "han vuelto"],
+      "indefinido": ["volví", "volviste", "volvió", "volvimos", "volvisteis", "volvieron"] } },
+  { "id": "viajar", "infinitive": "viajar", "fr": "voyager", "irregular": false, "level": "A1", "stageId": "malaga", "tags": ["verbes"],
+    "forms": {
+      "presente": ["viajo", "viajas", "viaja", "viajamos", "viajáis", "viajan"],
+      "perfecto": ["he viajado", "has viajado", "ha viajado", "hemos viajado", "habéis viajado", "han viajado"],
+      "indefinido": ["viajé", "viajaste", "viajó", "viajamos", "viajasteis", "viajaron"] } },
+  { "id": "llegar", "infinitive": "llegar", "fr": "arriver", "irregular": false, "level": "A1", "stageId": "malaga", "tags": ["verbes"],
+    "forms": {
+      "presente": ["llego", "llegas", "llega", "llegamos", "llegáis", "llegan"],
+      "perfecto": ["he llegado", "has llegado", "ha llegado", "hemos llegado", "habéis llegado", "han llegado"],
+      "indefinido": ["llegué", "llegaste", "llegó", "llegamos", "llegasteis", "llegaron"] } },
+  { "id": "perder", "infinitive": "perder", "fr": "perdre, rater", "irregular": true, "level": "A2", "stageId": "malaga", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["pierdo", "pierdes", "pierde", "perdemos", "perdéis", "pierden"],
+      "perfecto": ["he perdido", "has perdido", "ha perdido", "hemos perdido", "habéis perdido", "han perdido"],
+      "indefinido": ["perdí", "perdiste", "perdió", "perdimos", "perdisteis", "perdieron"] } },
+  { "id": "olvidar", "infinitive": "olvidar", "fr": "oublier", "irregular": false, "level": "A2", "stageId": "malaga", "tags": ["verbes"],
+    "forms": {
+      "presente": ["olvido", "olvidas", "olvida", "olvidamos", "olvidáis", "olvidan"],
+      "perfecto": ["he olvidado", "has olvidado", "ha olvidado", "hemos olvidado", "habéis olvidado", "han olvidado"],
+      "indefinido": ["olvidé", "olvidaste", "olvidó", "olvidamos", "olvidasteis", "olvidaron"] } },
+  { "id": "encontrar", "infinitive": "encontrar", "fr": "trouver", "irregular": true, "level": "A2", "stageId": "malaga", "tags": ["verbes", "diphtongue"],
+    "forms": {
+      "presente": ["encuentro", "encuentras", "encuentra", "encontramos", "encontráis", "encuentran"],
+      "perfecto": ["he encontrado", "has encontrado", "ha encontrado", "hemos encontrado", "habéis encontrado", "han encontrado"],
+      "indefinido": ["encontré", "encontraste", "encontró", "encontramos", "encontrasteis", "encontraron"] } },
+  { "id": "romper", "infinitive": "romper", "fr": "casser", "irregular": true, "level": "A2", "stageId": "malaga", "tags": ["verbes", "participe-irregulier"],
+    "forms": {
+      "presente": ["rompo", "rompes", "rompe", "rompemos", "rompéis", "rompen"],
+      "perfecto": ["he roto", "has roto", "ha roto", "hemos roto", "habéis roto", "han roto"],
+      "indefinido": ["rompí", "rompiste", "rompió", "rompimos", "rompisteis", "rompieron"] } }
 ]

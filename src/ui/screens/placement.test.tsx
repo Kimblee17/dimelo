@@ -67,13 +67,13 @@ describe('test de positionnement', () => {
     expect(await screen.findByText('Étape 1 · Madrid — question 1 sur 6')).toBeInTheDocument()
     for (const stage of plan) for (const question of stage.questions) await answer(user, answerOf(engine, question))
     expect(await screen.findByRole('heading', { name: 'Test terminé' })).toBeInTheDocument()
-    expect(screen.getByText('48 éléments déjà connus : rangés dans tes révisions.')).toBeInTheDocument()
-    expect(screen.getByText(/Étapes validées : Madrid, Toledo, Valencia, Barcelona, Bilbao, Santiago, Salamanca, Sevilla\./)).toBeInTheDocument()
+    expect(screen.getByText('60 éléments déjà connus : rangés dans tes révisions.')).toBeInTheDocument()
+    expect(screen.getByText(/Étapes validées : Madrid, Toledo, Valencia, Barcelona, Bilbao, Santiago, Salamanca, Sevilla, Granada, Málaga\./)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
-    expect(await screen.findByText('Étape réussie. La suite du voyage arrive bientôt.')).toBeInTheDocument()
+    expect(await screen.findByText('Voyage terminé, ¡enhorabuena ! Tes révisions continuent chaque jour.')).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Tu connais déjà un peu d’espagnol ?' })).not.toBeInTheDocument()
-    // 48 questions au clavier : plus long que la limite par défaut de 5 s.
-  }, 90_000)
+    // 60 questions au clavier : plus long que la limite par défaut de 5 s.
+  }, 120_000)
 
   it('tout raté : rien n’est validé, le voyage commence à Madrid', async () => {
     const user = userEvent.setup()

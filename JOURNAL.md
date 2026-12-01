@@ -4,6 +4,17 @@
 
 ---
 
+## 2026-12-01 — Contenu des étapes 9 et 10 : Granada et Málaga, le voyage est complet
+
+- Granada (surtout A2, loisirs et sorties) : 41 mots et expressions (loisirs, goûts avec gustar/encantar/apetecer, invitations, projets au futur proche : voy a salir, ¿qué vas a hacer?…), 28 situations ; verbes jugar, bailar, quedar, invitar, conocer, volver ; scène « Planes en Granada » (6 répliques).
+- Málaga (surtout A2, raconter son voyage) : 42 mots et expressions (récit à l'indefinido : fui, estuve, hice, tuve, vi…, santé, imprévus), 24 situations ; verbes viajar, llegar, perder, olvidar, encontrar, romper ; scène « ¿Qué tal el viaje? » (6 répliques). L'indefinido s'ouvre avec cette étape.
+- Les dix étapes ont maintenant leur contenu (60 verbes en tout) : M5 est terminé.
+- Accueil : quand toutes les étapes sont réussies, la carte postale annonce « Voyage terminé » au lieu de « La suite du voyage arrive bientôt » (`journeyDone` dans les statistiques d'accueil).
+- Nouveaux thèmes de rafale : loisirs, goûts, invitations, projets, récit, santé, imprévus.
+- Tests : Granada et Málaga surtout A2, au moins 40 items et 6 verbes, réponses naturelles des scènes ; le test de positionnement demande l'indefinido pour Málaga ; carte sans étape « Bientôt » ; fin du voyage à l'accueil. 391 tests au vert.
+
+---
+
 ## 2026-12-01 — Salamanca et Sevilla vérifiées sur Android
 
 - Contenu des étapes 7 et 8 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne.

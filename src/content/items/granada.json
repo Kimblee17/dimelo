@@ -1,0 +1,1560 @@
+[
+  {
+    "id": "granada:el-cine",
+    "kind": "word",
+    "es": "el cine",
+    "fr": "le cinéma",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta noche vamos al ___.",
+        "fr": "Ce soir, nous allons au cinéma.",
+        "answer": "cine"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le cinéma est à côté de la place.",
+        "es": "El cine está al lado de la plaza.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hacemos el sábado?",
+        "promptFr": "Propose d'aller au cinéma.",
+        "keywords": [
+          [
+            "cine"
+          ]
+        ],
+        "modelEs": "¿Vamos al cine?"
+      }
+    ]
+  },
+  {
+    "id": "granada:el-teatro",
+    "kind": "word",
+    "es": "el teatro",
+    "fr": "le théâtre",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hay una obra nueva en el ___.",
+        "fr": "Il y a une nouvelle pièce au théâtre.",
+        "answer": "teatro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je vais au théâtre avec ma mère.",
+        "es": "Voy al teatro con mi madre.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "granada:el-concierto",
+    "kind": "word",
+    "es": "el concierto",
+    "fr": "le concert",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ empieza a las nueve.",
+        "fr": "Le concert commence à neuf heures.",
+        "answer": "concierto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le concert a été génial.",
+        "es": "El concierto ha sido genial.",
+        "accept": [
+          "El concierto fue genial."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tienes planes para el viernes?",
+        "promptFr": "Dis que tu vas à un concert.",
+        "keywords": [
+          [
+            "concierto"
+          ]
+        ],
+        "modelEs": "Voy a un concierto."
+      }
+    ]
+  },
+  {
+    "id": "granada:la-musica",
+    "kind": "word",
+    "es": "la música",
+    "fr": "la musique",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me gusta mucho la ___ española.",
+        "fr": "J'aime beaucoup la musique espagnole.",
+        "answer": "música"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon frère écoute de la musique toute la journée.",
+        "es": "Mi hermano escucha música todo el día.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "granada:el-futbol",
+    "kind": "word",
+    "es": "el fútbol",
+    "fr": "le football",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Juego al ___ los domingos.",
+        "fr": "Je joue au foot le dimanche.",
+        "answer": "fútbol"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon cousin regarde le foot au bar.",
+        "es": "Mi primo ve el fútbol en el bar.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué deporte te gusta?",
+        "promptFr": "Dis : le foot.",
+        "keywords": [
+          [
+            "futbol"
+          ]
+        ],
+        "modelEs": "El fútbol."
+      }
+    ]
+  },
+  {
+    "id": "granada:el-deporte",
+    "kind": "word",
+    "es": "el deporte",
+    "fr": "le sport",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Haces algún ___?",
+        "fr": "Tu fais du sport ?",
+        "answer": "deporte"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je fais du sport trois jours par semaine.",
+        "es": "Hago deporte tres días a la semana.",
+        "accept": [
+          "Hago deporte tres días por semana."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "granada:la-pelicula",
+    "kind": "word",
+    "es": "la película",
+    "fr": "le film",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ es muy larga.",
+        "fr": "Le film est très long.",
+        "answer": "película"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce soir, nous regardons un film espagnol.",
+        "es": "Esta noche vemos una película española.",
+        "accept": [
+          "Vemos una película española esta noche."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hacemos esta noche?",
+        "promptFr": "Propose de regarder un film.",
+        "keywords": [
+          [
+            "pelicula",
+            "peli"
+          ]
+        ],
+        "modelEs": "¿Vemos una película?"
+      }
+    ]
+  },
+  {
+    "id": "granada:el-libro",
+    "kind": "word",
+    "es": "el libro",
+    "fr": "le livre",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estoy leyendo un ___ muy bueno.",
+        "fr": "Je lis un très bon livre.",
+        "answer": "libro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce livre est très intéressant.",
+        "es": "Este libro es muy interesante.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "granada:la-fiesta",
+    "kind": "word",
+    "es": "la fiesta",
+    "fr": "la fête",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El sábado hay una ___ en mi casa.",
+        "fr": "Samedi, il y a une fête chez moi.",
+        "answer": "fiesta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La fête commence à dix heures.",
+        "es": "La fiesta empieza a las diez.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué compras tanta comida?",
+        "promptFr": "Dis que tu fais une fête samedi.",
+        "keywords": [
+          [
+            "fiesta"
+          ]
+        ],
+        "modelEs": "El sábado hago una fiesta."
+      }
+    ]
+  },
+  {
+    "id": "granada:las-tapas",
+    "kind": "word",
+    "es": "las tapas",
+    "fr": "les tapas",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En Granada, las ___ son gratis con la bebida.",
+        "fr": "À Grenade, les tapas sont gratuites avec la boisson.",
+        "answer": "tapas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous mangeons des tapas dans le centre.",
+        "es": "Comemos tapas en el centro.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "granada:el-flamenco",
+    "kind": "word",
+    "es": "el flamenco",
+    "fr": "le flamenco",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta noche vamos a ver ___.",
+        "fr": "Ce soir, nous allons voir du flamenco.",
+        "answer": "flamenco"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma sœur danse le flamenco.",
+        "es": "Mi hermana baila flamenco.",
+        "accept": [
+          "Mi hermana baila el flamenco."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "granada:la-excursion",
+    "kind": "word",
+    "es": "la excursión",
+    "fr": "l'excursion",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana hacemos una ___ a la Alhambra.",
+        "fr": "Demain, nous faisons une excursion à l'Alhambra.",
+        "answer": "excursión"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'excursion dure toute la journée.",
+        "es": "La excursión dura todo el día.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "granada:la-montana",
+    "kind": "word",
+    "es": "la montaña",
+    "fr": "la montagne",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En invierno vamos a la ___.",
+        "fr": "En hiver, nous allons à la montagne.",
+        "answer": "montaña"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La montagne est très près de Grenade.",
+        "es": "La montaña está muy cerca de Granada.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Prefieres la playa o la montaña?",
+        "promptFr": "Dis : la montagne.",
+        "keywords": [
+          [
+            "montana"
+          ]
+        ],
+        "modelEs": "La montaña."
+      }
+    ]
+  },
+  {
+    "id": "granada:el-paseo",
+    "kind": "word",
+    "es": "el paseo",
+    "fr": "la promenade",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Damos un ___ por el centro.",
+        "fr": "Nous faisons une promenade dans le centre.",
+        "answer": "paseo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Après le dîner, je fais une promenade.",
+        "es": "Después de cenar, doy un paseo.",
+        "accept": [
+          "Después de la cena, doy un paseo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hoy hace muy buen tiempo.",
+        "promptFr": "Propose de faire une promenade.",
+        "keywords": [
+          [
+            "paseo",
+            "pasear"
+          ]
+        ],
+        "modelEs": "¿Damos un paseo?"
+      }
+    ]
+  },
+  {
+    "id": "granada:el-tiempo-libre",
+    "kind": "word",
+    "es": "el tiempo libre",
+    "fr": "le temps libre",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué haces en tu ___?",
+        "fr": "Que fais-tu pendant ton temps libre ?",
+        "answer": "tiempo libre"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n'ai pas beaucoup de temps libre.",
+        "es": "No tengo mucho tiempo libre.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces en tu tiempo libre?",
+        "promptFr": "Dis que tu lis et que tu vas au cinéma.",
+        "keywords": [
+          [
+            "leo"
+          ],
+          [
+            "cine"
+          ]
+        ],
+        "modelEs": "Leo y voy al cine."
+      }
+    ]
+  },
+  {
+    "id": "granada:el-partido",
+    "kind": "word",
+    "es": "el partido",
+    "fr": "le match",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Vemos el ___ en el bar?",
+        "fr": "On regarde le match au bar ?",
+        "answer": "partido"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le match de dimanche a été très bon.",
+        "es": "El partido del domingo ha sido muy bueno.",
+        "accept": [
+          "El partido del domingo fue muy bueno."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "granada:el-plan",
+    "kind": "word",
+    "es": "el plan",
+    "fr": "le projet (de sortie), le plan",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Tienes ___ para esta noche?",
+        "fr": "Tu as des projets pour ce soir ?",
+        "answer": "planes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "C'est un très bon plan !",
+        "es": "¡Es un plan muy bueno!",
+        "accept": [
+          "¡Es muy buen plan!"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "granada:me-gusta",
+    "kind": "phrase",
+    "es": "me gusta",
+    "fr": "j'aime (une chose)",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ mucho el cine.",
+        "fr": "J'aime beaucoup le cinéma.",
+        "answer": "me gusta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'aime la musique espagnole.",
+        "es": "Me gusta la música española.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te gusta Granada?",
+        "promptFr": "Dis oui, que tu l'aimes beaucoup.",
+        "keywords": [
+          [
+            "gusta",
+            "encanta"
+          ]
+        ],
+        "modelEs": "Sí, me gusta mucho."
+      }
+    ]
+  },
+  {
+    "id": "granada:me-gustan",
+    "kind": "phrase",
+    "es": "me gustan",
+    "fr": "j'aime (plusieurs choses)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ mucho las tapas.",
+        "fr": "J'aime beaucoup les tapas.",
+        "answer": "me gustan"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'aime les films français.",
+        "es": "Me gustan las películas francesas.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te gustan los deportes?",
+        "promptFr": "Dis oui, beaucoup.",
+        "keywords": [
+          [
+            "gustan",
+            "encantan"
+          ]
+        ],
+        "modelEs": "Sí, me gustan mucho."
+      }
+    ]
+  },
+  {
+    "id": "granada:me-encanta",
+    "kind": "phrase",
+    "es": "me encanta",
+    "fr": "j'adore",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ bailar.",
+        "fr": "J'adore danser.",
+        "answer": "me encanta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'adore cette ville.",
+        "es": "Me encanta esta ciudad.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal la Alhambra?",
+        "promptFr": "Dis que tu adores.",
+        "keywords": [
+          [
+            "encanta",
+            "gusta mucho"
+          ]
+        ],
+        "modelEs": "¡Me encanta!"
+      }
+    ]
+  },
+  {
+    "id": "granada:no-me-gusta-nada",
+    "kind": "phrase",
+    "es": "no me gusta nada",
+    "fr": "je n'aime pas du tout",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ el fútbol.",
+        "fr": "Je n'aime pas du tout le foot.",
+        "answer": "no me gusta nada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon père n'aime pas du tout le froid.",
+        "es": "A mi padre no le gusta nada el frío.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos a ver el partido?",
+        "promptFr": "Dis non, que tu n'aimes pas du tout le foot.",
+        "keywords": [
+          [
+            "no"
+          ],
+          [
+            "gusta"
+          ],
+          [
+            "futbol"
+          ]
+        ],
+        "modelEs": "No, no me gusta nada el fútbol."
+      }
+    ]
+  },
+  {
+    "id": "granada:te-gusta",
+    "kind": "phrase",
+    "es": "¿te gusta?",
+    "fr": "tu aimes ? (une chose)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ la paella?",
+        "fr": "Tu aimes la paella ?",
+        "answer": "te gusta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu aimes le flamenco ?",
+        "es": "¿Te gusta el flamenco?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana voy a un concierto.",
+        "promptFr": "Demande-lui s'il aime la musique.",
+        "keywords": [
+          [
+            "gusta"
+          ],
+          [
+            "musica"
+          ]
+        ],
+        "modelEs": "¿Te gusta la música?"
+      }
+    ]
+  },
+  {
+    "id": "granada:a-mi-tambien",
+    "kind": "phrase",
+    "es": "a mí también",
+    "fr": "moi aussi",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "—Me gusta el cine. —___.",
+        "fr": "— J'aime le cinéma. — Moi aussi.",
+        "answer": "a mí también"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Moi aussi, j'aime les tapas.",
+        "es": "A mí también me gustan las tapas.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me encanta Granada.",
+        "promptFr": "Dis : moi aussi.",
+        "keywords": [
+          [
+            "tambien"
+          ]
+        ],
+        "modelEs": "¡A mí también!"
+      }
+    ]
+  },
+  {
+    "id": "granada:a-mi-tampoco",
+    "kind": "phrase",
+    "es": "a mí tampoco",
+    "fr": "moi non plus",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "—No me gusta el fútbol. —___.",
+        "fr": "— Je n'aime pas le foot. — Moi non plus.",
+        "answer": "a mí tampoco"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Moi non plus, je n'aime pas le froid.",
+        "es": "A mí tampoco me gusta el frío.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No me gusta nada el frío.",
+        "promptFr": "Dis : moi non plus.",
+        "keywords": [
+          [
+            "tampoco"
+          ]
+        ],
+        "modelEs": "A mí tampoco."
+      }
+    ]
+  },
+  {
+    "id": "granada:me-apetece",
+    "kind": "phrase",
+    "es": "me apetece",
+    "fr": "j'ai envie de",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy ___ un helado.",
+        "fr": "Aujourd'hui, j'ai envie d'une glace.",
+        "answer": "me apetece"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n'ai pas envie de sortir ce soir.",
+        "es": "No me apetece salir esta noche.",
+        "accept": [
+          "Esta noche no me apetece salir."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos a la playa?",
+        "promptFr": "Dis oui, que tu en as très envie.",
+        "keywords": [
+          [
+            "apetece",
+            "encanta",
+            "gusta"
+          ]
+        ],
+        "modelEs": "¡Sí, me apetece mucho!"
+      }
+    ]
+  },
+  {
+    "id": "granada:prefiero",
+    "kind": "phrase",
+    "es": "prefiero",
+    "fr": "je préfère",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "gouts"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ el teatro al cine.",
+        "fr": "Je préfère le théâtre au cinéma.",
+        "answer": "prefiero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je préfère rester à la maison.",
+        "es": "Prefiero quedarme en casa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cine o teatro?",
+        "promptFr": "Dis que tu préfères le théâtre.",
+        "keywords": [
+          [
+            "prefiero"
+          ],
+          [
+            "teatro"
+          ]
+        ],
+        "modelEs": "Prefiero el teatro."
+      }
+    ]
+  },
+  {
+    "id": "granada:quieres-venir",
+    "kind": "phrase",
+    "es": "¿quieres venir?",
+    "fr": "tu veux venir ?",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "invitations",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Vamos al cine. ¿___?",
+        "fr": "On va au cinéma. Tu veux venir ?",
+        "answer": "quieres venir"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu veux venir à la fête ?",
+        "es": "¿Quieres venir a la fiesta?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Este sábado no tengo planes.",
+        "promptFr": "Invite-la à ta fête.",
+        "keywords": [
+          [
+            "venir",
+            "vienes"
+          ],
+          [
+            "fiesta"
+          ]
+        ],
+        "modelEs": "¿Quieres venir a mi fiesta?"
+      }
+    ]
+  },
+  {
+    "id": "granada:quedamos",
+    "kind": "phrase",
+    "es": "¿quedamos?",
+    "fr": "on se voit ? (on se donne rendez-vous ?)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "invitations",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ mañana para tomar algo?",
+        "fr": "On se voit demain pour prendre un verre ?",
+        "answer": "quedamos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On se retrouve devant le cinéma ?",
+        "es": "¿Quedamos delante del cine?",
+        "accept": [
+          "¿Quedamos en la puerta del cine?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo libre el jueves por la tarde.",
+        "promptFr": "Propose de vous voir jeudi.",
+        "keywords": [
+          [
+            "quedamos",
+            "nos vemos"
+          ],
+          [
+            "jueves"
+          ]
+        ],
+        "modelEs": "¿Quedamos el jueves?"
+      }
+    ]
+  },
+  {
+    "id": "granada:a-que-hora-quedamos",
+    "kind": "phrase",
+    "es": "¿a qué hora quedamos?",
+    "fr": "on se retrouve à quelle heure ?",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "invitations",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Vale. ¿___?",
+        "fr": "D'accord. On se retrouve à quelle heure ?",
+        "answer": "a qué hora quedamos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On se retrouve à quelle heure demain ?",
+        "es": "¿A qué hora quedamos mañana?",
+        "accept": [
+          "¿Mañana a qué hora quedamos?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos juntos al concierto?",
+        "promptFr": "Dis oui et demande à quelle heure vous vous retrouvez.",
+        "keywords": [
+          [
+            "hora"
+          ],
+          [
+            "quedamos",
+            "nos vemos"
+          ]
+        ],
+        "modelEs": "Sí. ¿A qué hora quedamos?"
+      }
+    ]
+  },
+  {
+    "id": "granada:que-buena-idea",
+    "kind": "phrase",
+    "es": "¡qué buena idea!",
+    "fr": "quelle bonne idée !",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "invitations"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Una excursión a la Alhambra? ¡___!",
+        "fr": "Une excursion à l'Alhambra ? Quelle bonne idée !",
+        "answer": "qué buena idea"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Aller à la plage ? Quelle bonne idée !",
+        "es": "¿Ir a la playa? ¡Qué buena idea!",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos de tapas esta noche?",
+        "promptFr": "Dis : quelle bonne idée !",
+        "keywords": [
+          [
+            "idea"
+          ]
+        ],
+        "modelEs": "¡Qué buena idea!"
+      }
+    ]
+  },
+  {
+    "id": "granada:no-puedo",
+    "kind": "phrase",
+    "es": "no puedo",
+    "fr": "je ne peux pas",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "invitations"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Lo siento, mañana ___.",
+        "fr": "Désolé, demain je ne peux pas.",
+        "answer": "no puedo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne peux pas venir samedi.",
+        "es": "No puedo ir el sábado.",
+        "accept": [
+          "El sábado no puedo ir.",
+          "No puedo venir el sábado.",
+          "El sábado no puedo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vienes al cine esta noche?",
+        "promptFr": "Dis que tu ne peux pas, que tu travailles.",
+        "keywords": [
+          [
+            "no puedo"
+          ],
+          [
+            "trabajo",
+            "trabajar"
+          ]
+        ],
+        "modelEs": "No puedo, trabajo."
+      }
+    ]
+  },
+  {
+    "id": "granada:otro-dia",
+    "kind": "phrase",
+    "es": "otro día",
+    "fr": "une autre fois",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "invitations"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy no puedo, ¿___?",
+        "fr": "Aujourd'hui je ne peux pas, une autre fois ?",
+        "answer": "otro día"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On se voit une autre fois.",
+        "es": "Nos vemos otro día.",
+        "accept": [
+          "Quedamos otro día."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "granada:vale",
+    "kind": "phrase",
+    "es": "vale",
+    "fr": "d'accord (en Espagne)",
+    "accept": [
+      "de acuerdo"
+    ],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "invitations"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "—¿Quedamos a las ocho? —___, perfecto.",
+        "fr": "— On se retrouve à huit heures ? — D'accord, parfait.",
+        "answer": "vale",
+        "accept": [
+          "de acuerdo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "D'accord, à demain.",
+        "es": "Vale, hasta mañana.",
+        "accept": [
+          "De acuerdo, hasta mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos en metro?",
+        "promptFr": "Dis : d'accord.",
+        "keywords": [
+          [
+            "vale",
+            "de acuerdo"
+          ]
+        ],
+        "modelEs": "Vale."
+      }
+    ]
+  },
+  {
+    "id": "granada:ir-de-tapas",
+    "kind": "phrase",
+    "es": "ir de tapas",
+    "fr": "aller manger des tapas (de bar en bar)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "invitations"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Vamos a ___ por el centro?",
+        "fr": "On va manger des tapas dans le centre ?",
+        "answer": "ir de tapas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À Grenade, nous allons manger des tapas tous les soirs.",
+        "es": "En Granada vamos de tapas todas las noches.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "granada:voy-a-salir",
+    "kind": "phrase",
+    "es": "voy a salir",
+    "fr": "je vais sortir",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta noche ___ con mis amigos.",
+        "fr": "Ce soir, je vais sortir avec mes amis.",
+        "answer": "voy a salir"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Demain, je vais sortir tôt.",
+        "es": "Mañana voy a salir temprano.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te quedas en casa esta noche?",
+        "promptFr": "Dis non, que tu vas sortir.",
+        "keywords": [
+          [
+            "voy a salir",
+            "salgo"
+          ]
+        ],
+        "modelEs": "No, voy a salir."
+      }
+    ]
+  },
+  {
+    "id": "granada:que-vas-a-hacer",
+    "kind": "phrase",
+    "es": "¿qué vas a hacer?",
+    "fr": "qu'est-ce que tu vas faire ?",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "projets",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ el fin de semana?",
+        "fr": "Qu'est-ce que tu vas faire ce week-end ?",
+        "answer": "qué vas a hacer"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu'est-ce que vous allez faire demain ? (vosotros)",
+        "es": "¿Qué vais a hacer mañana?",
+        "accept": [
+          "¿Qué vais a hacer vosotros mañana?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Por fin es viernes.",
+        "promptFr": "Demande-lui ce qu'il va faire ce week-end.",
+        "keywords": [
+          [
+            "vas a hacer",
+            "haces"
+          ]
+        ],
+        "modelEs": "¿Qué vas a hacer el fin de semana?"
+      }
+    ]
+  },
+  {
+    "id": "granada:vamos-a-cenar",
+    "kind": "phrase",
+    "es": "vamos a cenar",
+    "fr": "nous allons dîner",
+    "accept": [],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta noche ___ en un restaurante.",
+        "fr": "Ce soir, nous allons dîner au restaurant.",
+        "answer": "vamos a cenar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous allons dîner chez ma tante.",
+        "es": "Vamos a cenar en casa de mi tía.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "granada:esta-noche",
+    "kind": "phrase",
+    "es": "esta noche",
+    "fr": "ce soir",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ hay un concierto en la plaza.",
+        "fr": "Ce soir, il y a un concert sur la place.",
+        "answer": "esta noche"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce soir, je reste à la maison.",
+        "es": "Esta noche me quedo en casa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo es la fiesta?",
+        "promptFr": "Dis : ce soir.",
+        "keywords": [
+          [
+            "esta noche"
+          ]
+        ],
+        "modelEs": "Esta noche."
+      }
+    ]
+  },
+  {
+    "id": "granada:manana",
+    "kind": "word",
+    "es": "mañana",
+    "fr": "demain",
+    "accept": [],
+    "level": "A1",
+    "stageId": "granada",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ vamos a la Alhambra.",
+        "fr": "Demain, nous allons à l'Alhambra.",
+        "answer": "mañana"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Demain, je vais me lever tôt.",
+        "es": "Mañana me voy a levantar temprano.",
+        "accept": [
+          "Mañana voy a levantarme temprano."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo vas a la montaña?",
+        "promptFr": "Dis : demain.",
+        "keywords": [
+          [
+            "manana"
+          ]
+        ],
+        "modelEs": "Mañana."
+      }
+    ]
+  },
+  {
+    "id": "granada:la-semana-que-viene",
+    "kind": "phrase",
+    "es": "la semana que viene",
+    "fr": "la semaine prochaine",
+    "accept": [
+      "la próxima semana"
+    ],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ voy a empezar un curso.",
+        "fr": "La semaine prochaine, je vais commencer un cours.",
+        "answer": "la semana que viene",
+        "accept": [
+          "la próxima semana"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La semaine prochaine, nous allons à la montagne.",
+        "es": "La semana que viene vamos a la montaña.",
+        "accept": [
+          "La próxima semana vamos a la montaña."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo vienes a Granada?",
+        "promptFr": "Dis : la semaine prochaine.",
+        "keywords": [
+          [
+            "semana que viene",
+            "proxima semana"
+          ]
+        ],
+        "modelEs": "La semana que viene."
+      }
+    ]
+  },
+  {
+    "id": "granada:el-ano-que-viene",
+    "kind": "phrase",
+    "es": "el año que viene",
+    "fr": "l'année prochaine",
+    "accept": [
+      "el próximo año"
+    ],
+    "level": "A2",
+    "stageId": "granada",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ voy a estudiar en Salamanca.",
+        "fr": "L'année prochaine, je vais étudier à Salamanque.",
+        "answer": "el año que viene",
+        "accept": [
+          "el próximo año"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'année prochaine, nous allons voyager en Espagne.",
+        "es": "El año que viene vamos a viajar por España.",
+        "accept": [
+          "El próximo año vamos a viajar por España."
+        ]
+      }
+    ]
+  }
+]

@@ -41,7 +41,7 @@ async function answerLine(user: ReturnType<typeof userEvent.setup>, text: string
 }
 
 describe('MapScreen', () => {
-  it('au départ : Madrid en cours, Tolède verrouillée, les étapes sans contenu à venir', async () => {
+  it('au départ : Madrid en cours, toutes les autres étapes verrouillées', async () => {
     const { engine } = await makeEngine()
     render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
     const stages = await screen.findAllByRole('listitem')
@@ -51,8 +51,8 @@ describe('MapScreen', () => {
     expect(stages[0]).toHaveAttribute('aria-current', 'step')
     expect(screen.getByRole('progressbar', { name: 'Mots bien installés' })).toHaveAttribute('aria-valuemax', '45')
     expect(stages[1]).toHaveTextContent('Verrouillée')
-    expect(stages[7]).toHaveTextContent('Verrouillée')
-    expect(stages[8]).toHaveTextContent('Bientôt')
+    expect(stages[9]).toHaveTextContent('Verrouillée')
+    expect(screen.queryByText('Bientôt')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Jouer la scène' })).not.toBeInTheDocument()
   })
 
@@ -76,7 +76,7 @@ describe('accueil — carte postale', () => {
     expect(screen.queryByText(/Étape 1/)).not.toBeInTheDocument()
   })
 
-  it('dernière étape disponible réussie : la suite arrive bientôt', async () => {
+  it('dernière étape réussie : le voyage est terminé', async () => {
     const { engine } = await makeEngine()
     await engine.finishScene('madrid', [3, 3, 3, 3], t0)
     await engine.finishScene('toledo', [3, 3, 3, 3], t0)
@@ -86,9 +86,12 @@ describe('accueil — carte postale', () => {
     await engine.finishScene('santiago', [3, 3, 3, 3, 3], t0)
     await engine.finishScene('salamanca', [3, 3, 3, 3, 3], t0)
     await engine.finishScene('sevilla', [3, 3, 3, 3, 3, 3], t0)
+    await engine.finishScene('granada', [3, 3, 3, 3, 3, 3], t0)
+    expect((await engine.homeStats(t0)).journeyDone).toBe(false)
+    await engine.finishScene('malaga', [3, 3, 3, 3, 3, 3], t0)
     render(<App engine={engine} />)
-    expect(await screen.findByText('Étape réussie. La suite du voyage arrive bientôt.')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Sevilla — El mercado' })).toBeInTheDocument()
+    expect(await screen.findByText('Voyage terminé, ¡enhorabuena ! Tes révisions continuent chaque jour.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Málaga — ¿Qué pasó?' })).toBeInTheDocument()
   })
 })
 
