@@ -18,6 +18,13 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-01 — Design de M6 (contenu personnel)
+
+- `docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`, validé avec l'utilisateur : l'export Anki n'a aucune traduction française ; on garde ~1 000 mots fréquents du Top 5000 absents du socle, traduits pendant la curation ; placement mixte (~10 mots par étape quand le thème colle, le reste dans « Mon carnet ») ; PDF lus avec `pdftotext` pour prioriser le vocabulaire seulement.
+- « Mon carnet » : étape cachée hors carte, au plus un tiers des nouveautés, A2 ouvert à partir de Santiago ; écran avec liste, recherche, filtre par état, ajout manuel (phrase d'exemple facultative → phrase à trous), modification, suppression, mise de côté des mots importés. Dexie en version 6 (`userItems`, `hiddenItems`).
+
+---
+
 ## 2026-12-01 — Fichiers de suivi allégés pour les nouvelles sessions
 
 - `CLAUDE.md` : section « Reprendre le projet » (état, prochaine étape, commandes, carte du code, méthode de travail, pièges connus, quoi lire et ne pas lire).

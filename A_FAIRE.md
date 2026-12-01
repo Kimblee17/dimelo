@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-**M6 — Contenu personnel** (spec § 10 et § 15) : les sources sont prêtes dans `sources/`, le jalon peut démarrer par le prototype puis le plan.
+**M6 — Contenu personnel** : design validé (`docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) ; prochaines étapes : prototype, plan, exécution (scripts, curation de ~1 000 mots, carnet), vérification.
 
 ## En cours
 
