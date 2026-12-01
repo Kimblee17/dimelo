@@ -14,7 +14,7 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ## Reprendre le projet (lire ceci d'abord)
 
-**État au 2026-12-01** : jalons M1 à M5 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes). M6 (contenu personnel : 959 mots importés d'Anki, « Mon carnet », ajout manuel ; design `docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) fusionné, 430 tests ; mise en ligne et vérification Android à faire. **Prochaine étape ensuite : M7 — Mode IA** (spec § 11 et § 15).
+**État au 2026-12-01** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes). M6 (contenu personnel : 959 mots importés d'Anki, « Mon carnet », ajout manuel ; design `docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) en ligne et vérifié sur Android, 430 tests. **Prochaine étape : M7 — Mode IA** (spec § 11 et § 15).
 
 **Quoi lire, dans l'ordre, et seulement si utile** :
 1. `A_FAIRE.md` (court) : prochaine étape et tâches ouvertes.

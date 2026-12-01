@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-**M6 — Contenu personnel** : fusionné en local et vérifié dans le navigateur ; reste à pousser (avec l'accord de l'utilisateur) puis à vérifier sur Android. Ensuite : **M7 — Mode IA**.
+**M7 — Mode IA** (spec § 11 et § 15) : réglages, conversation, correction fine, retour vers le SRS ; démarrer par le prototype puis le plan.
 
 ## En cours
 
@@ -19,7 +19,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 - [x] **M3 — Voix**
 - [x] **M4 — Conjugaison et phrases**
 - [x] **M5 — Voyage et défis** (M5a voyage, M5b défis, M5c positionnement et jauge, contenu des 10 étapes)
-- [ ] **M6 — Contenu personnel** : import Anki et PDF, curation, « Mon carnet », ajout manuel de mots (fusionné, vérification Android à faire)
+- [x] **M6 — Contenu personnel**
 - [ ] Relire à l'usage les mots du carnet (`sources/out/relecture.md`, régénéré par `node scripts/merge-curated.ts`) et signaler les traductions ou phrases à revoir
 - [ ] **M7 — Mode IA** : réglages, conversation, correction fine, retour vers le SRS
 
