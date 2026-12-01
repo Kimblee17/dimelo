@@ -204,6 +204,26 @@ describe('contenu livré — voyage (M5a)', () => {
     }
   })
 
+  it('Valencia et Barcelona : au moins 40 items avec phrase à trous et phrase, 6 verbes chacune', () => {
+    for (const stageId of ['valencia', 'barcelona']) {
+      const items = content.items.filter((i) => i.stageId === stageId && i.kind !== 'verb')
+      expect(items.length, stageId).toBeGreaterThanOrEqual(40)
+      expect(items.every((i) => i.cloze?.length && i.sentences?.length), stageId).toBe(true)
+      expect([...content.verbsById.values()].filter((v) => v.stageId === stageId), stageId).toHaveLength(6)
+    }
+  })
+
+  it('Valencia et Barcelona : les réponses naturelles relevées à la relecture passent', () => {
+    expect(checkSituation('No, a la playa.', content.scenesByStage.get('barcelona')!.lines[1]).outcome).not.toBe('wrong')
+    expect(checkSituation('Gracias, ¡hasta pronto!', content.scenesByStage.get('barcelona')!.lines[3]).outcome).not.toBe('wrong')
+    const rico = content.itemsById.get('valencia:esta-muy-rico')!
+    expect(checkSituation('¡Está riquísima!', rico.situations![0]).outcome).not.toBe('wrong')
+    const llego = content.itemsById.get('barcelona:como-llego-al-centro')!
+    expect(checkSituation('¿Cómo se va a la playa?', llego.situations![0]).outcome).not.toBe('wrong')
+    const fruta = content.itemsById.get('valencia:la-fruta')!
+    expect(checkAnswer('las frutas', { answers: [fruta.es, ...fruta.accept], gender: fruta.gender }).correct).toBe(true)
+  })
+
   it('Tolède : « En París. » suffit pour les parents, « soy soltero » est accepté', () => {
     const sceneLine = content.scenesByStage.get('toledo')!.lines[3]
     expect(checkSituation('En París.', sceneLine).outcome).not.toBe('wrong')

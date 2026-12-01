@@ -12,5 +12,19 @@
       { "npcEs": "¿Cuántos años tiene tu hermana?", "instructionFr": "Dis qu'elle a vingt ans.", "keywords": [["veinte"]], "modelEs": "Tiene veinte años." },
       { "npcEs": "¿Y cómo es?", "instructionFr": "Dis qu'elle est grande et brune.", "keywords": [["alta"], ["morena"]], "modelEs": "Es alta y morena." },
       { "npcEs": "¿Dónde viven tus padres?", "instructionFr": "Dis que tes parents habitent à Paris.", "keywords": [["paris"]], "modelEs": "Mis padres viven en París." }
+    ] },
+  { "id": "valencia:restaurante", "stageId": "valencia", "title": "Una paella en Valencia", "setting": "Il est midi : tu entres dans un restaurant près de la plage de la Malvarrosa. Le serveur t'accueille.",
+    "lines": [
+      { "npcEs": "Hola, buenas. ¿Cuántos son?", "instructionFr": "Demande une table pour deux.", "keywords": [["mesa"], ["dos"]], "modelEs": "Una mesa para dos, por favor." },
+      { "npcEs": "Aquí tienen la carta. ¿Qué van a tomar?", "instructionFr": "Commande une paella et de l'eau.", "keywords": [["paella"], ["agua"]], "modelEs": "Una paella y agua, por favor." },
+      { "npcEs": "¿Quieren postre?", "instructionFr": "Dis non merci, et demande l'addition.", "keywords": [["no"], ["cuenta"]], "modelEs": "No, gracias. La cuenta, por favor." },
+      { "npcEs": "Aquí tienen. Son cuarenta euros.", "instructionFr": "Demande si tu peux payer par carte.", "keywords": [["pagar"], ["tarjeta"]], "modelEs": "¿Puedo pagar con tarjeta?" }
+    ] },
+  { "id": "barcelona:ciudad", "stageId": "barcelona", "title": "Perdido en Barcelona", "setting": "Tu es sur le passeig de Gràcia et tu cherches ton chemin. Une passante s'arrête pour t'aider.",
+    "lines": [
+      { "npcEs": "Hola, ¿te puedo ayudar?", "instructionFr": "Dis oui, et demande où est le métro.", "keywords": [["donde"], ["metro"]], "modelEs": "Sí, ¿dónde está el metro?" },
+      { "npcEs": "Sigue todo recto y gira a la izquierda. ¿Vas al centro?", "instructionFr": "Dis non, que tu vas à la plage.", "keywords": [["playa"]], "modelEs": "No, voy a la playa." },
+      { "npcEs": "Entonces coge la línea cuatro.", "instructionFr": "Demande si c'est loin.", "keywords": [["lejos"]], "modelEs": "¿Está lejos?" },
+      { "npcEs": "No, está a quince minutos en metro.", "instructionFr": "Remercie-la et dis au revoir.", "keywords": [["gracias"], ["adios", "hasta luego", "hasta pronto", "chao", "chau"]], "modelEs": "Muchas gracias. ¡Adiós!" }
     ] }
 ]

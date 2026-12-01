@@ -4,6 +4,16 @@
 
 ---
 
+## 2026-12-01 — Contenu des étapes 3 et 4 : Valencia et Barcelona
+
+- Valencia (le restaurant) : 44 mots et expressions (restaurant, nourriture, boissons), chacun avec phrase à trous et phrase, 36 situations ; verbes querer, poder, preferir, comer, beber, tomar ; scène « Una paella en Valencia ».
+- Barcelona (la ville) : 41 mots et expressions (lieux, transports, directions), 25 situations ; verbes ir, seguir, girar, cruzar, coger, bajar ; scène « Perdido en Barcelona ».
+- Nouveaux thèmes de rafale : restaurant, nourriture, boissons, lieux, directions.
+- Relecture de l'espagnol : aucune faute ; réponses naturelles ajoutées aux réponses acceptées, mots-clés élargis, paella servie à midi, détails de français corrigés.
+- Tests : contenu des étapes 3 et 4, réponses naturelles de la relecture ; tests de carte, d'accueil et de positionnement adaptés à quatre étapes avec du contenu. 384 tests au vert.
+
+---
+
 ## 2026-11-30 — M5c vérifié sur Android
 
 - M5c mis en ligne (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne, données existantes conservées au passage de la base en version 5.

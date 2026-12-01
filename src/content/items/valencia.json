@@ -1,0 +1,1735 @@
+[
+  {
+    "id": "valencia:el-restaurante",
+    "kind": "word",
+    "es": "el restaurante",
+    "fr": "le restaurant",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este ___ es muy bueno.",
+        "fr": "Ce restaurant est très bon.",
+        "answer": "restaurante"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le restaurant est fermé.",
+        "es": "El restaurante está cerrado.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde quieres cenar?",
+        "promptFr": "Dis que tu veux dîner au restaurant.",
+        "keywords": [
+          [
+            "restaurante"
+          ]
+        ],
+        "modelEs": "Quiero cenar en un restaurante."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-camarero",
+    "kind": "word",
+    "es": "el camarero",
+    "fr": "le serveur",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ trae la carta.",
+        "fr": "Le serveur apporte la carte.",
+        "answer": "camarero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le serveur est très sympathique.",
+        "es": "El camarero es muy simpático.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-mesa",
+    "kind": "word",
+    "es": "la mesa",
+    "fr": "la table",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tenemos una ___ para cuatro.",
+        "fr": "Nous avons une table pour quatre.",
+        "answer": "mesa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La table est libre ?",
+        "es": "¿Está libre la mesa?",
+        "accept": [
+          "¿La mesa está libre?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenas tardes. ¿Qué desean?",
+        "promptFr": "Demande une table pour trois.",
+        "keywords": [
+          [
+            "mesa"
+          ],
+          [
+            "tres"
+          ]
+        ],
+        "modelEs": "Una mesa para tres, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-carta",
+    "kind": "word",
+    "es": "la carta",
+    "fr": "la carte (du restaurant)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Nos trae la ___, por favor?",
+        "fr": "Vous nous apportez la carte, s'il vous plaît ?",
+        "answer": "carta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La carte est en anglais.",
+        "es": "La carta está en inglés.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hola, buenas noches.",
+        "promptFr": "Demande la carte.",
+        "keywords": [
+          [
+            "carta"
+          ]
+        ],
+        "modelEs": "La carta, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-menu-del-dia",
+    "kind": "word",
+    "es": "el menú del día",
+    "fr": "le menu du jour",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ cuesta doce euros.",
+        "fr": "Le menu du jour coûte douze euros.",
+        "answer": "menú del día"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je prends le menu du jour.",
+        "es": "Tomo el menú del día.",
+        "accept": [
+          "Quiero el menú del día.",
+          "Pido el menú del día.",
+          "Para mí, el menú del día."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué va a comer?",
+        "promptFr": "Dis que tu prends le menu du jour.",
+        "keywords": [
+          [
+            "menu"
+          ]
+        ],
+        "modelEs": "El menú del día, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-cuenta",
+    "kind": "word",
+    "es": "la cuenta",
+    "fr": "l'addition",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdone, ¿nos trae la ___?",
+        "fr": "Pardon, vous nous apportez l'addition ?",
+        "answer": "cuenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'addition est sur la table.",
+        "es": "La cuenta está en la mesa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Algo más?",
+        "promptFr": "Dis non et demande l'addition.",
+        "keywords": [
+          [
+            "cuenta"
+          ]
+        ],
+        "modelEs": "No, la cuenta, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-propina",
+    "kind": "word",
+    "es": "la propina",
+    "fr": "le pourboire",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Dejamos una ___ al camarero.",
+        "fr": "Nous laissons un pourboire au serveur.",
+        "answer": "propina"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le pourboire est sur la table.",
+        "es": "La propina está en la mesa.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-plato",
+    "kind": "word",
+    "es": "el plato",
+    "fr": "l'assiette / le plat",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este ___ está muy caliente.",
+        "fr": "Cette assiette est très chaude.",
+        "answer": "plato"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quel est le plat du jour ?",
+        "es": "¿Cuál es el plato del día?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué le pongo?",
+        "promptFr": "Demande quel est le plat du jour.",
+        "keywords": [
+          [
+            "plato"
+          ]
+        ],
+        "modelEs": "¿Cuál es el plato del día?"
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-vaso",
+    "kind": "word",
+    "es": "el vaso",
+    "fr": "le verre",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un ___ de agua, por favor.",
+        "fr": "Un verre d'eau, s'il vous plaît.",
+        "answer": "vaso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le verre est vide.",
+        "es": "El vaso está vacío.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quiere algo de beber?",
+        "promptFr": "Demande un verre d'eau.",
+        "keywords": [
+          [
+            "vaso"
+          ],
+          [
+            "agua"
+          ]
+        ],
+        "modelEs": "Un vaso de agua, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-tenedor",
+    "kind": "word",
+    "es": "el tenedor",
+    "fr": "la fourchette",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdone, no tengo ___.",
+        "fr": "Pardon, je n'ai pas de fourchette.",
+        "answer": "tenedor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La fourchette est sale.",
+        "es": "El tenedor está sucio.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Todo bien?",
+        "promptFr": "Dis qu'il te manque une fourchette.",
+        "keywords": [
+          [
+            "tenedor"
+          ]
+        ],
+        "modelEs": "Me falta un tenedor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-cuchillo",
+    "kind": "word",
+    "es": "el cuchillo",
+    "fr": "le couteau",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Necesito un ___ para la carne.",
+        "fr": "J'ai besoin d'un couteau pour la viande.",
+        "answer": "cuchillo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le couteau ne coupe pas.",
+        "es": "El cuchillo no corta.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-cuchara",
+    "kind": "word",
+    "es": "la cuchara",
+    "fr": "la cuillère",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La sopa se come con ___.",
+        "fr": "La soupe se mange avec une cuillère.",
+        "answer": "cuchara"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il manque une cuillère.",
+        "es": "Falta una cuchara.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-pan",
+    "kind": "word",
+    "es": "el pan",
+    "fr": "le pain",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Nos trae más ___?",
+        "fr": "Vous nous apportez encore du pain ?",
+        "answer": "pan"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le pain est très bon.",
+        "es": "El pan está muy bueno.",
+        "accept": [
+          "El pan está muy rico."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Necesitan algo más?",
+        "promptFr": "Demande encore du pain.",
+        "keywords": [
+          [
+            "pan"
+          ]
+        ],
+        "modelEs": "Más pan, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-paella",
+    "kind": "word",
+    "es": "la paella",
+    "fr": "la paella",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La ___ es típica de Valencia.",
+        "fr": "La paella est typique de Valence.",
+        "answer": "paella"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux une paella.",
+        "es": "Quiero una paella.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué quieren comer?",
+        "promptFr": "Commande une paella pour deux.",
+        "keywords": [
+          [
+            "paella"
+          ],
+          [
+            "dos"
+          ]
+        ],
+        "modelEs": "Una paella para dos, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-arroz",
+    "kind": "word",
+    "es": "el arroz",
+    "fr": "le riz",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En Valencia se come mucho ___.",
+        "fr": "À Valence, on mange beaucoup de riz.",
+        "answer": "arroz"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le riz est délicieux.",
+        "es": "El arroz está delicioso.",
+        "accept": [
+          "El arroz está riquísimo.",
+          "El arroz está muy rico."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-pescado",
+    "kind": "word",
+    "es": "el pescado",
+    "fr": "le poisson (à manger)",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy tenemos ___ fresco.",
+        "fr": "Aujourd'hui, nous avons du poisson frais.",
+        "answer": "pescado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je préfère le poisson.",
+        "es": "Prefiero el pescado.",
+        "accept": [
+          "Prefiero pescado."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Carne o pescado?",
+        "promptFr": "Dis que tu préfères le poisson.",
+        "keywords": [
+          [
+            "pescado"
+          ]
+        ],
+        "modelEs": "Prefiero pescado."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-carne",
+    "kind": "word",
+    "es": "la carne",
+    "fr": "la viande",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No como ___.",
+        "fr": "Je ne mange pas de viande.",
+        "answer": "carne"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La viande est très bonne.",
+        "es": "La carne está muy buena.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y usted, qué quiere?",
+        "promptFr": "Commande de la viande.",
+        "keywords": [
+          [
+            "carne"
+          ]
+        ],
+        "modelEs": "Carne, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-pollo",
+    "kind": "word",
+    "es": "el pollo",
+    "fr": "le poulet",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero ___ con patatas.",
+        "fr": "Je veux du poulet avec des pommes de terre.",
+        "answer": "pollo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le poulet est froid.",
+        "es": "El pollo está frío.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué quieres comer?",
+        "promptFr": "Dis que tu veux du poulet.",
+        "keywords": [
+          [
+            "pollo"
+          ]
+        ],
+        "modelEs": "Quiero pollo."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-ensalada",
+    "kind": "word",
+    "es": "la ensalada",
+    "fr": "la salade",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "De primero, una ___ mixta.",
+        "fr": "En entrée, une salade composée.",
+        "answer": "ensalada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La salade est fraîche.",
+        "es": "La ensalada está fresca.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué toma de primero?",
+        "promptFr": "Commande une salade.",
+        "keywords": [
+          [
+            "ensalada"
+          ]
+        ],
+        "modelEs": "Una ensalada, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:las-verduras",
+    "kind": "word",
+    "es": "las verduras",
+    "fr": "les légumes",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Como muchas ___.",
+        "fr": "Je mange beaucoup de légumes.",
+        "answer": "verduras"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les légumes sont frais.",
+        "es": "Las verduras están frescas.",
+        "accept": [
+          "Las verduras son frescas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quieres patatas?",
+        "promptFr": "Dis non, que tu préfères des légumes.",
+        "keywords": [
+          [
+            "verduras"
+          ]
+        ],
+        "modelEs": "No, prefiero verduras."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-fruta",
+    "kind": "word",
+    "es": "la fruta",
+    "fr": "les fruits",
+    "gender": "f",
+    "accept": [
+      "las frutas"
+    ],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "De postre, ___ del tiempo.",
+        "fr": "En dessert, des fruits de saison.",
+        "answer": "fruta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je mange des fruits chaque jour.",
+        "es": "Como fruta todos los días.",
+        "accept": [
+          "Como fruta cada día."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué quiere de postre?",
+        "promptFr": "Demande des fruits.",
+        "keywords": [
+          [
+            "fruta"
+          ]
+        ],
+        "modelEs": "Fruta, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-queso",
+    "kind": "word",
+    "es": "el queso",
+    "fr": "le fromage",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un bocadillo de ___, por favor.",
+        "fr": "Un sandwich au fromage, s'il vous plaît.",
+        "answer": "queso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce fromage est très bon.",
+        "es": "Este queso está muy bueno.",
+        "accept": [
+          "Este queso es muy bueno."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿De qué quieres el bocadillo?",
+        "promptFr": "Dis : au fromage.",
+        "keywords": [
+          [
+            "queso"
+          ]
+        ],
+        "modelEs": "De queso."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-jamon",
+    "kind": "word",
+    "es": "el jamón",
+    "fr": "le jambon",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ ibérico es muy caro.",
+        "fr": "Le jambon ibérique est très cher.",
+        "answer": "jamón"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux du jambon.",
+        "es": "Quiero jamón.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué le pongo?",
+        "promptFr": "Demande une assiette de jambon.",
+        "keywords": [
+          [
+            "jamon"
+          ]
+        ],
+        "modelEs": "Un plato de jamón, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-postre",
+    "kind": "word",
+    "es": "el postre",
+    "fr": "le dessert",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué hay de ___?",
+        "fr": "Qu'est-ce qu'il y a comme dessert ?",
+        "answer": "postre"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne veux pas de dessert.",
+        "es": "No quiero postre.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Algo más?",
+        "promptFr": "Demande la carte des desserts.",
+        "keywords": [
+          [
+            "postre",
+            "postres"
+          ]
+        ],
+        "modelEs": "La carta de postres, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-helado",
+    "kind": "word",
+    "es": "el helado",
+    "fr": "la glace",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un ___ de chocolate, por favor.",
+        "fr": "Une glace au chocolat, s'il vous plaît.",
+        "answer": "helado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La glace est très froide.",
+        "es": "El helado está muy frío.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y de postre?",
+        "promptFr": "Commande une glace.",
+        "keywords": [
+          [
+            "helado"
+          ]
+        ],
+        "modelEs": "Un helado, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-naranja",
+    "kind": "word",
+    "es": "la naranja",
+    "fr": "l'orange",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta ___ es de Valencia.",
+        "fr": "Cette orange vient de Valence.",
+        "answer": "naranja"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je mange une orange.",
+        "es": "Como una naranja.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-agua",
+    "kind": "word",
+    "es": "el agua",
+    "fr": "l'eau",
+    "accept": [
+      "agua"
+    ],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "boissons"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una botella de ___, por favor.",
+        "fr": "Une bouteille d'eau, s'il vous plaît.",
+        "answer": "agua"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'eau est fraîche.",
+        "es": "El agua está fría.",
+        "accept": [
+          "El agua está fresca."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y para beber?",
+        "promptFr": "Demande de l'eau.",
+        "keywords": [
+          [
+            "agua"
+          ]
+        ],
+        "modelEs": "Agua, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-vino",
+    "kind": "word",
+    "es": "el vino",
+    "fr": "le vin",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "boissons"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una copa de ___ tinto.",
+        "fr": "Un verre (à pied) de vin rouge.",
+        "answer": "vino"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le vin est très bon.",
+        "es": "El vino es muy bueno.",
+        "accept": [
+          "El vino está muy bueno."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vino o cerveza?",
+        "promptFr": "Dis que tu préfères le vin.",
+        "keywords": [
+          [
+            "vino"
+          ]
+        ],
+        "modelEs": "Prefiero vino."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-cerveza",
+    "kind": "word",
+    "es": "la cerveza",
+    "fr": "la bière",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "boissons"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una ___ bien fría, por favor.",
+        "fr": "Une bière bien fraîche, s'il vous plaît.",
+        "answer": "cerveza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je bois une bière.",
+        "es": "Bebo una cerveza.",
+        "accept": [
+          "Tomo una cerveza."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué vas a tomar?",
+        "promptFr": "Commande une bière.",
+        "keywords": [
+          [
+            "cerveza",
+            "cana"
+          ]
+        ],
+        "modelEs": "Una cerveza, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-cafe",
+    "kind": "word",
+    "es": "el café",
+    "fr": "le café",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "boissons"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un ___ con leche, por favor.",
+        "fr": "Un café au lait, s'il vous plaît.",
+        "answer": "café"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le café est chaud.",
+        "es": "El café está caliente.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Algo más?",
+        "promptFr": "Commande un café.",
+        "keywords": [
+          [
+            "cafe"
+          ]
+        ],
+        "modelEs": "Un café, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:el-zumo",
+    "kind": "word",
+    "es": "el zumo",
+    "fr": "le jus (de fruits)",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "boissons"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un ___ de naranja, por favor.",
+        "fr": "Un jus d'orange, s'il vous plaît.",
+        "answer": "zumo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le jus est très bon.",
+        "es": "El zumo está muy bueno.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué quieres beber?",
+        "promptFr": "Commande un jus d'orange.",
+        "keywords": [
+          [
+            "zumo"
+          ],
+          [
+            "naranja"
+          ]
+        ],
+        "modelEs": "Un zumo de naranja."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-horchata",
+    "kind": "word",
+    "es": "la horchata",
+    "fr": "l'horchata (boisson au souchet)",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "boissons"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En Valencia bebemos ___ en verano.",
+        "fr": "À Valence, nous buvons de l'horchata en été.",
+        "answer": "horchata"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'horchata est très sucrée.",
+        "es": "La horchata es muy dulce.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quieres probar algo típico?",
+        "promptFr": "Dis oui, que tu veux une horchata.",
+        "keywords": [
+          [
+            "horchata"
+          ]
+        ],
+        "modelEs": "Sí, quiero una horchata."
+      }
+    ]
+  },
+  {
+    "id": "valencia:una-mesa-para-dos",
+    "kind": "phrase",
+    "es": "una mesa para dos",
+    "fr": "une table pour deux",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Buenas noches, ___, por favor.",
+        "fr": "Bonsoir, une table pour deux, s'il vous plaît.",
+        "answer": "una mesa para dos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Une table pour deux, s'il vous plaît.",
+        "es": "Una mesa para dos, por favor.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenas noches. ¿Cuántos son?",
+        "promptFr": "Demande une table pour deux.",
+        "keywords": [
+          [
+            "mesa"
+          ],
+          [
+            "dos"
+          ]
+        ],
+        "modelEs": "Una mesa para dos, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valencia:la-cuenta-por-favor",
+    "kind": "phrase",
+    "es": "la cuenta, por favor",
+    "fr": "l'addition, s'il vous plaît",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdone, ___.",
+        "fr": "Pardon, l'addition, s'il vous plaît.",
+        "answer": "la cuenta, por favor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Monsieur, l'addition, s'il vous plaît.",
+        "es": "Perdone, la cuenta, por favor.",
+        "accept": [
+          "Camarero, la cuenta, por favor."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valencia:que-me-recomienda",
+    "kind": "phrase",
+    "es": "¿qué me recomienda?",
+    "fr": "que me recommandez-vous ?",
+    "accept": [
+      "qué me recomiendas"
+    ],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No sé qué pedir. ¿___?",
+        "fr": "Je ne sais pas quoi commander. Que me recommandez-vous ?",
+        "answer": "qué me recomienda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Que me recommandes-tu ?",
+        "es": "¿Qué me recomiendas?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Ya saben qué van a tomar?",
+        "promptFr": "Dis non, et demande ce qu'il te recommande.",
+        "keywords": [
+          [
+            "recomienda",
+            "recomiendas"
+          ]
+        ],
+        "modelEs": "No. ¿Qué me recomienda?"
+      }
+    ]
+  },
+  {
+    "id": "valencia:para-mi",
+    "kind": "phrase",
+    "es": "para mí",
+    "fr": "pour moi",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___, el pescado.",
+        "fr": "Pour moi, le poisson.",
+        "answer": "para mí"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pour moi, une bière.",
+        "es": "Para mí, una cerveza.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y usted?",
+        "promptFr": "Dis : pour moi, le poulet.",
+        "keywords": [
+          [
+            "para mi"
+          ],
+          [
+            "pollo"
+          ]
+        ],
+        "modelEs": "Para mí, el pollo."
+      }
+    ]
+  },
+  {
+    "id": "valencia:de-primero",
+    "kind": "phrase",
+    "es": "de primero",
+    "fr": "en entrée",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___, quiero sopa.",
+        "fr": "En entrée, je veux de la soupe.",
+        "answer": "de primero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En entrée, une salade.",
+        "es": "De primero, una ensalada.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué van a tomar?",
+        "promptFr": "Commande une soupe en entrée.",
+        "keywords": [
+          [
+            "primero"
+          ],
+          [
+            "sopa"
+          ]
+        ],
+        "modelEs": "De primero, sopa."
+      }
+    ]
+  },
+  {
+    "id": "valencia:de-segundo",
+    "kind": "phrase",
+    "es": "de segundo",
+    "fr": "en plat principal",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Y ___, pescado.",
+        "fr": "Et en plat principal, du poisson.",
+        "answer": "de segundo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En plat principal, du poulet.",
+        "es": "De segundo, pollo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y después?",
+        "promptFr": "Dis : en plat principal, du poisson.",
+        "keywords": [
+          [
+            "segundo"
+          ],
+          [
+            "pescado"
+          ]
+        ],
+        "modelEs": "De segundo, pescado."
+      }
+    ]
+  },
+  {
+    "id": "valencia:de-postre",
+    "kind": "phrase",
+    "es": "de postre",
+    "fr": "en dessert",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___, un helado.",
+        "fr": "En dessert, une glace.",
+        "answer": "de postre"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En dessert, des fruits.",
+        "es": "De postre, fruta.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "valencia:esta-muy-rico",
+    "kind": "phrase",
+    "es": "está muy rico",
+    "fr": "c'est très bon",
+    "accept": [
+      "está muy rica",
+      "está muy bueno",
+      "está muy buena"
+    ],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Gracias, el arroz ___.",
+        "fr": "Merci, le riz est très bon.",
+        "answer": "está muy rico"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La paella est très bonne.",
+        "es": "La paella está muy rica.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal la comida?",
+        "promptFr": "Dis que c'est très bon.",
+        "keywords": [
+          [
+            "rico",
+            "rica",
+            "bueno",
+            "buena",
+            "riquisimo",
+            "riquisima",
+            "delicioso",
+            "deliciosa"
+          ]
+        ],
+        "modelEs": "Está muy rica."
+      }
+    ]
+  },
+  {
+    "id": "valencia:tengo-hambre",
+    "kind": "phrase",
+    "es": "tengo hambre",
+    "fr": "j'ai faim",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___, ¿comemos ya?",
+        "fr": "J'ai faim, on mange maintenant ?",
+        "answer": "tengo hambre"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous avons très faim.",
+        "es": "Tenemos mucha hambre.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Comemos algo?",
+        "promptFr": "Dis oui, que tu as faim.",
+        "keywords": [
+          [
+            "hambre"
+          ]
+        ],
+        "modelEs": "Sí, tengo hambre."
+      }
+    ]
+  },
+  {
+    "id": "valencia:tengo-sed",
+    "kind": "phrase",
+    "es": "tengo sed",
+    "fr": "j'ai soif",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "boissons"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hace calor y ___.",
+        "fr": "Il fait chaud et j'ai soif.",
+        "answer": "tengo sed"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les enfants ont soif.",
+        "es": "Los niños tienen sed.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quieres agua?",
+        "promptFr": "Dis oui, que tu as très soif.",
+        "keywords": [
+          [
+            "sed"
+          ]
+        ],
+        "modelEs": "Sí, tengo mucha sed."
+      }
+    ]
+  },
+  {
+    "id": "valencia:puedo-pagar-con-tarjeta",
+    "kind": "phrase",
+    "es": "¿puedo pagar con tarjeta?",
+    "fr": "je peux payer par carte ?",
+    "accept": [],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "restaurant",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdone, ¿___?",
+        "fr": "Pardon, je peux payer par carte ?",
+        "answer": "puedo pagar con tarjeta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On peut payer par carte ?",
+        "es": "¿Se puede pagar con tarjeta?",
+        "accept": [
+          "¿Podemos pagar con tarjeta?",
+          "¿Puedo pagar con tarjeta?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Son treinta euros.",
+        "promptFr": "Demande si tu peux payer par carte.",
+        "keywords": [
+          [
+            "pagar"
+          ],
+          [
+            "tarjeta"
+          ]
+        ],
+        "modelEs": "¿Puedo pagar con tarjeta?"
+      }
+    ]
+  },
+  {
+    "id": "valencia:soy-vegetariano",
+    "kind": "phrase",
+    "es": "soy vegetariano",
+    "fr": "je suis végétarien",
+    "accept": [
+      "soy vegetariana"
+    ],
+    "level": "A1",
+    "stageId": "valencia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No como carne, ___.",
+        "fr": "Je ne mange pas de viande, je suis végétarien.",
+        "answer": "soy vegetariano"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma sœur est végétarienne.",
+        "es": "Mi hermana es vegetariana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quiere el pollo?",
+        "promptFr": "Dis non, que tu es végétarien.",
+        "keywords": [
+          [
+            "vegetariano",
+            "vegetariana"
+          ]
+        ],
+        "modelEs": "No, soy vegetariano."
+      }
+    ]
+  }
+]
