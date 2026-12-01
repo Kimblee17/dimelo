@@ -101,6 +101,8 @@ export interface HomeStats {
   targetMin: TargetMin
   /** Étape en cours du voyage (spec § 6). */
   stage: StageView
+  /** Toutes les étapes du voyage sont réussies (ou validées par le test). */
+  journeyDone: boolean
   /** Premier lancement : proposer le test de positionnement (spec § 5.4). */
   placementOffered: boolean
   /** Jauge de niveau : part des items maîtrisés et niveau atteint (spec § 5.7). */
@@ -410,6 +412,7 @@ export function createEngine({ content, repo, srs, newId = () => crypto.randomUU
         backupDue: sessions.some(isFinished) && (lastBackup === undefined || now.getTime() - lastBackup > BACKUP_REMINDER_MS),
         targetMin: settings.targetMin,
         stage: journey.current,
+        journeyDone: journey.stages.every((view) => view.state === 'done'),
         placementOffered: placements.length === 0 && states.length === 0 && !sessions.some(isFinished),
         levels,
       }

@@ -59,5 +59,23 @@
       { "npcEs": "¿Cuántas quieres?", "instructionFr": "Dis : six.", "keywords": [["seis", "media docena"]], "modelEs": "Seis, por favor." },
       { "npcEs": "Muy bien. ¿Algo más?", "instructionFr": "Dis que c'est tout et demande combien ça fait.", "keywords": [["nada", "es todo"], ["cuanto"]], "modelEs": "Nada más. ¿Cuánto es?" },
       { "npcEs": "Son cinco euros con cincuenta.", "instructionFr": "Tends un billet : voici dix euros.", "keywords": [["diez"]], "modelEs": "Aquí tienes diez euros." }
+    ] },
+  { "id": "granada:planes", "stageId": "granada", "title": "Planes en Granada", "setting": "Ton ami Javi t'appelle pour organiser la soirée à Grenade, au pied de l'Alhambra.",
+    "lines": [
+      { "npcEs": "¿Qué vas a hacer esta noche?", "instructionFr": "Dis que tu n'as pas de projets.", "keywords": [["planes", "plan", "nada"]], "modelEs": "No tengo planes." },
+      { "npcEs": "¿Quieres ir de tapas por el Albaicín?", "instructionFr": "Dis oui, que tu en as très envie.", "keywords": [["apetece", "encanta", "gusta"]], "modelEs": "¡Sí, me apetece mucho!" },
+      { "npcEs": "Después hay flamenco en una cueva. ¿Te gusta?", "instructionFr": "Dis que tu préfères aller à un concert.", "keywords": [["prefiero"], ["concierto"]], "modelEs": "Prefiero ir a un concierto." },
+      { "npcEs": "Vale, vamos al concierto. ¿A qué hora quedamos?", "instructionFr": "Propose huit heures et demie.", "keywords": [["ocho"], ["media"]], "modelEs": "A las ocho y media." },
+      { "npcEs": "¿Y dónde quedamos?", "instructionFr": "Propose la Plaza Nueva.", "keywords": [["plaza nueva"]], "modelEs": "En la Plaza Nueva." },
+      { "npcEs": "¡Perfecto! Voy a invitar a Lucía también.", "instructionFr": "Dis : quelle bonne idée, à ce soir !", "keywords": [["idea"]], "modelEs": "¡Qué buena idea! Hasta esta noche." }
+    ] },
+  { "id": "malaga:viaje", "stageId": "malaga", "title": "¿Qué tal el viaje?", "setting": "Fin du voyage : à Malaga, tu retrouves ton amie Carmen sur la plage de la Malagueta. Elle veut tout savoir.",
+    "lines": [
+      { "npcEs": "¡Hola! ¿Qué tal el viaje?", "instructionFr": "Dis que tu t'es très bien amusé.", "keywords": [["lo pase", "genial", "muy bien"]], "modelEs": "¡Lo pasé muy bien!" },
+      { "npcEs": "¿Adónde fuiste?", "instructionFr": "Dis que tu es allé à Grenade et à Séville.", "keywords": [["granada"], ["sevilla"]], "modelEs": "Fui a Granada y a Sevilla." },
+      { "npcEs": "¿Y qué hiciste en Sevilla?", "instructionFr": "Dis que tu as visité le marché et mangé des tapas.", "keywords": [["mercado"], ["tapas"]], "modelEs": "Visité el mercado y comí tapas." },
+      { "npcEs": "¡Qué bien! Pero tienes mala cara...", "instructionFr": "Dis que tu as mal à la tête.", "keywords": [["duele"], ["cabeza"]], "modelEs": "Me duele la cabeza." },
+      { "npcEs": "¡Vaya! ¿Qué pasó?", "instructionFr": "Dis qu'hier tu as perdu ton portable.", "keywords": [["perdi", "he perdido"], ["movil"]], "modelEs": "Ayer perdí el móvil." },
+      { "npcEs": "¡Qué mala suerte! ¿Necesitas algo?", "instructionFr": "Dis non, que ce n'est pas grave, et remercie-la.", "keywords": [["no pasa nada", "no importa", "no es nada"], ["gracias"]], "modelEs": "No, no pasa nada. Gracias." }
     ] }
 ]

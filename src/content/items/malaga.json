@@ -1,0 +1,1527 @@
+[
+  {
+    "id": "malaga:fui",
+    "kind": "phrase",
+    "es": "fui",
+    "fr": "je suis allé",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ayer ___ a la playa.",
+        "fr": "Hier, je suis allé à la plage.",
+        "answer": "fui"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'été dernier, je suis allé en Andalousie.",
+        "es": "El verano pasado fui a Andalucía.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hiciste ayer?",
+        "promptFr": "Dis que tu es allé au musée Picasso.",
+        "keywords": [
+          [
+            "fui"
+          ],
+          [
+            "museo"
+          ]
+        ],
+        "modelEs": "Fui al museo Picasso."
+      }
+    ]
+  },
+  {
+    "id": "malaga:estuve",
+    "kind": "phrase",
+    "es": "estuve",
+    "fr": "je suis resté, j'ai passé (du temps quelque part)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ tres días en Granada.",
+        "fr": "J'ai passé trois jours à Grenade.",
+        "answer": "estuve"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous sommes restés une semaine à Séville.",
+        "es": "Estuvimos una semana en Sevilla.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuánto tiempo estuviste en Sevilla?",
+        "promptFr": "Dis que tu y es resté deux jours.",
+        "keywords": [
+          [
+            "estuve"
+          ],
+          [
+            "dos"
+          ]
+        ],
+        "modelEs": "Estuve dos días."
+      }
+    ]
+  },
+  {
+    "id": "malaga:hice",
+    "kind": "phrase",
+    "es": "hice",
+    "fr": "j'ai fait",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ayer no ___ nada.",
+        "fr": "Hier, je n'ai rien fait.",
+        "answer": "hice"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai fait beaucoup de photos.",
+        "es": "Hice muchas fotos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hiciste el domingo?",
+        "promptFr": "Dis que tu as fait une excursion.",
+        "keywords": [
+          [
+            "hice"
+          ],
+          [
+            "excursion"
+          ]
+        ],
+        "modelEs": "Hice una excursión."
+      }
+    ]
+  },
+  {
+    "id": "malaga:tuve",
+    "kind": "phrase",
+    "es": "tuve",
+    "fr": "j'ai eu",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ayer ___ un problema con el coche.",
+        "fr": "Hier, j'ai eu un problème avec la voiture.",
+        "answer": "tuve"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il a eu beaucoup de chance.",
+        "es": "Tuvo mucha suerte.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:vi",
+    "kind": "phrase",
+    "es": "vi",
+    "fr": "j'ai vu",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Anoche ___ una película muy buena.",
+        "fr": "Hier soir, j'ai vu un très bon film.",
+        "answer": "vi"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous avons vu l'Alhambra.",
+        "es": "Vimos la Alhambra.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué viste en Granada?",
+        "promptFr": "Dis que tu as vu l'Alhambra.",
+        "keywords": [
+          [
+            "vi"
+          ],
+          [
+            "alhambra"
+          ]
+        ],
+        "modelEs": "Vi la Alhambra."
+      }
+    ]
+  },
+  {
+    "id": "malaga:comi",
+    "kind": "phrase",
+    "es": "comí",
+    "fr": "j'ai mangé",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ayer ___ paella en Valencia.",
+        "fr": "Hier, j'ai mangé une paella à Valence.",
+        "answer": "comí"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous avons mangé dans un restaurant du port.",
+        "es": "Comimos en un restaurante del puerto.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:visite",
+    "kind": "phrase",
+    "es": "visité",
+    "fr": "j'ai visité",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El lunes ___ la catedral.",
+        "fr": "Lundi, j'ai visité la cathédrale.",
+        "answer": "visité"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ils ont visité le musée hier.",
+        "es": "Visitaron el museo ayer.",
+        "accept": [
+          "Ayer visitaron el museo."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "malaga:llegue",
+    "kind": "phrase",
+    "es": "llegué",
+    "fr": "je suis arrivé",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ a Málaga el viernes.",
+        "fr": "Je suis arrivé à Malaga vendredi.",
+        "answer": "llegué"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le train est arrivé à l'heure.",
+        "es": "El tren llegó a su hora.",
+        "accept": [
+          "El tren llegó puntual."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo llegaste?",
+        "promptFr": "Dis que tu es arrivé hier soir.",
+        "keywords": [
+          [
+            "llegue"
+          ],
+          [
+            "anoche",
+            "ayer"
+          ]
+        ],
+        "modelEs": "Llegué anoche."
+      }
+    ]
+  },
+  {
+    "id": "malaga:me-gusto",
+    "kind": "phrase",
+    "es": "me gustó",
+    "fr": "ça m'a plu",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La película ___ mucho.",
+        "fr": "Le film m'a beaucoup plu.",
+        "answer": "me gustó"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La ville nous a beaucoup plu.",
+        "es": "Nos gustó mucho la ciudad.",
+        "accept": [
+          "La ciudad nos gustó mucho."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal Sevilla?",
+        "promptFr": "Dis que ça t'a beaucoup plu.",
+        "keywords": [
+          [
+            "gusto",
+            "encanto"
+          ]
+        ],
+        "modelEs": "¡Me gustó mucho!"
+      }
+    ]
+  },
+  {
+    "id": "malaga:lo-pase-muy-bien",
+    "kind": "phrase",
+    "es": "lo pasé muy bien",
+    "fr": "je me suis bien amusé",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ en la fiesta.",
+        "fr": "Je me suis bien amusé à la fête.",
+        "answer": "lo pasé muy bien",
+        "accept": [
+          "lo pasé genial"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous nous sommes très bien amusés à Grenade.",
+        "es": "Lo pasamos muy bien en Granada.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal la fiesta?",
+        "promptFr": "Dis que tu t'es très bien amusé.",
+        "keywords": [
+          [
+            "lo pase",
+            "genial",
+            "muy bien"
+          ]
+        ],
+        "modelEs": "¡Lo pasé muy bien!"
+      }
+    ]
+  },
+  {
+    "id": "malaga:ayer",
+    "kind": "word",
+    "es": "ayer",
+    "fr": "hier",
+    "accept": [],
+    "level": "A1",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ fui al cine.",
+        "fr": "Hier, je suis allé au cinéma.",
+        "answer": "ayer"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Hier, il a fait très chaud.",
+        "es": "Ayer hizo mucho calor.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo llegaste a Málaga?",
+        "promptFr": "Dis : hier.",
+        "keywords": [
+          [
+            "ayer"
+          ]
+        ],
+        "modelEs": "Ayer."
+      }
+    ]
+  },
+  {
+    "id": "malaga:anoche",
+    "kind": "word",
+    "es": "anoche",
+    "fr": "hier soir",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ cenamos en la playa.",
+        "fr": "Hier soir, nous avons dîné sur la plage.",
+        "answer": "anoche"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Hier soir, je suis rentré tard.",
+        "es": "Anoche volví tarde.",
+        "accept": [
+          "Anoche volví a casa tarde.",
+          "Anoche llegué tarde.",
+          "Anoche volví tarde a casa."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-semana-pasada",
+    "kind": "phrase",
+    "es": "la semana pasada",
+    "fr": "la semaine dernière",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ estuve en Sevilla.",
+        "fr": "La semaine dernière, j'étais à Séville.",
+        "answer": "la semana pasada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La semaine dernière, j'ai eu un examen.",
+        "es": "La semana pasada tuve un examen.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:el-ano-pasado",
+    "kind": "phrase",
+    "es": "el año pasado",
+    "fr": "l'année dernière",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ viajé a Italia.",
+        "fr": "L'année dernière, j'ai voyagé en Italie.",
+        "answer": "el año pasado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'année dernière, nous avons vécu à Madrid.",
+        "es": "El año pasado vivimos en Madrid.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo empezaste a estudiar español?",
+        "promptFr": "Dis : l'année dernière.",
+        "keywords": [
+          [
+            "ano pasado"
+          ]
+        ],
+        "modelEs": "El año pasado."
+      }
+    ]
+  },
+  {
+    "id": "malaga:hace-dos-dias",
+    "kind": "phrase",
+    "es": "hace dos días",
+    "fr": "il y a deux jours",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Llegué ___.",
+        "fr": "Je suis arrivé il y a deux jours.",
+        "answer": "hace dos días"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je l'ai vu il y a trois jours.",
+        "es": "Lo vi hace tres días.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:que-tal-el-viaje",
+    "kind": "phrase",
+    "es": "¿qué tal el viaje?",
+    "fr": "comment s'est passé le voyage ?",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¡Hola! ¿___?",
+        "fr": "Salut ! Comment s'est passé le voyage ?",
+        "answer": "qué tal el viaje"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Comment s'est passé le voyage en train ?",
+        "es": "¿Qué tal el viaje en tren?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Hola! Acabo de llegar de Granada.",
+        "promptFr": "Demande-lui comment s'est passé le voyage.",
+        "keywords": [
+          [
+            "que tal",
+            "como fue"
+          ],
+          [
+            "viaje"
+          ]
+        ],
+        "modelEs": "¿Qué tal el viaje?"
+      }
+    ]
+  },
+  {
+    "id": "malaga:que-hiciste",
+    "kind": "phrase",
+    "es": "¿qué hiciste?",
+    "fr": "qu'est-ce que tu as fait ?",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "recit",
+      "questions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ el fin de semana?",
+        "fr": "Qu'est-ce que tu as fait ce week-end ?",
+        "answer": "qué hiciste"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu'est-ce que vous avez fait hier ? (vosotros)",
+        "es": "¿Qué hicisteis ayer?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El sábado no te vi en la fiesta.",
+        "promptFr": "Demande-lui ce qu'il a fait samedi.",
+        "keywords": [
+          [
+            "hiciste"
+          ]
+        ],
+        "modelEs": "¿Qué hiciste el sábado?"
+      }
+    ]
+  },
+  {
+    "id": "malaga:el-viaje",
+    "kind": "word",
+    "es": "el viaje",
+    "fr": "le voyage",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El ___ a Málaga dura dos horas.",
+        "fr": "Le voyage jusqu'à Malaga dure deux heures.",
+        "answer": "viaje"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le voyage en Espagne a été génial.",
+        "es": "El viaje por España ha sido genial.",
+        "accept": [
+          "El viaje por España fue genial.",
+          "El viaje a España ha sido genial.",
+          "El viaje a España fue genial."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "malaga:las-vacaciones",
+    "kind": "word",
+    "es": "las vacaciones",
+    "fr": "les vacances",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "malaga",
+    "tags": [
+      "recit"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En ___ voy a la playa.",
+        "fr": "En vacances, je vais à la plage.",
+        "answer": "vacaciones"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les vacances finissent demain.",
+        "es": "Las vacaciones terminan mañana.",
+        "accept": [
+          "Las vacaciones acaban mañana."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-cabeza",
+    "kind": "word",
+    "es": "la cabeza",
+    "fr": "la tête",
+    "gender": "f",
+    "accept": [],
+    "level": "A1",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me duele la ___.",
+        "fr": "J'ai mal à la tête.",
+        "answer": "cabeza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai très mal à la tête.",
+        "es": "Me duele mucho la cabeza.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-garganta",
+    "kind": "word",
+    "es": "la garganta",
+    "fr": "la gorge",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me duele la ___ y no puedo hablar.",
+        "fr": "J'ai mal à la gorge et je ne peux pas parler.",
+        "answer": "garganta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma fille a mal à la gorge.",
+        "es": "A mi hija le duele la garganta.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:el-estomago",
+    "kind": "word",
+    "es": "el estómago",
+    "fr": "l'estomac, le ventre",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me duele el ___ después de comer.",
+        "fr": "J'ai mal au ventre après le repas.",
+        "answer": "estómago"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai mal à l'estomac.",
+        "es": "Me duele el estómago.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-espalda",
+    "kind": "word",
+    "es": "la espalda",
+    "fr": "le dos",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me duele la ___ por la maleta.",
+        "fr": "J'ai mal au dos à cause de la valise.",
+        "answer": "espalda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon père a mal au dos.",
+        "es": "A mi padre le duele la espalda.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-pierna",
+    "kind": "word",
+    "es": "la pierna",
+    "fr": "la jambe",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me he roto la ___.",
+        "fr": "Je me suis cassé la jambe.",
+        "answer": "pierna"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai mal à la jambe droite.",
+        "es": "Me duele la pierna derecha.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:el-pie",
+    "kind": "word",
+    "es": "el pie",
+    "fr": "le pied",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me duele el ___ de tanto caminar.",
+        "fr": "J'ai mal au pied à force de marcher.",
+        "answer": "pie"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous allons à la plage à pied.",
+        "es": "Vamos a la playa a pie.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:me-duele",
+    "kind": "phrase",
+    "es": "me duele",
+    "fr": "j'ai mal (à)",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ mucho la espalda.",
+        "fr": "J'ai très mal au dos.",
+        "answer": "me duele"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu as mal où ?",
+        "es": "¿Dónde te duele?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te pasa?",
+        "promptFr": "Dis que tu as mal à la tête.",
+        "keywords": [
+          [
+            "duele"
+          ],
+          [
+            "cabeza"
+          ]
+        ],
+        "modelEs": "Me duele la cabeza."
+      }
+    ]
+  },
+  {
+    "id": "malaga:estoy-enfermo",
+    "kind": "phrase",
+    "es": "estoy enfermo",
+    "fr": "je suis malade",
+    "accept": [
+      "estoy enferma"
+    ],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy no voy a clase, ___.",
+        "fr": "Aujourd'hui, je ne vais pas en cours, je suis malade.",
+        "answer": "estoy enfermo",
+        "accept": [
+          "estoy enferma"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma mère est malade.",
+        "es": "Mi madre está enferma.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no vienes a la playa?",
+        "promptFr": "Dis que tu es malade.",
+        "keywords": [
+          [
+            "enfermo",
+            "enferma"
+          ]
+        ],
+        "modelEs": "Porque estoy enfermo."
+      }
+    ]
+  },
+  {
+    "id": "malaga:tengo-fiebre",
+    "kind": "phrase",
+    "es": "tengo fiebre",
+    "fr": "j'ai de la fièvre",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ y me duele todo.",
+        "fr": "J'ai de la fièvre et j'ai mal partout.",
+        "answer": "tengo fiebre"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'enfant a beaucoup de fièvre.",
+        "es": "El niño tiene mucha fiebre.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tienes mala cara.",
+        "promptFr": "Dis que tu as de la fièvre.",
+        "keywords": [
+          [
+            "fiebre"
+          ]
+        ],
+        "modelEs": "Tengo fiebre."
+      }
+    ]
+  },
+  {
+    "id": "malaga:me-encuentro-mal",
+    "kind": "phrase",
+    "es": "me encuentro mal",
+    "fr": "je ne me sens pas bien",
+    "accept": [
+      "me siento mal"
+    ],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No puedo ir, ___.",
+        "fr": "Je ne peux pas venir, je ne me sens pas bien.",
+        "answer": "me encuentro mal",
+        "accept": [
+          "me siento mal"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Aujourd'hui, je ne me sens pas bien.",
+        "es": "Hoy me encuentro mal.",
+        "accept": [
+          "Hoy me siento mal.",
+          "Hoy no me encuentro bien.",
+          "Hoy no me siento bien."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te pasa?",
+        "promptFr": "Dis que tu ne te sens pas bien.",
+        "keywords": [
+          [
+            "mal",
+            "no me encuentro bien"
+          ]
+        ],
+        "modelEs": "Me encuentro mal."
+      }
+    ]
+  },
+  {
+    "id": "malaga:estoy-resfriado",
+    "kind": "phrase",
+    "es": "estoy resfriado",
+    "fr": "je suis enrhumé",
+    "accept": [
+      "estoy resfriada"
+    ],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ por el aire acondicionado.",
+        "fr": "Je suis enrhumé à cause de la climatisation.",
+        "answer": "estoy resfriado",
+        "accept": [
+          "estoy resfriada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Elle est enrhumée depuis lundi.",
+        "es": "Está resfriada desde el lunes.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-pastilla",
+    "kind": "word",
+    "es": "la pastilla",
+    "fr": "le cachet, le comprimé",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tómate una ___ para el dolor.",
+        "fr": "Prends un cachet contre la douleur.",
+        "answer": "pastilla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je prends un cachet le matin.",
+        "es": "Tomo una pastilla por la mañana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me duele mucho la cabeza.",
+        "promptFr": "Propose-lui un cachet.",
+        "keywords": [
+          [
+            "pastilla",
+            "ibuprofeno",
+            "aspirina"
+          ]
+        ],
+        "modelEs": "¿Quieres una pastilla?"
+      }
+    ]
+  },
+  {
+    "id": "malaga:el-hospital",
+    "kind": "word",
+    "es": "el hospital",
+    "fr": "l'hôpital",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi abuelo está en el ___.",
+        "fr": "Mon grand-père est à l'hôpital.",
+        "answer": "hospital"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'hôpital est près de la plage.",
+        "es": "El hospital está cerca de la playa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me he roto la pierna.",
+        "promptFr": "Dis qu'il faut aller à l'hôpital.",
+        "keywords": [
+          [
+            "hospital",
+            "urgencias"
+          ]
+        ],
+        "modelEs": "Vamos al hospital."
+      }
+    ]
+  },
+  {
+    "id": "malaga:que-te-mejores",
+    "kind": "phrase",
+    "es": "¡que te mejores!",
+    "fr": "remets-toi vite !",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Estás enfermo? ¡___!",
+        "fr": "Tu es malade ? Remets-toi vite !",
+        "answer": "que te mejores"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Remettez-vous vite, madame.",
+        "es": "Que se mejore, señora.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo fiebre y me quedo en casa.",
+        "promptFr": "Souhaite-lui de vite se remettre.",
+        "keywords": [
+          [
+            "mejores"
+          ]
+        ],
+        "modelEs": "¡Que te mejores!"
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-cartera",
+    "kind": "word",
+    "es": "la cartera",
+    "fr": "le portefeuille",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No encuentro mi ___.",
+        "fr": "Je ne trouve pas mon portefeuille.",
+        "answer": "cartera"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon portefeuille est dans la voiture.",
+        "es": "Mi cartera está en el coche.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:el-movil",
+    "kind": "word",
+    "es": "el móvil",
+    "fr": "le téléphone portable",
+    "gender": "m",
+    "accept": [],
+    "level": "A1",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me he dejado el ___ en el hotel.",
+        "fr": "J'ai oublié mon portable à l'hôtel.",
+        "answer": "móvil"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon portable ne marche pas.",
+        "es": "Mi móvil no funciona.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no me llamas?",
+        "promptFr": "Dis que tu n'as pas ton portable.",
+        "keywords": [
+          [
+            "movil"
+          ]
+        ],
+        "modelEs": "No tengo el móvil."
+      }
+    ]
+  },
+  {
+    "id": "malaga:la-policia",
+    "kind": "word",
+    "es": "la policía",
+    "fr": "la police",
+    "gender": "f",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tenemos que llamar a la ___.",
+        "fr": "Nous devons appeler la police.",
+        "answer": "policía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La police est arrivée très vite.",
+        "es": "La policía llegó muy rápido.",
+        "accept": [
+          "La policía ha llegado muy rápido."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Me han robado la cartera!",
+        "promptFr": "Dis qu'il faut appeler la police.",
+        "keywords": [
+          [
+            "policia"
+          ]
+        ],
+        "modelEs": "¡Hay que llamar a la policía!"
+      }
+    ]
+  },
+  {
+    "id": "malaga:el-retraso",
+    "kind": "word",
+    "es": "el retraso",
+    "fr": "le retard",
+    "gender": "m",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El tren tiene una hora de ___.",
+        "fr": "Le train a une heure de retard.",
+        "answer": "retraso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L'avion est arrivé avec du retard.",
+        "es": "El avión llegó con retraso.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:perdi-el-tren",
+    "kind": "phrase",
+    "es": "perdí el tren",
+    "fr": "j'ai raté le train",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ayer ___ y llegué tarde.",
+        "fr": "Hier, j'ai raté le train et je suis arrivé en retard.",
+        "answer": "perdí el tren"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous avons raté le bus.",
+        "es": "Perdimos el autobús.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué llegaste tarde?",
+        "promptFr": "Dis que tu as raté le train.",
+        "keywords": [
+          [
+            "perdi",
+            "he perdido"
+          ],
+          [
+            "tren"
+          ]
+        ],
+        "modelEs": "Perdí el tren."
+      }
+    ]
+  },
+  {
+    "id": "malaga:me-robaron-el-movil",
+    "kind": "phrase",
+    "es": "me robaron el móvil",
+    "fr": "on m'a volé mon portable",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ en el metro.",
+        "fr": "On m'a volé mon portable dans le métro.",
+        "answer": "me robaron el móvil"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On lui a volé son portefeuille.",
+        "es": "Le robaron la cartera.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no contestas mis mensajes?",
+        "promptFr": "Dis qu'on t'a volé ton portable.",
+        "keywords": [
+          [
+            "robaron",
+            "han robado"
+          ],
+          [
+            "movil"
+          ]
+        ],
+        "modelEs": "Me robaron el móvil."
+      }
+    ]
+  },
+  {
+    "id": "malaga:ayuda",
+    "kind": "phrase",
+    "es": "¡ayuda!",
+    "fr": "à l'aide !",
+    "accept": [
+      "¡socorro!"
+    ],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¡___, por favor!",
+        "fr": "À l'aide, s'il vous plaît !",
+        "answer": "ayuda",
+        "accept": [
+          "socorro"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J'ai besoin d'aide.",
+        "es": "Necesito ayuda.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "malaga:que-mala-suerte",
+    "kind": "phrase",
+    "es": "¡qué mala suerte!",
+    "fr": "quelle malchance !",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Perdiste el avión? ¡___!",
+        "fr": "Tu as raté l'avion ? Quelle malchance !",
+        "answer": "qué mala suerte"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quelle malchance, il pleut encore.",
+        "es": "¡Qué mala suerte, llueve otra vez!",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Perdí la maleta en el aeropuerto.",
+        "promptFr": "Dis : quelle malchance !",
+        "keywords": [
+          [
+            "mala suerte"
+          ]
+        ],
+        "modelEs": "¡Qué mala suerte!"
+      }
+    ]
+  },
+  {
+    "id": "malaga:no-pasa-nada",
+    "kind": "phrase",
+    "es": "no pasa nada",
+    "fr": "ce n'est pas grave",
+    "accept": [],
+    "level": "A2",
+    "stageId": "malaga",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "—Lo siento. —___.",
+        "fr": "— Je suis désolé. — Ce n'est pas grave.",
+        "answer": "no pasa nada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce n'est pas grave, on prend le suivant.",
+        "es": "No pasa nada, cogemos el siguiente.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Perdona, llego tarde.",
+        "promptFr": "Dis que ce n'est pas grave.",
+        "keywords": [
+          [
+            "no pasa nada",
+            "no importa",
+            "tranquilo",
+            "tranquila"
+          ]
+        ],
+        "modelEs": "No pasa nada."
+      }
+    ]
+  }
+]

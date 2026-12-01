@@ -30,6 +30,13 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   marche: 'Au marché',
   quantites: 'Les quantités',
   demonstratifs: 'Les démonstratifs',
+  loisirs: 'Les loisirs',
+  gouts: 'Les goûts',
+  invitations: 'Les invitations',
+  projets: 'Les projets',
+  recit: 'Raconter son voyage',
+  sante: 'La santé',
+  imprevus: 'Les imprévus',
 }
 
 export function themeLabel(tag: string): string {

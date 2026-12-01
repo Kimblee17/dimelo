@@ -200,6 +200,7 @@ describe('engine — bilan et accueil', () => {
       backupDue: false,
       targetMin: 12,
       stage: expect.objectContaining({ state: 'open', stage: expect.objectContaining({ id: 'madrid' }) }),
+      journeyDone: false,
       placementOffered: true,
       levels: { A1: { ratio: 0, reached: false }, A2: { ratio: 0, reached: false } },
     })
@@ -559,13 +560,13 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     const { engine } = await setup(() => 0.4)
     await engine.discover('madrid:hola', t0)
     const plan = await engine.placementPlan()
-    expect(plan.map((s) => s.stageId)).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla'])
+    expect(plan.map((s) => s.stageId)).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla', 'granada', 'malaga'])
     for (const stage of plan) {
       expect(stage.questions).toHaveLength(6)
       const verb = stage.questions.at(-1)!
       expect(verb).toMatchObject({ exercise: 'conjugation' })
-      // Le passé composé arrive avec Salamanca (étape 7) : ses verbes et ceux de Sevilla y sont demandés.
-      const tense = stage.stageId === 'salamanca' || stage.stageId === 'sevilla' ? 'perfecto' : 'presente'
+      // Le passé composé arrive avec Salamanca (étape 7), l’indefinido avec Málaga (étape 10).
+      const tense = stage.stageId === 'malaga' ? 'indefinido' : ['salamanca', 'sevilla', 'granada'].includes(stage.stageId) ? 'perfecto' : 'presente'
       expect(engine.content.itemsById.get(verb.itemId)?.verb?.tense, stage.stageId).toBe(tense)
       expect(engine.content.itemsById.get(verb.itemId)?.stageId).toBe(stage.stageId)
     }
@@ -576,14 +577,15 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     const { engine, repo } = await setup(() => 0.4)
     const plan = await engine.placementPlan()
     const result = await engine.finishPlacement(plan, allKnown(plan), t0)
-    expect(result.validatedStages).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla'])
+    expect(result.validatedStages).toEqual(['madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla', 'granada', 'malaga'])
     const word = plan[0].questions[0].itemId
     const state = await repo.getState(word)
     expect(state?.ladder).toBe(2)
     expect(new Date(state!.card.dueAt).getTime()).toBeGreaterThan(at(days(1)).getTime())
     expect((await repo.getState(plan[0].questions[5].itemId))?.ladder).toBe(1)
     const journey = await engine.journey()
-    expect(journey.stages.slice(0, 9).map((s) => s.state)).toEqual(['done', 'done', 'done', 'done', 'done', 'done', 'done', 'done', 'soon'])
+    expect(journey.stages.map((s) => s.state)).toEqual(Array(10).fill('done'))
+    expect((await engine.homeStats(t0)).journeyDone).toBe(true)
     expect(await repo.allPlacementLogs()).toHaveLength(1)
     expect((await engine.homeStats(t0)).placementOffered).toBe(false)
   })
