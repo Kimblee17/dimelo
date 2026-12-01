@@ -16,6 +16,14 @@ import type { VoiceTools } from '../useVoice'
 import { BurstChallenge } from './BurstChallenge'
 import { ChallengeStep } from './ChallengeStep'
 
+/** Bouton trouvé puis actif : « Continuer » reste désactivé tant que la réponse n'est pas notée. */
+async function readyButton(name: string) {
+  const button = await screen.findByRole('button', { name })
+  await waitFor(() => expect(button).toBeEnabled())
+  return button
+}
+
+
 let counter = 0
 async function makeEngine(): Promise<{ engine: Engine; repo: Repo }> {
   const repo = createRepo(openDb(`test-challenges-${Date.now()}-${counter++}`))
@@ -199,7 +207,7 @@ describe('ChallengeStep', () => {
     await user.click(screen.getByRole('button', { name: 'C’est parti' }))
     for (const line of engine.content.scenesByStage.get('madrid')!.lines) {
       await user.type(await screen.findByLabelText('Ta réponse en espagnol'), `${line.modelEs}{Enter}`)
-      await user.click(await screen.findByRole('button', { name: 'Continuer' }))
+      await user.click(await readyButton('Continuer'))
     }
     const heading = await screen.findByRole('heading', { name: /points$/ })
     const score = Number(heading.textContent!.split(' ')[0])
@@ -236,7 +244,7 @@ describe('défi dans la session', () => {
     await user.click(await screen.findByRole('button', { name: 'Commencer' }))
     for (const line of engine.content.scenesByStage.get('madrid')!.lines) {
       await user.type(await screen.findByLabelText('Ta réponse en espagnol'), `${line.modelEs}{Enter}`)
-      await user.click(await screen.findByRole('button', { name: 'Continuer' }))
+      await user.click(await readyButton('Continuer'))
     }
     await user.click(await screen.findByRole('button', { name: 'Voir le bilan' }))
     await waitFor(() => expect(onFinish).toHaveBeenCalled())

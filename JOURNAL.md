@@ -4,6 +4,13 @@
 
 ---
 
+## 2026-12-01 — Tests d'interface : attendre que « Continuer » soit actif
+
+- Le déploiement de Valencia et Barcelona a échoué sur un test instable : sur la machine de GitHub, plus lente, le test cliquait sur « Continuer » avant que la réponse soit notée (bouton encore désactivé). Le site en ligne n'a pas changé.
+- Les tests des défis, du voyage et du positionnement attendent désormais que le bouton soit actif (`readyButton`), comme le faisait déjà le test de l'app.
+
+---
+
 ## 2026-12-01 — Contenu des étapes 3 et 4 : Valencia et Barcelona
 
 - Valencia (le restaurant) : 44 mots et expressions (restaurant, nourriture, boissons), chacun avec phrase à trous et phrase, 36 situations ; verbes querer, poder, preferir, comer, beber, tomar ; scène « Una paella en Valencia ».

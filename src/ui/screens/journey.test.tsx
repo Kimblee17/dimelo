@@ -10,6 +10,14 @@ import { App } from '../App'
 import { MapScreen } from './MapScreen'
 import { SceneScreen, sceneLineItem } from './SceneScreen'
 
+/** Bouton trouvé puis actif : « Continuer » reste désactivé tant que la réponse n'est pas notée. */
+async function readyButton(name: string) {
+  const button = await screen.findByRole('button', { name })
+  await waitFor(() => expect(button).toBeEnabled())
+  return button
+}
+
+
 let counter = 0
 async function makeEngine(): Promise<{ engine: Engine; repo: Repo }> {
   const repo = createRepo(openDb(`test-journey-${Date.now()}-${counter++}`))
@@ -29,7 +37,7 @@ async function readyMadrid(engine: Engine, repo: Repo, share: number) {
 /** Répond à la réplique affichée au clavier, puis passe à la suivante. */
 async function answerLine(user: ReturnType<typeof userEvent.setup>, text: string) {
   await user.type(await screen.findByLabelText('Ta réponse en espagnol'), `${text}{Enter}`)
-  await user.click(await screen.findByRole('button', { name: 'Continuer' }))
+  await user.click(await readyButton('Continuer'))
 }
 
 describe('MapScreen', () => {

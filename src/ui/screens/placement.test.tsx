@@ -12,6 +12,14 @@ import { createRepo, type Repo } from '../../storage/repo'
 import { App } from '../App'
 import { SessionScreen } from './SessionScreen'
 
+/** Bouton trouvé puis actif : « Continuer » reste désactivé tant que la réponse n'est pas notée. */
+async function readyButton(name: string) {
+  const button = await screen.findByRole('button', { name })
+  await waitFor(() => expect(button).toBeEnabled())
+  return button
+}
+
+
 let counter = 0
 async function makeEngine(): Promise<{ engine: Engine; repo: Repo }> {
   const repo = createRepo(openDb(`test-placement-${Date.now()}-${counter++}`))
@@ -30,7 +38,7 @@ function answerOf(engine: Engine, question: PlacementStage['questions'][number])
 /** Répond à la carte affichée au clavier, puis passe à la suivante. */
 async function answer(user: ReturnType<typeof userEvent.setup>, text: string) {
   await user.type(await screen.findByLabelText('Ta réponse en espagnol'), `${text}{Enter}`)
-  await user.click(await screen.findByRole('button', { name: 'Continuer' }))
+  await user.click(await readyButton('Continuer'))
 }
 
 describe('accueil — premier lancement', () => {
@@ -75,7 +83,7 @@ describe('test de positionnement', () => {
     await user.click(await screen.findByRole('button', { name: 'Commencer le test' }))
     for (let i = 0; i < 12; i++) {
       await user.click(await screen.findByRole('button', { name: 'Je ne sais pas' }))
-      await user.click(await screen.findByRole('button', { name: 'Continuer' }))
+      await user.click(await readyButton('Continuer'))
     }
     expect(await screen.findByText('Aucun nouveau mot n’était déjà connu : ils arriveront en découverte, au fil des sessions.')).toBeInTheDocument()
     expect(screen.queryByText(/Étape validée|Étapes validées/)).not.toBeInTheDocument()
@@ -135,7 +143,7 @@ describe('rappel direct', () => {
     const stubbed: Engine = { ...engine, startSession: async () => ({ ...started, steps, index: 0 }) }
     render(<SessionScreen engine={stubbed} onFinish={vi.fn()} onPause={vi.fn()} now={() => t0} />)
     await user.click(await screen.findByRole('button', { name: 'Je ne sais pas' }))
-    await user.click(await screen.findByRole('button', { name: 'Continuer' }))
+    await user.click(await readyButton('Continuer'))
     expect(await screen.findByRole('button', { name: 'Je l’ai dit, continuer' })).toBeInTheDocument()
   })
 })
