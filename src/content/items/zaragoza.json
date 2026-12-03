@@ -703,7 +703,10 @@
           [
             "lo busco",
             "lo prefiero",
-            "lo quiero"
+            "lo quiero",
+            "busco",
+            "prefiero",
+            "quiero"
           ],
           [
             "amueblado"
@@ -1303,7 +1306,8 @@
           [
             "me lo quedo",
             "lo guardo",
-            "lo quiero"
+            "lo quiero",
+            "no lo tires"
           ]
         ],
         "modelEs": "No, me lo quedo."
@@ -1647,7 +1651,9 @@
         "promptFr": "Dis que oui : c’est la plus belle vue de l’immeuble.",
         "keywords": [
           [
-            "mejores vistas"
+            "mejores vistas",
+            "vistas mas bonitas",
+            "mas bonitas"
           ]
         ],
         "modelEs": "Sí, tiene las mejores vistas del edificio."
@@ -2028,7 +2034,10 @@
           [
             "me lo quedo",
             "lo alquilo",
-            "lo quiero"
+            "lo quiero",
+            "me quedo con el",
+            "lo cojo",
+            "lo tomo"
           ]
         ],
         "modelEs": "Sí, me lo quedo."
