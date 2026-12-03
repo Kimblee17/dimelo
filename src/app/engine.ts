@@ -33,6 +33,7 @@ import { levelGauge, type LevelGauge } from '../progression/level'
 import { burstThemes, conjugationOpen } from '../progression/challenges'
 import { dayStreak, localDay } from '../progression/streak'
 import { TENSE_STAGE, unlockedTenses } from '../progression/tenses'
+import { directRecallIds } from '../session/direct'
 import { budgetFor, composeSession, DEFAULT_TARGET_MIN, type ReviewCandidate, type SessionStep } from '../session/compose'
 import { trimToPace } from '../session/pace'
 import { pickPerson, updatePersonErrors } from '../session/person'
@@ -604,7 +605,7 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
         newItemIds,
         newPerSession: policy.newPerSession,
         recallExerciseOf: (itemId) => exerciseFor(content.itemsById.get(itemId)!, 1),
-        directItemIds: new Set(newItemIds.filter((id) => placed.has(content.itemsById.get(id)!.stageId))),
+        directItemIds: directRecallIds(newItemIds, placed, content.itemsById),
         weakExtras,
         durationOf: (exercise) => durations.get(exercise) ?? DEFAULT_MS[exercise],
       })

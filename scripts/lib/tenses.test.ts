@@ -45,4 +45,15 @@ describe('b1Forms', () => {
       'me acueste', 'te acuestes', 'se acueste', 'nos acostemos', 'os acostéis', 'se acuesten',
     ])
   })
+
+  it('changement de radical détecté depuis le yo : recordar, soler, sentirse, dormir', () => {
+    expect(b1Forms('recordar', 'recuerdo').subjuntivo).toEqual(['recuerde', 'recuerdes', 'recuerde', 'recordemos', 'recordéis', 'recuerden'])
+    expect(b1Forms('soler', 'suelo').subjuntivo).toEqual(['suela', 'suelas', 'suela', 'solamos', 'soláis', 'suelan'])
+    expect(b1Forms('sentirse', 'me siento').subjuntivo).toEqual([
+      'me sienta', 'te sientas', 'se sienta', 'nos sintamos', 'os sintáis', 'se sientan',
+    ])
+    expect(b1Forms('dormir', 'duermo').subjuntivo).toEqual(['duerma', 'duermas', 'duerma', 'durmamos', 'durmáis', 'duerman'])
+    expect(b1Forms('seguir', 'sigo').subjuntivo[3]).toBe('sigamos')
+    expect(b1Forms('vestir', 'visto').subjuntivo[4]).toBe('vistáis')
+  })
 })

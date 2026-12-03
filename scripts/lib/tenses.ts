@@ -1,8 +1,8 @@
 /**
  * Conjugue un verbe aux temps de la saison 2 (imparfait, futur, conditionnel, subjonctif présent)
  * à partir de son infinitif et de sa forme « yo » au présent (saison 2 § 2). Couvre les verbes du
- * contenu : irréguliers connus, diphtongues, e → i, orthographe (c → qu, g → gu, z → c) et verbes
- * pronominaux. Un verbe hors de ces cas se corrige à la main dans verbs.json : le script ne
+ * contenu : irréguliers connus, changements de radical (détectés depuis le yo), orthographe (c → qu, g → gu, z → c) et verbes
+ * pronominaux. Un verbe hors de ces cas (oler : huelo) se corrige à la main dans verbs.json : le script ne
  * remplace jamais un temps déjà présent.
  */
 type Forms = [string, string, string, string, string, string]
@@ -30,12 +30,36 @@ const SUBJUNCTIVE: Record<string, Forms> = {
   saber: ['sepa', 'sepas', 'sepa', 'sepamos', 'sepáis', 'sepan'],
   haber: ['haya', 'hayas', 'haya', 'hayamos', 'hayáis', 'hayan'],
 }
-/** Diphtongue (e → ie, o → ue, u → ue) : nosotros et vosotros gardent le radical de l'infinitif (queramos). */
-const DIPHTHONG = new Set([
-  'querer', 'poder', 'costar', 'probar', 'despertar', 'acostar', 'cerrar', 'jugar', 'volver', 'devolver', 'perder', 'encontrar',
-])
-/** Verbes en -ir à e → i ou e → ie : nosotros et vosotros prennent le i (pidamos, prefiramos). */
-const SUBJ_NOS_STEM: Record<string, string> = { pedir: 'pid', vestir: 'vist', preferir: 'prefir', seguir: 'sig' }
+/** Verbes dont le yo ne laisse pas deviner le radical de nosotros / vosotros (seguir : sigo, mais sigamos). */
+const SUBJ_NOS_STEM: Record<string, string> = { seguir: 'sig' }
+
+type StemChange = 'e>ie' | 'e>i' | 'o>ue' | 'u>ue'
+const CHANGES: [StemChange, string, string][] = [
+  ['e>ie', 'e', 'ie'],
+  ['e>i', 'e', 'i'],
+  ['o>ue', 'o', 'ue'],
+  ['u>ue', 'u', 'ue'],
+]
+const lastVowel = (root: string) => root.search(/[aeiou][^aeiou]*$/)
+const swapLastVowel = (root: string, to: string) => {
+  const at = lastVowel(root)
+  return root.slice(0, at) + to + root.slice(at + 1)
+}
+
+/** Changement de radical du présent, déduit en comparant le radical du yo à celui de l'infinitif. */
+function stemChange(root: string, yoStem: string): StemChange | undefined {
+  if (root === yoStem || lastVowel(root) < 0) return undefined
+  return CHANGES.find(([, from, to]) => root[lastVowel(root)] === from && swapLastVowel(root, to) === yoStem)?.[0]
+}
+
+/** Radical de nosotros / vosotros : celui de l'infinitif en -ar / -er (queramos), i ou u en -ir (sintamos, durmamos, pidamos). */
+function nosotrosStem(base: string, root: string, yoStem: string): string {
+  if (SUBJ_NOS_STEM[base]) return SUBJ_NOS_STEM[base]
+  const change = stemChange(root, yoStem)
+  if (!change) return yoStem
+  if (!base.endsWith('ir')) return root
+  return swapLastVowel(root, change === 'o>ue' ? 'u' : 'i')
+}
 
 /** Orthographe devant e (subjonctif des verbes en -ar) : busque, pague, cruce. */
 function beforeE(stem: string): string {
@@ -66,7 +90,7 @@ export function b1Forms(infinitive: string, presentYo: string): Record<B1Tense, 
   if (!subjuntivo) {
     const vowel = ending === 'ar' ? 'e' : 'a'
     const stem = yo.slice(0, -1) // tengo → teng, quiero → quier, cojo → coj
-    const nosStem = SUBJ_NOS_STEM[base] ?? (DIPHTHONG.has(base) ? root : stem)
+    const nosStem = nosotrosStem(base, root, stem)
     const s1 = vowel === 'e' ? beforeE(stem) : stem
     const s2 = vowel === 'e' ? beforeE(nosStem) : nosStem
     subjuntivo = [s1 + vowel, s1 + vowel + 's', s1 + vowel, s2 + vowel + 'mos', s2 + (vowel === 'e' ? 'éis' : 'áis'), s1 + vowel + 'n']

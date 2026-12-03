@@ -602,25 +602,39 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     expect(journey.stages.slice(10).every((s) => s.state !== 'done')).toBe(true)
     const stats = await engine.homeStats(t0)
     expect(stats.journeyDone).toBe(false)
-    expect(stats.season2Open).toBe(journey.stages[10].state === 'open')
-    expect(stats.season2Announce).toBe(stats.season2Open)
+    expect(journey.stages[10].stage.id).toBe('zaragoza')
+    expect(stats.season2Open).toBe(true)
+    expect(stats.season2Announce).toBe(true)
     expect(await repo.allPlacementLogs()).toHaveLength(1)
     expect((await engine.homeStats(t0)).placementOffered).toBe(false)
   })
 
   it('étapes validées : leurs items non testés arrivent en rappel direct', async () => {
-    const { engine } = await setup(() => 0.4)
+    const { engine, repo } = await setup(() => 0.4)
+    // Zaragoza, étape en cours, fournit d'abord les nouveautés (spec § 5.3) : on la met de côté
+    // (avant tout appel au moteur, qui charge les mots écartés une seule fois) pour que les items
+    // non testés des étapes validées arrivent à leur tour.
+    const zaragoza = engine.content.items.filter((i) => i.stageId === 'zaragoza')
+    expect(zaragoza.length).toBeGreaterThan(0)
+    for (const item of zaragoza) await repo.putHiddenItem({ itemId: item.id, hiddenAt: t0.toISOString() })
     const plan = await engine.placementPlan()
     const result = await engine.finishPlacement(plan, allKnown(plan), t0)
     const validated = new Set(result.validatedStages)
     const { steps } = await engine.startSession(at(60))
-    // Les mots du carnet, hors voyage, et ceux de la saison 2, qui vient de s'ouvrir, sont découverts comme d'habitude.
     const inValidated = (s: SessionStep) => 'itemId' in s && validated.has(engine.content.itemsById.get(s.itemId)!.stageId)
     const fresh = steps.filter((s) => s.kind === 'exercise' && s.isNew && inValidated(s))
+    expect(fresh.length).toBeGreaterThan(0)
     expect(fresh.every((s) => s.kind === 'exercise' && s.direct === true)).toBe(true)
     const discovered = steps.flatMap((s) => (s.kind === 'discover' ? [engine.content.itemsById.get(s.itemId)!.stageId] : []))
     expect(discovered.some((stageId) => validated.has(stageId))).toBe(false)
-    // Zaragoza, étape en cours, fournit les premières nouveautés (spec § 5.3).
+  })
+
+  it('Zaragoza, étape en cours, fournit les premières nouveautés, découvertes comme d’habitude', async () => {
+    const { engine } = await setup(() => 0.4)
+    const plan = await engine.placementPlan()
+    await engine.finishPlacement(plan, allKnown(plan), t0)
+    const { steps } = await engine.startSession(at(60))
+    const discovered = steps.flatMap((s) => (s.kind === 'discover' ? [engine.content.itemsById.get(s.itemId)!.stageId] : []))
     expect(discovered).toContain('zaragoza')
   })
 
