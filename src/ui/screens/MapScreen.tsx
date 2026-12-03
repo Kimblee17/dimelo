@@ -97,12 +97,12 @@ export function MapScreen({ engine, onBack, onScene, onConversation }: Props) {
         SEASONS.map(({ season, title }) => {
           const views = journey.stages.filter((view) => view.stage.season === season)
           if (views.length === 0) return null
-          const started = views.some((view) => view.state === 'open' || view.state === 'done')
+          // Dernière étape de la saison précédente : la saison se déplie quand elle est réussie.
           const previous = journey.stages.filter((view) => view.stage.season < season).at(-1)
           return (
             <section key={season} className="map-season" aria-labelledby={`saison-${season}`}>
               <h2 id={`saison-${season}`}>{title}</h2>
-              {started || !previous ? (
+              {!previous || previous.state === 'done' ? (
                 <ol className="map">
                   {views.map((view) => (
                     <StageCard
