@@ -43,6 +43,8 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   meubles: 'Les meubles',
   comparer: 'Comparer',
   quartier: 'Le quartier',
+  immeuble: 'L’immeuble',
+  services: 'Rendre service',
   // Thèmes des mots importés (M6), surtout dans « Mon carnet ».
   liens: 'Les petits mots',
   actions: 'Les verbes du quotidien',

@@ -8,14 +8,14 @@
     "level": "B1",
     "stageId": "cordoba",
     "tags": [
-      "voisins"
+      "immeuble"
     ],
     "source": "core",
     "gender": "m",
     "cloze": [
       {
-        "es": "Te espero en el ___.",
-        "fr": "Je t'attends sur le palier.",
+        "es": "¿Las bolsas? Te las dejo en el ___.",
+        "fr": "Les sacs ? Je te les laisse sur le palier.",
         "answer": "rellano"
       }
     ],
@@ -23,19 +23,1608 @@
       {
         "fr": "Le vélo du voisin est sur le palier.",
         "es": "La bici del vecino está en el rellano.",
+        "accept": [
+          "La bicicleta del vecino está en el rellano."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está mi paquete?",
+        "promptFr": "Dis que le facteur l’a laissé sur le palier.",
+        "keywords": [
+          [
+            "rellano"
+          ],
+          [
+            "ha dejado",
+            "dejo",
+            "deja",
+            "esta"
+          ]
+        ],
+        "modelEs": "El cartero lo ha dejado en el rellano."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-portero",
+    "kind": "word",
+    "es": "el portero",
+    "fr": "le gardien (d’immeuble)",
+    "accept": [
+      "el conserje",
+      "la portera"
+    ],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Si no estás, el ___ te guarda el paquete.",
+        "fr": "Si tu n’es pas là, le gardien te garde le colis.",
+        "answer": "portero",
+        "accept": [
+          "conserje"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le gardien nous a donné les clés.",
+        "es": "El portero nos ha dado las llaves.",
+        "accept": [
+          "El portero nos dio las llaves.",
+          "El conserje nos ha dado las llaves."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No encuentro mi paquete.",
+        "promptFr": "Dis-lui de le demander au gardien.",
+        "keywords": [
+          [
+            "pideselo",
+            "se lo pides",
+            "pidelo",
+            "preguntale",
+            "pregunta",
+            "pregunte"
+          ],
+          [
+            "portero",
+            "conserje"
+          ]
+        ],
+        "modelEs": "Pídeselo al portero."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-buzon",
+    "kind": "word",
+    "es": "el buzón",
+    "fr": "la boîte aux lettres",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Esta carta no es mía: se la dejo en su ___.",
+        "fr": "Cette lettre n’est pas à moi : je la lui laisse dans sa boîte aux lettres.",
+        "answer": "buzón"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y a une lettre pour toi dans la boîte aux lettres.",
+        "es": "Hay una carta para ti en el buzón.",
         "accept": []
       }
     ],
     "situations": [
       {
-        "promptEs": "¿Dónde está el paquete?",
-        "promptFr": "Dis qu'il est sur le palier.",
+        "promptEs": "Ha llegado una carta para la vecina del quinto.",
+        "promptFr": "Propose de la lui mettre dans sa boîte aux lettres.",
         "keywords": [
           [
-            "rellano"
+            "se la dejo",
+            "la dejo",
+            "se la pongo",
+            "la pongo",
+            "se la meto",
+            "la meto",
+            "dejarsela",
+            "ponersela"
+          ],
+          [
+            "buzon"
           ]
         ],
-        "modelEs": "Está en el rellano."
+        "modelEs": "Se la dejo en su buzón."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-portal",
+    "kind": "word",
+    "es": "el portal",
+    "fr": "l’entrée de l’immeuble",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Te abro el ___ desde arriba.",
+        "fr": "Je t’ouvre la porte de l’immeuble d’en haut.",
+        "answer": "portal"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La porte de l’immeuble est fermée la nuit.",
+        "es": "El portal está cerrado por la noche.",
+        "accept": [
+          "El portal está cerrado de noche."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Estoy abajo, en la calle.",
+        "promptFr": "Dis que tu lui ouvres la porte de l’immeuble tout de suite.",
+        "keywords": [
+          [
+            "te abro",
+            "abro"
+          ],
+          [
+            "portal",
+            "puerta"
+          ]
+        ],
+        "modelEs": "Ahora te abro el portal."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-timbre",
+    "kind": "word",
+    "es": "el timbre",
+    "fr": "la sonnette",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Llamo al ___, pero no me abre nadie.",
+        "fr": "Je sonne, mais personne ne m’ouvre.",
+        "answer": "timbre"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La sonnette ne marche pas, frappe à la porte.",
+        "es": "El timbre no funciona, llama a la puerta.",
+        "accept": [
+          "El timbre no funciona, toca a la puerta."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo sé cuál es tu piso?",
+        "promptFr": "Dis que ton nom est sur la sonnette.",
+        "keywords": [
+          [
+            "nombre"
+          ],
+          [
+            "timbre"
+          ]
+        ],
+        "modelEs": "Mi nombre está en el timbre."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-escalera",
+    "kind": "word",
+    "es": "la escalera",
+    "fr": "l’escalier",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "El ascensor no funciona; subimos por la ___.",
+        "fr": "L’ascenseur ne marche pas ; nous montons par l’escalier.",
+        "answer": "escalera",
+        "accept": [
+          "escaleras"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je t’aide à monter le canapé par l’escalier.",
+        "es": "Te ayudo a subir el sofá por la escalera.",
+        "accept": [
+          "Te ayudo a subir el sofá por las escaleras."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cogemos el ascensor?",
+        "promptFr": "Dis que tu préfères monter par l’escalier.",
+        "keywords": [
+          [
+            "prefiero"
+          ],
+          [
+            "escalera",
+            "escaleras"
+          ]
+        ],
+        "modelEs": "Prefiero subir por la escalera."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-comunidad-de-vecinos",
+    "kind": "word",
+    "es": "la comunidad de vecinos",
+    "fr": "la copropriété (les voisins de l’immeuble)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ de vecinos paga la limpieza del portal.",
+        "fr": "La copropriété paie le ménage de l’entrée.",
+        "answer": "comunidad"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La copropriété se réunit une fois par mois.",
+        "es": "La comunidad de vecinos se reúne una vez al mes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El ascensor está roto otra vez.",
+        "promptFr": "Dis qu’il faut le dire à la copropriété.",
+        "keywords": [
+          [
+            "decirselo",
+            "se lo decimos",
+            "se lo digo",
+            "decirlo",
+            "avisar"
+          ],
+          [
+            "comunidad"
+          ]
+        ],
+        "modelEs": "Hay que decírselo a la comunidad."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-junta-de-vecinos",
+    "kind": "word",
+    "es": "la junta de vecinos",
+    "fr": "l’assemblée des copropriétaires",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mañana hay ___ de vecinos a las ocho.",
+        "fr": "Demain, il y a l’assemblée des copropriétaires à huit heures.",
+        "answer": "junta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À l’assemblée, nous avons parlé du bruit.",
+        "es": "En la junta de vecinos hablamos del ruido.",
+        "accept": [
+          "En la junta hemos hablado del ruido.",
+          "En la junta de vecinos hemos hablado del ruido.",
+          "En la junta hablamos del ruido."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No puedo ir a la junta. ¿Me cuentas luego qué decís?",
+        "promptFr": "Dis que oui, tu le lui racontes après.",
+        "keywords": [
+          [
+            "te lo cuento",
+            "lo cuento",
+            "te lo digo"
+          ]
+        ],
+        "modelEs": "Sí, te lo cuento después."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-azotea",
+    "kind": "word",
+    "es": "la azotea",
+    "fr": "le toit-terrasse",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Tendemos la ropa en la ___.",
+        "fr": "Nous étendons le linge sur le toit-terrasse.",
+        "answer": "azotea"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Depuis le toit-terrasse, on voit la Mezquita.",
+        "es": "Desde la azotea se ve la Mezquita.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde tiendes la ropa?",
+        "promptFr": "Dis que tu l’étends sur le toit-terrasse.",
+        "keywords": [
+          [
+            "tiendo"
+          ],
+          [
+            "azotea"
+          ]
+        ],
+        "modelEs": "La tiendo en la azotea."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-patio",
+    "kind": "word",
+    "es": "el patio",
+    "fr": "le patio (cour intérieure)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "La vecina nos enseña su ___ lleno de flores.",
+        "fr": "La voisine nous montre son patio plein de fleurs.",
+        "answer": "patio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En mai, les patios de Cordoue sont pleins de fleurs.",
+        "es": "En mayo, los patios de Córdoba están llenos de flores.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Qué patio tan bonito tienes! ¿Me lo enseñas?",
+        "promptFr": "Dis que oui, avec plaisir, tu le lui montres.",
+        "keywords": [
+          [
+            "te lo enseno",
+            "te lo muestro",
+            "lo enseno",
+            "lo muestro"
+          ]
+        ],
+        "modelEs": "Sí, claro, te lo enseño."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-felpudo",
+    "kind": "word",
+    "es": "el felpudo",
+    "fr": "le paillasson",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Te dejo la llave debajo del ___.",
+        "fr": "Je te laisse la clé sous le paillasson.",
+        "answer": "felpudo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le colis est sur le paillasson.",
+        "es": "El paquete está encima del felpudo.",
+        "accept": [
+          "El paquete está en el felpudo.",
+          "El paquete está sobre el felpudo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No voy a estar en casa. ¿Dónde te dejo la llave?",
+        "promptFr": "Dis-lui de te la laisser sous le paillasson.",
+        "keywords": [
+          [
+            "dejamela",
+            "me la dejas",
+            "me la puedes dejar",
+            "la dejas",
+            "dejala"
+          ],
+          [
+            "felpudo"
+          ]
+        ],
+        "modelEs": "Déjamela debajo del felpudo."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-cartel",
+    "kind": "word",
+    "es": "el cartel",
+    "fr": "l’affiche, l’avis",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El presidente nos ha dejado un ___ en el portal.",
+        "fr": "Le président nous a laissé un avis dans l’entrée.",
+        "answer": "cartel"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’avis dit que l’ascenseur est en panne.",
+        "es": "El cartel dice que el ascensor está averiado.",
+        "accept": [
+          "El cartel dice que el ascensor está estropeado.",
+          "El cartel pone que el ascensor está averiado."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué pone en el cartel del portal?",
+        "promptFr": "Dis que tu ne sais pas : tu ne l’as pas lu.",
+        "keywords": [
+          [
+            "no lo he leido",
+            "no lo lei",
+            "no lo he visto",
+            "no lo vi"
+          ]
+        ],
+        "modelEs": "No sé, no lo he leído."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-vecino-de-al-lado",
+    "kind": "word",
+    "es": "el vecino de al lado",
+    "fr": "le voisin d’à côté",
+    "accept": [
+      "la vecina de al lado"
+    ],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El vecino de al ___ toca el piano.",
+        "fr": "Le voisin d’à côté joue du piano.",
+        "answer": "lado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le voisin d’à côté m’a apporté des gâteaux.",
+        "es": "El vecino de al lado me ha traído unos dulces.",
+        "accept": [
+          "El vecino de al lado me trajo unos dulces.",
+          "El vecino de al lado me ha traído unos pasteles."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-gotera",
+    "kind": "word",
+    "es": "la gotera",
+    "fr": "la fuite (au plafond)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Hay una ___ en el techo del baño.",
+        "fr": "Il y a une fuite au plafond de la salle de bains.",
+        "answer": "gotera"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La fuite vient de l’appartement du dessus.",
+        "es": "La gotera viene del piso de arriba.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo una gotera en el baño.",
+        "promptFr": "Demande-lui s’il l’a dit au gardien.",
+        "keywords": [
+          [
+            "se lo has dicho",
+            "se lo dijiste",
+            "has avisado",
+            "avisaste",
+            "le has dicho",
+            "le dijiste"
+          ],
+          [
+            "portero",
+            "conserje"
+          ]
+        ],
+        "modelEs": "¿Se lo has dicho al portero?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-fontanero",
+    "kind": "word",
+    "es": "el fontanero",
+    "fr": "le plombier",
+    "accept": [
+      "la fontanera"
+    ],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Si quieres, te doy el número del ___.",
+        "fr": "Si tu veux, je te donne le numéro du plombier.",
+        "answer": "fontanero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le plombier vient demain matin.",
+        "es": "El fontanero viene mañana por la mañana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Conoces a un buen fontanero?",
+        "promptFr": "Dis que oui, tu lui donnes son numéro.",
+        "keywords": [
+          [
+            "te doy",
+            "te paso",
+            "te mando",
+            "te envio",
+            "te lo doy",
+            "te lo paso"
+          ],
+          [
+            "numero"
+          ]
+        ],
+        "modelEs": "Sí, te doy su número."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-cerrajero",
+    "kind": "word",
+    "es": "el cerrajero",
+    "fr": "le serrurier",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Me he dejado las llaves dentro; tengo que llamar al ___.",
+        "fr": "J’ai laissé les clés à l’intérieur ; je dois appeler le serrurier.",
+        "answer": "cerrajero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le serrurier nous a ouvert la porte en cinq minutes.",
+        "es": "El cerrajero nos abrió la puerta en cinco minutos.",
+        "accept": [
+          "El cerrajero nos ha abierto la puerta en cinco minutos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Me he dejado las llaves dentro de casa!",
+        "promptFr": "Propose-lui d’appeler un serrurier.",
+        "keywords": [
+          [
+            "llamamos",
+            "llama",
+            "llamar",
+            "llamo",
+            "llamas"
+          ],
+          [
+            "cerrajero"
+          ]
+        ],
+        "modelEs": "¿Llamamos a un cerrajero?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-cerradura",
+    "kind": "word",
+    "es": "la cerradura",
+    "fr": "la serrure",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "immeuble"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La llave no entra en la ___.",
+        "fr": "La clé n’entre pas dans la serrure.",
+        "answer": "cerradura"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il faut changer la serrure de la porte.",
+        "es": "Hay que cambiar la cerradura de la puerta.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "cordoba:las-obras",
+    "kind": "word",
+    "es": "las obras",
+    "fr": "les travaux",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Los vecinos del segundo están de ___ toda la semana.",
+        "fr": "Les voisins du deuxième sont en travaux toute la semaine.",
+        "answer": "obras"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les travaux commencent à huit heures du matin.",
+        "es": "Las obras empiezan a las ocho de la mañana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Vamos a hacer obras en el baño la semana que viene.",
+        "promptFr": "Remercie-le de te prévenir.",
+        "keywords": [
+          [
+            "gracias"
+          ],
+          [
+            "decirmelo",
+            "avisarme",
+            "avisar",
+            "decirlo"
+          ]
+        ],
+        "modelEs": "Gracias por decírmelo."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:hacer-ruido",
+    "kind": "phrase",
+    "es": "hacer ruido",
+    "fr": "faire du bruit",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Los vecinos de arriba hacen mucho ___ por la noche.",
+        "fr": "Les voisins du dessus font beaucoup de bruit la nuit.",
+        "answer": "ruido"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pardon, nous avons fait du bruit hier soir.",
+        "es": "Perdón, anoche hicimos ruido.",
+        "accept": [
+          "Perdona, anoche hicimos ruido.",
+          "Perdón, hicimos ruido anoche.",
+          "Perdón, anoche hemos hecho ruido."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal los vecinos nuevos?",
+        "promptFr": "Dis qu’ils sont sympathiques, mais qu’ils font beaucoup de bruit.",
+        "keywords": [
+          [
+            "simpaticos",
+            "majos",
+            "amables"
+          ],
+          [
+            "hacen"
+          ],
+          [
+            "ruido"
+          ]
+        ],
+        "modelEs": "Son simpáticos, pero hacen mucho ruido."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:bajar-la-musica",
+    "kind": "phrase",
+    "es": "bajar la música",
+    "fr": "baisser la musique",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Son las doce. ¿Podéis ___ la música, por favor?",
+        "fr": "Il est minuit. Vous pouvez baisser la musique, s’il vous plaît ?",
+        "answer": "bajar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les voisins ont baissé la musique tout de suite.",
+        "es": "Los vecinos bajaron la música enseguida.",
+        "accept": [
+          "Los vecinos han bajado la música enseguida.",
+          "Los vecinos bajaron la música en seguida."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Perdona, ¿hacemos mucho ruido?",
+        "promptFr": "Dis que oui, un peu, et demande-leur de baisser la musique.",
+        "keywords": [
+          [
+            "bajar",
+            "bajad",
+            "bajais",
+            "bajan"
+          ],
+          [
+            "musica"
+          ]
+        ],
+        "modelEs": "Sí, un poco. ¿Podéis bajar la música?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:me-molesta",
+    "kind": "phrase",
+    "es": "me molesta",
+    "fr": "ça me dérange",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿El ruido? No, no ___ molesta.",
+        "fr": "Le bruit ? Non, ça ne me dérange pas.",
+        "answer": "me"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bruit de la rue ne nous dérange pas.",
+        "es": "El ruido de la calle no nos molesta.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Los del cuarto ponen la tele muy alta.",
+        "promptFr": "Dis que ça te dérange aussi.",
+        "keywords": [
+          [
+            "me molesta",
+            "me molestan",
+            "nos molesta"
+          ]
+        ],
+        "modelEs": "A mí también me molesta."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:quejarse",
+    "kind": "phrase",
+    "es": "quejarse",
+    "fr": "se plaindre",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "La vecina del bajo siempre se ___ del ruido.",
+        "fr": "La voisine du rez-de-chaussée se plaint toujours du bruit.",
+        "answer": "queja"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne veux pas me plaindre, mais il est minuit.",
+        "es": "No quiero quejarme, pero son las doce de la noche.",
+        "accept": [
+          "No quiero quejarme, pero es medianoche."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te vas a quejar al presidente de la comunidad?",
+        "promptFr": "Dis que non : tu préfères d’abord parler avec les voisins.",
+        "keywords": [
+          [
+            "prefiero"
+          ],
+          [
+            "hablar"
+          ],
+          [
+            "vecinos"
+          ]
+        ],
+        "modelEs": "No, prefiero hablar primero con los vecinos."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:perdona-que-te-moleste",
+    "kind": "phrase",
+    "es": "perdona que te moleste",
+    "fr": "excuse-moi de te déranger",
+    "accept": [
+      "perdone que le moleste"
+    ],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdona que te ___, ¿tienes un poco de sal?",
+        "fr": "Excuse-moi de te déranger, tu as un peu de sel ?",
+        "answer": "moleste"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Excusez-moi de vous déranger, c’est votre colis ?",
+        "es": "Perdone que le moleste, ¿es su paquete?",
+        "accept": [
+          "Perdone que la moleste, ¿es su paquete?",
+          "Disculpe que le moleste, ¿es su paquete?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Hola! ¿Qué tal?",
+        "promptFr": "Excuse-toi de la déranger et demande-lui si elle a un peu de sel.",
+        "keywords": [
+          [
+            "perdona",
+            "perdon",
+            "disculpa",
+            "siento"
+          ],
+          [
+            "sal"
+          ]
+        ],
+        "modelEs": "Perdona que te moleste, ¿tienes un poco de sal?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:te-importa",
+    "kind": "phrase",
+    "es": "¿te importa…?",
+    "fr": "ça te dérange de… ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Te ___ bajar un poco la música?",
+        "fr": "Ça te dérange de baisser un peu la musique ?",
+        "answer": "importa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça vous dérange si je laisse le vélo ici ?",
+        "es": "¿Os importa si dejo la bici aquí?",
+        "accept": [
+          "¿Os importa si dejo la bicicleta aquí?",
+          "¿Les importa si dejo la bici aquí?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hola, ¿qué pasa?",
+        "promptFr": "Demande poliment à ton voisin si ça le dérange de baisser un peu la musique.",
+        "keywords": [
+          [
+            "te importa",
+            "le importa",
+            "puedes",
+            "podrias",
+            "puede",
+            "podria"
+          ],
+          [
+            "bajar"
+          ],
+          [
+            "musica"
+          ]
+        ],
+        "modelEs": "¿Te importa bajar un poco la música?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:no-te-preocupes",
+    "kind": "phrase",
+    "es": "no te preocupes",
+    "fr": "ne t’inquiète pas",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿El vaso? No te ___, no pasa nada.",
+        "fr": "Le verre ? Ne t’inquiète pas, ce n’est rien.",
+        "answer": "preocupes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ne t’inquiète pas, je te le rends demain.",
+        "es": "No te preocupes, te lo devuelvo mañana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Ay, perdona! Te he manchado el felpudo.",
+        "promptFr": "Dis-lui de ne pas s’inquiéter : ce n’est rien.",
+        "keywords": [
+          [
+            "no te preocupes",
+            "tranquilo",
+            "tranquila",
+            "no pasa nada"
+          ]
+        ],
+        "modelEs": "No te preocupes, no pasa nada."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:nos-lo-ha-dicho",
+    "kind": "phrase",
+    "es": "nos lo ha dicho",
+    "fr": "il / elle nous l’a dit",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Lo del ascensor? Nos ___ ha dicho el portero.",
+        "fr": "L’histoire de l’ascenseur ? C’est le gardien qui nous l’a dit.",
+        "answer": "lo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le gardien nous l’a expliqué ce matin.",
+        "es": "El portero nos lo ha explicado esta mañana.",
+        "accept": [
+          "El portero nos lo explicó esta mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo sabéis que mañana cortan el agua?",
+        "promptFr": "Dis que c’est le gardien qui vous l’a dit.",
+        "keywords": [
+          [
+            "nos lo ha dicho",
+            "nos lo dijo",
+            "nos ha dicho",
+            "nos dijo"
+          ],
+          [
+            "portero",
+            "conserje"
+          ]
+        ],
+        "modelEs": "Nos lo ha dicho el portero."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:os-viene-bien",
+    "kind": "phrase",
+    "es": "¿os viene bien?",
+    "fr": "ça vous convient ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿___ viene bien la junta el jueves?",
+        "fr": "L’assemblée jeudi, ça vous convient ?",
+        "answer": "os"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mardi ne nous convient pas, plutôt mercredi.",
+        "es": "El martes no nos viene bien, mejor el miércoles.",
+        "accept": [
+          "El martes no nos va bien, mejor el miércoles."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Queremos invitaros a cenar el viernes.",
+        "promptFr": "Dis que vendredi ne vous convient pas, mais samedi oui.",
+        "keywords": [
+          [
+            "no nos viene bien",
+            "no nos va bien",
+            "no podemos"
+          ],
+          [
+            "sabado"
+          ]
+        ],
+        "modelEs": "El viernes no nos viene bien, pero el sábado sí."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:dar-las-gracias",
+    "kind": "phrase",
+    "es": "dar las gracias",
+    "fr": "remercier",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "A los vecinos ___ di las gracias con una tarta.",
+        "fr": "Les voisins, je les ai remerciés avec un gâteau.",
+        "answer": "les"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous leur avons dit merci avec un gâteau.",
+        "es": "Les dimos las gracias con una tarta.",
+        "accept": [
+          "Les hemos dado las gracias con una tarta.",
+          "Les dimos las gracias con un pastel."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Los vecinos te ayudaron con la mudanza, ¿no?",
+        "promptFr": "Dis que oui, et que tu vas les remercier avec un dîner.",
+        "keywords": [
+          [
+            "darles las gracias",
+            "les voy a dar las gracias",
+            "les doy las gracias",
+            "agradecerselo",
+            "se lo voy a agradecer"
+          ],
+          [
+            "cena"
+          ]
+        ],
+        "modelEs": "Sí, voy a darles las gracias con una cena."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:el-taladro",
+    "kind": "word",
+    "es": "el taladro",
+    "fr": "la perceuse",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "¿Me dejas tu ___? Te lo devuelvo esta tarde.",
+        "fr": "Tu me prêtes ta perceuse ? Je te la rends cet après-midi.",
+        "answer": "taladro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le voisin m’a rendu la perceuse hier.",
+        "es": "El vecino me devolvió el taladro ayer.",
+        "accept": [
+          "El vecino me ha devuelto el taladro ayer.",
+          "Ayer el vecino me devolvió el taladro."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tienes un taladro?",
+        "promptFr": "Dis que non, mais que le gardien en a un.",
+        "keywords": [
+          [
+            "no"
+          ],
+          [
+            "portero",
+            "conserje"
+          ],
+          [
+            "tiene uno",
+            "tiene"
+          ]
+        ],
+        "modelEs": "No, pero el portero tiene uno."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-escalera-de-mano",
+    "kind": "word",
+    "es": "la escalera de mano",
+    "fr": "l’escabeau, l’échelle",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Para cambiar la bombilla necesito una escalera de ___.",
+        "fr": "Pour changer l’ampoule, j’ai besoin d’un escabeau.",
+        "answer": "mano"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je te prête l’échelle, mais rends-la-moi demain.",
+        "es": "Te presto la escalera, pero devuélvemela mañana.",
+        "accept": [
+          "Te dejo la escalera, pero devuélvemela mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Me prestas la escalera de mano?",
+        "promptFr": "Dis que oui, tu la lui laisses devant sa porte.",
+        "keywords": [
+          [
+            "te la dejo",
+            "te la presto",
+            "te la pongo",
+            "la dejo"
+          ],
+          [
+            "puerta"
+          ]
+        ],
+        "modelEs": "Sí, te la dejo delante de tu puerta."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:la-bombilla",
+    "kind": "word",
+    "es": "la bombilla",
+    "fr": "l’ampoule",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Se ha fundido la ___ del rellano.",
+        "fr": "L’ampoule du palier a grillé.",
+        "answer": "bombilla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne sais pas changer cette ampoule.",
+        "es": "No sé cambiar esta bombilla.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No llego a la bombilla, soy muy bajito.",
+        "promptFr": "Propose-lui de la lui changer.",
+        "keywords": [
+          [
+            "te la cambio",
+            "la cambio",
+            "cambiartela",
+            "te ayudo"
+          ]
+        ],
+        "modelEs": "Si quieres, te la cambio yo."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:bajar-la-basura",
+    "kind": "phrase",
+    "es": "bajar la basura",
+    "fr": "descendre la poubelle",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta noche te toca ___ la basura.",
+        "fr": "Ce soir, c’est à toi de descendre la poubelle.",
+        "answer": "bajar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il faut descendre la poubelle après huit heures du soir.",
+        "es": "Hay que bajar la basura después de las ocho de la tarde.",
+        "accept": [
+          "Hay que bajar la basura después de las ocho."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Voy muy cargado y tengo que bajar la basura.",
+        "promptFr": "Propose-lui de la lui descendre.",
+        "keywords": [
+          [
+            "te la bajo",
+            "la bajo",
+            "bajartela",
+            "bajarla"
+          ]
+        ],
+        "modelEs": "Tranquilo, yo te la bajo."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:regar-las-plantas",
+    "kind": "phrase",
+    "es": "regar las plantas",
+    "fr": "arroser les plantes",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me voy de viaje. ¿Me riegas las ___?",
+        "fr": "Je pars en voyage. Tu m’arroses les plantes ?",
+        "answer": "plantas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma voisine m’arrose les plantes en août.",
+        "es": "Mi vecina me riega las plantas en agosto.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Me riegas las plantas este fin de semana?",
+        "promptFr": "Dis que oui, tu les lui arroses samedi.",
+        "keywords": [
+          [
+            "te las riego",
+            "las riego"
+          ],
+          [
+            "sabado"
+          ]
+        ],
+        "modelEs": "Sí, te las riego el sábado."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:recoger-el-correo",
+    "kind": "phrase",
+    "es": "recoger el correo",
+    "fr": "relever le courrier",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando estoy fuera, la vecina me recoge el ___.",
+        "fr": "Quand je ne suis pas là, la voisine relève mon courrier.",
+        "answer": "correo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu peux relever mon courrier pendant les vacances ?",
+        "es": "¿Puedes recogerme el correo en vacaciones?",
+        "accept": [
+          "¿Me puedes recoger el correo en vacaciones?",
+          "¿Puedes recogerme el correo durante las vacaciones?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me voy una semana. ¿Me recoges el correo?",
+        "promptFr": "Dis que oui, et que tu le lui gardes chez toi.",
+        "keywords": [
+          [
+            "te lo recojo",
+            "lo recojo",
+            "te lo guardo",
+            "lo guardo"
+          ]
+        ],
+        "modelEs": "Sí, te lo recojo y te lo guardo en casa."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:pedir-prestado",
+    "kind": "phrase",
+    "es": "pedir prestado",
+    "fr": "emprunter",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Le he pedido ___ un martillo al vecino.",
+        "fr": "J’ai emprunté un marteau au voisin.",
+        "answer": "prestado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai emprunté une chaise à la voisine.",
+        "es": "Le he pedido prestada una silla a la vecina.",
+        "accept": [
+          "Le he pedido prestado una silla a la vecina.",
+          "Le pedí prestada una silla a la vecina.",
+          "Le pedí prestado una silla a la vecina."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿De quién es esta escalera?",
+        "promptFr": "Dis que tu l’as empruntée au voisin du deuxième.",
+        "keywords": [
+          [
+            "pedido prestada",
+            "pedido prestado",
+            "pedi prestada",
+            "pedi prestado",
+            "me la ha prestado",
+            "me la presto",
+            "me la ha dejado",
+            "me la dejo"
+          ],
+          [
+            "vecino"
+          ]
+        ],
+        "modelEs": "Se la he pedido prestada al vecino del segundo."
       }
     ]
   },
@@ -48,7 +1637,7 @@
     "level": "B1",
     "stageId": "cordoba",
     "tags": [
-      "voisins"
+      "services"
     ],
     "source": "core",
     "cloze": [
@@ -72,10 +1661,451 @@
         "keywords": [
           [
             "te la presto",
-            "te la dejo"
+            "te la dejo",
+            "la presto",
+            "la dejo"
           ]
         ],
         "modelEs": "Sí, te la presto."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:me-lo-dejas",
+    "kind": "phrase",
+    "es": "¿me lo dejas?",
+    "fr": "tu me le prêtes ?",
+    "accept": [
+      "¿me lo prestas?"
+    ],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Qué libro tan interesante. ¿Me lo ___?",
+        "fr": "Quel livre intéressant. Tu me le prêtes ?",
+        "answer": "dejas",
+        "accept": [
+          "prestas"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu peux me prêter ta voiture samedi ?",
+        "es": "¿Me dejas tu coche el sábado?",
+        "accept": [
+          "¿Me prestas tu coche el sábado?",
+          "¿Me puedes dejar tu coche el sábado?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Este es el libro del que te hablé.",
+        "promptFr": "Demande-lui s’il peut te le prêter.",
+        "keywords": [
+          [
+            "me lo dejas",
+            "me lo prestas",
+            "me lo puedes dejar",
+            "puedes dejarmelo",
+            "me lo puedes prestar",
+            "puedes prestarmelo"
+          ]
+        ],
+        "modelEs": "¿Me lo dejas?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:devuelvemelo",
+    "kind": "phrase",
+    "es": "devuélvemelo",
+    "fr": "rends-le-moi",
+    "accept": [
+      "devuélvemela"
+    ],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Te dejo el libro, pero ___ antes del lunes.",
+        "fr": "Je te prête le livre, mais rends-le-moi avant lundi.",
+        "answer": "devuélvemelo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Garde-le, tu me le rendras la semaine prochaine.",
+        "es": "Quédatelo, ya me lo devolverás la semana que viene.",
+        "accept": [
+          "Quédatelo, me lo devuelves la semana que viene.",
+          "Quédatelo, ya me lo devolverás la próxima semana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te devuelvo hoy el taladro?",
+        "promptFr": "Dis-lui que non : il peut te le rendre demain.",
+        "keywords": [
+          [
+            "me lo devuelves",
+            "me lo das",
+            "devuelvemelo",
+            "devolvermelo",
+            "me lo traes"
+          ],
+          [
+            "manana"
+          ]
+        ],
+        "modelEs": "No, me lo devuelves mañana."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:se-lo-digo",
+    "kind": "phrase",
+    "es": "se lo digo",
+    "fr": "je le lui dis",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Tu hermana no lo sabe? Yo ___ lo digo.",
+        "fr": "Ta sœur ne le sait pas ? Je le lui dis, moi.",
+        "answer": "se"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Si tu veux, je le lui dis ce soir.",
+        "es": "Si quieres, se lo digo esta noche.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El vecino del cuarto no sabe nada de la junta.",
+        "promptFr": "Dis que tu le lui dis aujourd’hui.",
+        "keywords": [
+          [
+            "se lo digo",
+            "voy a decirselo",
+            "se lo voy a decir",
+            "se lo dire",
+            "le digo",
+            "le aviso",
+            "lo aviso"
+          ],
+          [
+            "hoy"
+          ]
+        ],
+        "modelEs": "Se lo digo hoy."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:voy-a-decirselo",
+    "kind": "phrase",
+    "es": "voy a decírselo",
+    "fr": "je vais le lui dire",
+    "accept": [
+      "se lo voy a decir"
+    ],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Los del cuarto hacen mucho ruido. Voy a ___.",
+        "fr": "Ceux du quatrième font beaucoup de bruit. Je vais le leur dire.",
+        "answer": "decírselo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je vais le leur dire poliment.",
+        "es": "Voy a decírselo con educación.",
+        "accept": [
+          "Se lo voy a decir con educación.",
+          "Voy a decírselo educadamente.",
+          "Se lo voy a decir educadamente."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Les has dicho algo a los del cuarto?",
+        "promptFr": "Dis que pas encore, mais que tu vas le leur dire demain.",
+        "keywords": [
+          [
+            "voy a decirselo",
+            "se lo voy a decir",
+            "se lo digo",
+            "se lo dire",
+            "voy a decirles",
+            "les voy a decir"
+          ],
+          [
+            "manana"
+          ]
+        ],
+        "modelEs": "Todavía no, pero voy a decírselo mañana."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:se-las-doy",
+    "kind": "phrase",
+    "es": "se las doy",
+    "fr": "je les lui donne",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Las llaves? Se ___ doy al portero.",
+        "fr": "Les clés ? Je les donne au gardien.",
+        "answer": "las"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je lui laisse les clés avant de partir.",
+        "es": "Le dejo las llaves antes de irme.",
+        "accept": [
+          "Le dejo las llaves antes de marcharme."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y las llaves del trastero? ¿Las tienes tú?",
+        "promptFr": "Dis que non, tu les as données au gardien.",
+        "keywords": [
+          [
+            "se las he dado",
+            "se las di",
+            "las he dado",
+            "las di",
+            "las tiene"
+          ],
+          [
+            "portero",
+            "conserje"
+          ]
+        ],
+        "modelEs": "No, se las he dado al portero."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:te-lo-agradezco",
+    "kind": "phrase",
+    "es": "te lo agradezco",
+    "fr": "je t’en remercie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Gracias por regar las plantas, te ___ agradezco mucho.",
+        "fr": "Merci d’avoir arrosé les plantes, je t’en remercie beaucoup.",
+        "answer": "lo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Merci pour le dîner, nous vous en remercions.",
+        "es": "Gracias por la cena, os lo agradecemos.",
+        "accept": [
+          "Gracias por la cena, se lo agradecemos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No te preocupes, yo te riego las plantas mientras estás fuera.",
+        "promptFr": "Dis-lui que tu l’en remercies beaucoup.",
+        "keywords": [
+          [
+            "te lo agradezco",
+            "gracias",
+            "muchas gracias"
+          ]
+        ],
+        "modelEs": "Te lo agradezco mucho."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:echar-una-mano",
+    "kind": "phrase",
+    "es": "echar una mano",
+    "fr": "donner un coup de main",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Me echas una ___ con estas cajas?",
+        "fr": "Tu me donnes un coup de main avec ces cartons ?",
+        "answer": "mano"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les voisins nous ont donné un coup de main pour le déménagement.",
+        "es": "Los vecinos nos echaron una mano con la mudanza.",
+        "accept": [
+          "Los vecinos nos han echado una mano con la mudanza."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Uf, estas bolsas pesan mucho.",
+        "promptFr": "Propose-lui un coup de main.",
+        "keywords": [
+          [
+            "te echo una mano",
+            "te ayudo",
+            "echo una mano",
+            "te las llevo",
+            "te las subo"
+          ]
+        ],
+        "modelEs": "¿Te echo una mano?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:hacer-un-favor",
+    "kind": "phrase",
+    "es": "hacer un favor",
+    "fr": "rendre un service",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Me haces un ___? Necesito sal.",
+        "fr": "Tu me rends un service ? J’ai besoin de sel.",
+        "answer": "favor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon voisin m’a rendu un grand service.",
+        "es": "Mi vecino me ha hecho un gran favor.",
+        "accept": [
+          "Mi vecino me hizo un gran favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Oye, ¿me puedes hacer un favor?",
+        "promptFr": "Dis que oui, bien sûr, et demande-lui ce dont il a besoin.",
+        "keywords": [
+          [
+            "claro",
+            "por supuesto",
+            "vale",
+            "si"
+          ],
+          [
+            "que necesitas",
+            "dime",
+            "que quieres",
+            "que te hace falta"
+          ]
+        ],
+        "modelEs": "Sí, claro. ¿Qué necesitas?"
+      }
+    ]
+  },
+  {
+    "id": "cordoba:devolver-el-favor",
+    "kind": "phrase",
+    "es": "devolver el favor",
+    "fr": "rendre la pareille",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "services"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Gracias por todo; un día te devuelvo el ___.",
+        "fr": "Merci pour tout ; un jour, je te rendrai la pareille.",
+        "answer": "favor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu m’as rendu service, je veux te rendre la pareille.",
+        "es": "Me hiciste un favor y quiero devolvértelo.",
+        "accept": [
+          "Me has hecho un favor y quiero devolvértelo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Gracias por regarme las plantas.",
+        "promptFr": "Dis que c’est normal : lui aussi t’a rendu service le mois dernier.",
+        "keywords": [
+          [
+            "me ayudaste",
+            "me echaste una mano",
+            "me hiciste un favor",
+            "me has ayudado",
+            "me has hecho un favor"
+          ],
+          [
+            "mes pasado"
+          ]
+        ],
+        "modelEs": "Es normal, tú también me ayudaste el mes pasado."
       }
     ]
   }
