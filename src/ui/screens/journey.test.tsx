@@ -46,7 +46,11 @@ describe('MapScreen', () => {
     render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
     const stages = await screen.findAllByRole('listitem')
     const madrid = engine.content.items.filter((i) => i.stageId === 'madrid' && i.kind !== 'verb').length
+    // Saison 2 repliée tant que Málaga n'est pas réussie.
     expect(stages).toHaveLength(10)
+    expect(screen.getByRole('heading', { name: 'Saison 1 : le voyage' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).toBeInTheDocument()
+    expect(screen.getByText('S’ouvre quand tu as réussi Málaga.')).toBeInTheDocument()
     expect(stages[0]).toHaveTextContent('En cours')
     expect(stages[0]).toHaveTextContent(`0 mots sur ${madrid} bien installés`)
     expect(stages[0]).toHaveAttribute('aria-current', 'step')
@@ -55,6 +59,22 @@ describe('MapScreen', () => {
     expect(stages[9]).toHaveTextContent('Verrouillée')
     expect(screen.queryByText('Bientôt')).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Jouer la scène' })).not.toBeInTheDocument()
+  })
+
+  it('saison 1 réussie : la saison 2 se déplie, Zaragoza en cours', async () => {
+    const { engine } = await makeEngine()
+    for (const stage of engine.content.stages.filter((s) => s.season === 1)) {
+      await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
+    }
+    render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
+    const stages = await screen.findAllByRole('listitem')
+    expect(stages).toHaveLength(20)
+    expect(stages[10]).toHaveTextContent('Zaragoza')
+    expect(stages[10]).toHaveTextContent('En cours')
+    expect(stages[10]).toHaveAttribute('aria-current', 'step')
+    expect(stages[11]).toHaveTextContent('Verrouillée')
+    expect(stages[12]).toHaveTextContent('Bientôt')
+    expect(screen.queryByText(/S’ouvre quand/)).not.toBeInTheDocument()
   })
 
   it('scène disponible : bouton « Jouer la scène »', async () => {
@@ -77,7 +97,7 @@ describe('accueil — carte postale', () => {
     expect(screen.queryByText(/Étape 1/)).not.toBeInTheDocument()
   })
 
-  it('dernière étape réussie : le voyage est terminé', async () => {
+  it('Málaga réussie : la saison 2 s’annonce, Zaragoza devient l’étape en cours, la jauge B1 apparaît', async () => {
     const { engine } = await makeEngine()
     await engine.finishScene('madrid', [3, 3, 3, 3], t0)
     await engine.finishScene('toledo', [3, 3, 3, 3], t0)
@@ -91,8 +111,21 @@ describe('accueil — carte postale', () => {
     expect((await engine.homeStats(t0)).journeyDone).toBe(false)
     await engine.finishScene('malaga', [3, 3, 3, 3, 3, 3], t0)
     render(<App engine={engine} />)
-    expect(await screen.findByText('Voyage terminé, ¡enhorabuena ! Tes révisions continuent chaque jour.')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Málaga — ¿Qué pasó?' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Zaragoza — Buscar piso' })).toBeInTheDocument()
+    expect(screen.getByText('B1 : 0 %')).toBeInTheDocument()
+    expect((await engine.homeStats(t0)).journeyDone).toBe(false)
+  })
+
+  it('l’annonce disparaît dès qu’un mot de Zaragoza a été vu', async () => {
+    const { engine } = await makeEngine()
+    for (const stage of engine.content.stages.filter((s) => s.season === 1)) {
+      await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
+    }
+    expect((await engine.homeStats(t0)).season2Announce).toBe(true)
+    const first = engine.content.items.find((i) => i.stageId === 'zaragoza' && i.kind !== 'verb')!
+    await engine.discover(first.id, t0)
+    expect(await engine.homeStats(t0)).toMatchObject({ season2Open: true, season2Announce: false })
   })
 })
 

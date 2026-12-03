@@ -1,11 +1,18 @@
 import type { Item, Person, Tense, Verb } from './types'
 
-export const TENSES: Tense[] = ['presente', 'perfecto', 'indefinido']
+export const TENSES: Tense[] = ['presente', 'perfecto', 'indefinido', 'imperfecto', 'futuro', 'condicional', 'subjuntivo']
+
+/** Temps introduits par la saison 2 : leurs cartes sont de niveau B1, quel que soit le verbe (saison 2 § 2). */
+export const B1_TENSES: ReadonlySet<Tense> = new Set(['imperfecto', 'futuro', 'condicional', 'subjuntivo'])
 
 export const TENSE_LABELS: Record<Tense, string> = {
   presente: 'présent',
   perfecto: 'passé composé',
   indefinido: 'passé simple (indefinido)',
+  imperfecto: 'imparfait',
+  futuro: 'futur',
+  condicional: 'conditionnel',
+  subjuntivo: 'subjonctif présent',
 }
 
 /** Libellé affiché et pronoms acceptés devant la forme, pour chaque personne. */
@@ -31,7 +38,7 @@ export function verbItems(verb: Verb): Item[] {
     es: verb.infinitive,
     fr: `${verb.fr} — ${TENSE_LABELS[tense]}`,
     accept: [],
-    level: verb.level,
+    level: B1_TENSES.has(tense) ? 'B1' : verb.level,
     stageId: verb.stageId,
     tags: [...verb.tags, tense, `${tense}-${verb.irregular ? 'irregular' : 'regular'}`],
     source: 'core',

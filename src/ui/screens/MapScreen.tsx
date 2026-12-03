@@ -29,6 +29,12 @@ export function stageStatus(view: StageView): string {
   }
 }
 
+/** Sections de la carte, une par saison (saison 2 § 3). */
+const SEASONS = [
+  { season: 1, title: 'Saison 1 : le voyage' },
+  { season: 2, title: 'Saison 2 : la nouvelle vie' },
+] as const
+
 const STATE_LABEL: Record<StageView['state'], string> = {
   done: 'Réussie',
   open: 'En cours',
@@ -87,55 +93,87 @@ export function MapScreen({ engine, onBack, onScene, onConversation }: Props) {
       )}
       {!journey && !failed && <p className="muted">Chargement du voyage…</p>}
 
-      {journey && (
-        <ol className="map">
-          {journey.stages.map((view) => (
-            <li key={view.stage.id} className={`map-stage map-${view.state}`} aria-current={view === journey.current ? 'step' : undefined}>
-              <span className="map-number" aria-hidden="true">
-                {view.stage.order}
-              </span>
-              <div className="stack-tight">
-                <span className="eyebrow">{STATE_LABEL[view.state]}</span>
-                <h2>
-                  {view.stage.city} — <span lang="es">{view.stage.title}</span>
-                </h2>
-                <p className="muted">{view.stage.theme}</p>
-                <p className="map-grammar">Grammaire : {view.stage.grammar}</p>
-                {view.state === 'open' && (
-                  <div
-                    className="progress"
-                    role="progressbar"
-                    aria-label="Mots bien installés"
-                    aria-valuemin={0}
-                    aria-valuemax={view.itemCount}
-                    aria-valuenow={view.readyCount}
-                  >
-                    <div style={{ width: `${Math.round(view.ratio * 100)}%` }} />
-                  </div>
-                )}
-                <p>{stageStatus(view)}</p>
-                {view.sceneAvailable && (
-                  <button type="button" className="btn btn-primary" onClick={() => onScene(view.stage.id)}>
-                    Jouer la scène
-                  </button>
-                )}
-                {(() => {
-                  const mission = missions.get(view.stage.id)
-                  if (!mission?.available || !onConversation) return null
-                  return (
-                    <>
-                      {mission.doneAt && <p className="muted">Mission réussie le {formatDate(mission.doneAt)}.</p>}
-                      <button type="button" className="btn" onClick={() => onConversation(view.stage.id)}>
-                        Parler avec {mission.mission.character.name}
-                      </button>
-                    </>
-                  )
-                })()}
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
+      {journey &&
+        SEASONS.map(({ season, title }) => {
+          const views = journey.stages.filter((view) => view.stage.season === season)
+          if (views.length === 0) return null
+          const started = views.some((view) => view.state === 'open' || view.state === 'done')
+          const previous = journey.stages.filter((view) => view.stage.season < season).at(-1)
+          return (
+            <section key={season} className="map-season" aria-labelledby={`saison-${season}`}>
+              <h2 id={`saison-${season}`}>{title}</h2>
+              {started || !previous ? (
+                <ol className="map">
+                  {views.map((view) => (
+                    <StageCard
+                      key={view.stage.id}
+                      view={view}
+                      current={view === journey.current}
+                      mission={onConversation ? missions.get(view.stage.id) : undefined}
+                      onScene={onScene}
+                      onConversation={onConversation}
+                    />
+                  ))}
+                </ol>
+              ) : (
+                <p className="muted">S’ouvre quand tu as réussi {previous.stage.city}.</p>
+              )}
+            </section>
+          )
+        })}
     </main>
+  )
+}
+
+interface StageCardProps {
+  view: StageView
+  current: boolean
+  mission: MissionView | undefined
+  onScene: (stageId: string) => void
+  onConversation?: (stageId: string) => void
+}
+
+/** Une étape de la carte : état, thème, grammaire, progression, scène et conversation. */
+function StageCard({ view, current, mission, onScene, onConversation }: StageCardProps) {
+  return (
+    <li className={`map-stage map-${view.state}`} aria-current={current ? 'step' : undefined}>
+      <span className="map-number" aria-hidden="true">
+        {view.stage.order}
+      </span>
+      <div className="stack-tight">
+        <span className="eyebrow">{STATE_LABEL[view.state]}</span>
+        <h3>
+          {view.stage.city} — <span lang="es">{view.stage.title}</span>
+        </h3>
+        <p className="muted">{view.stage.theme}</p>
+        <p className="map-grammar">Grammaire : {view.stage.grammar}</p>
+        {view.state === 'open' && (
+          <div
+            className="progress"
+            role="progressbar"
+            aria-label="Mots bien installés"
+            aria-valuemin={0}
+            aria-valuemax={view.itemCount}
+            aria-valuenow={view.readyCount}
+          >
+            <div style={{ width: `${Math.round(view.ratio * 100)}%` }} />
+          </div>
+        )}
+        <p>{stageStatus(view)}</p>
+        {view.sceneAvailable && (
+          <button type="button" className="btn btn-primary" onClick={() => onScene(view.stage.id)}>
+            Jouer la scène
+          </button>
+        )}
+        {mission?.available && onConversation && (
+          <>
+            {mission.doneAt && <p className="muted">Mission réussie le {formatDate(mission.doneAt)}.</p>}
+            <button type="button" className="btn" onClick={() => onConversation(view.stage.id)}>
+              Parler avec {mission.mission.character.name}
+            </button>
+          </>
+        )}
+      </div>
+    </li>
   )
 }

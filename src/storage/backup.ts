@@ -107,7 +107,7 @@ export function parseBackup(text: string): Backup {
     row.id.startsWith('user:') &&
     isString(row.es) &&
     isString(row.fr) &&
-    (row.level === 'A1' || row.level === 'A2') &&
+    (row.level === 'A1' || row.level === 'A2' || row.level === 'B1') &&
     row.source === 'user' &&
     isString(row.createdAt) &&
     isStringList(row.tags) &&

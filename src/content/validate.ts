@@ -1,4 +1,4 @@
-import type { Item, Mission, Scene, Verb } from './types'
+import { LEVELS, type Item, type Mission, type Scene, type Stage, type Verb } from './types'
 import { TENSES } from './verbs'
 
 export interface ValidationResult {
@@ -22,7 +22,7 @@ export function validateItem(raw: unknown): string | null {
   if (!KINDS.includes(r.kind as string)) return `${id} : kind invalide`
   if (!isText(r.es) || !isText(r.fr)) return `${id} : es ou fr manquant`
   if (!isTextList(r.accept)) return `${id} : accept doit être une liste`
-  if (r.level !== 'A1' && r.level !== 'A2') return `${id} : level invalide`
+  if (!LEVELS.includes(r.level as Item['level'])) return `${id} : level invalide`
   if (!isText(r.stageId)) return `${id} : stageId manquant`
   if (!isTextList(r.tags)) return `${id} : tags doit être une liste`
   if (!SOURCES.includes(r.source as string)) return `${id} : source invalide`
@@ -68,7 +68,7 @@ export function validateVerb(raw: unknown): string | null {
   const id = r.id
   if (!isText(r.infinitive) || !isText(r.fr)) return `${id} : infinitif ou fr manquant`
   if (typeof r.irregular !== 'boolean') return `${id} : irregular invalide`
-  if (r.level !== 'A1' && r.level !== 'A2') return `${id} : level invalide`
+  if (!LEVELS.includes(r.level as Item['level'])) return `${id} : level invalide`
   if (!isText(r.stageId)) return `${id} : stageId manquant`
   if (!isTextList(r.tags)) return `${id} : tags doit être une liste`
   const forms = r.forms as Record<string, unknown> | undefined
@@ -203,4 +203,16 @@ export function validateMissions(raws: unknown[]): { missions: Mission[]; errors
     missions.push(mission)
   }
   return { missions, errors }
+}
+
+/** Erreurs de la liste des étapes : ordres 1, 2, 3… sans trou, saison 1 ou 2 qui ne redescend jamais. */
+export function validateStages(stages: Stage[]): string[] {
+  const errors: string[] = []
+  const sorted = [...stages].sort((a, b) => a.order - b.order)
+  sorted.forEach((stage, index) => {
+    if (stage.order !== index + 1) errors.push(`${stage.id} : ordre ${stage.order}, attendu ${index + 1}`)
+    if (stage.season !== 1 && stage.season !== 2) errors.push(`${stage.id} : saison invalide`)
+    else if (index > 0 && stage.season < sorted[index - 1].season) errors.push(`${stage.id} : saison 1 après la saison 2`)
+  })
+  return errors
 }

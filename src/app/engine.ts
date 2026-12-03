@@ -110,6 +110,10 @@ export interface HomeStats {
   placementOffered: boolean
   /** Jauge de niveau : part des items maîtrisés et niveau atteint (spec § 5.7). */
   levels: Record<Level, LevelGauge>
+  /** La saison 2 est ouverte : sa première étape est débloquée (la jauge B1 s'affiche). */
+  season2Open: boolean
+  /** Annonce de la saison 2 : ouverte, et aucun item de sa première étape n'a encore été vu. */
+  season2Announce: boolean
 }
 
 export interface StartedSession {
@@ -517,6 +521,10 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
         }),
         journey.stages.map((view) => ({ order: view.stage.order, done: view.state === 'done' })),
       )
+      const firstOfSeason2 = journey.stages.find((view) => view.stage.season === 2)
+      const season2Open = firstOfSeason2 !== undefined && (firstOfSeason2.state === 'open' || firstOfSeason2.state === 'done')
+      const season2Announce =
+        season2Open && !states.some((s) => content.itemsById.get(s.itemId)?.stageId === firstOfSeason2.stage.id)
       return {
         due: open.filter((s) => new Date(s.card.dueAt).getTime() <= now.getTime()).length,
         newAvailable: introducible(introduced).length,
@@ -530,6 +538,8 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
         journeyDone: journey.stages.every((view) => view.state === 'done'),
         placementOffered: placements.length === 0 && states.length === 0 && !sessions.some(isFinished),
         levels,
+        season2Open,
+        season2Announce,
       }
     },
 
@@ -801,8 +811,9 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
     async placementPlan() {
       const { states, journey } = await currentJourney()
       const introduced = new Set(states.map((s) => s.itemId))
+      // Le test ne porte que sur la saison 1 (saison 2 § 1).
       const candidates = journey.stages
-        .filter((view) => view.state !== 'soon')
+        .filter((view) => view.state !== 'soon' && view.stage.season === 1)
         .map((view) => {
           const fresh = content.items.filter((item) => item.stageId === view.stage.id && !introduced.has(item.id))
           const tense = tenseOfStage(view.stage.order)
@@ -818,7 +829,7 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
     async finishPlacement(played, answers, now) {
       const { states, records, journey } = await currentJourney()
       const done = new Set(journey.stages.filter((view) => view.state === 'done').map((view) => view.stage.id))
-      const order = journey.stages.filter((view) => view.state !== 'soon').map((view) => view.stage.id)
+      const order = journey.stages.filter((view) => view.state !== 'soon' && view.stage.season === 1).map((view) => view.stage.id)
       const result = placementResult(played, answers, order, done, (exercise) => DEFAULT_MS[exercise])
       const introduced = new Set(states.map((s) => s.itemId))
       for (const itemId of result.knownItemIds) {

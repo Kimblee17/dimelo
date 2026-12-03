@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest'
+import { b1Forms } from './tenses'
+
+describe('b1Forms', () => {
+  it('verbe régulier en -ar, -er, -ir', () => {
+    expect(b1Forms('hablar', 'hablo')).toEqual({
+      imperfecto: ['hablaba', 'hablabas', 'hablaba', 'hablábamos', 'hablabais', 'hablaban'],
+      futuro: ['hablaré', 'hablarás', 'hablará', 'hablaremos', 'hablaréis', 'hablarán'],
+      condicional: ['hablaría', 'hablarías', 'hablaría', 'hablaríamos', 'hablaríais', 'hablarían'],
+      subjuntivo: ['hable', 'hables', 'hable', 'hablemos', 'habléis', 'hablen'],
+    })
+    expect(b1Forms('comer', 'como').subjuntivo).toEqual(['coma', 'comas', 'coma', 'comamos', 'comáis', 'coman'])
+    expect(b1Forms('vivir', 'vivo').imperfecto).toEqual(['vivía', 'vivías', 'vivía', 'vivíamos', 'vivíais', 'vivían'])
+  })
+
+  it('irréguliers : imparfait (ser, ir, ver), futur (tener, decir), subjonctif (ser, ir, dar)', () => {
+    expect(b1Forms('ser', 'soy').imperfecto[3]).toBe('éramos')
+    expect(b1Forms('ir', 'voy').imperfecto[0]).toBe('iba')
+    expect(b1Forms('ver', 'veo').imperfecto[0]).toBe('veía')
+    expect(b1Forms('tener', 'tengo').futuro[0]).toBe('tendré')
+    expect(b1Forms('decir', 'digo').condicional[0]).toBe('diría')
+    expect(b1Forms('ir', 'voy').subjuntivo[0]).toBe('vaya')
+    expect(b1Forms('dar', 'doy').subjuntivo).toEqual(['dé', 'des', 'dé', 'demos', 'deis', 'den'])
+  })
+
+  it('subjonctif : radical du yo (hagamos, conozcamos), diphtongue (queramos), e → i (pidamos)', () => {
+    expect(b1Forms('hacer', 'hago').subjuntivo).toEqual(['haga', 'hagas', 'haga', 'hagamos', 'hagáis', 'hagan'])
+    expect(b1Forms('conocer', 'conozco').subjuntivo[3]).toBe('conozcamos')
+    expect(b1Forms('querer', 'quiero').subjuntivo).toEqual(['quiera', 'quieras', 'quiera', 'queramos', 'queráis', 'quieran'])
+    expect(b1Forms('pedir', 'pido').subjuntivo[3]).toBe('pidamos')
+    expect(b1Forms('preferir', 'prefiero').subjuntivo[4]).toBe('prefiráis')
+  })
+
+  it('orthographe devant e : busque, pague, cruce, juegue / juguemos', () => {
+    expect(b1Forms('buscar', 'busco').subjuntivo[0]).toBe('busque')
+    expect(b1Forms('pagar', 'pago').subjuntivo[0]).toBe('pague')
+    expect(b1Forms('cruzar', 'cruzo').subjuntivo[0]).toBe('cruce')
+    expect(b1Forms('jugar', 'juego').subjuntivo.slice(0, 4)).toEqual(['juegue', 'juegues', 'juegue', 'juguemos'])
+  })
+
+  it('verbe pronominal : pronom devant chaque forme', () => {
+    expect(b1Forms('levantarse', 'me levanto').imperfecto[0]).toBe('me levantaba')
+    expect(b1Forms('vestirse', 'me visto').subjuntivo[3]).toBe('nos vistamos')
+    expect(b1Forms('acostarse', 'me acuesto').subjuntivo).toEqual([
+      'me acueste', 'te acuestes', 'se acueste', 'nos acostemos', 'os acostéis', 'se acuesten',
+    ])
+  })
+})

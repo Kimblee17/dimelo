@@ -88,5 +88,23 @@
       { "id": "relato", "fr": "Raconter ce qui s’est passé (indefinido : me caí, fui…)" },
       { "id": "consejo", "fr": "Demander ce que tu dois faire" }
     ],
-    "openingEs": "Buenas tardes. Siéntese, por favor. ¿Qué le ha pasado?" }
+    "openingEs": "Buenas tardes. Siéntese, por favor. ¿Qué le ha pasado?" },
+  { "id": "zaragoza:mision", "stageId": "zaragoza", "character": { "name": "Andrés", "roleFr": "agent immobilier" },
+    "settingFr": "Tu appelles une agence immobilière de Saragosse pour trouver un appartement à louer.",
+    "goalFr": "Trouve un appartement qui te convient.",
+    "steps": [
+      { "id": "buscar", "fr": "Décrire l’appartement que tu cherches (pièces, quartier, budget)" },
+      { "id": "comparar", "fr": "Comparer les deux appartements qu’Andrés te propose" },
+      { "id": "visita", "fr": "Demander quand tu peux visiter celui que tu préfères" }
+    ],
+    "openingEs": "Inmobiliaria Ebro, buenos días. ¿En qué puedo ayudarle?" },
+  { "id": "cordoba:mision", "stageId": "cordoba", "character": { "name": "Pilar", "roleFr": "ta voisine du rez-de-chaussée" },
+    "settingFr": "Dans la cour fleurie de ton immeuble à Cordoue, ta voisine part une semaine et te demande un service.",
+    "goalFr": "Organise le service que ta voisine te demande.",
+    "steps": [
+      { "id": "aceptar", "fr": "Accepter de l’aider et demander ce qu’il faut faire" },
+      { "id": "llaves", "fr": "Demander quand elle te donne les clés" },
+      { "id": "correo", "fr": "Lui proposer de lui garder son courrier" }
+    ],
+    "openingEs": "¡Hola! Oye, me voy una semana a casa de mi hija. ¿Me puedes hacer un favor?" }
 ]

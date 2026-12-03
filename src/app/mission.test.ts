@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { buildContent, loadContent } from '../content'
 import missionsJson from '../content/missions.json'
+import scenesJson from '../content/scenes.json'
 import stagesJson from '../content/stages.json'
 import type { Stage } from '../content/types'
 import { validateMission } from '../content/validate'
@@ -19,10 +20,11 @@ async function setup() {
 }
 
 describe('contenu — missions', () => {
-  it('une mission valide par étape du voyage', () => {
-    const { content, errors } = buildContent(stagesJson as Stage[], [], [], [], [...missionsJson])
+  it('une mission valide par étape de la saison 1 et par étape de la saison 2 qui a une scène', () => {
+    const { content, errors } = buildContent(stagesJson as Stage[], [], [], [...scenesJson], [...missionsJson])
     expect(errors).toEqual([])
-    expect([...content.missionsByStage.keys()]).toEqual(content.stages.map((s) => s.id))
+    const expected = content.stages.filter((s) => s.season === 1 || content.scenesByStage.has(s.id)).map((s) => s.id)
+    expect([...content.missionsByStage.keys()]).toEqual(expected)
   })
 
   it('refuse une mission incomplète ou aux sous-objectifs en double', () => {
@@ -68,7 +70,7 @@ describe('engine — mode IA', () => {
   it('missions : seule Madrid est ouverte au départ', async () => {
     const { engine } = await setup()
     const missions = await engine.missions()
-    expect(missions).toHaveLength(10)
+    expect(missions).toHaveLength(engine.content.missionsByStage.size)
     expect(missions.filter((m) => m.available).map((m) => m.stage.id)).toEqual(['madrid'])
   })
 

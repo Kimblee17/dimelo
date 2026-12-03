@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cordoba:el-rellano",
+    "kind": "word",
+    "es": "el rellano",
+    "fr": "le palier",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Te espero en el ___.",
+        "fr": "Je t'attends sur le palier.",
+        "answer": "rellano"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le vélo du voisin est sur le palier.",
+        "es": "La bici del vecino está en el rellano.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está el paquete?",
+        "promptFr": "Dis qu'il est sur le palier.",
+        "keywords": [
+          [
+            "rellano"
+          ]
+        ],
+        "modelEs": "Está en el rellano."
+      }
+    ]
+  },
+  {
+    "id": "cordoba:te-lo-presto",
+    "kind": "phrase",
+    "es": "te lo presto",
+    "fr": "je te le prête",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cordoba",
+    "tags": [
+      "voisins"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Si necesitas el libro, te ___ presto.",
+        "fr": "Si tu as besoin du livre, je te le prête.",
+        "answer": "lo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je te le rends demain.",
+        "es": "Te lo devuelvo mañana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Me dejas tu bici?",
+        "promptFr": "Dis que oui, tu la lui prêtes.",
+        "keywords": [
+          [
+            "te la presto",
+            "te la dejo"
+          ]
+        ],
+        "modelEs": "Sí, te la presto."
+      }
+    ]
+  }
+]

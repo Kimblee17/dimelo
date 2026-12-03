@@ -5,6 +5,10 @@ export const TENSE_STAGE: Record<Tense, StageId> = {
   presente: 'madrid',
   perfecto: 'salamanca',
   indefinido: 'malaga',
+  imperfecto: 'oviedo',
+  futuro: 'pamplona',
+  condicional: 'palma',
+  subjuntivo: 'santander',
 }
 
 /** Une conjugaison n'est demandée que si son temps a été introduit par une étape débloquée (spec § 5.7). */

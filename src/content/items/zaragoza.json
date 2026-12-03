@@ -1,0 +1,87 @@
+[
+  {
+    "id": "zaragoza:el-alquiler",
+    "kind": "word",
+    "es": "el alquiler",
+    "fr": "le loyer",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ es de seiscientos euros.",
+        "fr": "Le loyer est de six cents euros.",
+        "answer": "alquiler"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le loyer est moins cher ici.",
+        "es": "El alquiler es más barato aquí.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuánto pagas de alquiler?",
+        "promptFr": "Dis que tu paies cinq cents euros de loyer.",
+        "keywords": [
+          [
+            "pago"
+          ],
+          [
+            "quinientos"
+          ]
+        ],
+        "modelEs": "Pago quinientos euros de alquiler."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:mas-que",
+    "kind": "phrase",
+    "es": "más… que",
+    "fr": "plus… que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este piso es ___ grande que el otro.",
+        "fr": "Cet appartement est plus grand que l'autre.",
+        "answer": "más"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma chambre est plus petite que la tienne.",
+        "es": "Mi habitación es más pequeña que la tuya.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué piso prefieres?",
+        "promptFr": "Dis que tu préfères celui-ci, il est plus lumineux.",
+        "keywords": [
+          [
+            "prefiero"
+          ],
+          [
+            "mas luminoso"
+          ]
+        ],
+        "modelEs": "Prefiero este, es más luminoso."
+      }
+    ]
+  }
+]

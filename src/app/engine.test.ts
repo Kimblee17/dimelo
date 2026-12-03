@@ -204,7 +204,9 @@ describe('engine — bilan et accueil', () => {
       stage: expect.objectContaining({ state: 'open', stage: expect.objectContaining({ id: 'madrid' }) }),
       journeyDone: false,
       placementOffered: true,
-      levels: { A1: { ratio: 0, reached: false }, A2: { ratio: 0, reached: false } },
+      levels: { A1: { ratio: 0, reached: false }, A2: { ratio: 0, reached: false }, B1: { ratio: 0, reached: false } },
+      season2Open: false,
+      season2Announce: false,
     })
     await engine.discover('madrid:hola', t0)
     expect(await engine.homeStats(t0)).toMatchObject({ due: 1, newAvailable: total - 1, introduced: 1 })
@@ -593,9 +595,15 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     expect(state?.ladder).toBe(2)
     expect(new Date(state!.card.dueAt).getTime()).toBeGreaterThan(at(days(1)).getTime())
     expect((await repo.getState(plan[0].questions[5].itemId))?.ladder).toBe(1)
+    // Le test s'arrête à la saison 1 : la saison 2 s'ouvre, rien n'y est validé.
+    expect(plan.every((stage) => engine.content.stages.find((s) => s.id === stage.stageId)?.season === 1)).toBe(true)
     const journey = await engine.journey()
-    expect(journey.stages.map((s) => s.state)).toEqual(Array(10).fill('done'))
-    expect((await engine.homeStats(t0)).journeyDone).toBe(true)
+    expect(journey.stages.slice(0, 10).map((s) => s.state)).toEqual(Array(10).fill('done'))
+    expect(journey.stages.slice(10).every((s) => s.state !== 'done')).toBe(true)
+    const stats = await engine.homeStats(t0)
+    expect(stats.journeyDone).toBe(false)
+    expect(stats.season2Open).toBe(journey.stages[10].state === 'open')
+    expect(stats.season2Announce).toBe(stats.season2Open)
     expect(await repo.allPlacementLogs()).toHaveLength(1)
     expect((await engine.homeStats(t0)).placementOffered).toBe(false)
   })
@@ -603,15 +611,17 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
   it('étapes validées : leurs items non testés arrivent en rappel direct', async () => {
     const { engine } = await setup(() => 0.4)
     const plan = await engine.placementPlan()
-    await engine.finishPlacement(plan, allKnown(plan), t0)
+    const result = await engine.finishPlacement(plan, allKnown(plan), t0)
+    const validated = new Set(result.validatedStages)
     const { steps } = await engine.startSession(at(60))
-    // Les mots du carnet, hors voyage, ne sont pas concernés : ils sont découverts comme d'habitude.
-    const inJourney = (s: SessionStep) => 'itemId' in s && engine.content.itemsById.get(s.itemId)!.stageId !== 'carnet'
-    const fresh = steps.filter((s) => s.kind === 'exercise' && s.isNew && inJourney(s))
-    expect(fresh.length).toBeGreaterThan(0)
+    // Les mots du carnet, hors voyage, et ceux de la saison 2, qui vient de s'ouvrir, sont découverts comme d'habitude.
+    const inValidated = (s: SessionStep) => 'itemId' in s && validated.has(engine.content.itemsById.get(s.itemId)!.stageId)
+    const fresh = steps.filter((s) => s.kind === 'exercise' && s.isNew && inValidated(s))
     expect(fresh.every((s) => s.kind === 'exercise' && s.direct === true)).toBe(true)
     const discovered = steps.flatMap((s) => (s.kind === 'discover' ? [engine.content.itemsById.get(s.itemId)!.stageId] : []))
-    expect(discovered.every((stageId) => stageId === 'carnet')).toBe(true)
+    expect(discovered.some((stageId) => validated.has(stageId))).toBe(false)
+    // Zaragoza, étape en cours, fournit les premières nouveautés (spec § 5.3).
+    expect(discovered).toContain('zaragoza')
   })
 
   it('tout faux : rien n’est validé, le voyage reste à Madrid', async () => {
