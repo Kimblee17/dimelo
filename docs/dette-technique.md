@@ -81,3 +81,13 @@ Points relevés lors des revues de fin de jalon, à traiter au fil de l'eau quan
 - **ai** : dépense estimée au tarif du modèle demandé, même quand le repli côté serveur (`fallbacks`) a servi la réponse (`usage.iterations` non lu) ; écart faible et rare, le montant est déjà présenté comme une estimation
 - **ai** : une requête annulée (« Terminer », « Passer le bilan », délai de jugement) n'appelle pas `onUsage`, alors que l'API peut facturer les tokens déjà traités ; le crédit épuisé en 400 n'est reconnu que par le texte du message (« credit balance »), faute de code d'erreur dédié : à revoir si l'API en ajoute un
 - **ui** : le détail technique d'une erreur de l'IA n'est affiché que dans « Tester la clé », pas dans la conversation ni la correction fine
+
+## Dette technique relevée en M8
+
+- **scripts/tenses** (à régler au début de M9, avant d'écrire des verbes) : le générateur produit sans prévenir des formes fausses pour les verbes hors de ses règles : locutions (« echar de menos »), « reír », « averiguar », « oler » (huelo). Le faire échouer explicitement sur ces cas, ou les gérer, et relire chaque nouveau verbe
+- **content/validate** (début de M9) : sept temps imposés à chaque verbe, alors que « soler » n'a ni futur ni conditionnel courants : écarter les verbes défectifs, ou accepter des temps absents
+- **engine** : l'exclusion des temps B1 du rappel direct (`src/session/direct.ts`) n'a qu'un test unitaire ; écrire le test moteur quand Oviedo aura du contenu (l'imparfait se débloquera)
+- **engine** : `tenseOfStage` dépend de l'ordre des clés de `TENSE_STAGE` ; observer, une fois Oviedo débloquée, combien de cartes de conjugaison B1 (240 pour les verbes de la saison 1) arrivent dans les sessions
+- **ui** : la carte ne fait pas défiler jusqu'à l'étape en cours (20 étapes) ; aucun test d'interface ne vérifie l'absence de la jauge B1 et de l'annonce pendant la saison 1 (le moteur, lui, est testé)
+- **storage** : pas de test de sauvegarde avec un mot du carnet de niveau B1
+- **contenu** : mots-clés de `zaragoza:mejor-que` (« mejor » seul laisse passer « El otro es mejor ») et de `cordoba:quejarse` (« hablarles ») ; mots-clés à verbe nu insensibles à la négation (sans gravité : la réponse n'est qu'« incertaine »)

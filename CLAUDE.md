@@ -14,7 +14,7 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ## Reprendre le projet (lire ceci d'abord)
 
-**État au 2026-12-03** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android, 478 tests. **Tous les jalons v1 sont livrés ; la suite se choisit dans « Idées hors v1 » de `A_FAIRE.md`.**
+**État au 2026-12-03** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android. **Saison 2 (B1)** en cours (design `docs/superpowers/specs/2026-12-03-saison-2-design.md`) : M8 (moteur, étapes 11-12) fusionné sur `main`, en attente de mise en ligne et de vérification Android ; 20 étapes déclarées dont 12 avec contenu, 7 temps, 64 verbes, niveau B1, 494 tests. Ensuite M9 : contenu des étapes 13 à 20.
 
 **Quoi lire, dans l'ordre, et seulement si utile** :
 1. `A_FAIRE.md` (court) : prochaine étape et tâches ouvertes.
@@ -30,13 +30,13 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ### Carte du code (`src/`)
 
-- `content/` : contenu pédagogique en JSON (`items/<étape>.json`, `items/carnet.json` pour « Mon carnet », `verbs.json`, `scenes.json`, `stages.json`), thèmes de rafale (`themes.ts`), validation (`validate.ts`), phrases à trous (`fill.ts`), carnet et mots de l'utilisateur (`carnet.ts`), normalisation (`normalize.ts`).
+- `content/` : contenu pédagogique en JSON (`stages.json` : 20 étapes, champ `season` 1 ou 2 ; `items/<étape>.json`, `items/carnet.json` pour « Mon carnet », `verbs.json`, `scenes.json`, `stages.json`), thèmes de rafale (`themes.ts`), validation (`validate.ts`), phrases à trous (`fill.ts`), carnet et mots de l'utilisateur (`carnet.ts`), normalisation (`normalize.ts`).
 - Logique pure : `checker/` (vérification des réponses), `srs/` (FSRS), `ladder/` (paliers 1-4), `session/` (composeur), `challenges/` (défis), `journey/` (voyage), `placement/` (test de positionnement), `progression/` (série, jauge).
 - `storage/` : Dexie/IndexedDB (base en version 7 ; table `secrets` pour la clé API, hors sauvegarde), sauvegarde JSON. `speech/` : voix du navigateur.
 - `ai/` : client Claude (SDK chargé à la demande), prompts, lecture des sorties, coût, fausse IA (`?ia=fausse` en dev). `mission/` : déroulé des conversations et retour vers le SRS (pur). Missions dans `content/missions.json`.
 - `app/engine.ts` : orchestre logique et stockage pour l'interface ; `app/bootstrap.ts`.
 - `ui/` : `screens/` (Home, Session, Map, Scene, Placement, Settings, Done, Carnet, Conversation), `exercises/`, `challenges/`, `components/`.
-- `scripts/` (hors `src/`, Node 24) : `import-anki.ts`, `extract-pdf.ts`, `merge-curated.ts` ; sorties et lots curés dans `sources/out/` (jamais commités).
+- `scripts/` (hors `src/`, Node 24) : `import-anki.ts`, `extract-pdf.ts`, `merge-curated.ts`, `add-tenses.ts` (complète `verbs.json` avec les 4 temps de la saison 2, sans jamais remplacer un temps présent ; relire chaque nouveau verbe) ; sorties et lots curés dans `sources/out/` (jamais commités).
 
 ### Méthode de travail par jalon
 

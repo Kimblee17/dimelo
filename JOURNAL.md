@@ -15,8 +15,18 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | Étapes 3-10 | Contenu de Valencia à Málaga (60 verbes en tout) | ✅ 2026-12-01 | ci-dessous |
 | M6 | Contenu personnel : import Anki/PDF, 959 mots importés, « Mon carnet », ajout manuel | ✅ 2026-12-01 | ci-dessous |
 | M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | ✅ 2026-12-03 | ci-dessous |
+| M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | fusionné 2026-12-03 | ci-dessous |
 
 Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 391 tests au vert au dernier commit de contenu.
+
+---
+
+## 2026-12-03 — Fusion de M8 : saison 2, moteur et premières étapes
+
+- **Moteur** : champ `season` sur les étapes, niveau B1, 4 nouveaux temps (imparfait, futur, conditionnel, subjonctif présent) sur les 64 verbes, débloqués à Oviedo, Pamplona, Palma et Santander ; cartes de ces temps de niveau B1 et jamais en rappel direct après le test (`src/session/direct.ts`) ; test de positionnement limité à la saison 1 ; prompts de l'IA selon le niveau de l'étape ou de l'item.
+- **Interface** : carte en deux saisons (la saison 2 se déplie quand Málaga est réussie), annonce « Saison 2 : la nouvelle vie » et jauge B1 sur l'accueil.
+- **Contenu** : étapes 11 à 20 déclarées ; Zaragoza (51 items, comparatifs et COD) et Córdoba (45 items, COI et doubles pronoms) avec scènes, missions et verbes alquilar, mudarse, prestar, devolver. Générateur `scripts/add-tenses.ts` (changements de radical détectés depuis la forme « yo »).
+- Revues par sous-agents : contenu de chaque étape (mots-clés élargis là où ils refusaient des réponses naturelles), relecture de l'espagnol, revue du code (2 remarques importantes corrigées : rappel direct des cartes B1, test devenu vide), revue finale (prêt à fusionner, 5 remarques mineures en dette, section M8). 494 tests au vert.
 
 ---
 

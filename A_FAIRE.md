@@ -6,13 +6,13 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 prototypé (branche locale `m8-proto`, 490 tests au vert) et planifié (`docs/superpowers/plans/2026-12-03-m8-saison-2-moteur.md`). Prochaine étape : exécuter le plan (contenu de Zaragoza et Córdoba, relectures, fusion).
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 fusionné sur `main` (494 tests au vert). Prochaine étape : vérification en taille téléphone, mise en ligne (après accord), vérification Android ; puis M9, en commençant par la dette du générateur de conjugaisons (`docs/dette-technique.md`, section M8).
 
 ## Saison 2 (B1)
 
 - [x] Design validé
-- [ ] **M8 — Moteur et premières étapes** : champ `season`, niveau B1, 4 nouveaux temps sur les 60 verbes, carte en deux sections, annonce, jauge B1, test limité à la saison 1, niveau dans les prompts, étapes 11 (Zaragoza) et 12 (Córdoba)
-- [ ] **M9 — Contenu** : étapes 13 à 20, verbes B1, scènes, missions, thèmes (par lots de deux)
+- [ ] **M8 — Moteur et premières étapes** (fusionné, en attente de mise en ligne et de vérification Android) : champ `season`, niveau B1, 4 nouveaux temps sur les 60 verbes, carte en deux sections, annonce, jauge B1, test limité à la saison 1, niveau dans les prompts, étapes 11 (Zaragoza) et 12 (Córdoba)
+- [ ] **M9 — Contenu** : étapes 13 à 20, verbes B1, scènes, missions, thèmes (par lots de deux). D'abord : générateur qui échoue sur les verbes hors règles (echar de menos, reír, averiguar, oler) et décision sur les verbes défectifs (soler)
 
 ## En cours
 
