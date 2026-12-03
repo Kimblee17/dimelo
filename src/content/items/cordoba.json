@@ -246,10 +246,12 @@
         "promptFr": "Dis que ton nom est sur la sonnette.",
         "keywords": [
           [
-            "nombre"
+            "nombre",
+            "apellido"
           ],
           [
-            "timbre"
+            "timbre",
+            "telefonillo"
           ]
         ],
         "modelEs": "Mi nombre está en el timbre."
@@ -342,7 +344,14 @@
             "se lo decimos",
             "se lo digo",
             "decirlo",
-            "avisar"
+            "avisar",
+            "contarselo",
+            "comunicarselo",
+            "se lo dices",
+            "avisa",
+            "avisamos",
+            "avisemos",
+            "llamar"
           ],
           [
             "comunidad"
@@ -357,7 +366,9 @@
     "kind": "word",
     "es": "la junta de vecinos",
     "fr": "l’assemblée des copropriétaires",
-    "accept": [],
+    "accept": [
+      "la reunión de vecinos"
+    ],
     "level": "B1",
     "stageId": "cordoba",
     "tags": [
@@ -385,7 +396,7 @@
     ],
     "situations": [
       {
-        "promptEs": "No puedo ir a la junta. ¿Me cuentas luego qué decís?",
+        "promptEs": "No puedo ir a la junta. ¿Me cuentas luego qué decidís?",
         "promptFr": "Dis que oui, tu le lui racontes après.",
         "keywords": [
           [
@@ -435,7 +446,10 @@
         "promptFr": "Dis que tu l’étends sur le toit-terrasse.",
         "keywords": [
           [
-            "tiendo"
+            "tiendo",
+            "la pongo",
+            "la cuelgo",
+            "la tiendo"
           ],
           [
             "azotea"
@@ -543,7 +557,9 @@
     "kind": "word",
     "es": "el cartel",
     "fr": "l’affiche, l’avis",
-    "accept": [],
+    "accept": [
+      "el aviso"
+    ],
     "level": "B1",
     "stageId": "cordoba",
     "tags": [
@@ -706,7 +722,12 @@
             "te mando",
             "te envio",
             "te lo doy",
-            "te lo paso"
+            "te lo paso",
+            "te lo mando",
+            "te lo envio",
+            "toma",
+            "apunta",
+            "aqui tienes"
           ],
           [
             "numero"
@@ -826,13 +847,18 @@
         "promptFr": "Remercie-le de te prévenir.",
         "keywords": [
           [
-            "gracias"
+            "gracias",
+            "agradezco"
           ],
           [
             "decirmelo",
             "avisarme",
             "avisar",
-            "decirlo"
+            "decirlo",
+            "aviso",
+            "avisarnos",
+            "decirnoslo",
+            "contarmelo"
           ]
         ],
         "modelEs": "Gracias por decírmelo."
@@ -1013,7 +1039,9 @@
         "promptFr": "Dis que non : tu préfères d’abord parler avec les voisins.",
         "keywords": [
           [
-            "prefiero"
+            "prefiero",
+            "primero",
+            "antes"
           ],
           [
             "hablar"
@@ -1032,7 +1060,8 @@
     "es": "perdona que te moleste",
     "fr": "excuse-moi de te déranger",
     "accept": [
-      "perdone que le moleste"
+      "perdone que le moleste",
+      "perdone que lo moleste"
     ],
     "level": "B1",
     "stageId": "cordoba",
@@ -1053,7 +1082,8 @@
         "es": "Perdone que le moleste, ¿es su paquete?",
         "accept": [
           "Perdone que la moleste, ¿es su paquete?",
-          "Disculpe que le moleste, ¿es su paquete?"
+          "Disculpe que le moleste, ¿es su paquete?",
+          "Perdone que lo moleste, ¿es su paquete?"
         ]
       }
     ],
@@ -1101,7 +1131,9 @@
         "es": "¿Os importa si dejo la bici aquí?",
         "accept": [
           "¿Os importa si dejo la bicicleta aquí?",
-          "¿Les importa si dejo la bici aquí?"
+          "¿Les importa si dejo la bici aquí?",
+          "¿Os importa que deje la bici aquí?",
+          "¿Os importa que deje la bicicleta aquí?"
         ]
       }
     ],
@@ -1164,7 +1196,10 @@
             "no te preocupes",
             "tranquilo",
             "tranquila",
-            "no pasa nada"
+            "no pasa nada",
+            "no importa",
+            "da igual",
+            "no es nada"
           ]
         ],
         "modelEs": "No te preocupes, no pasa nada."
@@ -1208,7 +1243,15 @@
             "nos lo ha dicho",
             "nos lo dijo",
             "nos ha dicho",
-            "nos dijo"
+            "nos dijo",
+            "nos lo ha contado",
+            "nos lo conto",
+            "nos ha avisado",
+            "nos aviso",
+            "lo ha dicho",
+            "lo dijo",
+            "me lo ha dicho",
+            "me lo dijo"
           ],
           [
             "portero",
@@ -1255,7 +1298,9 @@
           [
             "no nos viene bien",
             "no nos va bien",
-            "no podemos"
+            "no podemos",
+            "nos viene mal",
+            "nos va mal"
           ],
           [
             "sabado"
@@ -1303,11 +1348,15 @@
             "darles las gracias",
             "les voy a dar las gracias",
             "les doy las gracias",
+            "dar las gracias",
             "agradecerselo",
-            "se lo voy a agradecer"
+            "se lo voy a agradecer",
+            "agradecerles",
+            "se lo agradezco"
           ],
           [
-            "cena"
+            "cena",
+            "cenar"
           ]
         ],
         "modelEs": "Sí, voy a darles las gracias con una cena."
@@ -1467,7 +1516,9 @@
     "kind": "phrase",
     "es": "bajar la basura",
     "fr": "descendre la poubelle",
-    "accept": [],
+    "accept": [
+      "sacar la basura"
+    ],
     "level": "B1",
     "stageId": "cordoba",
     "tags": [
@@ -1486,7 +1537,9 @@
         "fr": "Il faut descendre la poubelle après huit heures du soir.",
         "es": "Hay que bajar la basura después de las ocho de la tarde.",
         "accept": [
-          "Hay que bajar la basura después de las ocho."
+          "Hay que bajar la basura después de las ocho.",
+          "Hay que sacar la basura después de las ocho de la tarde.",
+          "Hay que sacar la basura después de las ocho."
         ]
       }
     ],
@@ -1501,7 +1554,11 @@
             "bajartela",
             "bajarla",
             "te la baje",
-            "la baje"
+            "la baje",
+            "te la saco",
+            "la saco",
+            "sacartela",
+            "sacarla"
           ]
         ],
         "modelEs": "Tranquilo, yo te la bajo."
@@ -1744,7 +1801,13 @@
             "me lo puedes dejar",
             "puedes dejarmelo",
             "me lo puedes prestar",
-            "puedes prestarmelo"
+            "puedes prestarmelo",
+            "me lo dejarias",
+            "me lo prestarias",
+            "me lo podrias dejar",
+            "me lo podrias prestar",
+            "podrias dejarmelo",
+            "podrias prestarmelo"
           ]
         ],
         "modelEs": "¿Me lo dejas?"
@@ -1792,7 +1855,9 @@
             "me lo das",
             "devuelvemelo",
             "devolvermelo",
-            "me lo traes"
+            "me lo traes",
+            "me lo devolveras",
+            "me lo puedes devolver"
           ],
           [
             "manana"
@@ -1941,7 +2006,11 @@
             "se las di",
             "las he dado",
             "las di",
-            "las tiene"
+            "las tiene",
+            "se las he dejado",
+            "se las deje",
+            "las he dejado",
+            "las deje"
           ],
           [
             "portero",
@@ -2085,7 +2154,11 @@
             "que necesitas",
             "dime",
             "que quieres",
-            "que te hace falta"
+            "que te hace falta",
+            "que pasa",
+            "que es",
+            "en que te puedo ayudar",
+            "en que puedo ayudarte"
           ]
         ],
         "modelEs": "Sí, claro. ¿Qué necesitas?"

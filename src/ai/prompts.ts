@@ -10,7 +10,7 @@ export const itemLevel = (level: Level | undefined): string => (level === 'B1' ?
 /** Longueur et temps des répliques du personnage, selon le niveau. */
 const replyStyle = (level: string) =>
   level === 'B1'
-    ? "Deux ou trois phrases par réplique, vocabulaire courant ; emploie les temps de la grammaire de l'étape quand la situation s'y prête."
+    ? "Deux ou trois phrases par réplique, vocabulaire courant, une seule question à la fois ; emploie les temps de la grammaire de l'étape quand la situation s'y prête."
     : "Une à deux phrases courtes par réplique, vocabulaire simple, présent de préférence sauf si la grammaire de l'étape demande un autre temps."
 
 const wordList = (setup: ConversationSetup) =>

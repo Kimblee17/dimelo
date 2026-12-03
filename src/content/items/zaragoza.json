@@ -32,13 +32,12 @@
         "promptFr": "Dis que tu paies cinq cents euros de loyer, moins qu’avant.",
         "keywords": [
           [
-            "pago"
-          ],
-          [
             "quinientos"
           ],
           [
-            "menos que antes"
+            "menos que antes",
+            "menos que el anterior",
+            "menos de lo que"
           ]
         ],
         "modelEs": "Pago quinientos euros de alquiler, menos que antes."
@@ -301,11 +300,8 @@
         "promptFr": "Dis que tu l’as trouvé par une agence immobilière.",
         "keywords": [
           [
-            "lo he encontrado",
-            "lo encontre"
-          ],
-          [
-            "inmobiliaria"
+            "inmobiliaria",
+            "agencia"
           ]
         ],
         "modelEs": "Lo he encontrado a través de una inmobiliaria."
@@ -348,9 +344,6 @@
         "promptEs": "¿Vives con alguien?",
         "promptFr": "Dis que tu vis avec deux colocataires.",
         "keywords": [
-          [
-            "vivo"
-          ],
           [
             "dos"
           ],
@@ -398,13 +391,11 @@
         "promptFr": "Dis que tu préfères celui du dernier étage : il a plus de lumière.",
         "keywords": [
           [
-            "prefiero"
-          ],
-          [
             "atico"
           ],
           [
-            "mas luz"
+            "mas luz",
+            "mas luminoso"
           ]
         ],
         "modelEs": "Prefiero el ático, tiene más luz."
@@ -426,9 +417,9 @@
     "gender": "f",
     "cloze": [
       {
-        "es": "El piso de la ___ es el más oscuro.",
+        "es": "El piso de la planta ___ es el más oscuro.",
         "fr": "L’appartement du rez-de-chaussée est le plus sombre.",
-        "answer": "planta baja"
+        "answer": "baja"
       }
     ],
     "sentences": [
@@ -532,7 +523,9 @@
         "keywords": [
           [
             "ponla",
-            "enciendela"
+            "enciendela",
+            "pon la calefaccion",
+            "enciende la calefaccion"
           ]
         ],
         "modelEs": "Sí, ponla, por favor."
@@ -659,7 +652,8 @@
           [
             "ponlas",
             "dejalas",
-            "guardalas"
+            "guardalas",
+            "metelas"
           ],
           [
             "trastero"
@@ -874,7 +868,8 @@
         "keywords": [
           [
             "ponlo",
-            "dejalo"
+            "dejalo",
+            "metelo"
           ],
           [
             "salon"
@@ -962,8 +957,10 @@
             "mas grande"
           ],
           [
-            "que la de mi piso",
-            "que la mia"
+            "mi piso",
+            "mia",
+            "mi casa",
+            "mi apartamento"
           ]
         ],
         "modelEs": "Es más grande que la de mi piso."
@@ -1031,10 +1028,11 @@
         "promptFr": "Dis que oui, mais qu’il est moins confortable que le tien.",
         "keywords": [
           [
-            "menos comodo"
+            "menos comodo",
+            "no es tan comodo"
           ],
           [
-            "que el tuyo"
+            "tuyo"
           ]
         ],
         "modelEs": "Sí, pero es menos cómodo que el tuyo."
@@ -1079,7 +1077,13 @@
             "lo he puesto",
             "lo puse",
             "lo he guardado",
-            "lo guarde"
+            "lo guarde",
+            "lo he dejado",
+            "lo deje",
+            "lo he metido",
+            "lo meti",
+            "lo he colgado",
+            "lo colgue"
           ],
           [
             "armario"
@@ -1124,7 +1128,9 @@
         "promptFr": "Dis que oui, vous la montez cet après-midi.",
         "keywords": [
           [
-            "la montamos"
+            "la montamos",
+            "la vamos a montar",
+            "vamos a montarla"
           ],
           [
             "tarde"
@@ -1391,7 +1397,8 @@
           [
             "lo use",
             "lo he usado",
-            "lo utilice"
+            "lo utilice",
+            "lo he utilizado"
           ]
         ],
         "modelEs": "Sí, lo usé ayer."
@@ -1561,7 +1568,8 @@
         "promptFr": "Dis que oui : l’arrêt du tram est à deux minutes.",
         "keywords": [
           [
-            "parada"
+            "parada",
+            "tranvia"
           ],
           [
             "dos minutos"
@@ -1823,13 +1831,16 @@
     "situations": [
       {
         "promptEs": "¿Cuál es el mejor barrio para vivir?",
-        "promptFr": "Dis que pour toi, c’est le Casco Antiguo : c’est le plus joli.",
+        "promptFr": "Dis que pour toi, c’est le Casco Histórico : c’est le plus joli.",
         "keywords": [
           [
-            "el mas bonito"
+            "casco"
+          ],
+          [
+            "mas bonito"
           ]
         ],
-        "modelEs": "Para mí, el Casco Antiguo: es el más bonito."
+        "modelEs": "Para mí, el Casco Histórico: es el más bonito."
       }
     ]
   },
@@ -1848,7 +1859,7 @@
     "cloze": [
       {
         "es": "Este barrio es ___ que el mío para los niños.",
-        "fr": "Ce quartier est mieux que le mien pour les enfants.",
+        "fr": "Ce quartier est meilleur que le mien pour les enfants.",
         "answer": "mejor"
       }
     ],
@@ -1862,16 +1873,16 @@
     "situations": [
       {
         "promptEs": "¿Qué piso te parece mejor?",
-        "promptFr": "Dis que celui de la rue Delicias est mieux que l’autre.",
+        "promptFr": "Dis que celui du quartier de Delicias est mieux que l’autre.",
         "keywords": [
           [
-            "mejor que"
+            "mejor"
           ],
           [
             "otro"
           ]
         ],
-        "modelEs": "El de la calle Delicias es mejor que el otro."
+        "modelEs": "El del barrio de Delicias es mejor que el otro."
       }
     ]
   },
@@ -1993,7 +2004,10 @@
         "keywords": [
           [
             "carisimo",
-            "muy caro"
+            "muy caro",
+            "demasiado caro",
+            "un robo",
+            "una barbaridad"
           ]
         ],
         "modelEs": "Es carísimo para mí."
@@ -2133,7 +2147,7 @@
     "id": "zaragoza:las-dejo-aqui",
     "kind": "phrase",
     "es": "las dejo aquí",
-    "fr": "je les laisse ici (elles)",
+    "fr": "je les laisse ici (les clés, les chaises…)",
     "accept": [],
     "level": "B1",
     "stageId": "zaragoza",
@@ -2164,7 +2178,8 @@
         "keywords": [
           [
             "dejalas",
-            "ponlas"
+            "ponlas",
+            "metelas"
           ],
           [
             "salon"
@@ -2178,7 +2193,7 @@
     "id": "zaragoza:la-tengo",
     "kind": "phrase",
     "es": "la tengo",
-    "fr": "je l’ai (elle)",
+    "fr": "je l’ai (la clé, l’adresse…)",
     "accept": [],
     "level": "B1",
     "stageId": "zaragoza",
