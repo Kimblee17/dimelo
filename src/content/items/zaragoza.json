@@ -14,31 +14,1643 @@
     "gender": "m",
     "cloze": [
       {
-        "es": "El ___ es de seiscientos euros.",
-        "fr": "Le loyer est de six cents euros.",
+        "es": "Aquí el ___ es más barato que en el centro.",
+        "fr": "Ici, le loyer est moins cher que dans le centre.",
         "answer": "alquiler"
       }
     ],
     "sentences": [
       {
-        "fr": "Le loyer est moins cher ici.",
-        "es": "El alquiler es más barato aquí.",
+        "fr": "Le loyer de cet appartement est le plus cher du quartier.",
+        "es": "El alquiler de este piso es el más caro del barrio.",
         "accept": []
       }
     ],
     "situations": [
       {
         "promptEs": "¿Cuánto pagas de alquiler?",
-        "promptFr": "Dis que tu paies cinq cents euros de loyer.",
+        "promptFr": "Dis que tu paies cinq cents euros de loyer, moins qu’avant.",
         "keywords": [
           [
             "pago"
           ],
           [
             "quinientos"
+          ],
+          [
+            "menos que antes"
           ]
         ],
-        "modelEs": "Pago quinientos euros de alquiler."
+        "modelEs": "Pago quinientos euros de alquiler, menos que antes."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-fianza",
+    "kind": "word",
+    "es": "la fianza",
+    "fr": "la caution",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Hay que pagar un mes de ___ al firmar.",
+        "fr": "Il faut payer un mois de caution à la signature.",
+        "answer": "fianza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La caution est plus basse que dans l’autre agence.",
+        "es": "La fianza es más baja que en la otra inmobiliaria.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has pagado ya la fianza?",
+        "promptFr": "Dis que oui, tu l’as payée hier.",
+        "keywords": [
+          [
+            "la pague",
+            "la he pagado"
+          ]
+        ],
+        "modelEs": "Sí, la pagué ayer."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-contrato",
+    "kind": "word",
+    "es": "el contrato",
+    "fr": "le bail, le contrat",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "¿Tienes el ___? Sí, lo tengo aquí.",
+        "fr": "Tu as le bail ? Oui, je l’ai ici.",
+        "answer": "contrato"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bail est d’un an minimum.",
+        "es": "El contrato es de un año como mínimo.",
+        "accept": [
+          "El contrato es de un año mínimo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Aquí tiene el contrato. ¿Lo firma ahora?",
+        "promptFr": "Dis que tu préfères le lire d’abord.",
+        "keywords": [
+          [
+            "leerlo",
+            "lo leo",
+            "lo quiero leer"
+          ]
+        ],
+        "modelEs": "Prefiero leerlo primero."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:los-gastos",
+    "kind": "word",
+    "es": "los gastos",
+    "fr": "les charges",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Los ___ de luz y agua no están incluidos.",
+        "fr": "Les charges d’électricité et d’eau ne sont pas comprises.",
+        "answer": "gastos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En hiver, les charges sont plus élevées.",
+        "es": "En invierno los gastos son más altos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El alquiler son seiscientos euros, gastos aparte.",
+        "promptFr": "Demande combien coûtent les charges.",
+        "keywords": [
+          [
+            "cuanto"
+          ],
+          [
+            "gastos"
+          ]
+        ],
+        "modelEs": "¿Cuánto son los gastos?"
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-casero",
+    "kind": "word",
+    "es": "el casero",
+    "fr": "le propriétaire (qui loue)",
+    "accept": [
+      "el propietario"
+    ],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ vive en el piso de abajo.",
+        "fr": "Le propriétaire habite à l’étage du dessous.",
+        "answer": "casero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon propriétaire est plus sympathique que l’ancien.",
+        "es": "Mi casero es más simpático que el anterior.",
+        "accept": [
+          "Mi propietario es más simpático que el anterior."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Conoces al casero?",
+        "promptFr": "Dis que oui, tu le connais depuis deux ans.",
+        "keywords": [
+          [
+            "lo conozco",
+            "le conozco"
+          ],
+          [
+            "dos"
+          ]
+        ],
+        "modelEs": "Sí, lo conozco desde hace dos años."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-inquilino",
+    "kind": "word",
+    "es": "el inquilino",
+    "fr": "le locataire",
+    "accept": [
+      "la inquilina"
+    ],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Este ___ es menos ruidoso que el anterior.",
+        "fr": "Ce locataire est moins bruyant que le précédent.",
+        "answer": "inquilino"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les locataires paient le loyer le premier de chaque mois.",
+        "es": "Los inquilinos pagan el alquiler el día uno de cada mes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quién vive ahora en el piso?",
+        "promptFr": "Dis que ce sont des locataires, une famille très calme.",
+        "keywords": [
+          [
+            "inquilinos"
+          ],
+          [
+            "familia"
+          ]
+        ],
+        "modelEs": "Unos inquilinos, una familia muy tranquila."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-inmobiliaria",
+    "kind": "word",
+    "es": "la inmobiliaria",
+    "fr": "l’agence immobilière",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Esta ___ es la más seria de la ciudad.",
+        "fr": "Cette agence immobilière est la plus sérieuse de la ville.",
+        "answer": "inmobiliaria"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai appelé l’agence immobilière ce matin.",
+        "es": "He llamado a la inmobiliaria esta mañana.",
+        "accept": [
+          "Llamé a la inmobiliaria esta mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo has encontrado el piso?",
+        "promptFr": "Dis que tu l’as trouvé par une agence immobilière.",
+        "keywords": [
+          [
+            "lo he encontrado",
+            "lo encontre"
+          ],
+          [
+            "inmobiliaria"
+          ]
+        ],
+        "modelEs": "Lo he encontrado a través de una inmobiliaria."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-companero-de-piso",
+    "kind": "word",
+    "es": "el compañero de piso",
+    "fr": "le colocataire",
+    "accept": [
+      "la compañera de piso"
+    ],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mi ___ de piso es más ordenado que yo.",
+        "fr": "Mon colocataire est plus ordonné que moi.",
+        "answer": "compañero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je cherche un colocataire pour partager le loyer.",
+        "es": "Busco un compañero de piso para compartir el alquiler.",
+        "accept": [
+          "Busco una compañera de piso para compartir el alquiler."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vives con alguien?",
+        "promptFr": "Dis que tu vis avec deux colocataires.",
+        "keywords": [
+          [
+            "vivo"
+          ],
+          [
+            "dos"
+          ],
+          [
+            "companeros",
+            "companeras"
+          ]
+        ],
+        "modelEs": "Vivo con dos compañeros de piso."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-atico",
+    "kind": "word",
+    "es": "el ático",
+    "fr": "l’appartement du dernier étage",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ es el piso más luminoso del edificio.",
+        "fr": "L’appartement du dernier étage est le plus lumineux de l’immeuble.",
+        "answer": "ático"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’appartement du dernier étage a une grande terrasse.",
+        "es": "El ático tiene una terraza grande.",
+        "accept": [
+          "El ático tiene una gran terraza."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Prefieres el ático o el primero?",
+        "promptFr": "Dis que tu préfères celui du dernier étage : il a plus de lumière.",
+        "keywords": [
+          [
+            "prefiero"
+          ],
+          [
+            "atico"
+          ],
+          [
+            "mas luz"
+          ]
+        ],
+        "modelEs": "Prefiero el ático, tiene más luz."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-planta-baja",
+    "kind": "word",
+    "es": "la planta baja",
+    "fr": "le rez-de-chaussée",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "El piso de la ___ es el más oscuro.",
+        "fr": "L’appartement du rez-de-chaussée est le plus sombre.",
+        "answer": "planta baja"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La boulangerie est au rez-de-chaussée de l’immeuble.",
+        "es": "La panadería está en la planta baja del edificio.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo un piso en la planta baja. ¿Le interesa?",
+        "promptFr": "Dis que non : il est plus sombre que les autres.",
+        "keywords": [
+          [
+            "no"
+          ],
+          [
+            "mas oscuro",
+            "menos luminoso"
+          ]
+        ],
+        "modelEs": "No, es más oscuro que los otros."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:los-metros-cuadrados",
+    "kind": "word",
+    "es": "los metros cuadrados",
+    "fr": "les mètres carrés",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Este piso tiene más metros ___ que el otro.",
+        "fr": "Cet appartement a plus de mètres carrés que l’autre.",
+        "answer": "cuadrados"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’appartement fait quatre-vingts mètres carrés.",
+        "es": "El piso tiene ochenta metros cuadrados.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo de grande es tu piso?",
+        "promptFr": "Dis qu’il fait soixante mètres carrés.",
+        "keywords": [
+          [
+            "sesenta"
+          ],
+          [
+            "metros"
+          ]
+        ],
+        "modelEs": "Tiene sesenta metros cuadrados."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-calefaccion",
+    "kind": "word",
+    "es": "la calefacción",
+    "fr": "le chauffage",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "¿La ___? La pongo solo por la noche.",
+        "fr": "Le chauffage ? Je ne l’allume que la nuit.",
+        "answer": "calefacción"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le chauffage de cet appartement marche mieux que le mien.",
+        "es": "La calefacción de este piso funciona mejor que la mía.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hace frío. ¿Pongo la calefacción?",
+        "promptFr": "Dis oui, et demande de l’allumer, s’il te plaît.",
+        "keywords": [
+          [
+            "ponla",
+            "enciendela"
+          ]
+        ],
+        "modelEs": "Sí, ponla, por favor."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-aire-acondicionado",
+    "kind": "word",
+    "es": "el aire acondicionado",
+    "fr": "la climatisation",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Este piso no tiene aire ___, por eso es más barato.",
+        "fr": "Cet appartement n’a pas la climatisation, c’est pour ça qu’il est moins cher.",
+        "answer": "acondicionado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En été, j’allume la climatisation tous les jours.",
+        "es": "En verano pongo el aire acondicionado todos los días.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El piso tiene aire acondicionado?",
+        "promptFr": "Dis que oui, mais que tu ne l’utilises presque jamais.",
+        "keywords": [
+          [
+            "lo uso",
+            "lo pongo",
+            "lo utilizo"
+          ]
+        ],
+        "modelEs": "Sí, pero casi nunca lo uso."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-terraza",
+    "kind": "word",
+    "es": "la terraza",
+    "fr": "la terrasse",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ es lo mejor del piso.",
+        "fr": "La terrasse, c’est ce qu’il y a de mieux dans l’appartement.",
+        "answer": "terraza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En été, nous dînons sur la terrasse.",
+        "es": "En verano cenamos en la terraza.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué es lo que más te gusta del piso?",
+        "promptFr": "Dis que c’est la terrasse : elle est plus grande que le salon.",
+        "keywords": [
+          [
+            "terraza"
+          ],
+          [
+            "mas grande"
+          ]
+        ],
+        "modelEs": "La terraza, es más grande que el salón."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-trastero",
+    "kind": "word",
+    "es": "el trastero",
+    "fr": "le débarras, la cave",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Las bicis las guardo en el ___.",
+        "fr": "Les vélos, je les range dans le débarras.",
+        "answer": "trastero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le débarras est au sous-sol.",
+        "es": "El trastero está en el sótano.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde pongo las cajas de la mudanza?",
+        "promptFr": "Dis de les mettre dans le débarras.",
+        "keywords": [
+          [
+            "ponlas",
+            "dejalas",
+            "guardalas"
+          ],
+          [
+            "trastero"
+          ]
+        ],
+        "modelEs": "Ponlas en el trastero."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:amueblado",
+    "kind": "word",
+    "es": "amueblado",
+    "fr": "meublé",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Prefiero un piso ___: es más práctico.",
+        "fr": "Je préfère un appartement meublé : c’est plus pratique.",
+        "answer": "amueblado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’appartement est meublé, mais la cuisine est vide.",
+        "es": "El piso está amueblado, pero la cocina está vacía.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Busca un piso amueblado o vacío?",
+        "promptFr": "Dis que tu le cherches meublé.",
+        "keywords": [
+          [
+            "lo busco",
+            "lo prefiero",
+            "lo quiero"
+          ],
+          [
+            "amueblado"
+          ]
+        ],
+        "modelEs": "Lo busco amueblado."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:luminoso",
+    "kind": "word",
+    "es": "luminoso",
+    "fr": "lumineux",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es el piso más ___ que he visto.",
+        "fr": "C’est l’appartement le plus lumineux que j’aie vu.",
+        "answer": "luminoso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je cherche un appartement lumineux et calme.",
+        "es": "Busco un piso luminoso y tranquilo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el piso de la calle Alfonso?",
+        "promptFr": "Dis qu’il est très lumineux, mais plus petit que celui-ci.",
+        "keywords": [
+          [
+            "luminoso"
+          ],
+          [
+            "mas pequeno",
+            "menos grande"
+          ]
+        ],
+        "modelEs": "Es muy luminoso, pero más pequeño que este."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-mudanza",
+    "kind": "word",
+    "es": "la mudanza",
+    "fr": "le déménagement",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Esta ___ es más difícil que la última.",
+        "fr": "Ce déménagement est plus difficile que le dernier.",
+        "answer": "mudanza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes amis m’aident pour le déménagement.",
+        "es": "Mis amigos me ayudan con la mudanza.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo es la mudanza?",
+        "promptFr": "Dis que c’est samedi prochain.",
+        "keywords": [
+          [
+            "sabado"
+          ]
+        ],
+        "modelEs": "Es el sábado que viene."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-anuncio",
+    "kind": "word",
+    "es": "el anuncio",
+    "fr": "l’annonce",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Este ___ es el más interesante de todos.",
+        "fr": "Cette annonce est la plus intéressante de toutes.",
+        "answer": "anuncio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai lu l’annonce sur internet.",
+        "es": "He leído el anuncio en internet.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has visto el anuncio del piso?",
+        "promptFr": "Dis que oui, tu l’as vue hier sur internet.",
+        "keywords": [
+          [
+            "lo vi",
+            "lo he visto"
+          ]
+        ],
+        "modelEs": "Sí, lo vi ayer en internet."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-salon",
+    "kind": "word",
+    "es": "el salón",
+    "fr": "le salon",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ es la habitación más grande de la casa.",
+        "fr": "Le salon est la pièce la plus grande de la maison.",
+        "answer": "salón"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le soir, nous regardons la télé dans le salon.",
+        "es": "Por la noche vemos la tele en el salón.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde ponemos el sofá?",
+        "promptFr": "Dis de le mettre dans le salon.",
+        "keywords": [
+          [
+            "ponlo",
+            "dejalo"
+          ],
+          [
+            "salon"
+          ]
+        ],
+        "modelEs": "Ponlo en el salón."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-dormitorio",
+    "kind": "word",
+    "es": "el dormitorio",
+    "fr": "la chambre (à coucher)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ pequeño es tan tranquilo como el grande.",
+        "fr": "La petite chambre est aussi calme que la grande.",
+        "answer": "dormitorio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’appartement a deux chambres et une salle de bains.",
+        "es": "El piso tiene dos dormitorios y un baño.",
+        "accept": [
+          "El piso tiene dos habitaciones y un baño."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuántos dormitorios tiene tu piso?",
+        "promptFr": "Dis qu’il en a trois.",
+        "keywords": [
+          [
+            "tres"
+          ]
+        ],
+        "modelEs": "Tiene tres dormitorios."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-cocina",
+    "kind": "word",
+    "es": "la cocina",
+    "fr": "la cuisine",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ es menos moderna que el baño.",
+        "fr": "La cuisine est moins moderne que la salle de bains.",
+        "answer": "cocina"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La cuisine est petite, mais très pratique.",
+        "es": "La cocina es pequeña, pero muy práctica.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te parece la cocina?",
+        "promptFr": "Dis qu’elle est plus grande que celle de ton appartement.",
+        "keywords": [
+          [
+            "mas grande"
+          ],
+          [
+            "que la de mi piso",
+            "que la mia"
+          ]
+        ],
+        "modelEs": "Es más grande que la de mi piso."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-pasillo",
+    "kind": "word",
+    "es": "el pasillo",
+    "fr": "le couloir",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El baño está al final del ___.",
+        "fr": "La salle de bains est au bout du couloir.",
+        "answer": "pasillo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le couloir est plus étroit que dans l’autre appartement.",
+        "es": "El pasillo es más estrecho que en el otro piso.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-sofa",
+    "kind": "word",
+    "es": "el sofá",
+    "fr": "le canapé",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Este ___ es tan cómodo como una cama.",
+        "fr": "Ce canapé est aussi confortable qu’un lit.",
+        "answer": "sofá"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le canapé ne passe pas par la porte.",
+        "es": "El sofá no cabe por la puerta.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te gusta el sofá?",
+        "promptFr": "Dis que oui, mais qu’il est moins confortable que le tien.",
+        "keywords": [
+          [
+            "menos comodo"
+          ],
+          [
+            "que el tuyo"
+          ]
+        ],
+        "modelEs": "Sí, pero es menos cómodo que el tuyo."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-armario",
+    "kind": "word",
+    "es": "el armario",
+    "fr": "l’armoire, le placard",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ del dormitorio es más grande que el del pasillo.",
+        "fr": "Le placard de la chambre est plus grand que celui du couloir.",
+        "answer": "armario"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je range mes vêtements dans l’armoire.",
+        "es": "Guardo la ropa en el armario.",
+        "accept": [
+          "Guardo mi ropa en el armario."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está mi abrigo?",
+        "promptFr": "Dis que tu l’as mis dans l’armoire.",
+        "keywords": [
+          [
+            "lo he puesto",
+            "lo puse",
+            "lo he guardado",
+            "lo guarde"
+          ],
+          [
+            "armario"
+          ]
+        ],
+        "modelEs": "Lo he puesto en el armario."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-estanteria",
+    "kind": "word",
+    "es": "la estantería",
+    "fr": "l’étagère",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Los libros los pongo en la ___.",
+        "fr": "Les livres, je les mets sur l’étagère.",
+        "answer": "estantería"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette étagère est la moins chère du magasin.",
+        "es": "Esta estantería es la más barata de la tienda.",
+        "accept": [
+          "Esta estantería es la menos cara de la tienda."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Montamos la estantería hoy?",
+        "promptFr": "Dis que oui, vous la montez cet après-midi.",
+        "keywords": [
+          [
+            "la montamos"
+          ],
+          [
+            "tarde"
+          ]
+        ],
+        "modelEs": "Sí, la montamos esta tarde."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-lavadora",
+    "kind": "word",
+    "es": "la lavadora",
+    "fr": "la machine à laver",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ nueva hace menos ruido que la vieja.",
+        "fr": "La nouvelle machine à laver fait moins de bruit que l’ancienne.",
+        "answer": "lavadora"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La machine à laver est dans la cuisine.",
+        "es": "La lavadora está en la cocina.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has puesto la lavadora?",
+        "promptFr": "Dis que oui, tu l’as lancée ce matin.",
+        "keywords": [
+          [
+            "la he puesto",
+            "la puse"
+          ]
+        ],
+        "modelEs": "Sí, la he puesto esta mañana."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-lavavajillas",
+    "kind": "word",
+    "es": "el lavavajillas",
+    "fr": "le lave-vaisselle",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Este ___ es más silencioso que el mío.",
+        "fr": "Ce lave-vaisselle est plus silencieux que le mien.",
+        "answer": "lavavajillas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le lave-vaisselle ne marche pas depuis lundi.",
+        "es": "El lavavajillas no funciona desde el lunes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿La cocina tiene lavavajillas?",
+        "promptFr": "Dis que non, mais qu’il y a une machine à laver.",
+        "keywords": [
+          [
+            "no"
+          ],
+          [
+            "lavadora"
+          ]
+        ],
+        "modelEs": "No, pero tiene lavadora."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-nevera",
+    "kind": "word",
+    "es": "la nevera",
+    "fr": "le frigo",
+    "accept": [
+      "el frigorífico"
+    ],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ es más pequeña que la de mis padres.",
+        "fr": "Le frigo est plus petit que celui de mes parents.",
+        "answer": "nevera"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il n’y a rien dans le frigo.",
+        "es": "No hay nada en la nevera.",
+        "accept": [
+          "No hay nada en el frigorífico."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde dejo la leche?",
+        "promptFr": "Dis de la mettre dans le frigo.",
+        "keywords": [
+          [
+            "ponla",
+            "dejala",
+            "metela",
+            "guardala"
+          ],
+          [
+            "nevera",
+            "frigorifico"
+          ]
+        ],
+        "modelEs": "Ponla en la nevera."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-escritorio",
+    "kind": "word",
+    "es": "el escritorio",
+    "fr": "le bureau (le meuble)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Necesito un ___ más grande para trabajar en casa.",
+        "fr": "J’ai besoin d’un bureau plus grand pour travailler à la maison.",
+        "answer": "escritorio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y a un bureau dans la deuxième chambre.",
+        "es": "Hay un escritorio en el segundo dormitorio.",
+        "accept": [
+          "Hay un escritorio en la segunda habitación."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Este escritorio es muy viejo. ¿Lo tiro?",
+        "promptFr": "Dis que non, tu le gardes.",
+        "keywords": [
+          [
+            "me lo quedo",
+            "lo guardo",
+            "lo quiero"
+          ]
+        ],
+        "modelEs": "No, me lo quedo."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-ducha",
+    "kind": "word",
+    "es": "la ducha",
+    "fr": "la douche",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Prefiero la ___ a la bañera: es más rápida.",
+        "fr": "Je préfère la douche à la baignoire : c’est plus rapide.",
+        "answer": "ducha"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le matin, je prends une douche rapide.",
+        "es": "Por la mañana me doy una ducha rápida.",
+        "accept": [
+          "Por las mañanas me doy una ducha rápida."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El baño tiene bañera?",
+        "promptFr": "Dis que non, seulement une douche.",
+        "keywords": [
+          [
+            "ducha"
+          ]
+        ],
+        "modelEs": "No, solo tiene ducha."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-horno",
+    "kind": "word",
+    "es": "el horno",
+    "fr": "le four",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Este ___ calienta peor que el de mi madre.",
+        "fr": "Ce four chauffe moins bien que celui de ma mère.",
+        "answer": "horno"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le gâteau est dans le four.",
+        "es": "La tarta está en el horno.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Funciona el horno?",
+        "promptFr": "Dis que oui, tu l’as utilisé hier.",
+        "keywords": [
+          [
+            "lo use",
+            "lo he usado",
+            "lo utilice"
+          ]
+        ],
+        "modelEs": "Sí, lo usé ayer."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:ruidoso",
+    "kind": "word",
+    "es": "ruidoso",
+    "fr": "bruyant",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "quartier"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este barrio es más ___ que el mío.",
+        "fr": "Ce quartier est plus bruyant que le mien.",
+        "answer": "ruidoso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le quartier est bruyant le week-end.",
+        "es": "El barrio es ruidoso los fines de semana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal tu barrio?",
+        "promptFr": "Dis qu’il est moins bruyant que le centre.",
+        "keywords": [
+          [
+            "menos ruidoso",
+            "mas tranquilo"
+          ],
+          [
+            "centro"
+          ]
+        ],
+        "modelEs": "Es menos ruidoso que el centro."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:centrico",
+    "kind": "word",
+    "es": "céntrico",
+    "fr": "central, bien situé dans le centre",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "quartier"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es el barrio más ___ de Zaragoza.",
+        "fr": "C’est le quartier le plus central de Saragosse.",
+        "answer": "céntrico"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’appartement est très central, près du Pilar.",
+        "es": "El piso es muy céntrico, cerca del Pilar.",
+        "accept": [
+          "El piso está muy céntrico, cerca del Pilar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué te gusta este piso?",
+        "promptFr": "Dis que c’est parce qu’il est plus central que l’autre.",
+        "keywords": [
+          [
+            "mas centrico"
+          ],
+          [
+            "otro"
+          ]
+        ],
+        "modelEs": "Porque es más céntrico que el otro."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:las-afueras",
+    "kind": "word",
+    "es": "las afueras",
+    "fr": "la périphérie, les environs",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "quartier"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "En las ___ los pisos son menos caros.",
+        "fr": "En périphérie, les appartements sont moins chers.",
+        "answer": "afueras"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je vis en périphérie, mais je travaille dans le centre.",
+        "es": "Vivo en las afueras, pero trabajo en el centro.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vives en el centro?",
+        "promptFr": "Dis que non, en périphérie, parce que c’est moins cher.",
+        "keywords": [
+          [
+            "afueras"
+          ],
+          [
+            "mas barato",
+            "menos caro"
+          ]
+        ],
+        "modelEs": "No, en las afueras, porque es más barato."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:bien-comunicado",
+    "kind": "phrase",
+    "es": "bien comunicado",
+    "fr": "bien desservi",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "quartier"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi barrio está mejor ___ que el tuyo.",
+        "fr": "Mon quartier est mieux desservi que le tien.",
+        "answer": "comunicado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le quartier est bien desservi : il y a le tram et le bus.",
+        "es": "El barrio está bien comunicado: hay tranvía y autobús.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El piso está bien comunicado?",
+        "promptFr": "Dis que oui : l’arrêt du tram est à deux minutes.",
+        "keywords": [
+          [
+            "parada"
+          ],
+          [
+            "dos minutos"
+          ]
+        ],
+        "modelEs": "Sí, la parada del tranvía está a dos minutos."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-tranvia",
+    "kind": "word",
+    "es": "el tranvía",
+    "fr": "le tramway",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "quartier"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ es más rápido que el autobús.",
+        "fr": "Le tram est plus rapide que le bus.",
+        "answer": "tranvía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je prends le tram pour aller au travail.",
+        "es": "Cojo el tranvía para ir al trabajo.",
+        "accept": [
+          "Tomo el tranvía para ir al trabajo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo vas al trabajo?",
+        "promptFr": "Dis que tu y vas en tram : c’est plus rapide.",
+        "keywords": [
+          [
+            "tranvia"
+          ],
+          [
+            "mas rapido"
+          ]
+        ],
+        "modelEs": "Voy en tranvía, es más rápido."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:las-vistas",
+    "kind": "word",
+    "es": "las vistas",
+    "fr": "la vue (depuis un logement)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "quartier"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Desde el ático, las ___ son mejores.",
+        "fr": "Depuis le dernier étage, la vue est meilleure.",
+        "answer": "vistas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Depuis la terrasse, on a vue sur le Pilar.",
+        "es": "Desde la terraza hay vistas al Pilar.",
+        "accept": [
+          "Desde la terraza se ve el Pilar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El piso tiene buenas vistas?",
+        "promptFr": "Dis que oui : c’est la plus belle vue de l’immeuble.",
+        "keywords": [
+          [
+            "mejores vistas"
+          ]
+        ],
+        "modelEs": "Sí, tiene las mejores vistas del edificio."
       }
     ]
   },
@@ -51,13 +1663,13 @@
     "level": "B1",
     "stageId": "zaragoza",
     "tags": [
-      "logement"
+      "comparer"
     ],
     "source": "core",
     "cloze": [
       {
         "es": "Este piso es ___ grande que el otro.",
-        "fr": "Cet appartement est plus grand que l'autre.",
+        "fr": "Cet appartement est plus grand que l’autre.",
         "answer": "más"
       }
     ],
@@ -65,22 +1677,533 @@
       {
         "fr": "Ma chambre est plus petite que la tienne.",
         "es": "Mi habitación es más pequeña que la tuya.",
-        "accept": []
+        "accept": [
+          "Mi dormitorio es más pequeño que el tuyo."
+        ]
       }
     ],
     "situations": [
       {
         "promptEs": "¿Qué piso prefieres?",
-        "promptFr": "Dis que tu préfères celui-ci, il est plus lumineux.",
+        "promptFr": "Dis que tu préfères celui-ci : il est plus calme.",
         "keywords": [
           [
             "prefiero"
           ],
           [
-            "mas luminoso"
+            "mas tranquilo"
           ]
         ],
-        "modelEs": "Prefiero este, es más luminoso."
+        "modelEs": "Prefiero este, es más tranquilo."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:menos-que",
+    "kind": "phrase",
+    "es": "menos… que",
+    "fr": "moins… que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "comparer"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El piso de la plaza es ___ caro que este.",
+        "fr": "L’appartement de la place est moins cher que celui-ci.",
+        "answer": "menos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce quartier est moins cher que le centre.",
+        "es": "Este barrio es menos caro que el centro.",
+        "accept": [
+          "Este barrio es más barato que el centro."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no te gusta el ático?",
+        "promptFr": "Dis qu’il a moins de chambres que l’autre appartement.",
+        "keywords": [
+          [
+            "menos"
+          ],
+          [
+            "habitaciones",
+            "dormitorios"
+          ],
+          [
+            "otro"
+          ]
+        ],
+        "modelEs": "Tiene menos habitaciones que el otro piso."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:tan-como",
+    "kind": "phrase",
+    "es": "tan… como",
+    "fr": "aussi… que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "comparer"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi piso es ___ grande como el tuyo.",
+        "fr": "Mon appartement est aussi grand que le tien.",
+        "answer": "tan"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La cuisine n’est pas aussi moderne que la salle de bains.",
+        "es": "La cocina no es tan moderna como el baño.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El piso nuevo es tan bonito como el anterior?",
+        "promptFr": "Dis que oui, il est aussi joli que l’ancien.",
+        "keywords": [
+          [
+            "tan bonito"
+          ],
+          [
+            "como"
+          ]
+        ],
+        "modelEs": "Sí, es tan bonito como el anterior."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:el-mas-de",
+    "kind": "phrase",
+    "es": "el más… de",
+    "fr": "le plus… de",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "comparer"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es la habitación ___ grande del piso.",
+        "fr": "C’est la pièce la plus grande de l’appartement.",
+        "answer": "más"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "C’est la rue la plus calme du centre.",
+        "es": "Es la calle más tranquila del centro.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuál es el mejor barrio para vivir?",
+        "promptFr": "Dis que pour toi, c’est le Casco Antiguo : c’est le plus joli.",
+        "keywords": [
+          [
+            "el mas bonito"
+          ]
+        ],
+        "modelEs": "Para mí, el Casco Antiguo: es el más bonito."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:mejor-que",
+    "kind": "phrase",
+    "es": "mejor que",
+    "fr": "mieux que, meilleur que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "comparer"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este barrio es ___ que el mío para los niños.",
+        "fr": "Ce quartier est mieux que le mien pour les enfants.",
+        "answer": "mejor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cet appartement est mieux situé que le précédent.",
+        "es": "Este piso está mejor situado que el anterior.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué piso te parece mejor?",
+        "promptFr": "Dis que celui de la rue Delicias est mieux que l’autre.",
+        "keywords": [
+          [
+            "mejor que"
+          ],
+          [
+            "otro"
+          ]
+        ],
+        "modelEs": "El de la calle Delicias es mejor que el otro."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:peor-que",
+    "kind": "phrase",
+    "es": "peor que",
+    "fr": "pire que, moins bien que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "comparer"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El segundo piso es ___ que el primero: es oscuro y caro.",
+        "fr": "Le deuxième appartement est moins bien que le premier : il est sombre et cher.",
+        "answer": "peor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bruit est pire la nuit que le jour.",
+        "es": "El ruido es peor por la noche que por el día.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el piso de la avenida?",
+        "promptFr": "Dis qu’il est moins bien que celui-ci : il est plus bruyant.",
+        "keywords": [
+          [
+            "peor"
+          ],
+          [
+            "mas ruidoso"
+          ]
+        ],
+        "modelEs": "Es peor que este, es más ruidoso."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:lo-mejor",
+    "kind": "phrase",
+    "es": "lo mejor",
+    "fr": "le mieux, ce qu’il y a de mieux",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "comparer"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Lo ___ del barrio es el parque.",
+        "fr": "Ce qu’il y a de mieux dans le quartier, c’est le parc.",
+        "answer": "mejor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le mieux, c’est de visiter l’appartement le matin.",
+        "es": "Lo mejor es visitar el piso por la mañana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué es lo mejor de tu barrio?",
+        "promptFr": "Dis que le mieux, ce sont les bars et les gens.",
+        "keywords": [
+          [
+            "lo mejor"
+          ],
+          [
+            "bares",
+            "gente"
+          ]
+        ],
+        "modelEs": "Lo mejor son los bares y la gente."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:carisimo",
+    "kind": "word",
+    "es": "carísimo",
+    "fr": "hors de prix, très très cher",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "comparer"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Seiscientos euros por un estudio: ¡es ___!",
+        "fr": "Six cents euros pour un studio : c’est hors de prix !",
+        "answer": "carísimo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les appartements du centre sont hors de prix.",
+        "es": "Los pisos del centro son carísimos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El alquiler son mil euros al mes.",
+        "promptFr": "Dis que c’est hors de prix pour toi.",
+        "keywords": [
+          [
+            "carisimo",
+            "muy caro"
+          ]
+        ],
+        "modelEs": "Es carísimo para mí."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:me-lo-quedo",
+    "kind": "phrase",
+    "es": "me lo quedo",
+    "fr": "je le garde, je le prends",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me gusta mucho este piso: me lo ___.",
+        "fr": "J’aime beaucoup cet appartement : je le prends.",
+        "answer": "quedo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La lampe est jolie, je la garde.",
+        "es": "La lámpara es bonita, me la quedo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Entonces, ¿se queda con el piso?",
+        "promptFr": "Dis que oui, tu le prends.",
+        "keywords": [
+          [
+            "me lo quedo",
+            "lo alquilo",
+            "lo quiero"
+          ]
+        ],
+        "modelEs": "Sí, me lo quedo."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:lo-he-visto",
+    "kind": "phrase",
+    "es": "lo he visto",
+    "fr": "je l’ai vu",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿El piso de la calle Mayor? Sí, ___ he visto.",
+        "fr": "L’appartement de la rue Mayor ? Oui, je l’ai vu.",
+        "answer": "lo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je l’ai vu sur internet, mais je ne l’ai pas visité.",
+        "es": "Lo he visto en internet, pero no lo he visitado.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has visto ya el ático de la plaza?",
+        "promptFr": "Dis que oui, tu l’as vu ce matin.",
+        "keywords": [
+          [
+            "lo he visto",
+            "lo vi"
+          ]
+        ],
+        "modelEs": "Sí, lo he visto esta mañana."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:puedo-verlo",
+    "kind": "phrase",
+    "es": "¿puedo verlo?",
+    "fr": "je peux le voir ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me interesa el piso. ¿Puedo ___ mañana?",
+        "fr": "L’appartement m’intéresse. Je peux le voir demain ?",
+        "answer": "verlo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La chambre m’intéresse, je peux la voir ?",
+        "es": "Me interesa la habitación, ¿puedo verla?",
+        "accept": [
+          "Me interesa la habitación, ¿la puedo ver?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tenemos un piso nuevo en el barrio de Delicias.",
+        "promptFr": "Demande si tu peux le voir aujourd’hui.",
+        "keywords": [
+          [
+            "verlo",
+            "lo puedo ver"
+          ],
+          [
+            "hoy"
+          ]
+        ],
+        "modelEs": "¿Puedo verlo hoy?"
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:las-dejo-aqui",
+    "kind": "phrase",
+    "es": "las dejo aquí",
+    "fr": "je les laisse ici (elles)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "meubles"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Las cajas, ___ dejo en el trastero.",
+        "fr": "Les cartons, je les laisse dans le débarras.",
+        "answer": "las"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les clés ? Je les laisse ici, sur la table.",
+        "es": "¿Las llaves? Las dejo aquí, en la mesa.",
+        "accept": [
+          "¿Las llaves? Las dejo aquí, encima de la mesa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde pongo las sillas?",
+        "promptFr": "Dis de les laisser dans le salon.",
+        "keywords": [
+          [
+            "dejalas",
+            "ponlas"
+          ],
+          [
+            "salon"
+          ]
+        ],
+        "modelEs": "Déjalas en el salón."
+      }
+    ]
+  },
+  {
+    "id": "zaragoza:la-tengo",
+    "kind": "phrase",
+    "es": "la tengo",
+    "fr": "je l’ai (elle)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "zaragoza",
+    "tags": [
+      "logement"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿La llave del portal? Sí, ___ tengo yo.",
+        "fr": "La clé de l’entrée ? Oui, c’est moi qui l’ai.",
+        "answer": "la"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La clé ? Je l’ai dans ma poche.",
+        "es": "¿La llave? La tengo en el bolsillo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tienes la dirección del piso?",
+        "promptFr": "Dis que oui, tu l’as sur ton portable.",
+        "keywords": [
+          [
+            "la tengo"
+          ],
+          [
+            "movil"
+          ]
+        ],
+        "modelEs": "Sí, la tengo en el móvil."
       }
     ]
   }

@@ -39,6 +39,10 @@ export const THEME_LABELS: Readonly<Record<string, string>> = {
   recit: 'Raconter son voyage',
   sante: 'La santé',
   imprevus: 'Les imprévus',
+  // Saison 2 (B1).
+  meubles: 'Les meubles',
+  comparer: 'Comparer',
+  quartier: 'Le quartier',
   // Thèmes des mots importés (M6), surtout dans « Mon carnet ».
   liens: 'Les petits mots',
   actions: 'Les verbes du quotidien',

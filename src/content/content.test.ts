@@ -142,11 +142,13 @@ describe('contenu livré — M4', () => {
     }
   })
 
-  it('phrases de 10 mots au plus à partir de l’étape 5 (spec § 5.7)', () => {
-    const late = new Set(content.stages.filter((s) => s.order > 4).map((s) => s.id))
-    for (const item of content.items.filter((i) => late.has(i.stageId))) {
-      for (const sentence of item.sentences ?? []) {
-        expect(sentence.es.split(/\s+/).length, `${item.id} : ${sentence.es}`).toBeLessThanOrEqual(10)
+  it('phrases de 10 mots au plus à partir de l’étape 5, 14 en saison 2 (spec § 5.7, saison 2 § 1)', () => {
+    for (const stage of content.stages.filter((s) => s.order > 4)) {
+      const max = stage.season === 2 ? 14 : 10
+      for (const item of content.items.filter((i) => i.stageId === stage.id)) {
+        for (const sentence of item.sentences ?? []) {
+          expect(sentence.es.split(/\s+/).length, `${item.id} : ${sentence.es}`).toBeLessThanOrEqual(max)
+        }
       }
     }
   })
@@ -245,6 +247,19 @@ describe('contenu livré — voyage (M5a)', () => {
       expect(items.length, stageId).toBeGreaterThanOrEqual(40)
       expect(items.every((i) => i.cloze?.length && i.sentences?.length), stageId).toBe(true)
       expect([...content.verbsById.values()].filter((v) => v.stageId === stageId), stageId).toHaveLength(6)
+    }
+  })
+
+  it('saison 2 : chaque étape qui a du contenu a 40 items B1 avec phrase à trous et phrase, 30 situations, 2 verbes, une mission', () => {
+    const stages = content.stages.filter((s) => s.season === 2 && content.items.some((i) => i.stageId === s.id))
+    expect(stages.map((s) => s.id)).toContain('zaragoza')
+    for (const stage of stages) {
+      const items = content.items.filter((i) => i.stageId === stage.id && i.kind !== 'verb')
+      expect(items.length, stage.id).toBeGreaterThanOrEqual(40)
+      expect(items.every((i) => i.level === 'B1' && i.cloze?.length && i.sentences?.length), stage.id).toBe(true)
+      expect(items.filter((i) => i.situations?.length).length, stage.id).toBeGreaterThanOrEqual(30)
+      expect([...content.verbsById.values()].filter((v) => v.stageId === stage.id), stage.id).toHaveLength(2)
+      expect(content.missionsByStage.has(stage.id), stage.id).toBe(true)
     }
   })
 
