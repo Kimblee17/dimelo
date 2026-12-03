@@ -20,6 +20,12 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-03 — Design de la saison 2 (B1)
+
+- Spec `docs/superpowers/specs/2026-12-03-saison-2-design.md`, validée avec l'utilisateur : 10 étapes « s'installer en Espagne » (Zaragoza à Tenerife) à la suite du voyage, ouvertes après Málaga ; quatre temps ajoutés (imparfait, futur, conditionnel, subjonctif présent) ; niveau B1 ; test de positionnement limité à la saison 1 ; une mission IA par étape. Livraison en M8 (moteur et étapes 11-12) puis M9 (étapes 13-20).
+
+---
+
 ## 2026-12-03 — M7 vérifié sur Android
 
 - M7 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l’utilisateur sur Chrome Android avec sa vraie clé : test de la clé, conversations, correction fine et dépense fonctionnent. M7 est terminé : tous les jalons de la v1 sont livrés.

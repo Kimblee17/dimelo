@@ -6,7 +6,13 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Choisir la suite parmi les idées hors v1 ci-dessous (par exemple la saison 2 du voyage pour viser le B1).
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). Prochaine étape : prototype et plan de M8.
+
+## Saison 2 (B1)
+
+- [x] Design validé
+- [ ] **M8 — Moteur et premières étapes** : champ `season`, niveau B1, 4 nouveaux temps sur les 60 verbes, carte en deux sections, annonce, jauge B1, test limité à la saison 1, niveau dans les prompts, étapes 11 (Zaragoza) et 12 (Córdoba)
+- [ ] **M9 — Contenu** : étapes 13 à 20, verbes B1, scènes, missions, thèmes (par lots de deux)
 
 ## En cours
 
@@ -30,7 +36,6 @@ Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Choi
 
 ## Idées hors v1
 
-- Saison 2 du voyage pour viser le B1 : imparfait face à l'indefinido, futur simple, conditionnel, pronoms compléments, donner son avis, bases du subjonctif
 - Synchronisation multi-appareils (backend, par exemple Supabase)
 - XP, niveaux et badges
 - Import `.apkg` directement dans l'app
