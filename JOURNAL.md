@@ -14,8 +14,19 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M5a/b/c | Voyage (10 étapes, scènes), défis (Rafale, Conjugaison, Scène express), positionnement et jauge A1/A2 | ✅ 2026-11-30 | idem |
 | Étapes 3-10 | Contenu de Valencia à Málaga (60 verbes en tout) | ✅ 2026-12-01 | ci-dessous |
 | M6 | Contenu personnel : import Anki/PDF, 959 mots importés, « Mon carnet », ajout manuel | ✅ 2026-12-01 | ci-dessous |
+| M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | 🔄 fusionné, à vérifier sur Android | ci-dessous |
 
 Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 391 tests au vert au dernier commit de contenu.
+
+---
+
+## 2026-12-03 — Fusion de M7 : mode IA
+
+- **Réglages « Mode IA »** : clé API Anthropic (table `secrets`, Dexie v7, hors sauvegarde, jamais affichée en entier), test de la clé avec détail de l’erreur de l’API, modèle Opus 5.5 (par défaut) ou Haiku 5.5, dépense estimée avec remise à zéro ; toutes les écritures de réglages passent par une file.
+- **Conversations à mission** : 10 missions relues (une par étape), bouton « Parler avec … » sur la carte des étapes visitées, sous-objectifs cochés, 10 répliques au plus, « Terminer » toujours possible (annule la requête en cours), « Passer le bilan », bilan (mots bien employés, à revoir, corrections), révisions FSRS Good/Again, mission réussie marquée sur la carte.
+- **Correction fine** : les réponses incertaines sont jugées par l’IA (réponses acceptées et mots-clés transmis), requête annulée au-delà de 12 s ou en quittant la carte, repli sur le jugement manuel.
+- **Technique** : `src/ai/` (SDK `@anthropic-ai/sdk` 1.9.0 chargé à la première requête, sorties structurées, repli serveur sur Opus, erreurs converties : crédit épuisé, clé refusée, hors ligne…), module pur `src/mission/`, fausse IA en développement (`?ia=fausse`), absente de la build.
+- Revue du code (18 remarques, 14 corrigées, le reste dans `docs/dette-technique.md`, section M7) et relecture de l’espagnol par sous-agents. 478 tests au vert.
 
 ---
 

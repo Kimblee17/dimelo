@@ -9,12 +9,12 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 - Design de référence : `docs/superpowers/specs/2026-11-29-app-espagnol-design.md`.
 - Langue du projet : français (commits, docs, interface). Contenu pédagogique : espagnol d'Espagne.
 - `sources/` contient les fichiers personnels de l'utilisateur (decks Anki, PDF) : jamais commité. Ne jamais copier de phrases des livres telles quelles dans le contenu.
-- Les modules de logique (`checker`, `srs`, `ladder`, `session`, `challenges`, `journey`, `placement`, `progression`) restent purs : ils ne dépendent ni de React, ni de Dexie, ni du navigateur.
+- Les modules de logique (`checker`, `srs`, `ladder`, `session`, `challenges`, `journey`, `placement`, `progression`, `mission`, et `ai/parse`, `ai/prompts`, `ai/cost`) restent purs : ils ne dépendent ni de React, ni de Dexie, ni du navigateur.
 - **Ne jamais pousser sans un « oui » explicite de l'utilisateur** : un push sur `main` redéploie le site public.
 
 ## Reprendre le projet (lire ceci d'abord)
 
-**État au 2026-12-01** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes). M6 (contenu personnel : 959 mots importés d'Anki, « Mon carnet », ajout manuel ; design `docs/superpowers/specs/2026-12-01-m6-contenu-personnel-design.md`) en ligne et vérifié sur Android, 430 tests. **Prochaine étape : M7 — Mode IA** (spec § 11 et § 15).
+**État au 2026-12-03** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) fusionné sur `main`, 478 tests. **Prochaine étape : mise en ligne de M7 et essai réel sur Android avec la clé de l'utilisateur.**
 
 **Quoi lire, dans l'ordre, et seulement si utile** :
 1. `A_FAIRE.md` (court) : prochaine étape et tâches ouvertes.
@@ -32,9 +32,10 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 - `content/` : contenu pédagogique en JSON (`items/<étape>.json`, `items/carnet.json` pour « Mon carnet », `verbs.json`, `scenes.json`, `stages.json`), thèmes de rafale (`themes.ts`), validation (`validate.ts`), phrases à trous (`fill.ts`), carnet et mots de l'utilisateur (`carnet.ts`), normalisation (`normalize.ts`).
 - Logique pure : `checker/` (vérification des réponses), `srs/` (FSRS), `ladder/` (paliers 1-4), `session/` (composeur), `challenges/` (défis), `journey/` (voyage), `placement/` (test de positionnement), `progression/` (série, jauge).
-- `storage/` : Dexie/IndexedDB (base en version 6), sauvegarde JSON. `speech/` : voix du navigateur.
+- `storage/` : Dexie/IndexedDB (base en version 7 ; table `secrets` pour la clé API, hors sauvegarde), sauvegarde JSON. `speech/` : voix du navigateur.
+- `ai/` : client Claude (SDK chargé à la demande), prompts, lecture des sorties, coût, fausse IA (`?ia=fausse` en dev). `mission/` : déroulé des conversations et retour vers le SRS (pur). Missions dans `content/missions.json`.
 - `app/engine.ts` : orchestre logique et stockage pour l'interface ; `app/bootstrap.ts`.
-- `ui/` : `screens/` (Home, Session, Map, Scene, Placement, Settings, Done, Carnet), `exercises/`, `challenges/`, `components/`.
+- `ui/` : `screens/` (Home, Session, Map, Scene, Placement, Settings, Done, Carnet, Conversation), `exercises/`, `challenges/`, `components/`.
 - `scripts/` (hors `src/`, Node 24) : `import-anki.ts`, `extract-pdf.ts`, `merge-curated.ts` ; sorties et lots curés dans `sources/out/` (jamais commités).
 
 ### Méthode de travail par jalon
