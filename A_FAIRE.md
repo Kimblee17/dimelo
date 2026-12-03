@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-**M7 — Mode IA** : fusionné sur `main` ; à mettre en ligne puis essayer sur Android avec la vraie clé (test de la clé avec Opus, une conversation avec Haiku puis Opus, une correction fine, dépense affichée). En cas d’erreur 400 au test de la clé, retirer d’abord `fallbacks`/`betas` dans `src/ai/client.ts`.
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Choisir la suite parmi les idées hors v1 ci-dessous (par exemple la saison 2 du voyage pour viser le B1).
 
 ## En cours
 
@@ -21,7 +21,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 - [x] **M5 — Voyage et défis** (M5a voyage, M5b défis, M5c positionnement et jauge, contenu des 10 étapes)
 - [x] **M6 — Contenu personnel**
 - [ ] Relire à l'usage les mots du carnet (`sources/out/relecture.md`, régénéré par `node scripts/merge-curated.ts`) et signaler les traductions ou phrases à revoir
-- [ ] **M7 — Mode IA** : fusionné, reste la mise en ligne et la vérification sur Android
+- [x] **M7 — Mode IA**
 
 ## Fourni par l'utilisateur (pour M6)
 

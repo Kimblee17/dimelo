@@ -14,9 +14,15 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M5a/b/c | Voyage (10 étapes, scènes), défis (Rafale, Conjugaison, Scène express), positionnement et jauge A1/A2 | ✅ 2026-11-30 | idem |
 | Étapes 3-10 | Contenu de Valencia à Málaga (60 verbes en tout) | ✅ 2026-12-01 | ci-dessous |
 | M6 | Contenu personnel : import Anki/PDF, 959 mots importés, « Mon carnet », ajout manuel | ✅ 2026-12-01 | ci-dessous |
-| M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | 🔄 fusionné, à vérifier sur Android | ci-dessous |
+| M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | ✅ 2026-12-03 | ci-dessous |
 
 Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 391 tests au vert au dernier commit de contenu.
+
+---
+
+## 2026-12-03 — M7 vérifié sur Android
+
+- M7 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l’utilisateur sur Chrome Android avec sa vraie clé : test de la clé, conversations, correction fine et dépense fonctionnent. M7 est terminé : tous les jalons de la v1 sont livrés.
 
 ---
 
