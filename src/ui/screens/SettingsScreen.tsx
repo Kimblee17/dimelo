@@ -1,7 +1,10 @@
-import { useCallback, useEffect, useState, type ChangeEvent } from 'react'
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import type { Engine, Settings } from '../../app/engine'
 import { backupFileName, BackupError, parseBackup, type Backup } from '../../storage/backup'
-import type { TargetMin, TtsRate } from '../../storage/db'
+import { costOf, formatUsd, MODEL_LABELS } from '../../ai/cost'
+import { AiError, type AiConnector } from '../../ai/types'
+import type { AiModel, TargetMin, TtsRate } from '../../storage/db'
+import { AI_ERRORS } from '../useAi'
 import { NO_SPEECH, type Speech } from '../../speech'
 import { downloadText } from '../download'
 
@@ -15,9 +18,12 @@ interface Props {
   now?: () => Date
   /** Téléchargement du fichier de sauvegarde (injectable pour les tests). */
   download?: (fileName: string, text: string) => void
+  /** Connecteur du mode IA, pour tester la clé. */
+  connectAi?: AiConnector
 }
 
 const DURATIONS: TargetMin[] = [10, 12, 15]
+const MODELS: AiModel[] = ['opus', 'haiku']
 const RATES: { rate: TtsRate; label: string }[] = [
   { rate: 0.7, label: 'Lente' },
   { rate: 0.9, label: 'Normale' },
@@ -30,10 +36,14 @@ const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`
 
-export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH, now = currentDate, download = downloadText }: Props) {
+export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH, now = currentDate, download = downloadText, connectAi }: Props) {
   const [settings, setSettings] = useState<Settings | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  /** Détail technique d'une erreur de l'IA (statut et message de l'API), affiché en petit. */
+  const [errorDetail, setErrorDetail] = useState<string | null>(null)
+  /** Où afficher le message : sous les boutons du mode IA, ou en bas de page. */
+  const [noticeAt, setNoticeAt] = useState<'ai' | 'page'>('page')
   const [candidate, setCandidate] = useState<Backup | null>(null)
   /** Une voix es-ES est-elle disponible ? null tant qu'on ne sait pas. */
   const [voiceReady, setVoiceReady] = useState<boolean | null>(null)
@@ -57,8 +67,20 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
   // En quittant l'écran, l'exemple en cours de lecture s'arrête.
   useEffect(() => () => speech.speaker.cancel(), [speech])
 
+  /** Quatre derniers caractères de la clé enregistrée, null sans clé, undefined tant qu'on ne sait pas. */
+  const [keyHint, setKeyHint] = useState<string | null | undefined>(undefined)
+  const [keyInput, setKeyInput] = useState('')
+  const [testing, setTesting] = useState(false)
+
   const reload = useCallback(
-    () => engine.getSettings().then(setSettings, () => setError('Impossible de lire les réglages.')),
+    () =>
+      Promise.all([engine.getSettings(), engine.apiKey()]).then(
+        ([value, apiKey]) => {
+          setSettings(value)
+          setKeyHint(apiKey ? apiKey.slice(-4) : null)
+        },
+        () => setError('Impossible de lire les réglages.'),
+      ),
     [engine],
   )
   useEffect(() => {
@@ -66,7 +88,9 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
   }, [reload])
 
   /** Exécute une action ; affiche `success` si elle réussit, `failure` sinon. */
-  const attempt = async (work: () => Promise<void>, success: string, failure: string) => {
+  const attempt = async (work: () => Promise<void>, success: string, failure: string, where: 'ai' | 'page' = 'page') => {
+    setNoticeAt(where)
+    setErrorDetail(null)
     try {
       await work()
       await reload()
@@ -109,6 +133,58 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
       'Impossible d’enregistrer ce réglage.',
     )
 
+  const saveKey = (event: FormEvent) => {
+    event.preventDefault()
+    if (keyInput.trim() === '') return
+    void attempt(
+      async () => {
+        await engine.setApiKey(keyInput)
+        setKeyInput('')
+      },
+      'Clé enregistrée sur ce téléphone. Mode IA activé.',
+      'Impossible d’enregistrer la clé.',
+      'ai',
+    )
+  }
+
+  const deleteKey = () =>
+    attempt(() => engine.deleteApiKey(), 'Clé supprimée. Mode IA désactivé.', 'Impossible de supprimer la clé.', 'ai')
+
+  const testKey = async () => {
+    if (!connectAi || !settings) return
+    setTesting(true)
+    setNoticeAt('ai')
+    setMessage(null)
+    setError(null)
+    setErrorDetail(null)
+    const spends: Promise<void>[] = []
+    try {
+      const apiKey = await engine.apiKey()
+      if (!apiKey) throw new AiError('badKey')
+      const model = settings.aiModel
+      await connectAi({ apiKey, model, onUsage: (usage) => spends.push(engine.addAiSpend(costOf(usage, model), now())) }).test()
+      setMessage('La clé fonctionne.')
+    } catch (reason) {
+      setError(reason instanceof AiError ? AI_ERRORS[reason.kind] : AI_ERRORS.unavailable)
+      setErrorDetail(reason instanceof AiError && reason.detail ? reason.detail : null)
+    } finally {
+      setTesting(false)
+      await Promise.allSettled(spends)
+      await reload()
+    }
+  }
+
+  const chooseModel = (aiModel: AiModel) =>
+    attempt(
+      () => engine.updateSettings({ aiModel }),
+      `Modèle choisi : ${MODEL_LABELS[aiModel].name}.`,
+      'Impossible d’enregistrer ce réglage.',
+      'ai',
+    )
+
+  const resetSpend = () =>
+    attempt(() => engine.resetAiSpend(now()), 'Compteur remis à zéro.', 'Impossible de remettre le compteur à zéro.', 'ai')
+
   const exportBackup = () =>
     attempt(
       async () => {
@@ -123,6 +199,8 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
+    setNoticeAt('page')
+    setErrorDetail(null)
     try {
       setCandidate(parseBackup(await file.text()))
       setMessage(null)
@@ -142,6 +220,22 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
       'Sauvegarde importée : ta progression est restaurée.',
       'L’import a échoué : ta progression actuelle n’a pas été modifiée.',
     )
+
+  const notices = (
+    <>
+      {message && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
+      {error && (
+        <div className="notice notice-error" role="alert">
+          <p>{error}</p>
+          {errorDetail && <p className="error-detail">{errorDetail}</p>}
+        </div>
+      )}
+    </>
+  )
 
   return (
     <main className="screen">
@@ -214,6 +308,73 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
         )}
       </section>
 
+      <section className="card stack">
+        <h2>Mode IA</h2>
+        <p className="muted">
+          Conversations avec les personnages et correction fine de tes phrases. Il faut une clé API Anthropic
+          (console.anthropic.com) avec du crédit. La clé reste sur ce téléphone et n’est jamais mise dans la sauvegarde.
+        </p>
+        {keyHint ? (
+          <>
+            <p>Clé enregistrée : ••••{keyHint}</p>
+            <div className="row">
+              {connectAi && (
+                <button type="button" className="btn" disabled={testing} onClick={() => void testKey()}>
+                  {testing ? 'Test en cours…' : 'Tester la clé'}
+                </button>
+              )}
+              <button type="button" className="btn" onClick={() => void deleteKey()}>
+                Supprimer la clé
+              </button>
+            </div>
+            <p className="muted">
+              Teste la clé avec Opus : c’est le modèle qui demande le plus d’options à l’API, le test vérifie donc tout.
+            </p>
+            <div className="stack-tight" role="group" aria-label="Modèle">
+              {MODELS.map((model) => (
+                <button
+                  key={model}
+                  type="button"
+                  className={settings?.aiModel === model ? 'btn btn-primary btn-block' : 'btn btn-block'}
+                  aria-pressed={settings?.aiModel === model}
+                  onClick={() => void chooseModel(model)}
+                >
+                  {MODEL_LABELS[model].name} · {MODEL_LABELS[model].cost}
+                </button>
+              ))}
+            </div>
+            <p className="muted">
+              Dépense estimée : {formatUsd(settings?.aiSpend?.usd ?? 0)}
+              {settings?.aiSpend && ` depuis le ${formatDate(settings.aiSpend.since)}`}.
+            </p>
+            {settings?.aiSpend && (
+              <button type="button" className="btn btn-ghost" onClick={() => void resetSpend()}>
+                Remettre le compteur à zéro
+              </button>
+            )}
+          </>
+        ) : (
+          keyHint === null && (
+            <form className="stack-tight" onSubmit={saveKey}>
+              <input
+                className="answer-input"
+                type="password"
+                aria-label="Clé API Anthropic"
+                placeholder="sk-ant-…"
+                value={keyInput}
+                onChange={(event) => setKeyInput(event.target.value)}
+                autoComplete="off"
+                spellCheck={false}
+              />
+              <button type="submit" className="btn btn-primary btn-block" disabled={keyInput.trim() === ''}>
+                Enregistrer la clé
+              </button>
+            </form>
+          )
+        )}
+        {noticeAt === 'ai' && notices}
+      </section>
+
       {onPlacement && (
         <section className="card stack">
           <h2>Test de positionnement</h2>
@@ -257,16 +418,7 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
         )}
       </section>
 
-      {message && (
-        <p className="notice" role="status">
-          {message}
-        </p>
-      )}
-      {error && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
+      {noticeAt === 'page' && notices}
     </main>
   )
 }

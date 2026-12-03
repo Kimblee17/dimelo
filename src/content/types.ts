@@ -88,6 +88,24 @@ export interface Scene {
   lines: SceneLine[]
 }
 
+export interface MissionStep {
+  id: string
+  /** Sous-objectif, en français. */
+  fr: string
+}
+
+/** Mission d'une conversation avec l'IA (design M7 § 2). */
+export interface Mission {
+  id: string
+  stageId: StageId
+  character: { name: string; roleFr: string }
+  settingFr: string
+  goalFr: string
+  steps: MissionStep[]
+  /** Première réplique du personnage. */
+  openingEs: string
+}
+
 export interface Content {
   stages: Stage[]
   items: Item[]
@@ -95,4 +113,6 @@ export interface Content {
   verbsById: Map<string, Verb>
   /** Scène de chaque étape qui en a une. */
   scenesByStage: Map<StageId, Scene>
+  /** Mission de conversation de chaque étape qui en a une (mode IA). */
+  missionsByStage: Map<StageId, Mission>
 }

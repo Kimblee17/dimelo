@@ -338,6 +338,18 @@ h2 {
   color: var(--ko);
 }
 
+.notice > p {
+  margin: 0;
+}
+
+/* Détail technique d'une erreur de l'IA (statut et message de l'API). */
+.error-detail {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -826,4 +838,95 @@ label.btn {
 
 .carnet-learning {
   color: var(--azulejo);
+}
+
+/* Mode IA : conversation à mission (M7) */
+.mission-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.mission-step {
+  color: var(--ink-soft);
+}
+
+.mission-step.done {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.mission-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.chat {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.bubble-npc {
+  align-self: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 4px;
+}
+
+.bubble-me {
+  align-self: flex-end;
+  background: var(--azulejo);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble-who {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+.bubble-typing {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.bubble-replay {
+  align-self: flex-start;
+  padding: 2px 0;
+  min-height: 0;
+}
+
+.chat-input {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  padding-top: 8px;
+}
+
+.ai-feedback {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-top: 4px;
+}
+
+.correction s {
+  color: var(--ko);
 }

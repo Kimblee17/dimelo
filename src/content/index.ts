@@ -11,9 +11,10 @@ import granadaJson from './items/granada.json'
 import malagaJson from './items/malaga.json'
 import carnetJson from './items/carnet.json'
 import scenesJson from './scenes.json'
+import missionsJson from './missions.json'
 import verbsJson from './verbs.json'
 import { CARNET_ID } from './carnet'
-import { validateItems, validateScenes, validateVerbs } from './validate'
+import { validateItems, validateMissions, validateScenes, validateVerbs } from './validate'
 import { interleave, TENSES, verbItems } from './verbs'
 import type { Content, Item, Stage } from './types'
 
@@ -27,12 +28,15 @@ export function buildContent(
   rawItems: unknown[],
   rawVerbs: unknown[] = [],
   rawScenes: unknown[] = [],
+  rawMissions: unknown[] = [],
 ): { content: Content; errors: string[] } {
   const { items, errors } = validateItems(rawItems)
   const validated = validateVerbs(rawVerbs)
   errors.push(...validated.errors)
   const checkedScenes = validateScenes(rawScenes)
   errors.push(...checkedScenes.errors)
+  const checkedMissions = validateMissions(rawMissions)
+  errors.push(...checkedMissions.errors)
   const order = new Map(stages.map((s) => [s.id, s.order]))
   const known = <T extends { id: string; stageId: string }>(entry: T) => {
     if (order.has(entry.stageId)) return true
@@ -43,6 +47,7 @@ export function buildContent(
   // Seuls des mots peuvent aller dans « Mon carnet » : ni verbe conjugué, ni scène.
   const words = items.filter((item) => item.stageId === CARNET_ID || known(item))
   const scenes = checkedScenes.scenes.filter(known)
+  const missions = checkedMissions.missions.filter(known)
   const sortedStages = [...stages].sort((a, b) => a.order - b.order)
   const journeyItems: Item[] = sortedStages.flatMap((stage) =>
     interleave(
@@ -62,13 +67,14 @@ export function buildContent(
       itemsById: new Map(ordered.map((i) => [i.id, i])),
       verbsById: new Map(verbs.map((v) => [v.id, v])),
       scenesByStage: new Map(scenes.map((scene) => [scene.stageId, scene])),
+      missionsByStage: new Map(missions.map((mission) => [mission.stageId, mission])),
     },
     errors,
   }
 }
 
 export function loadContent(): Content {
-  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson, ...carnetJson], [...verbsJson], [...scenesJson])
+  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson, ...carnetJson], [...verbsJson], [...scenesJson], [...missionsJson])
   for (const error of errors) console.warn(`[contenu] ${error}`)
   return content
 }

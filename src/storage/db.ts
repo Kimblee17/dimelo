@@ -69,6 +69,19 @@ export interface SettingsRow {
   audio?: boolean
   ttsRate?: TtsRate
   lastBackupAt?: string
+  /** Modèle du mode IA ; absent avant M7 (Opus par défaut). */
+  aiModel?: AiModel
+  /** Dépense estimée du mode IA, en dollars, depuis `since` (date ISO). */
+  aiSpend?: { usd: number; since: string }
+}
+
+/** Modèle du mode IA : Opus 5.5 (meilleur espagnol) ou Haiku 5.5 (beaucoup moins cher). */
+export type AiModel = 'opus' | 'haiku'
+
+/** Secret gardé sur l'appareil, jamais sauvegardé (design M7 § 6). */
+export interface SecretRow {
+  id: 'anthropic'
+  apiKey: string
 }
 
 /** Progression du voyage : une ligne par étape réussie (spec § 9). */
@@ -78,6 +91,8 @@ export interface StageProgressRow {
   sceneDoneAt?: string
   /** Étape validée par le test de positionnement (M5c). */
   validatedByPlacement?: boolean
+  /** Mission de conversation (mode IA) réussie pour la première fois. */
+  missionDoneAt?: string
 }
 
 /** Record d'un défi (spec § 9). */
@@ -111,6 +126,7 @@ export type DimeloDb = Dexie & {
   placementLogs: EntityTable<PlacementLogRow, 'id'>
   userItems: EntityTable<UserItemRow, 'id'>
   hiddenItems: EntityTable<HiddenItemRow, 'itemId'>
+  secrets: EntityTable<SecretRow, 'id'>
 }
 
 /** `options` permet de fournir une autre implémentation d'IndexedDB (stockage en mémoire). */
@@ -126,5 +142,6 @@ export function openDb(name = 'dimelo', options?: DexieOptions): DimeloDb {
   db.version(4).stores({ challengeRecords: 'key' })
   db.version(5).stores({ placementLogs: '++id' })
   db.version(6).stores({ userItems: 'id', hiddenItems: 'itemId' })
+  db.version(7).stores({ secrets: 'id' })
   return db
 }

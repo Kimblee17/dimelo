@@ -55,6 +55,10 @@ export interface Repo {
   allHiddenItems(): Promise<HiddenItemRow[]>
   putHiddenItem(row: HiddenItemRow): Promise<void>
   deleteHiddenItem(itemId: string): Promise<void>
+  /** Clé API Anthropic, gardée hors de la sauvegarde. */
+  getApiKey(): Promise<string | undefined>
+  putApiKey(apiKey: string): Promise<void>
+  deleteApiKey(): Promise<void>
   exportAll(): Promise<StoredData>
   /** Remplace tout le contenu de la base, en une seule transaction. */
   replaceAll(data: StoredData): Promise<void>
@@ -117,6 +121,13 @@ export function createRepo(db: DimeloDb): Repo {
     },
     deleteHiddenItem: async (itemId) => {
       await db.hiddenItems.delete(itemId)
+    },
+    getApiKey: async () => (await db.secrets.get('anthropic'))?.apiKey,
+    putApiKey: async (apiKey) => {
+      await db.secrets.put({ id: 'anthropic', apiKey })
+    },
+    deleteApiKey: async () => {
+      await db.secrets.delete('anthropic')
     },
     exportAll: async () => ({
       itemStates: await db.itemStates.toArray(),

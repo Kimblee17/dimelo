@@ -9,7 +9,8 @@ import {
 } from '../challenges/rotation'
 import { CARNET_A2_STAGE, CARNET_ID, makeUserItem, mixWithCarnet, withUserItems, type UserItem, type UserItemInput } from '../content/carnet'
 import { themeLabel } from '../content/themes'
-import type { Content, Item, Level, Person, Tense } from '../content/types'
+import type { ConversationWord } from '../ai/types'
+import type { Content, Item, Level, Mission, Person, Stage, Tense } from '../content/types'
 import {
   applyRating,
   askedLevel,
@@ -27,6 +28,7 @@ import {
   type PlacementResult,
   type PlacementStage,
 } from '../placement/placement'
+import { conversationRatings, pickWords } from '../mission/mission'
 import { levelGauge, type LevelGauge } from '../progression/level'
 import { burstThemes, conjugationOpen } from '../progression/challenges'
 import { dayStreak, localDay } from '../progression/streak'
@@ -39,7 +41,7 @@ import { weakTags } from '../session/weak'
 import { deduceRating, DEFAULT_MS, referenceMs } from '../srs/rating'
 import { deserializeCard, serializeCard, type Srs } from '../srs/scheduler'
 import { createBackup, type Backup } from '../storage/backup'
-import type { ItemStateRow, SessionLogRow, StageProgressRow, TargetMin, TtsRate } from '../storage/db'
+import type { AiModel, ItemStateRow, SessionLogRow, StageProgressRow, TargetMin, TtsRate } from '../storage/db'
 import type { Repo } from '../storage/repo'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../shared/types'
 
@@ -127,10 +129,34 @@ export interface Settings {
   audio: boolean
   ttsRate: TtsRate
   lastBackupAt?: string
+  /** Modèle du mode IA. */
+  aiModel: AiModel
+  /** Dépense estimée du mode IA, absente tant qu'aucune requête n'a été faite. */
+  aiSpend?: { usd: number; since: string }
 }
 
 /** Réglages modifiables depuis l'écran des réglages. */
-export type SettingsPatch = Partial<Pick<Settings, 'targetMin' | 'voice' | 'audio' | 'ttsRate'>>
+export type SettingsPatch = Partial<Pick<Settings, 'targetMin' | 'voice' | 'audio' | 'ttsRate' | 'aiModel'>>
+
+/** Mission de conversation d'une étape et son état (design M7 § 3). */
+export interface MissionView {
+  mission: Mission
+  stage: Stage
+  /** Étape visitée (en cours ou réussie) : la conversation est possible. */
+  available: boolean
+  /** Première réussite de la mission. */
+  doneAt?: string
+}
+
+/** Résultat d'une conversation, tel que le moteur l'enregistre. */
+export interface ConversationOutcome {
+  /** Tous les sous-objectifs atteints. */
+  succeeded: boolean
+  /** Mots transmis à l'IA. */
+  offered: string[]
+  used: string[]
+  missed: string[]
+}
 
 export const DEFAULT_TTS_RATE: TtsRate = 0.9
 
@@ -189,6 +215,23 @@ export interface Engine {
   deleteUserItem(id: string): Promise<void>
   /** Met de côté (ou reprend) un mot importé du carnet : il n'est plus proposé. */
   setHidden(itemId: string, hidden: boolean, now: Date): Promise<void>
+  /** Clé API Anthropic enregistrée sur l'appareil, s'il y en a une. */
+  apiKey(): Promise<string | undefined>
+  /** Enregistre la clé (espaces retirés) ; lève une erreur si elle est vide. */
+  setApiKey(apiKey: string): Promise<void>
+  deleteApiKey(): Promise<void>
+  /** Ajoute une dépense estimée (dollars) au cumul. */
+  addAiSpend(usd: number, now: Date): Promise<void>
+  resetAiSpend(now: Date): Promise<void>
+  /** Missions de conversation, dans l'ordre du voyage. */
+  missions(): Promise<MissionView[]>
+  /** Mots transmis à l'IA pour la mission d'une étape : jusqu'à 15 mots déjà vus (design M7 § 3). */
+  conversationWords(stageId: string): Promise<ConversationWord[]>
+  /**
+   * Enregistre une conversation : révision Good ou Again pour les mots du bilan (une par mot,
+   * seulement s'il est déjà vu), et première réussite de la mission.
+   */
+  finishConversation(stageId: string, outcome: ConversationOutcome, now: Date): Promise<void>
 }
 
 export interface EngineDeps {
@@ -393,11 +436,20 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
       audio: row?.audio ?? true,
       ttsRate: row?.ttsRate ?? DEFAULT_TTS_RATE,
       lastBackupAt: row?.lastBackupAt,
+      aiModel: row?.aiModel ?? 'opus',
+      aiSpend: row?.aiSpend,
     }
   }
 
-  async function saveSettings(settings: Settings): Promise<void> {
-    await repo.putSettings({ id: 'settings', ...settings })
+  /** File des écritures de réglages : chaque lecture-modification-écriture attend la précédente. */
+  let settingsQueue: Promise<void> = Promise.resolve()
+
+  function changeSettings(change: (settings: Settings) => Settings): Promise<void> {
+    const run = settingsQueue.catch(() => {}).then(async () => {
+      await repo.putSettings({ id: 'settings', ...change(await getSettings()) })
+    })
+    settingsQueue = run
+    return run
   }
 
   /** Clôt une session : recalcule ses totaux à partir des réponses enregistrées. */
@@ -682,11 +734,11 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
     getSettings,
 
     async updateSettings(patch) {
-      await saveSettings({ ...(await getSettings()), ...patch })
+      await changeSettings((settings) => ({ ...settings, ...patch }))
     },
 
     async exportBackup(now) {
-      await saveSettings({ ...(await getSettings()), lastBackupAt: now.toISOString() })
+      await changeSettings((settings) => ({ ...settings, lastBackupAt: now.toISOString() }))
       return createBackup(await repo.exportAll(), now)
     },
 
@@ -843,6 +895,70 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
       if (isHidden) await repo.putHiddenItem({ itemId, hiddenAt: now.toISOString() })
       else await repo.deleteHiddenItem(itemId)
       await resync()
+    },
+
+    apiKey: () => repo.getApiKey(),
+
+    async setApiKey(apiKey) {
+      const key = apiKey.trim()
+      if (key === '') throw new Error('La clé est vide.')
+      await repo.putApiKey(key)
+    },
+
+    deleteApiKey: () => repo.deleteApiKey(),
+
+    addAiSpend(usd, now) {
+      // Les requêtes peuvent se croiser : les ajouts passent dans la file des réglages.
+      return changeSettings((settings) => {
+        const spend = settings.aiSpend ?? { usd: 0, since: now.toISOString() }
+        return { ...settings, aiSpend: { ...spend, usd: spend.usd + usd } }
+      })
+    },
+
+    async resetAiSpend(now) {
+      await changeSettings((settings) => ({ ...settings, aiSpend: { usd: 0, since: now.toISOString() } }))
+    },
+
+    async missions() {
+      const { journey, records } = await currentJourney()
+      const doneAt = new Map(records.map((r) => [r.stageId, r.missionDoneAt]))
+      return journey.stages.flatMap((view) => {
+        const mission = content.missionsByStage.get(view.stage.id)
+        if (!mission) return []
+        return [{ mission, stage: view.stage, available: view.state === 'open' || view.state === 'done', doneAt: doneAt.get(view.stage.id) }]
+      })
+    },
+
+    async conversationWords(stageId) {
+      const { states, journey } = await currentJourney()
+      const order = stageOrder.get(stageId)
+      if (order === undefined) return []
+      const { isOpen } = accessOf(journey)
+      const candidates = states.flatMap((state) => {
+        const item = content.itemsById.get(state.itemId)
+        if (!item || item.kind === 'verb' || !isOpen(item)) return []
+        const itemOrder = stageOrder.get(item.stageId)
+        if (itemOrder === undefined) return [] // Mots du carnet : hors voyage, non transmis.
+        return [{ id: item.id, stageOrder: itemOrder, mastered: isMastered(state, maxLevelFor(item), state.card.stability) }]
+      })
+      return pickWords(candidates, order).map((id) => {
+        const item = content.itemsById.get(id)!
+        return { id, es: item.es, fr: item.fr }
+      })
+    },
+
+    async finishConversation(stageId, outcome, now) {
+      if (!content.missionsByStage.has(stageId)) throw new Error(`Pas de mission pour l'étape ${stageId}`)
+      for (const [itemId, rating] of conversationRatings(outcome.offered, outcome.used, outcome.missed)) {
+        const state = await repo.getState(itemId)
+        if (!state) continue
+        // Révision FSRS seulement : la conversation ne fait ni monter ni descendre les paliers.
+        await repo.putState({ ...state, card: serializeCard(srs.review(deserializeCard(state.card), rating, now)) })
+      }
+      if (outcome.succeeded) {
+        const record = (await repo.allStageProgress()).find((r) => r.stageId === stageId)
+        if (!record?.missionDoneAt) await repo.putStageProgress({ ...record, stageId, missionDoneAt: now.toISOString() })
+      }
     },
   }
 }

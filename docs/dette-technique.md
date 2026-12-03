@@ -74,3 +74,10 @@ Points relevés lors des revues de fin de jalon, à traiter au fil de l'eau quan
 - **content** : un nom féminin en « el » (`el agua`, `el alma`) ne peut pas porter `gender: 'f'` (la validation exige la/las) : il reste sans genre ; à l'ajout manuel, « el agua » est enregistré au masculin
 - **storage** : `deleteUserItem` garde les `reviewLogs` du mot (sans effet, `weakTags` ignore les items inconnus, mais ils restent dans la sauvegarde) ; `parseBackup` ne vérifie des mots du carnet ni `kind`, ni `stageId`, ni la forme des phrases à trous
 - **ui** : une phrase d'exemple qui ne contient pas le mot n'est pas conservée (elle disparaît à la modification) ; pas d'avertissement quand on ajoute un mot déjà présent dans l'app ; focus non géré entre la liste du carnet et le formulaire (retour en haut de la liste)
+
+## Dette technique relevée en M7
+
+- **engine** : `finishConversation` applique une révision FSRS seule, sans `addReview` ni changement de palier : ces révisions n'entrent ni dans les statistiques, ni dans `recentCorrectMs`, ni dans la série du jour ; un mot au palier 4 noté *Again* garde son palier ; écritures non groupées (un échec en cours de boucle laisse une partie des révisions appliquée). Choix gardé pour une conversation libre ; plus tard, un `ExerciseType` `'conversation'` dans `reviewLogs`, sans changement de palier
+- **ai** : dépense estimée au tarif du modèle demandé, même quand le repli côté serveur (`fallbacks`) a servi la réponse (`usage.iterations` non lu) ; écart faible et rare, le montant est déjà présenté comme une estimation
+- **ai** : une requête annulée (« Terminer », « Passer le bilan », délai de jugement) n'appelle pas `onUsage`, alors que l'API peut facturer les tokens déjà traités ; le crédit épuisé en 400 n'est reconnu que par le texte du message (« credit balance »), faute de code d'erreur dédié : à revoir si l'API en ajoute un
+- **ui** : le détail technique d'une erreur de l'IA n'est affiché que dans « Tester la clé », pas dans la conversation ni la correction fine

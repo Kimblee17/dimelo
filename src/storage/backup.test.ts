@@ -103,6 +103,9 @@ describe('sauvegarde — progression du voyage (M5a)', () => {
 
   it('refuse une étape endommagée', () => {
     expect(() => parseBackup(withChange((b) => (b.stageProgress = [{ stageId: 3 }])))).toThrow('Sauvegarde endommagée : étape n° 1 invalide.')
+    expect(() => parseBackup(withChange((b) => (b.stageProgress = [{ stageId: 'madrid', missionDoneAt: 12 }])))).toThrow(
+      'étape n° 1 invalide',
+    )
   })
 })
 

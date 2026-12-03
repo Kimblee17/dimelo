@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { fakeConnector } from './ai/fake'
 import { createAppEngine, type AppStart } from './app/bootstrap'
 import { applyUpdate, onUpdateAvailable } from './pwa'
 import { createSpeech } from './speech'
@@ -7,6 +8,9 @@ import { App } from './ui/App'
 import './ui/theme.css'
 
 const speech = createSpeech()
+// Fausse IA, en développement seulement (`?ia=fausse`) : vérifier l'interface sans clé réelle ni coût.
+const connectAi =
+  import.meta.env.DEV && new URLSearchParams(window.location.search).get('ia') === 'fausse' ? fakeConnector({ delayMs: 800 }) : undefined
 // Précharge les voix (Chrome les charge après coup) : elles seront prêtes à la première lecture.
 void speech.speaker.ready()
 
@@ -41,6 +45,7 @@ function Root() {
       updateAvailable={updateAvailable}
       onUpdate={applyUpdate}
       speech={speech}
+      connectAi={connectAi}
     />
   )
 }

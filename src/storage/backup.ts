@@ -38,7 +38,9 @@ const isSettings = (value: unknown) =>
   isTargetMin(value.targetMin) &&
   isOptional(value.voice, isBoolean) &&
   isOptional(value.audio, isBoolean) &&
-  isOptional(value.ttsRate, isTtsRate)
+  isOptional(value.ttsRate, isTtsRate) &&
+  isOptional(value.aiModel, (model) => model === 'opus' || model === 'haiku') &&
+  isOptional(value.aiSpend, (spend) => isObject(spend) && isNumber(spend.usd) && isString(spend.since))
 
 function checkRows(value: unknown, list: string, row: string, isValid: (row: Json) => boolean): void {
   if (!Array.isArray(value)) throw new BackupError(`Sauvegarde endommagée : ${list} absente.`)
@@ -79,7 +81,10 @@ export function parseBackup(text: string): Backup {
   // Progression du voyage (M5a) : absente des sauvegardes plus anciennes, elle vaut alors une liste vide.
   const stageProgress = raw.stageProgress ?? []
   checkRows(stageProgress, 'liste des étapes', 'étape', (row) =>
-    isString(row.stageId) && isOptional(row.sceneDoneAt, isString) && isOptional(row.validatedByPlacement, isBoolean),
+    isString(row.stageId) &&
+    isOptional(row.sceneDoneAt, isString) &&
+    isOptional(row.validatedByPlacement, isBoolean) &&
+    isOptional(row.missionDoneAt, isString),
   )
   // Records des défis (M5b) : absents des sauvegardes plus anciennes, ils valent alors une liste vide.
   const challengeRecords = raw.challengeRecords ?? []
