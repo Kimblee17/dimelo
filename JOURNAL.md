@@ -20,6 +20,14 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-03 — Plan de M8 et prototype
+
+- Prototype complet du moteur de la saison 2 sur la branche locale `m8-proto` (worktree du scratchpad) : saisons, niveau B1, 4 nouveaux temps sur les 60 verbes (générateur `scripts/add-tenses.ts`), étapes 11 à 20 déclarées, carte en deux saisons, annonce et jauge B1 sur l'accueil, test de positionnement limité à la saison 1, prompts de l'IA selon le niveau, scènes, missions et verbes de Zaragoza et Córdoba. 490 tests, typage et build au vert.
+- Constats reportés dans la spec : les cartes des nouveaux temps sont de niveau B1 (sinon les jauges A1/A2 chuteraient) ; beaucoup de verbes B1 existent déjà comme mots importés, un verbe B1 peut donc partager son infinitif avec un mot importé ; la carte déplie la saison 2 dès que Málaga est réussie.
+- Plan `docs/superpowers/plans/2026-12-03-m8-saison-2-moteur.md` : contenu des deux étapes, relecture de l'espagnol, revue du code, correctifs, fusion, vérification.
+
+---
+
 ## 2026-12-03 — Design de la saison 2 (B1)
 
 - Spec `docs/superpowers/specs/2026-12-03-saison-2-design.md`, validée avec l'utilisateur : 10 étapes « s'installer en Espagne » (Zaragoza à Tenerife) à la suite du voyage, ouvertes après Málaga ; quatre temps ajoutés (imparfait, futur, conditionnel, subjonctif présent) ; niveau B1 ; test de positionnement limité à la saison 1 ; une mission IA par étape. Livraison en M8 (moteur et étapes 11-12) puis M9 (étapes 13-20).

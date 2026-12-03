@@ -27,7 +27,7 @@ Complète la spec principale (§ 1, § 2, § 6, § 15). Validé avec l'utilisate
 | 20 | `tenerife` | Tenerife, mi nueva vida | Bilan, sentiments, souhaits | Subjonctif après espero que, ojalá, cuando + subjonctif (cuando tenga tiempo) ; révision du récit | — |
 
 - Les villes de la saison 2 ne reprennent aucune ville de la saison 1. San Sebastián a l'id `donostia` pour éviter la confusion avec `santiago`.
-- Les items de la saison 2 ont le niveau `B1`. Les scènes ont 5 ou 6 répliques et demandent des phrases plus longues que la saison 1 (deux mots-clés ou plus par réplique). Les règles de réussite ne changent pas (au plus une réplique ratée).
+- Les items de la saison 2 ont le niveau `B1` ; leurs phrases à traduire ont 14 mots au plus (10 à partir de l'étape 5 en saison 1). Les scènes ont 6 répliques et demandent des phrases plus longues que la saison 1. Les règles de réussite ne changent pas (au plus une réplique ratée).
 - Les tags de thème nouveaux (`logement`, `voisins`, `enfance`, `recit-passe`, `bureau`, `fetes`, `opinion`, `souhaits`, `sante-conseils`, `sentiments`…) reçoivent un nom dans `THEME_LABELS` pour la rafale.
 
 ## 2. Modèle de données
@@ -35,14 +35,16 @@ Complète la spec principale (§ 1, § 2, § 6, § 15). Validé avec l'utilisate
 - **`Stage`** gagne `season: 1 | 2`. Les étapes 1 à 10 passent à `season: 1`, les étapes 11 à 20 à `season: 2`. La validation vérifie que les ordres se suivent et que la saison ne redescend jamais.
 - **`Level`** devient `'A1' | 'A2' | 'B1'`.
 - **`Tense`** devient `'presente' | 'perfecto' | 'indefinido' | 'imperfecto' | 'futuro' | 'condicional' | 'subjuntivo'` (subjonctif présent). `TENSES` suit cet ordre, qui est aussi celui du tri des cartes de conjugaison.
-- **`verbs.json`** : chacun des 60 verbes reçoit les quatre nouveaux temps, et la validation exige six formes pour chacun des sept temps. On ajoute une vingtaine de verbes B1 rattachés aux étapes 11 à 20, par exemple : alquilar, mudarse, compartir, prestar, devolver, recordar, soler, crecer, ocurrir, enfadarse, enviar, reunirse, celebrar, opinar, parecer, preocuparse, sentirse, cuidar, conseguir, echar de menos. La liste exacte se fixe au plan. Les verbes pronominaux s'écrivent avec le pronom à chaque forme (me mudo), comme `levantarse` en saison 1.
+- **`verbs.json`** : chacun des 60 verbes reçoit les quatre nouveaux temps, et la validation exige six formes pour chacun des sept temps. Les formes sont calculées par `scripts/add-tenses.ts` (qui ne remplace jamais un temps déjà présent), puis relues. On ajoute deux verbes B1 par étape de la saison 2 (Zaragoza : alquilar, mudarse ; Córdoba : prestar, devolver ; les suivants se choisissent avec leur étape, par exemple recordar, soler, enfadarse, celebrar, opinar, preocuparse, sentirse, cuidar, conseguir, echar de menos). Les verbes pronominaux s'écrivent avec le pronom à chaque forme (me mudo), comme `levantarse` en saison 1.
+- **Niveau des cartes de conjugaison** : une carte d'un temps de la saison 2 est de niveau B1, même pour un verbe A1 (`verb:ser:imperfecto`). Sans cela, les 240 nouvelles cartes feraient chuter les jauges A1 et A2.
+- **Verbe B1 et mot importé** : beaucoup de verbes B1 existent déjà comme mots importés (carnet ou étapes de la saison 1). Le verbe peut partager son infinitif avec un mot importé : la carte de vocabulaire garde sa progression, les cartes de conjugaison s'y ajoutent.
 - **`TENSE_STAGE`** : imperfecto → `oviedo`, futuro → `pamplona`, condicional → `palma`, subjuntivo → `santander`. Un verbe de la saison 1 n'est demandé à un nouveau temps qu'une fois l'étape de ce temps débloquée (règle existante du § 5.7).
 - **Pas de migration Dexie** : la progression est indexée par l'id d'étape et d'item. Les nouveaux items de verbes (`verb:ser:imperfecto`…) naissent comme les autres à leur première rencontre.
 
 ## 3. Moteur et interface
 
 - **Voyage** (`journey`) : aucune règle ne change. L'étape 11 se déverrouille par la scène de Málaga ou sa validation par le test, comme n'importe quelle étape suivante.
-- **Carte** : deux sections titrées, « Saison 1 : le voyage » et « Saison 2 : la nouvelle vie ». Tant que Málaga n'est pas réussie, la section de la saison 2 montre son titre et une phrase (« S'ouvre quand tu as réussi Málaga »), sans la liste des étapes verrouillées.
+- **Carte** : deux sections titrées, « Saison 1 : le voyage » et « Saison 2 : la nouvelle vie ». Tant que Málaga n'est pas réussie, la section de la saison 2 montre son titre et une phrase (« S'ouvre quand tu as réussi Málaga »), sans la liste des étapes verrouillées. Elle se déplie dès que Málaga est réussie, même si Zaragoza n'a pas encore de contenu.
 - **Accueil** : un message court annonce la saison 2 tant que l'étape 11 est débloquée et qu'aucun de ses items n'a encore été vu. Comme `placementOffered`, c'est un état calculé, sans rien de plus en base.
 - **Jauge de niveau** : `LEVEL_STAGES` gagne `B1: [11, 20]`. L'accueil n'affiche B1 qu'une fois l'étape 11 débloquée, pour ne pas décourager pendant la saison 1.
 - **Test de positionnement** : `placementPlan` ne prend que les étapes de `season: 1`.

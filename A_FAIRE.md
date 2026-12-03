@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). Prochaine étape : prototype et plan de M8.
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 prototypé (branche locale `m8-proto`, 490 tests au vert) et planifié (`docs/superpowers/plans/2026-12-03-m8-saison-2-moteur.md`). Prochaine étape : exécuter le plan (contenu de Zaragoza et Córdoba, relectures, fusion).
 
 ## Saison 2 (B1)
 
