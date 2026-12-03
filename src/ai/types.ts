@@ -1,4 +1,4 @@
-import type { Mission, Stage } from '../content/types'
+import type { Level, Mission, Stage } from '../content/types'
 import type { AiModel } from '../storage/db'
 
 /** Ce qui peut mal tourner avec l'IA, en termes utiles à l'interface (design M7 § 7). */
@@ -38,6 +38,8 @@ export interface JudgeRequest {
   accepted?: string[]
   /** Mots-clés attendus (situation) : chaque groupe donne ses variantes. */
   keywords?: string[][]
+  /** Niveau de l'item jugé (B1 : saison 2) ; A1-A2 par défaut. */
+  level?: Level
 }
 
 export type Verdict = 'correct' | 'acceptable' | 'incorrect'

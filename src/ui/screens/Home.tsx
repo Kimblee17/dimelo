@@ -101,6 +101,16 @@ export function Home({
         </section>
       )}
 
+      {stats?.season2Announce && (
+        <section className="card stack" aria-labelledby="saison-2">
+          <h2 id="saison-2">Saison 2 : la nouvelle vie</h2>
+          <p>
+            Ton voyage est fini, tu reviens vivre en Espagne. Dix nouvelles étapes pour viser le B1 : imparfait, futur,
+            conditionnel, subjonctif et donner ton avis.
+          </p>
+        </section>
+      )}
+
       <section className="postcard">
         {current ? (
           <>
@@ -152,7 +162,7 @@ export function Home({
 
       {stats && (
         <section className="levels" aria-label="Niveau">
-          {(['A1', 'A2'] as const).map((level) => {
+          {(stats.season2Open ? (['A1', 'A2', 'B1'] as const) : (['A1', 'A2'] as const)).map((level) => {
             const percent = Math.round(stats.levels[level].ratio * 100)
             return (
               <div className="level" key={level}>

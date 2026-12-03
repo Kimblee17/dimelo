@@ -3,7 +3,7 @@ import { loadContent } from '../content'
 import { costOf, formatUsd } from './cost'
 import { createFakeAi } from './fake'
 import { parseDebrief, parseTurn, parseVerdict, verdictOutcome } from './parse'
-import { conversationSystem, debriefPrompt, judgePrompt } from './prompts'
+import { conversationSystem, debriefPrompt, debriefSystem, judgePrompt, judgeSystem } from './prompts'
 import { AiError, type ConversationSetup } from './types'
 
 const content = loadContent()
@@ -51,6 +51,18 @@ describe('ai — prompts', () => {
     expect(system).toContain(setup.mission.openingEs)
     for (const step of setup.mission.steps) expect(system).toContain(step.id)
     expect(system).toContain('valencia:la-cuenta : la cuenta')
+  })
+
+  it('niveau annoncé : A1-A2 en saison 1, B1 en saison 2 (conversation, bilan, correction)', () => {
+    const b1 = { ...setup, stage: content.stages.find((s) => s.id === 'zaragoza')! }
+    expect(conversationSystem(setup)).toContain('niveau A1-A2')
+    expect(conversationSystem(b1)).toContain('niveau B1')
+    expect(conversationSystem(b1)).toContain('Deux ou trois phrases')
+    expect(debriefSystem(setup)).toContain('niveau A1-A2')
+    expect(debriefSystem(b1)).toContain('niveau B1')
+    const request = { taskFr: 'Traduire', answer: 'Lo alquilo', model: 'Lo alquilo.' }
+    expect(judgeSystem(request)).toContain('niveau A1-A2')
+    expect(judgeSystem({ ...request, level: 'B1' })).toContain('niveau B1')
   })
 
   it('le bilan reprend la conversation ; la correction reprend la réponse', () => {

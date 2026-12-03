@@ -530,7 +530,22 @@ label.btn {
   border-radius: var(--radius);
 }
 
-.map-stage h2 {
+.map-season {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-season + .map-season {
+  margin-top: 24px;
+}
+
+.map-season > h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.map-stage h3 {
   margin: 0;
   font-size: 1.15rem;
 }

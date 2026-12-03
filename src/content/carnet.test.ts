@@ -88,7 +88,11 @@ describe('carnet — contenu importé', () => {
   })
 
   it('aucun mot importé ne double un mot du socle', () => {
-    const core = new Set(content.items.filter((i) => i.source === 'core').map((i) => normalizeEs(i.es)))
+    // Un verbe de la saison 2 (B1) peut partager son infinitif avec un mot importé : la carte de
+    // vocabulaire garde sa progression, les cartes de conjugaison s'y ajoutent (saison 2 § 2).
+    const core = new Set(
+      content.items.filter((i) => i.source === 'core' && !(i.kind === 'verb' && i.level === 'B1')).map((i) => normalizeEs(i.es)),
+    )
     for (const item of imported) expect(core.has(normalizeEs(item.es)), item.es).toBe(false)
     expect(new Set(imported.map((i) => normalizeEs(i.es))).size).toBe(imported.length)
   })

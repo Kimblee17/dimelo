@@ -77,5 +77,23 @@
       { "npcEs": "¡Qué bien! Pero tienes mala cara...", "instructionFr": "Dis que tu as mal à la tête.", "keywords": [["duele"], ["cabeza"]], "modelEs": "Me duele la cabeza." },
       { "npcEs": "¡Vaya! ¿Qué pasó?", "instructionFr": "Dis qu'hier tu as perdu ton portable.", "keywords": [["perdi", "he perdido"], ["movil"]], "modelEs": "Ayer perdí el móvil." },
       { "npcEs": "¡Qué mala suerte! ¿Necesitas algo?", "instructionFr": "Dis non, que ce n'est pas grave, et remercie-la.", "keywords": [["no pasa nada", "no importa", "no es nada"], ["gracias"]], "modelEs": "No, no pasa nada. Gracias." }
+    ] },
+  { "id": "zaragoza:piso", "stageId": "zaragoza", "title": "El piso del Pilar", "setting": "À Saragosse, tu visites un appartement à louer près de la basilique du Pilar avec Lucía, la propriétaire.",
+    "lines": [
+      { "npcEs": "Hola, pasa, pasa. Este es el piso. ¿Qué buscas exactamente?", "instructionFr": "Dis que tu cherches un appartement avec deux chambres.", "keywords": [["busco", "quiero", "necesito"], ["dos habitaciones", "dos dormitorios"]], "modelEs": "Busco un piso con dos habitaciones." },
+      { "npcEs": "Pues este tiene dos habitaciones y un salón con mucha luz. ¿Qué te parece?", "instructionFr": "Dis que le salon est plus lumineux que celui de ton appartement actuel.", "keywords": [["mas luminoso", "mas grande", "mas bonito"], ["que el de mi piso", "que el mio", "que mi piso", "que el de mi casa"]], "modelEs": "El salón es más luminoso que el de mi piso." },
+      { "npcEs": "La cocina es pequeña, pero tiene lavavajillas.", "instructionFr": "Demande combien coûte le loyer.", "keywords": [["cuanto"], ["alquiler"]], "modelEs": "¿Cuánto cuesta el alquiler?" },
+      { "npcEs": "Seiscientos euros al mes, con los gastos incluidos.", "instructionFr": "Dis que c'est moins cher que l'autre appartement que tu as visité.", "keywords": [["mas barato", "menos caro"], ["otro"]], "modelEs": "Es más barato que el otro piso que he visitado." },
+      { "npcEs": "El sofá y la mesa son míos. ¿Los quito?", "instructionFr": "Dis que non : tu les gardes, ils sont très jolis.", "keywords": [["los quiero", "me los quedo", "los necesito", "dejalos", "no los quites", "los guardo"]], "modelEs": "No, los quiero, son muy bonitos." },
+      { "npcEs": "Perfecto. ¿Y cuándo quieres entrar a vivir?", "instructionFr": "Dis que tu veux emménager le mois prochain.", "keywords": [["mudarme", "entrar", "venirme", "instalarme"], ["mes que viene", "proximo mes"]], "modelEs": "Quiero mudarme el mes que viene." }
+    ] },
+  { "id": "cordoba:vecino", "stageId": "cordoba", "title": "El vecino del tercero", "setting": "À Cordoue, on sonne à ta porte : c'est Rafael, ton voisin du troisième, qui a besoin d'un coup de main.",
+    "lines": [
+      { "npcEs": "Hola, perdona que te moleste. Soy Rafael, el vecino del tercero.", "instructionFr": "Salue-le et demande-lui ce qui se passe.", "keywords": [["que pasa", "que ocurre", "que tal"]], "modelEs": "Hola, Rafael. ¿Qué pasa?" },
+      { "npcEs": "Necesito un taladro para colgar un cuadro. ¿Tienes uno?", "instructionFr": "Dis que oui, et que tu le lui prêtes.", "keywords": [["te lo presto", "te lo dejo"]], "modelEs": "Sí, te lo presto." },
+      { "npcEs": "¡Muchas gracias! Te lo devuelvo mañana.", "instructionFr": "Dis qu'il n'y a pas de problème et demande-lui s'il a besoin d'autre chose.", "keywords": [["no hay problema", "no pasa nada", "vale", "tranquilo"], ["algo mas", "otra cosa"]], "modelEs": "No hay problema. ¿Necesitas algo más?" },
+      { "npcEs": "Pues sí. ¿Me das el número del portero?", "instructionFr": "Dis que tu le lui envoies par message.", "keywords": [["te lo envio", "te lo mando", "te lo paso"]], "modelEs": "Sí, te lo envío por mensaje." },
+      { "npcEs": "Por cierto, ¿tú oyes ruido por la noche? Los del cuarto ponen la música muy alta.", "instructionFr": "Dis que oui, et que tu vas le leur dire.", "keywords": [["se lo voy a decir", "voy a decirselo", "se lo digo", "se lo dire", "les voy a decir", "voy a decirles"]], "modelEs": "Sí, yo también. Se lo voy a decir." },
+      { "npcEs": "Genial. Bueno, ¡te invito a un café un día de estos!", "instructionFr": "Accepte et propose-lui samedi.", "keywords": [["sabado"]], "modelEs": "¡Vale! ¿Te va bien el sábado?" }
     ] }
 ]

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateItem, validateItems, validateScene, validateScenes, validateVerb } from './validate'
+import { validateItem, validateItems, validateScene, validateScenes, validateStages, validateVerb } from './validate'
 import { checkAnswer } from '../checker/check'
 import { checkSituation, missingKeywords } from '../checker/production'
 import { buildContent, loadContent } from './index'
@@ -106,6 +106,10 @@ describe('validateVerb', () => {
       presente: ['vivo', 'vives', 'vive', 'vivimos', 'vivís', 'viven'],
       perfecto: ['he vivido', 'has vivido', 'ha vivido', 'hemos vivido', 'habéis vivido', 'han vivido'],
       indefinido: ['viví', 'viviste', 'vivió', 'vivimos', 'vivisteis', 'vivieron'],
+      imperfecto: ['vivía', 'vivías', 'vivía', 'vivíamos', 'vivíais', 'vivían'],
+      futuro: ['viviré', 'vivirás', 'vivirá', 'viviremos', 'viviréis', 'vivirán'],
+      condicional: ['viviría', 'vivirías', 'viviría', 'viviríamos', 'viviríais', 'vivirían'],
+      subjuntivo: ['viva', 'vivas', 'viva', 'vivamos', 'viváis', 'vivan'],
     },
   }
 
@@ -113,6 +117,9 @@ describe('validateVerb', () => {
     expect(validateVerb(verb)).toBeNull()
     expect(validateVerb({ ...verb, forms: { ...verb.forms, perfecto: ['he vivido'] } })).toMatch(/6 formes au perfecto/)
     expect(validateVerb({ ...verb, irregular: 'non' })).toMatch(/irregular/)
+    expect(validateVerb({ ...verb, forms: { ...verb.forms, subjuntivo: undefined } })).toMatch(/6 formes au subjuntivo/)
+    expect(validateVerb({ ...verb, level: 'B1' })).toBeNull()
+    expect(validateVerb({ ...verb, level: 'B2' })).toMatch(/level/)
   })
 })
 
@@ -135,11 +142,13 @@ describe('contenu livré — M4', () => {
     }
   })
 
-  it('phrases de 10 mots au plus à partir de l’étape 5 (spec § 5.7)', () => {
-    const late = new Set(content.stages.filter((s) => s.order > 4).map((s) => s.id))
-    for (const item of content.items.filter((i) => late.has(i.stageId))) {
-      for (const sentence of item.sentences ?? []) {
-        expect(sentence.es.split(/\s+/).length, `${item.id} : ${sentence.es}`).toBeLessThanOrEqual(10)
+  it('phrases de 10 mots au plus à partir de l’étape 5, 14 en saison 2 (spec § 5.7, saison 2 § 1)', () => {
+    for (const stage of content.stages.filter((s) => s.order > 4)) {
+      const max = stage.season === 2 ? 14 : 10
+      for (const item of content.items.filter((i) => i.stageId === stage.id)) {
+        for (const sentence of item.sentences ?? []) {
+          expect(sentence.es.split(/\s+/).length, `${item.id} : ${sentence.es}`).toBeLessThanOrEqual(max)
+        }
       }
     }
   })
@@ -197,11 +206,21 @@ describe('contenu livré — thèmes (M5b)', () => {
 describe('contenu livré — voyage (M5a)', () => {
   const content = loadContent()
 
-  it('10 étapes dans l’ordre du voyage, chacune avec sa grammaire', () => {
+  it('20 étapes dans l’ordre du voyage, chacune avec sa grammaire : 10 en saison 1, 10 en saison 2', () => {
     expect(content.stages.map((s) => s.id)).toEqual([
       'madrid', 'toledo', 'valencia', 'barcelona', 'bilbao', 'santiago', 'salamanca', 'sevilla', 'granada', 'malaga',
+      'zaragoza', 'cordoba', 'oviedo', 'cadiz', 'valladolid', 'pamplona', 'donostia', 'palma', 'santander', 'tenerife',
     ])
     expect(content.stages.every((s) => s.grammar.length > 0)).toBe(true)
+    expect(content.stages.map((s) => s.season)).toEqual([...Array(10).fill(1), ...Array(10).fill(2)])
+  })
+
+  it('validateStages : ordres sans trou, saison qui ne redescend pas', () => {
+    const s = (id: string, order: number, season: 1 | 2): Stage => ({ id, order, city: id, title: id, theme: '', grammar: '', season })
+    expect(validateStages([s('a', 1, 1), s('b', 2, 2)])).toEqual([])
+    expect(validateStages([s('a', 1, 1), s('b', 3, 1)])).toEqual(['b : ordre 3, attendu 2'])
+    expect(validateStages([s('a', 1, 2), s('b', 2, 1)])).toEqual(['b : saison 1 après la saison 2'])
+    expect(validateStages([{ ...s('a', 1, 1), season: 3 as 1 }])).toEqual(['a : saison invalide'])
   })
 
   it('Tolède : au moins 40 items avec phrase à trous et phrase, 6 verbes', () => {
@@ -228,6 +247,19 @@ describe('contenu livré — voyage (M5a)', () => {
       expect(items.length, stageId).toBeGreaterThanOrEqual(40)
       expect(items.every((i) => i.cloze?.length && i.sentences?.length), stageId).toBe(true)
       expect([...content.verbsById.values()].filter((v) => v.stageId === stageId), stageId).toHaveLength(6)
+    }
+  })
+
+  it('saison 2 : chaque étape qui a du contenu a 40 items B1 avec phrase à trous et phrase, 30 situations, 2 verbes, une mission', () => {
+    const stages = content.stages.filter((s) => s.season === 2 && content.items.some((i) => i.stageId === s.id))
+    expect(stages.map((s) => s.id)).toContain('zaragoza')
+    for (const stage of stages) {
+      const items = content.items.filter((i) => i.stageId === stage.id && i.kind !== 'verb')
+      expect(items.length, stage.id).toBeGreaterThanOrEqual(40)
+      expect(items.every((i) => i.level === 'B1' && i.cloze?.length && i.sentences?.length), stage.id).toBe(true)
+      expect(items.filter((i) => i.situations?.length).length, stage.id).toBeGreaterThanOrEqual(30)
+      expect([...content.verbsById.values()].filter((v) => v.stageId === stage.id), stage.id).toHaveLength(2)
+      expect(content.missionsByStage.has(stage.id), stage.id).toBe(true)
     }
   })
 

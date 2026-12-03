@@ -287,6 +287,7 @@ export function ExerciseCard({
       taskFr: taskDescription(task.prompt),
       answer: pending.given,
       model: task.answer,
+      level: item.level,
       ...(task.accepted && task.accepted.length > 0 && { accepted: task.accepted }),
       ...(task.keywords && task.keywords.length > 0 && { keywords: task.keywords }),
     }

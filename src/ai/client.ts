@@ -2,7 +2,7 @@ import Anthropic, { type ClientOptions } from '@anthropic-ai/sdk'
 import type { BetaMessageParam } from '@anthropic-ai/sdk/resources/beta/messages'
 import { MODEL_IDS } from './cost'
 import { DEBRIEF_SCHEMA, parseDebrief, parseTurn, parseVerdict, TURN_SCHEMA, VERDICT_SCHEMA } from './parse'
-import { conversationSystem, DEBRIEF_SYSTEM, debriefPrompt, JUDGE_SYSTEM, judgePrompt } from './prompts'
+import { conversationSystem, debriefPrompt, debriefSystem, judgePrompt, judgeSystem } from './prompts'
 import { AiError, type AiConfig, type AiErrorKind, type AiService } from './types'
 
 /** Délai de la correction fine : au-delà, l'utilisateur juge lui-même (design M7 § 4). */
@@ -120,7 +120,7 @@ export function createAnthropicAi({ apiKey, model, onUsage }: AiConfig, makeClie
       return askTwice(
         () =>
           ask({
-            system: JUDGE_SYSTEM,
+            system: judgeSystem(request),
             messages: [{ role: 'user', content: judgePrompt(request) }],
             schema: VERDICT_SCHEMA,
             timeoutMs: JUDGE_TIMEOUT_MS,
@@ -160,7 +160,7 @@ export function createAnthropicAi({ apiKey, model, onUsage }: AiConfig, makeClie
           return askTwice(
             () =>
               ask({
-                system: DEBRIEF_SYSTEM,
+                system: debriefSystem(setup),
                 messages: [{ role: 'user', content: debriefPrompt(setup, transcript) }],
                 schema: DEBRIEF_SCHEMA,
                 timeoutMs: CONVERSATION_TIMEOUT_MS,

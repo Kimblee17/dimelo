@@ -1,5 +1,6 @@
 export type StageId = string
-export type Level = 'A1' | 'A2'
+export type Level = 'A1' | 'A2' | 'B1'
+export const LEVELS: Level[] = ['A1', 'A2', 'B1']
 export type Gender = 'm' | 'f'
 
 export interface Cloze {
@@ -24,8 +25,8 @@ export interface Situation {
   modelEs: string
 }
 
-/** Temps verbaux de la v1, dans l'ordre où le voyage les introduit (spec § 5.7). */
-export type Tense = 'presente' | 'perfecto' | 'indefinido'
+/** Temps verbaux, dans l'ordre où le voyage les introduit (spec § 5.7, saison 2 § 2). `subjuntivo` : subjonctif présent. */
+export type Tense = 'presente' | 'perfecto' | 'indefinido' | 'imperfecto' | 'futuro' | 'condicional' | 'subjuntivo'
 
 /** Les 6 personnes : yo, tú, él/ella/usted, nosotros, vosotros, ellos/ellas/ustedes. */
 export type Person = 0 | 1 | 2 | 3 | 4 | 5
@@ -69,6 +70,8 @@ export interface Stage {
   theme: string
   /** Point de grammaire mis en avant (spec § 6). */
   grammar: string
+  /** Saison du voyage : 1 (le voyage, A1-A2) ou 2 (la nouvelle vie, B1). */
+  season: 1 | 2
 }
 
 /** Réplique d'une scène : réponse libre vérifiée par mots-clés, comme une situation (spec § 6). */

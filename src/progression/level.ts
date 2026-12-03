@@ -3,7 +3,7 @@ import type { Level } from '../content/types'
 /** Part des items d'un niveau à maîtriser pour l'atteindre (spec § 5.7). */
 export const LEVEL_MASTERY = 0.8
 /** Étapes dont la scène doit être réussie pour chaque niveau (ordre dans le voyage). */
-export const LEVEL_STAGES: Record<Level, [number, number]> = { A1: [1, 5], A2: [6, 10] }
+export const LEVEL_STAGES: Record<Level, [number, number]> = { A1: [1, 5], A2: [6, 10], B1: [11, 20] }
 
 export interface LevelItem {
   level: Level
@@ -33,5 +33,5 @@ export function levelGauge(items: LevelItem[], stages: LevelStage[]): Record<Lev
     const scenesDone = concerned.length > 0 && concerned.every((stage) => stage.done)
     return { ratio, reached: ratio >= LEVEL_MASTERY && scenesDone }
   }
-  return { A1: gauge('A1'), A2: gauge('A2') }
+  return { A1: gauge('A1'), A2: gauge('A2'), B1: gauge('B1') }
 }

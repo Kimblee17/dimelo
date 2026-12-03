@@ -9,12 +9,14 @@ import salamancaJson from './items/salamanca.json'
 import sevillaJson from './items/sevilla.json'
 import granadaJson from './items/granada.json'
 import malagaJson from './items/malaga.json'
+import zaragozaJson from './items/zaragoza.json'
+import cordobaJson from './items/cordoba.json'
 import carnetJson from './items/carnet.json'
 import scenesJson from './scenes.json'
 import missionsJson from './missions.json'
 import verbsJson from './verbs.json'
 import { CARNET_ID } from './carnet'
-import { validateItems, validateMissions, validateScenes, validateVerbs } from './validate'
+import { validateItems, validateMissions, validateScenes, validateStages, validateVerbs } from './validate'
 import { interleave, TENSES, verbItems } from './verbs'
 import type { Content, Item, Stage } from './types'
 
@@ -31,6 +33,7 @@ export function buildContent(
   rawMissions: unknown[] = [],
 ): { content: Content; errors: string[] } {
   const { items, errors } = validateItems(rawItems)
+  errors.push(...validateStages(stages))
   const validated = validateVerbs(rawVerbs)
   errors.push(...validated.errors)
   const checkedScenes = validateScenes(rawScenes)
@@ -74,7 +77,7 @@ export function buildContent(
 }
 
 export function loadContent(): Content {
-  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson, ...carnetJson], [...verbsJson], [...scenesJson], [...missionsJson])
+  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson, ...zaragozaJson, ...cordobaJson, ...carnetJson], [...verbsJson], [...scenesJson], [...missionsJson])
   for (const error of errors) console.warn(`[contenu] ${error}`)
   return content
 }

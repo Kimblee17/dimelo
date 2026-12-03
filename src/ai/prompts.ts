@@ -1,5 +1,17 @@
 import { MAX_LEARNER_TURNS } from '../mission/mission'
+import type { Level, Stage } from '../content/types'
 import type { ConversationSetup, JudgeRequest, TranscriptLine } from './types'
+
+/** Niveau annoncé à l'IA : A1-A2 en saison 1, B1 en saison 2 (saison 2 § 3). */
+export const learnerLevel = (stage: Pick<Stage, 'season'>): string => (stage.season === 2 ? 'B1' : 'A1-A2')
+/** Niveau annoncé pour juger un item : B1 pour un item B1, A1-A2 sinon. */
+export const itemLevel = (level: Level | undefined): string => (level === 'B1' ? 'B1' : 'A1-A2')
+
+/** Longueur et temps des répliques du personnage, selon le niveau. */
+const replyStyle = (level: string) =>
+  level === 'B1'
+    ? "Deux ou trois phrases par réplique, vocabulaire courant, une seule question à la fois ; emploie les temps de la grammaire de l'étape quand la situation s'y prête."
+    : "Une à deux phrases courtes par réplique, vocabulaire simple, présent de préférence sauf si la grammaire de l'étape demande un autre temps."
 
 const wordList = (setup: ConversationSetup) =>
   setup.words.length === 0 ? '(aucun)' : setup.words.map((word) => `- ${word.id} : ${word.es} (${word.fr})`).join('\n')
@@ -10,7 +22,8 @@ const wordList = (setup: ConversationSetup) =>
  */
 export function conversationSystem(setup: ConversationSetup): string {
   const { mission, stage } = setup
-  return `Tu joues ${mission.character.name}, ${mission.character.roleFr}, dans une courte conversation en espagnol d'Espagne avec un apprenant francophone de niveau A1-A2.
+  const level = learnerLevel(stage)
+  return `Tu joues ${mission.character.name}, ${mission.character.roleFr}, dans une courte conversation en espagnol d'Espagne avec un apprenant francophone de niveau ${level}.
 
 Décor : ${mission.settingFr}
 Étape du voyage : ${stage.city} — thème « ${stage.theme} », grammaire « ${stage.grammar} ».
@@ -25,7 +38,7 @@ ${wordList(setup)}
 
 Règles :
 - Reste dans ton personnage. Réponds uniquement en espagnol d'Espagne, sans traduction ni commentaire en français. Garde le registre de ta première réplique (« tú » ou « usted ») pendant toute la conversation.
-- Une à deux phrases courtes par réplique, vocabulaire simple, présent de préférence sauf si la grammaire de l'étape demande un autre temps.
+- ${replyStyle(level)}
 - Ne suppose pas le genre de l'apprenant : évite les adjectifs et participes qui s'accordent avec lui (bienvenido/a, cansado/a…).
 - Aide l'apprenant à atteindre ses sous-objectifs : pose des questions qui l'y amènent, un sous-objectif à la fois.
 - Ne corrige pas explicitement ses fautes pendant la conversation ; reformule simplement la bonne tournure dans ta réponse.
@@ -39,7 +52,8 @@ Réponds avec un objet JSON :
 - missionComplete : vrai quand tous les sous-objectifs sont atteints, en comptant ceux des répliques précédentes ; ta réplique conclut alors la conversation poliment, sans nouvelle question.`
 }
 
-export const DEBRIEF_SYSTEM = `Tu es un professeur d'espagnol bienveillant. Tu fais le bilan d'une conversation qu'un apprenant francophone de niveau A1-A2 vient d'avoir avec un personnage. Tes explications sont en français, simples, sans jargon.`
+export const debriefSystem = (setup: ConversationSetup) =>
+  `Tu es un professeur d'espagnol bienveillant. Tu fais le bilan d'une conversation qu'un apprenant francophone de niveau ${learnerLevel(setup.stage)} vient d'avoir avec un personnage. Tes explications sont en français, simples, sans jargon.`
 
 /** Demande de bilan : la conversation complète et les mots à évaluer. */
 export function debriefPrompt(setup: ConversationSetup, transcript: TranscriptLine[]): string {
@@ -59,7 +73,8 @@ Réponds avec un objet JSON :
 N'invente aucun identifiant.`
 }
 
-export const JUDGE_SYSTEM = `Tu corriges les réponses d'un apprenant francophone d'espagnol (niveau A1-A2, espagnol d'Espagne). La réponse modèle n'est qu'une possibilité : une autre tournure correcte et adaptée à la consigne est juste. Ignore les majuscules, la ponctuation et les accents oubliés. Tes explications sont en français, en une phrase simple.`
+export const judgeSystem = (request: JudgeRequest) =>
+  `Tu corriges les réponses d'un apprenant francophone d'espagnol (niveau ${itemLevel(request.level)}, espagnol d'Espagne). La réponse modèle n'est qu'une possibilité : une autre tournure correcte et adaptée à la consigne est juste. Ignore les majuscules, la ponctuation et les accents oubliés. Tes explications sont en français, en une phrase simple.`
 
 export function judgePrompt(request: JudgeRequest): string {
   const accepted = (request.accepted ?? []).filter((answer) => answer !== request.model)
