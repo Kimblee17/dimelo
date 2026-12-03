@@ -94,7 +94,11 @@
             "pidelo",
             "preguntale",
             "pregunta",
-            "pregunte"
+            "pregunte",
+            "preguntaselo",
+            "pide",
+            "pedirselo",
+            "pidele"
           ],
           [
             "portero",
@@ -145,7 +149,12 @@
             "se la meto",
             "la meto",
             "dejarsela",
-            "ponersela"
+            "ponersela",
+            "se la deje",
+            "la deje",
+            "dejarla",
+            "meta",
+            "meterla"
           ],
           [
             "buzon"
@@ -382,7 +391,11 @@
           [
             "te lo cuento",
             "lo cuento",
-            "te lo digo"
+            "te lo digo",
+            "te cuento",
+            "te lo contare",
+            "te contare",
+            "te lo explico"
           ]
         ],
         "modelEs": "Sí, te lo cuento después."
@@ -1390,7 +1403,11 @@
             "te la dejo",
             "te la presto",
             "te la pongo",
-            "la dejo"
+            "la dejo",
+            "te la deje",
+            "la deje",
+            "dejartela",
+            "prestartela"
           ],
           [
             "puerta"
@@ -1436,7 +1453,9 @@
             "te la cambio",
             "la cambio",
             "cambiartela",
-            "te ayudo"
+            "te ayudo",
+            "te la cambie",
+            "la cambie"
           ]
         ],
         "modelEs": "Si quieres, te la cambio yo."
@@ -1480,7 +1499,9 @@
             "te la bajo",
             "la bajo",
             "bajartela",
-            "bajarla"
+            "bajarla",
+            "te la baje",
+            "la baje"
           ]
         ],
         "modelEs": "Tranquilo, yo te la bajo."
@@ -1599,6 +1620,8 @@
         "fr": "J’ai emprunté une chaise à la voisine.",
         "es": "Le he pedido prestada una silla a la vecina.",
         "accept": [
+          "Le he pedido una silla prestada a la vecina.",
+          "Le pedí una silla prestada a la vecina.",
           "Le he pedido prestado una silla a la vecina.",
           "Le pedí prestada una silla a la vecina.",
           "Le pedí prestado una silla a la vecina."
@@ -1618,7 +1641,13 @@
             "me la ha prestado",
             "me la presto",
             "me la ha dejado",
-            "me la dejo"
+            "me la dejo",
+            "cogido prestada",
+            "cogido prestado",
+            "tomado prestada",
+            "tomado prestado",
+            "cogi prestada",
+            "cogi prestado"
           ],
           [
             "vecino"
@@ -2004,7 +2033,9 @@
             "te ayudo",
             "echo una mano",
             "te las llevo",
-            "te las subo"
+            "te las subo",
+            "te eche",
+            "eche una mano"
           ]
         ],
         "modelEs": "¿Te echo una mano?"
