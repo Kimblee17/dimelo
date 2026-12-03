@@ -18,16 +18,25 @@ const plain = (text: string) => stripAccents(normalize(text))
  * compte comme employés les mots présents dans les répliques de l'utilisateur.
  */
 export function createFakeAi(options: FakeAiOptions = {}): AiService {
-  const wait = async () => {
-    if (options.delayMs) await new Promise((resolve) => setTimeout(resolve, options.delayMs))
+  const wait = async (signal?: AbortSignal) => {
+    if (options.delayMs) {
+      await new Promise<void>((resolve, reject) => {
+        const timer = setTimeout(resolve, options.delayMs)
+        signal?.addEventListener('abort', () => {
+          clearTimeout(timer)
+          reject(new AiError('unavailable', 'annulé'))
+        })
+      })
+    }
+    if (signal?.aborted) throw new AiError('unavailable', 'annulé')
     if (options.failWith) throw new AiError(options.failWith)
   }
   return {
     async test() {
       await wait()
     },
-    async judge(request) {
-      await wait()
+    async judge(request, signal) {
+      await wait(signal)
       if (plain(request.answer) === plain(request.model)) return { verdict: 'correct' }
       return { verdict: 'acceptable', correction: request.model, explicationFr: 'Le sens y est ; voici la tournure la plus naturelle.' }
     },
@@ -35,8 +44,8 @@ export function createFakeAi(options: FakeAiOptions = {}): AiService {
       let turns = 0
       const done = new Set<string>()
       return {
-        async send(text) {
-          await wait()
+        async send(text, signal) {
+          await wait(signal)
           turns += 1
           const next = setup.mission.steps.find((step) => !done.has(step.id))
           if (next && text.trim() !== '') done.add(next.id)
@@ -47,8 +56,8 @@ export function createFakeAi(options: FakeAiOptions = {}): AiService {
             missionComplete,
           }
         },
-        async debrief(transcript) {
-          await wait()
+        async debrief(transcript, signal) {
+          await wait(signal)
           const said = plain(transcript.filter((line) => line.speaker === 'learner').map((line) => line.text).join(' '))
           const used = setup.words.filter((word) => said.includes(plain(word.es).replace(/^(el|la|los|las|un|una) /, ''))).map((w) => w.id)
           const first = transcript.find((line) => line.speaker === 'learner')
@@ -75,10 +84,13 @@ export const fakeConnector =
       })
     return {
       test: () => counted(ai.test()),
-      judge: (request) => counted(ai.judge(request)),
+      judge: (request, signal) => counted(ai.judge(request, signal)),
       converse: (setup) => {
         const conversation = ai.converse(setup)
-        return { send: (text) => counted(conversation.send(text)), debrief: (transcript) => counted(conversation.debrief(transcript)) }
+        return {
+          send: (text, signal) => counted(conversation.send(text, signal)),
+          debrief: (transcript, signal) => counted(conversation.debrief(transcript, signal)),
+        }
       },
     }
   }

@@ -15,7 +15,11 @@ export interface MissionProgress {
 
 export const START_PROGRESS: MissionProgress = { stepsDone: [], learnerTurns: 0, concluded: false }
 
-/** Après une réplique de l'utilisateur et la réponse du personnage : un sous-objectif coché le reste. */
+/**
+ * Après une réplique de l'utilisateur et la réponse du personnage : un sous-objectif coché le reste.
+ * Si le personnage conclut (`missionComplete`), on lui fait confiance : les sous-objectifs restants
+ * sont cochés, pour ne pas terminer sur une mission « pas encore réussie » que l'on ne peut plus finir.
+ */
 export function afterTurn(
   progress: MissionProgress,
   turn: { stepsDone: string[]; missionComplete: boolean },
@@ -23,6 +27,7 @@ export function afterTurn(
 ): MissionProgress {
   const known = new Set(stepIds)
   const added = turn.stepsDone.filter((id) => known.has(id) && !progress.stepsDone.includes(id))
+  if (turn.missionComplete) added.push(...stepIds.filter((id) => !progress.stepsDone.includes(id) && !added.includes(id)))
   return {
     stepsDone: [...progress.stepsDone, ...new Set(added)],
     learnerTurns: progress.learnerTurns + 1,

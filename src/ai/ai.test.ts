@@ -1,7 +1,5 @@
-import Anthropic from '@anthropic-ai/sdk'
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../content'
-import { toAiError } from './client'
 import { costOf, formatUsd } from './cost'
 import { createFakeAi } from './fake'
 import { parseDebrief, parseTurn, parseVerdict, verdictOutcome } from './parse'
@@ -58,25 +56,22 @@ describe('ai — prompts', () => {
   it('le bilan reprend la conversation ; la correction reprend la réponse', () => {
     expect(debriefPrompt(setup, [{ speaker: 'learner', text: 'La cuenta, por favor' }])).toContain('Apprenant : La cuenta, por favor')
     expect(judgePrompt({ taskFr: 'Traduire', answer: 'Quiero agua', model: 'Quiero un vaso de agua.' })).toContain('Quiero agua')
+    const prompt = judgePrompt({ taskFr: 'Traduire', answer: 'Agua', model: 'Quiero agua.', accepted: ['Quiero agua.', 'Agua, por favor.'] })
+    expect(prompt).toContain('Autres réponses justes : Agua, por favor.')
+    expect(judgePrompt({ taskFr: 'Traduire', answer: 'Agua', model: 'Quiero agua.' })).not.toContain('Autres réponses')
+    expect(judgePrompt({ taskFr: 'Saluer', answer: 'Hola', model: 'Hola.', keywords: [['hola', 'buenas']] })).toContain(
+      'Mots-clés attendus : hola ou buenas',
+    )
   })
 })
 
-describe('ai — coût et erreurs', () => {
+describe('ai — coût', () => {
   it('estime le coût selon le modèle', () => {
     const usage = { input: 1_000_000, output: 100_000, cacheWrite: 0, cacheRead: 1_000_000 }
     expect(costOf(usage, 'opus')).toBeCloseTo(4 + 2 + 0.2)
     expect(costOf(usage, 'haiku')).toBeCloseTo(0.1 + 0.05 + 0.01)
     expect(formatUsd(0.004)).toBe('moins d’un centime')
     expect(formatUsd(0)).toBe('0,00 $')
-  })
-
-  it('convertit les erreurs du SDK', () => {
-    expect(toAiError(new Anthropic.APIConnectionError({ message: 'hors ligne' })).kind).toBe('offline')
-    expect(toAiError(new Anthropic.AuthenticationError(401, undefined, 'clé', new Headers())).kind).toBe('badKey')
-    expect(toAiError(new Anthropic.RateLimitError(429, undefined, 'limite', new Headers())).kind).toBe('rateLimited')
-    expect(toAiError(new Anthropic.APIError(402, undefined, 'crédit', new Headers())).kind).toBe('noCredit')
-    expect(toAiError(new Anthropic.BadRequestError(400, { error: { type: 'billing_error' } }, 'crédit', new Headers())).kind).toBe('noCredit')
-    expect(toAiError(new Error('autre')).kind).toBe('unavailable')
   })
 })
 

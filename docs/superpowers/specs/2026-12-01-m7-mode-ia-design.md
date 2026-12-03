@@ -8,7 +8,7 @@ Complète la spec principale (§ 11 et § 15). Validé avec l'utilisateur le 202
 - **Conversation à mission** : un objectif court lié à l'étape ; fin quand l'objectif est atteint, après 10 échanges ou sur « Terminer ».
 - **Missions écrites à l'avance** : une par étape (10), dans le contenu, relues comme le reste.
 - **Correction fine automatique** : quand la vérification locale est incertaine et que le mode IA est actif, l'IA juge à la place de l'utilisateur ; repli sur le jugement par soi-même en cas d'erreur.
-- **Pas de streaming affiché** (écart avec la spec § 11) : répliques courtes, affichées d'un bloc après un indicateur « … écrit ». Les requêtes passent quand même par `stream()` + `finalMessage()` côté SDK.
+- **Pas de streaming affiché** (écart avec la spec § 11) : répliques courtes, affichées d'un bloc après un indicateur « … écrit ». Les requêtes passent par `beta.messages.create`, sans streaming : les réponses sont courtes (sortie structurée, effort `low`), le SDK les accepte sans souci de délai.
 
 ## 1. Réglages « Mode IA »
 
@@ -68,7 +68,7 @@ Les identifiants de `stepsDone` hors de la mission sont ignorés ; un sous-objec
 
 **Mots transmis** : jusqu'à 15 items de l'étape (puis des étapes précédentes) déjà vus par l'utilisateur, en cours d'apprentissage d'abord ; envoyés avec identifiant, espagnol et français.
 
-**Retour vers le SRS** (module pur `src/mission/`) : on ne garde que des identifiants transmis ; un item à la fois dans `used` et `missed` compte comme raté ; *Good* pour `used`, *Again* pour `missed` ; une seule révision par item et par conversation, enregistrée par le moteur (`engine.finishConversation`) comme les révisions des scènes.
+**Retour vers le SRS** (module pur `src/mission/`) : on ne garde que des identifiants transmis ; un item à la fois dans `used` et `missed` compte comme raté ; *Good* pour `used`, *Again* pour `missed` ; une seule révision par item et par conversation, enregistrée par le moteur (`engine.finishConversation`). C'est une révision FSRS seule : contrairement aux scènes (qui passent par `answer()`), elle n'est pas inscrite au journal des révisions et ne change pas le palier (voir `docs/dette-technique.md`, M7).
 
 ## 4. Correction fine
 

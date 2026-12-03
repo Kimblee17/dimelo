@@ -441,11 +441,15 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
     }
   }
 
-  /** File des ajouts de dépense du mode IA. */
-  let spendQueue: Promise<void> = Promise.resolve()
+  /** File des écritures de réglages : chaque lecture-modification-écriture attend la précédente. */
+  let settingsQueue: Promise<void> = Promise.resolve()
 
-  async function saveSettings(settings: Settings): Promise<void> {
-    await repo.putSettings({ id: 'settings', ...settings })
+  function changeSettings(change: (settings: Settings) => Settings): Promise<void> {
+    const run = settingsQueue.catch(() => {}).then(async () => {
+      await repo.putSettings({ id: 'settings', ...change(await getSettings()) })
+    })
+    settingsQueue = run
+    return run
   }
 
   /** Clôt une session : recalcule ses totaux à partir des réponses enregistrées. */
@@ -730,11 +734,11 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
     getSettings,
 
     async updateSettings(patch) {
-      await saveSettings({ ...(await getSettings()), ...patch })
+      await changeSettings((settings) => ({ ...settings, ...patch }))
     },
 
     async exportBackup(now) {
-      await saveSettings({ ...(await getSettings()), lastBackupAt: now.toISOString() })
+      await changeSettings((settings) => ({ ...settings, lastBackupAt: now.toISOString() }))
       return createBackup(await repo.exportAll(), now)
     },
 
@@ -904,17 +908,15 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
     deleteApiKey: () => repo.deleteApiKey(),
 
     addAiSpend(usd, now) {
-      // Les requêtes peuvent se croiser : les ajouts passent l'un après l'autre.
-      spendQueue = spendQueue.catch(() => {}).then(async () => {
-        const settings = await getSettings()
+      // Les requêtes peuvent se croiser : les ajouts passent dans la file des réglages.
+      return changeSettings((settings) => {
         const spend = settings.aiSpend ?? { usd: 0, since: now.toISOString() }
-        await saveSettings({ ...settings, aiSpend: { ...spend, usd: spend.usd + usd } })
+        return { ...settings, aiSpend: { ...spend, usd: spend.usd + usd } }
       })
-      return spendQueue
     },
 
     async resetAiSpend(now) {
-      await saveSettings({ ...(await getSettings()), aiSpend: { usd: 0, since: now.toISOString() } })
+      await changeSettings((settings) => ({ ...settings, aiSpend: { usd: 0, since: now.toISOString() } }))
     },
 
     async missions() {

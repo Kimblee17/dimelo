@@ -81,7 +81,10 @@ export function parseBackup(text: string): Backup {
   // Progression du voyage (M5a) : absente des sauvegardes plus anciennes, elle vaut alors une liste vide.
   const stageProgress = raw.stageProgress ?? []
   checkRows(stageProgress, 'liste des étapes', 'étape', (row) =>
-    isString(row.stageId) && isOptional(row.sceneDoneAt, isString) && isOptional(row.validatedByPlacement, isBoolean),
+    isString(row.stageId) &&
+    isOptional(row.sceneDoneAt, isString) &&
+    isOptional(row.validatedByPlacement, isBoolean) &&
+    isOptional(row.missionDoneAt, isString),
   )
   // Records des défis (M5b) : absents des sauvegardes plus anciennes, ils valent alors une liste vide.
   const challengeRecords = raw.challengeRecords ?? []

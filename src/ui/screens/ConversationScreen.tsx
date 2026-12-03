@@ -30,6 +30,13 @@ type Phase =
 const currentDate = () => new Date()
 const errorText = (error: unknown) => (error instanceof AiError ? AI_ERRORS[error.kind] : AI_ERRORS.unavailable)
 
+/** Promesse rejetée dès l'annulation : on n'attend pas qu'une requête annulée finisse d'échouer. */
+const untilAborted = (signal: AbortSignal) =>
+  new Promise<never>((_, reject) => {
+    if (signal.aborted) reject(new Error('annulé'))
+    signal.addEventListener('abort', () => reject(new Error('annulé')))
+  })
+
 export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPEECH, onDone, now = currentDate }: Props) {
   const { loaded, ai } = useAi(engine, connectAi)
   const voice = useVoice(engine, speech)
@@ -41,7 +48,15 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
   const [waiting, setWaiting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [listening, setListening] = useState(false)
+  /** Dernière réplique du personnage, annoncée aux lecteurs d'écran. */
+  const [announce, setAnnounce] = useState('')
   const conversation = useRef<Conversation | null>(null)
+  /** Envoi en cours (annulé par « Terminer ») et conversation telle qu'elle était avant cet envoi. */
+  const sending = useRef<{ controller: AbortController; before: TranscriptLine[] } | null>(null)
+  /** Bilan en cours (annulé par « Passer le bilan »). */
+  const debriefing = useRef<AbortController | null>(null)
+  /** Une conversation a déjà été terminée : « Recommencer » recharge les mots (révisions modifiées). */
+  const finishedOnce = useRef(false)
   const listeningRef = useRef<Listening | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const endRef = useRef<HTMLDivElement>(null)
@@ -68,8 +83,15 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
     }
   }, [loaded, ai, engine, stageId])
 
-  // Quitter l'écran arrête l'écoute en cours.
-  useEffect(() => () => listeningRef.current?.cancel(), [])
+  // Quitter l'écran arrête l'écoute et les requêtes en cours.
+  useEffect(
+    () => () => {
+      listeningRef.current?.cancel()
+      sending.current?.controller.abort()
+      debriefing.current?.abort()
+    },
+    [],
+  )
   // Accolades : `scrollIntoView` peut renvoyer une promesse, qu'un effet ne doit pas renvoyer.
   useEffect(() => {
     void endRef.current?.scrollIntoView?.({ block: 'end' })
@@ -99,9 +121,20 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
   const { mission } = setup
   const stepIds = mission.steps.map((step) => step.id)
 
-  const start = () => {
-    conversation.current = ai.converse(setup)
+  const start = async () => {
+    let current = setup
+    if (finishedOnce.current) {
+      // Les révisions du bilan ont changé : d'autres mots peuvent passer en priorité.
+      try {
+        current = { ...setup, words: await engine.conversationWords(stageId) }
+        setSetup(current)
+      } catch {
+        // On garde les mots du premier chargement.
+      }
+    }
+    conversation.current = ai.converse(current)
     finishing.current = false
+    setAnnounce('')
     setTranscript([{ speaker: 'npc', text: mission.openingEs }])
     setProgress(START_PROGRESS)
     setValue('')
@@ -115,14 +148,19 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
     finishing.current = true
     listeningRef.current?.cancel()
     if (reached.learnerTurns === 0) return onDone()
+    finishedOnce.current = true
     const succeeded = missionSucceeded(reached, stepIds)
     setPhase({ name: 'debriefing' })
+    const controller = new AbortController()
+    debriefing.current = controller
     let debrief: DebriefResult | undefined
     try {
-      debrief = await conversation.current!.debrief(lines)
+      debrief = await Promise.race([conversation.current!.debrief(lines, controller.signal), untilAborted(controller.signal)])
     } catch {
+      // Bilan raté ou passé : bilan local, sans révision.
       debrief = undefined
     }
+    debriefing.current = null
     let saveFailed = false
     try {
       await engine.finishConversation(
@@ -140,27 +178,50 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
     event?.preventDefault()
     const text = value.trim()
     if (text === '' || waiting || !conversation.current) return
+    // Une écoute en cours remplacerait le champ, vidé par l'envoi : on l'arrête.
+    listeningRef.current?.cancel()
+    listeningRef.current = null
+    setListening(false)
     const withLearner: TranscriptLine[] = [...transcript, { speaker: 'learner', text }]
+    const controller = new AbortController()
+    sending.current = { controller, before: transcript }
     setTranscript(withLearner)
     setValue('')
     setError(null)
     setWaiting(true)
     try {
-      const turn = await conversation.current.send(text)
+      const turn = await conversation.current.send(text, controller.signal)
+      // « Terminer » pendant l'attente : la réponse est ignorée.
+      if (controller.signal.aborted || finishing.current) return
+      sending.current = null
       const lines: TranscriptLine[] = [...withLearner, { speaker: 'npc', text: turn.replyEs }]
       const reached = afterTurn(progress, turn, stepIds)
       setTranscript(lines)
       setProgress(reached)
       setWaiting(false)
+      setAnnounce(turn.replyEs)
       voice.say?.(turn.replyEs)
       if (conversationOver(reached, stepIds)) void finish(lines, reached)
+      else inputRef.current?.focus()
     } catch (reason) {
+      if (controller.signal.aborted || finishing.current) return
+      sending.current = null
       // La réplique n'a pas été prise en compte : elle revient dans le champ, on peut réessayer.
       setTranscript(transcript)
       setValue(text)
       setWaiting(false)
       setError(errorText(reason))
+      inputRef.current?.focus()
     }
+  }
+
+  /** « Terminer », toujours possible : un envoi en attente est annulé, sa réplique n'est pas comptée. */
+  const end = () => {
+    const pending = sending.current
+    sending.current = null
+    pending?.controller.abort()
+    setWaiting(false)
+    void finish(pending ? pending.before : transcript, progress)
   }
 
   const listen = () => {
@@ -230,7 +291,7 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
             Réponds à voix haute ou au clavier ({MAX_LEARNER_TURNS} répliques au plus). Si tu bloques, écris en français : on
             te soufflera la tournure.
           </p>
-          <button type="button" className="btn btn-primary btn-block" autoFocus disabled={!voice.loaded} onClick={start}>
+          <button type="button" className="btn btn-primary btn-block" autoFocus disabled={!voice.loaded} onClick={() => void start()}>
             Commencer
           </button>
           <button type="button" className="btn btn-ghost" onClick={onDone}>
@@ -279,6 +340,7 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
               value={value}
               onChange={(event) => setValue(event.target.value)}
               lang="es"
+              autoFocus
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="sentences"
@@ -299,18 +361,36 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
                   {listening ? 'J’écoute…' : 'Parler'}
                 </button>
               )}
-              <button type="submit" className="btn btn-primary" disabled={waiting || value.trim() === ''}>
+              {/* Un toucher ne prend pas le focus : le clavier du téléphone reste ouvert. */}
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={waiting || value.trim() === ''}
+                onMouseDown={(event) => event.preventDefault()}
+              >
                 Envoyer
               </button>
             </div>
-            <button type="button" className="btn btn-ghost" disabled={waiting} onClick={() => void finish(transcript, progress)}>
+            <button type="button" className="btn btn-ghost" onClick={end}>
               Terminer
             </button>
           </form>
+          <p className="visually-hidden" aria-live="polite">
+            {announce && <span lang="es">{`${mission.character.name} : ${announce}`}</span>}
+          </p>
         </>
       )}
 
-      {phase.name === 'debriefing' && <p className="muted">Bilan en préparation…</p>}
+      {phase.name === 'debriefing' && (
+        <section className="stack">
+          <p className="muted" role="status">
+            Bilan en préparation…
+          </p>
+          <button type="button" className="btn btn-ghost" onClick={() => debriefing.current?.abort()}>
+            Passer le bilan
+          </button>
+        </section>
+      )}
 
       {phase.name === 'result' && (
         <section className="card stack" role="status">
@@ -349,7 +429,7 @@ export function ConversationScreen({ engine, stageId, connectAi, speech = NO_SPE
             <p className="muted">Le bilan détaillé n’a pas pu être préparé : tes révisions ne sont pas modifiées.</p>
           )}
           {phase.saveFailed && <p>Résultat non enregistré.</p>}
-          <button type="button" className="btn btn-block" onClick={start}>
+          <button type="button" className="btn btn-block" onClick={() => void start()}>
             Recommencer la mission
           </button>
           <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>

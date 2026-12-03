@@ -18,10 +18,12 @@ describe('mission — déroulé', () => {
     expect(conversationOver(progress, steps)).toBe(true)
   })
 
-  it('le personnage qui conclut termine la conversation sans la réussir', () => {
-    const progress = afterTurn(START_PROGRESS, { stepsDone: ['plato'], missionComplete: true }, steps)
+  it('le personnage qui conclut coche les sous-objectifs restants : mission réussie', () => {
+    const one = afterTurn(START_PROGRESS, { stepsDone: ['bebida'], missionComplete: false }, steps)
+    const progress = afterTurn(one, { stepsDone: ['plato'], missionComplete: true }, steps)
+    expect(progress.stepsDone).toEqual(['bebida', 'plato', 'cuenta'])
     expect(conversationOver(progress, steps)).toBe(true)
-    expect(missionSucceeded(progress, steps)).toBe(false)
+    expect(missionSucceeded(progress, steps)).toBe(true)
   })
 
   it(`s'arrête après ${MAX_LEARNER_TURNS} répliques`, () => {

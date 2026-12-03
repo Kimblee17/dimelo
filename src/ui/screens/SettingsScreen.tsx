@@ -40,6 +40,10 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
   const [settings, setSettings] = useState<Settings | null>(null)
   const [message, setMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  /** Détail technique d'une erreur de l'IA (statut et message de l'API), affiché en petit. */
+  const [errorDetail, setErrorDetail] = useState<string | null>(null)
+  /** Où afficher le message : sous les boutons du mode IA, ou en bas de page. */
+  const [noticeAt, setNoticeAt] = useState<'ai' | 'page'>('page')
   const [candidate, setCandidate] = useState<Backup | null>(null)
   /** Une voix es-ES est-elle disponible ? null tant qu'on ne sait pas. */
   const [voiceReady, setVoiceReady] = useState<boolean | null>(null)
@@ -84,7 +88,9 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
   }, [reload])
 
   /** Exécute une action ; affiche `success` si elle réussit, `failure` sinon. */
-  const attempt = async (work: () => Promise<void>, success: string, failure: string) => {
+  const attempt = async (work: () => Promise<void>, success: string, failure: string, where: 'ai' | 'page' = 'page') => {
+    setNoticeAt(where)
+    setErrorDetail(null)
     try {
       await work()
       await reload()
@@ -137,17 +143,20 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
       },
       'Clé enregistrée sur ce téléphone. Mode IA activé.',
       'Impossible d’enregistrer la clé.',
+      'ai',
     )
   }
 
   const deleteKey = () =>
-    attempt(() => engine.deleteApiKey(), 'Clé supprimée. Mode IA désactivé.', 'Impossible de supprimer la clé.')
+    attempt(() => engine.deleteApiKey(), 'Clé supprimée. Mode IA désactivé.', 'Impossible de supprimer la clé.', 'ai')
 
   const testKey = async () => {
     if (!connectAi || !settings) return
     setTesting(true)
+    setNoticeAt('ai')
     setMessage(null)
     setError(null)
+    setErrorDetail(null)
     const spends: Promise<void>[] = []
     try {
       const apiKey = await engine.apiKey()
@@ -157,6 +166,7 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
       setMessage('La clé fonctionne.')
     } catch (reason) {
       setError(reason instanceof AiError ? AI_ERRORS[reason.kind] : AI_ERRORS.unavailable)
+      setErrorDetail(reason instanceof AiError && reason.detail ? reason.detail : null)
     } finally {
       setTesting(false)
       await Promise.allSettled(spends)
@@ -165,9 +175,15 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
   }
 
   const chooseModel = (aiModel: AiModel) =>
-    attempt(() => engine.updateSettings({ aiModel }), `Modèle choisi : ${MODEL_LABELS[aiModel].name}.`, 'Impossible d’enregistrer ce réglage.')
+    attempt(
+      () => engine.updateSettings({ aiModel }),
+      `Modèle choisi : ${MODEL_LABELS[aiModel].name}.`,
+      'Impossible d’enregistrer ce réglage.',
+      'ai',
+    )
 
-  const resetSpend = () => attempt(() => engine.resetAiSpend(now()), 'Compteur remis à zéro.', 'Impossible de remettre le compteur à zéro.')
+  const resetSpend = () =>
+    attempt(() => engine.resetAiSpend(now()), 'Compteur remis à zéro.', 'Impossible de remettre le compteur à zéro.', 'ai')
 
   const exportBackup = () =>
     attempt(
@@ -183,6 +199,8 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
+    setNoticeAt('page')
+    setErrorDetail(null)
     try {
       setCandidate(parseBackup(await file.text()))
       setMessage(null)
@@ -202,6 +220,22 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
       'Sauvegarde importée : ta progression est restaurée.',
       'L’import a échoué : ta progression actuelle n’a pas été modifiée.',
     )
+
+  const notices = (
+    <>
+      {message && (
+        <p className="notice" role="status">
+          {message}
+        </p>
+      )}
+      {error && (
+        <div className="notice notice-error" role="alert">
+          <p>{error}</p>
+          {errorDetail && <p className="error-detail">{errorDetail}</p>}
+        </div>
+      )}
+    </>
+  )
 
   return (
     <main className="screen">
@@ -293,6 +327,9 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
                 Supprimer la clé
               </button>
             </div>
+            <p className="muted">
+              Teste la clé avec Opus : c’est le modèle qui demande le plus d’options à l’API, le test vérifie donc tout.
+            </p>
             <div className="stack-tight" role="group" aria-label="Modèle">
               {MODELS.map((model) => (
                 <button
@@ -335,6 +372,7 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
             </form>
           )
         )}
+        {noticeAt === 'ai' && notices}
       </section>
 
       {onPlacement && (
@@ -380,16 +418,7 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
         )}
       </section>
 
-      {message && (
-        <p className="notice" role="status">
-          {message}
-        </p>
-      )}
-      {error && (
-        <p className="notice notice-error" role="alert">
-          {error}
-        </p>
-      )}
+      {noticeAt === 'page' && notices}
     </main>
   )
 }

@@ -105,4 +105,28 @@ describe('engine — mode IA', () => {
     await engine.finishConversation('madrid', { succeeded: true, offered: [], used: [], missed: [] }, new Date('2026-12-05T09:00:00Z'))
     expect((await engine.missions())[0].doneAt).toBe(later.toISOString())
   })
+
+  it('mission réussie sur une étape ouverte sans progression : l’étape n’est pas réussie pour autant', async () => {
+    const { engine } = await setup()
+    await engine.finishConversation('madrid', { succeeded: true, offered: [], used: [], missed: [] }, t0)
+    expect((await engine.missions())[0].doneAt).toBe(t0.toISOString())
+    const madrid = (await engine.journey()).stages.find((view) => view.stage.id === 'madrid')!
+    expect(madrid.state).toBe('open')
+  })
+
+  it('écritures de réglages croisées : aucune n’est perdue', async () => {
+    const { engine } = await setup()
+    await Promise.all([
+      engine.addAiSpend(0.05, t0),
+      engine.updateSettings({ aiModel: 'haiku' }),
+      engine.addAiSpend(0.1, t0),
+      engine.exportBackup(t0),
+    ])
+    const settings = await engine.getSettings()
+    expect(settings.aiModel).toBe('haiku')
+    expect(settings.aiSpend?.usd).toBeCloseTo(0.15)
+    expect(settings.lastBackupAt).toBe(t0.toISOString())
+    await Promise.all([engine.addAiSpend(0.2, t0), engine.resetAiSpend(t0)])
+    expect((await engine.getSettings()).aiSpend?.usd).toBe(0)
+  })
 })

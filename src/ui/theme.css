@@ -338,6 +338,18 @@ h2 {
   color: var(--ko);
 }
 
+.notice > p {
+  margin: 0;
+}
+
+/* Détail technique d'une erreur de l'IA (statut et message de l'API). */
+.error-detail {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

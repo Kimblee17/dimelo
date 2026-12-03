@@ -5,8 +5,15 @@ import type { AiModel } from '../storage/db'
 export type AiErrorKind = 'offline' | 'badKey' | 'noCredit' | 'rateLimited' | 'refusal' | 'unavailable' | 'invalidOutput'
 
 export class AiError extends Error {
-  constructor(readonly kind: AiErrorKind) {
-    super(`IA : ${kind}`)
+  /**
+   * @param detail Détail technique facultatif (statut et message de l'API), affiché en petit pour
+   * diagnostiquer depuis le téléphone, sans console.
+   */
+  constructor(
+    readonly kind: AiErrorKind,
+    readonly detail?: string,
+  ) {
+    super(detail ? `IA : ${kind} (${detail})` : `IA : ${kind}`)
     this.name = 'AiError'
   }
 }
@@ -27,6 +34,10 @@ export interface JudgeRequest {
   answer: string
   /** Réponse modèle. */
   model: string
+  /** Autres réponses justes prévues par le contenu. */
+  accepted?: string[]
+  /** Mots-clés attendus (situation) : chaque groupe donne ses variantes. */
+  keywords?: string[][]
 }
 
 export type Verdict = 'correct' | 'acceptable' | 'incorrect'
@@ -82,15 +93,16 @@ export interface DebriefResult {
 /** Une conversation en cours : l'historique est gardé par l'objet. */
 export interface Conversation {
   /** Envoie la réplique de l'utilisateur ; en cas d'échec, elle est retirée de l'historique (on peut réessayer). */
-  send(text: string): Promise<TurnResult>
+  send(text: string, signal?: AbortSignal): Promise<TurnResult>
   /** Bilan de la conversation. */
-  debrief(transcript: TranscriptLine[]): Promise<DebriefResult>
+  debrief(transcript: TranscriptLine[], signal?: AbortSignal): Promise<DebriefResult>
 }
 
 export interface AiService {
   /** Petite requête pour vérifier la clé. */
   test(): Promise<void>
-  judge(request: JudgeRequest): Promise<JudgeResult>
+  /** `signal` annule la requête (délai dépassé, carte quittée) : elle n'est plus attendue ni relancée. */
+  judge(request: JudgeRequest, signal?: AbortSignal): Promise<JudgeResult>
   converse(setup: ConversationSetup): Conversation
 }
 

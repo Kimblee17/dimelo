@@ -32,6 +32,10 @@ export interface Task {
   hintSource: string
   /** Texte lu dès l'affichage (réplique du personnage d'une situation). */
   spokenPrompt?: string
+  /** Autres réponses justes prévues par le contenu (phrase) : transmises à la correction fine. */
+  accepted?: string[]
+  /** Mots-clés attendus, chaque groupe donnant ses variantes (situation) : transmis à la correction fine. */
+  keywords?: string[][]
   check(input: string): TaskVerdict
   checkSpoken(alternatives: string[]): TaskVerdict & { heard: string }
 }
@@ -121,6 +125,7 @@ export function buildTask(item: Item, requested: ExerciseType, { verb, person = 
       answer: situation.modelEs,
       hintSource: situation.modelEs,
       spokenPrompt: situation.promptEs,
+      keywords: situation.keywords,
       check,
       checkSpoken: (alternatives) => bestSpoken(alternatives, check),
     }
@@ -134,6 +139,7 @@ export function buildTask(item: Item, requested: ExerciseType, { verb, person = 
       prompt: { kind: 'sentence', fr: sentence.fr },
       answer: sentence.es,
       hintSource: sentence.es,
+      accepted: sentence.accept,
       check,
       checkSpoken: (alternatives) => bestSpoken(alternatives, check),
     }

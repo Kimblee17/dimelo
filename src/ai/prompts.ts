@@ -62,8 +62,13 @@ N'invente aucun identifiant.`
 export const JUDGE_SYSTEM = `Tu corriges les réponses d'un apprenant francophone d'espagnol (niveau A1-A2, espagnol d'Espagne). La réponse modèle n'est qu'une possibilité : une autre tournure correcte et adaptée à la consigne est juste. Ignore les majuscules, la ponctuation et les accents oubliés. Tes explications sont en français, en une phrase simple.`
 
 export function judgePrompt(request: JudgeRequest): string {
+  const accepted = (request.accepted ?? []).filter((answer) => answer !== request.model)
+  const keywords = (request.keywords ?? []).filter((group) => group.length > 0)
+  const others =
+    (accepted.length > 0 ? `\nAutres réponses justes : ${accepted.join(' ; ')}` : '') +
+    (keywords.length > 0 ? `\nMots-clés attendus : ${keywords.map((group) => group.join(' ou ')).join(' ; ')}` : '')
   return `Consigne : ${request.taskFr}
-Réponse modèle : ${request.model}
+Réponse modèle : ${request.model}${others}
 Réponse de l'apprenant : ${request.answer}
 
 Réponds avec un objet JSON :

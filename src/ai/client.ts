@@ -1,33 +1,54 @@
-import Anthropic from '@anthropic-ai/sdk'
+import Anthropic, { type ClientOptions } from '@anthropic-ai/sdk'
 import type { BetaMessageParam } from '@anthropic-ai/sdk/resources/beta/messages'
 import { MODEL_IDS } from './cost'
 import { DEBRIEF_SCHEMA, parseDebrief, parseTurn, parseVerdict, TURN_SCHEMA, VERDICT_SCHEMA } from './parse'
 import { conversationSystem, DEBRIEF_SYSTEM, debriefPrompt, JUDGE_SYSTEM, judgePrompt } from './prompts'
-import { AiError, type AiConnector, type AiErrorKind } from './types'
+import { AiError, type AiConfig, type AiErrorKind, type AiService } from './types'
 
 /** Délai de la correction fine : au-delà, l'utilisateur juge lui-même (design M7 § 4). */
 export const JUDGE_TIMEOUT_MS = 10_000
-const CONVERSATION_TIMEOUT_MS = 45_000
+/** Répliques courtes à effort `low` : 30 s suffisent, sans nouvelle tentative (« Terminer » reste possible). */
+const CONVERSATION_TIMEOUT_MS = 30_000
 const MAX_TOKENS = 8_000
 
-/** Erreur du SDK → cas compris par l'interface. */
+interface ApiErrorBody {
+  error?: { type?: string; message?: string; details?: { error_code?: string } }
+}
+
+/** Erreur du SDK → cas compris par l'interface, avec le statut et le message de l'API en détail. */
 export function toAiError(error: unknown): AiError {
   if (error instanceof AiError) return error
-  if (error instanceof Anthropic.APIConnectionTimeoutError) return new AiError('unavailable')
+  if (error instanceof Anthropic.APIConnectionTimeoutError) return new AiError('unavailable', 'délai dépassé')
   if (error instanceof Anthropic.APIConnectionError) return new AiError('offline')
-  if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) return new AiError('badKey')
-  if (error instanceof Anthropic.RateLimitError) return new AiError('rateLimited')
   if (error instanceof Anthropic.APIError) {
-    // Crédit épuisé : statut 402, ou type d'erreur « billing_error » dans le corps de la réponse.
-    const body = error.error as { error?: { type?: string } } | undefined
-    if (error.status === 402 || body?.error?.type === 'billing_error') return new AiError('noCredit')
+    const inner = (error.error as ApiErrorBody | undefined)?.error
+    const detail = [error.status, inner?.message ?? error.message].filter(Boolean).join(' ')
+    // Crédit épuisé ou plafond de dépense, à tester avant le 429 générique. Sans crédit, l'API
+    // répond souvent par un 400 dont seul le message le dit (« Your credit balance is too low… ») :
+    // le test sur le texte est voulu, faute de code d'erreur dédié.
+    if (
+      error.status === 402 ||
+      inner?.type === 'billing_error' ||
+      /credit balance/i.test(inner?.message ?? '') ||
+      inner?.details?.error_code === 'enforced_spend_limit_reached'
+    ) {
+      return new AiError('noCredit', detail)
+    }
+    if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) return new AiError('badKey', detail)
+    if (error instanceof Anthropic.RateLimitError) return new AiError('rateLimited', detail)
+    return new AiError('unavailable', detail || undefined)
   }
   return new AiError('unavailable')
 }
 
+/** Ce que le client réel utilise du SDK : remplaçable dans les tests. */
+export type MakeClient = (options: ClientOptions) => Pick<Anthropic, 'beta'>
+
+const defaultClient: MakeClient = (options) => new Anthropic(options)
+
 /** Client réel : SDK officiel appelé depuis le navigateur avec la clé de l'utilisateur (spec § 11). */
-export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
-  const client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true, maxRetries: 1 })
+export function createAnthropicAi({ apiKey, model, onUsage }: AiConfig, makeClient: MakeClient = defaultClient): AiService {
+  const client = makeClient({ apiKey, dangerouslyAllowBrowser: true, maxRetries: 1 })
 
   async function ask(options: {
     system: string
@@ -35,6 +56,7 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
     schema: Record<string, unknown>
     timeoutMs: number
     maxRetries?: number
+    signal?: AbortSignal
   }): Promise<string> {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new AiError('offline')
     let response
@@ -44,13 +66,18 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
           model: MODEL_IDS[model],
           max_tokens: MAX_TOKENS,
           system: options.system,
-          messages: options.messages,
+          // Copie : l'historique de la conversation change après l'appel.
+          messages: [...options.messages],
           output_config: { effort: 'low', format: { type: 'json_schema', schema: options.schema } },
           cache_control: { type: 'ephemeral' },
           // En cas de refus du modèle, l'API relance la demande sur un autre modèle (Opus seulement).
           ...(model === 'opus' && { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }),
         },
-        { timeout: options.timeoutMs, ...(options.maxRetries !== undefined && { maxRetries: options.maxRetries }) },
+        {
+          timeout: options.timeoutMs,
+          ...(options.maxRetries !== undefined && { maxRetries: options.maxRetries }),
+          ...(options.signal && { signal: options.signal }),
+        },
       )
     } catch (error) {
       throw toAiError(error)
@@ -63,16 +90,18 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
       cacheRead: usage.cache_read_input_tokens ?? 0,
     })
     if (response.stop_reason === 'refusal') throw new AiError('refusal')
-    if (response.stop_reason === 'max_tokens') throw new AiError('invalidOutput')
+    // Réponse tronquée ou interrompue (max_tokens, fenêtre de contexte…) : la relancer telle quelle
+    // donnerait le même résultat, d'où `unavailable` (pas de nouvelle tentative).
+    if (response.stop_reason !== 'end_turn') throw new AiError('unavailable', `stop_reason ${response.stop_reason}`)
     return response.content.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join('')
   }
 
-  /** Une nouvelle tentative si la sortie est illisible (design M7 § 7). */
-  async function askTwice<T>(request: () => Promise<string>, parse: (text: string) => T): Promise<T> {
+  /** Une nouvelle tentative si la sortie est illisible (design M7 § 7), jamais après une annulation. */
+  async function askTwice<T>(request: () => Promise<string>, parse: (text: string) => T, signal?: AbortSignal): Promise<T> {
     try {
       return parse(await request())
     } catch (error) {
-      if (!(error instanceof AiError) || error.kind !== ('invalidOutput' satisfies AiErrorKind)) throw error
+      if (signal?.aborted || !(error instanceof AiError) || error.kind !== ('invalidOutput' satisfies AiErrorKind)) throw error
       return parse(await request())
     }
   }
@@ -87,7 +116,7 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
       })
     },
 
-    judge(request) {
+    judge(request, signal) {
       return askTwice(
         () =>
           ask({
@@ -96,8 +125,10 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
             schema: VERDICT_SCHEMA,
             timeoutMs: JUDGE_TIMEOUT_MS,
             maxRetries: 0,
+            signal,
           }),
         parseVerdict,
+        signal,
       )
     },
 
@@ -107,13 +138,15 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
       // Historique envoyé à l'API : répliques de l'utilisateur et réponses JSON du personnage.
       const messages: BetaMessageParam[] = []
       return {
-        async send(text) {
+        async send(text, signal) {
           messages.push({ role: 'user', content: text })
           try {
             let raw = ''
             const turn = await askTwice(
-              async () => (raw = await ask({ system, messages, schema: TURN_SCHEMA, timeoutMs: CONVERSATION_TIMEOUT_MS })),
+              async () =>
+                (raw = await ask({ system, messages, schema: TURN_SCHEMA, timeoutMs: CONVERSATION_TIMEOUT_MS, maxRetries: 0, signal })),
               (value) => parseTurn(value, stepIds),
+              signal,
             )
             messages.push({ role: 'assistant', content: raw })
             return turn
@@ -122,7 +155,7 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
             throw error
           }
         },
-        debrief(transcript) {
+        debrief(transcript, signal) {
           const wordIds = setup.words.map((word) => word.id)
           return askTwice(
             () =>
@@ -131,8 +164,11 @@ export const createAnthropicAi: AiConnector = ({ apiKey, model, onUsage }) => {
                 messages: [{ role: 'user', content: debriefPrompt(setup, transcript) }],
                 schema: DEBRIEF_SCHEMA,
                 timeoutMs: CONVERSATION_TIMEOUT_MS,
+                maxRetries: 0,
+                signal,
               }),
             (value) => parseDebrief(value, wordIds),
+            signal,
           )
         },
       }

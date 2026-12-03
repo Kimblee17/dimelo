@@ -52,7 +52,7 @@ interface Props {
    * Correction fine (mode IA) : juge une réponse incertaine à la place de l'utilisateur. En cas
    * d'échec ou de délai dépassé, l'utilisateur juge lui-même (design M7 § 4).
    */
-  judge?: (request: JudgeRequest) => Promise<JudgeResult>
+  judge?: (request: JudgeRequest, signal?: AbortSignal) => Promise<JudgeResult>
 }
 
 /** Au-delà, on n'attend plus l'IA. */
@@ -212,10 +212,13 @@ export function ExerciseCard({
   /** L'IA n'a pas pu juger : l'utilisateur juge lui-même. */
   const [aiFailed, setAiFailed] = useState(false)
   const mounted = useRef(true)
+  /** Jugement en cours : annulé au démontage (la requête n'est plus facturée pour rien). */
+  const judgeAbort = useRef<AbortController | null>(null)
   useEffect(() => {
     mounted.current = true
     return () => {
       mounted.current = false
+      judgeAbort.current?.abort()
     }
   }, [])
 
@@ -271,8 +274,26 @@ export function ExerciseCard({
   const askJudge = (pending: { ms: number; input: InputMode; given: string }) => {
     if (!judge) return
     setAiChecking(true)
-    const timeout = new Promise<never>((_, reject) => setTimeout(() => reject(new Error('délai')), JUDGE_WAIT_MS))
-    Promise.race([judge({ taskFr: taskDescription(task.prompt), answer: pending.given, model: task.answer }), timeout]).then(
+    const controller = new AbortController()
+    judgeAbort.current = controller
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        controller.abort()
+        reject(new Error('délai'))
+      }, JUDGE_WAIT_MS)
+    })
+    const request: JudgeRequest = {
+      taskFr: taskDescription(task.prompt),
+      answer: pending.given,
+      model: task.answer,
+      ...(task.accepted && task.accepted.length > 0 && { accepted: task.accepted }),
+      ...(task.keywords && task.keywords.length > 0 && { keywords: task.keywords }),
+    }
+    Promise.race([judge(request, controller.signal), timeout]).finally(() => {
+      clearTimeout(timer)
+      judgeAbort.current = null
+    }).then(
       (verdict) => {
         if (!mounted.current) return
         setAiChecking(false)
