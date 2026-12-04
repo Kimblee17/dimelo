@@ -54,7 +54,7 @@ function StageProgress({ stage }: { stage: SummaryStage }) {
         <div className="stage-bar-grow" style={{ width: `${width}%` }} />
       </div>
       <p className={gain > 0 ? 'done-gain' : 'muted'}>
-        {gain > 0 ? `+${plural(gain, 'mot')} bien installé${gain > 1 ? 's' : ''}` : `${stage.readyAfter} mots sur ${stage.itemCount} bien installés`}
+        {gain > 0 ? `+${plural(gain, 'mot')} bien installé${gain > 1 ? 's' : ''}` : `${plural(stage.readyAfter, 'mot')} sur ${stage.itemCount} bien installé${stage.readyAfter > 1 ? 's' : ''}`}
         {stage.sceneAvailable ? ' · la scène est prête' : ''}
       </p>
     </div>

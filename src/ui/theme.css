@@ -55,7 +55,8 @@ body {
 #root {
   max-width: 560px;
   margin: 0 auto;
-  padding: 16px 16px 24px;
+  /* Zone sûre du bas : les actions collées en bas restent au-dessus de la barre système (bord à bord). */
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -217,12 +218,6 @@ h2 {
   height: 100%;
   background: var(--accent);
   transition: width 0.3s ease;
-}
-
-.session-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 
 .session-top .progress {
@@ -998,12 +993,15 @@ label.btn {
   flex: 1 1 200px;
 }
 
-.announce-body {
-  flex: 1 1 200px;
-}
-
 .announce h2 + p {
   margin-top: 4px;
+}
+
+/* Titre d'une annonce d'une ligne (saison 2) : à la taille du texte, comme les autres annonces. */
+.announce-title {
+  flex: 1 1 200px;
+  margin: 0;
+  font-size: inherit;
 }
 
 .announce-stack {
@@ -1102,9 +1100,6 @@ label.btn {
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
-
-.session-card {
   padding: 14px 16px;
 }
 
@@ -1319,8 +1314,9 @@ label.btn {
   font-family: var(--font);
 }
 
+/* Unités du dessin (340 de large, ≈ 328 px sur un téléphone de 360 px) : 13 unités ≈ 12,5 px. */
 .lens-step {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 700;
 }
 

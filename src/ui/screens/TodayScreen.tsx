@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { HomeStats } from '../../app/engine'
 import { SCENE_THRESHOLD } from '../../journey/journey'
 import { DISMISSIBLE, pickAnnouncement, type AnnouncementKind } from '../announcements'
@@ -24,6 +23,9 @@ interface Props {
   onUpdate: () => void
   /** Faux si la progression n'est gardée qu'en mémoire (IndexedDB indisponible). */
   persistent: boolean
+  /** Annonces masquées d'une croix ; l'app les garde jusqu'à sa fermeture, d'un écran à l'autre. */
+  dismissed: ReadonlySet<AnnouncementKind>
+  onDismiss: (kind: AnnouncementKind) => void
 }
 
 const WEEK = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
@@ -44,9 +46,9 @@ export function TodayScreen({
   updateAvailable,
   onUpdate,
   persistent,
+  dismissed,
+  onDismiss,
 }: Props) {
-  // Masquer une annonce vaut jusqu'à la fermeture de l'app : rien n'est enregistré.
-  const [dismissed, setDismissed] = useState<ReadonlySet<AnnouncementKind>>(new Set())
   const announcement = pickAnnouncement(
     {
       persistent,
@@ -58,7 +60,6 @@ export function TodayScreen({
     },
     dismissed,
   )
-  const dismiss = (kind: AnnouncementKind) => setDismissed(new Set([...dismissed, kind]))
 
   return (
     <main className="screen today">
@@ -81,12 +82,13 @@ export function TodayScreen({
       {announcement && (
         <Announcement
           kind={announcement}
-          onDismiss={DISMISSIBLE.has(announcement) ? () => dismiss(announcement) : undefined}
+          onDismiss={DISMISSIBLE.has(announcement) ? () => onDismiss(announcement) : undefined}
           onRetry={onRetry}
           onUpdate={onUpdate}
           onBackup={onSettings}
           onPlacement={onPlacement}
           onSkipPlacement={onSkipPlacement}
+          onJourney={onJourney}
         />
       )}
 
@@ -100,7 +102,7 @@ export function TodayScreen({
           <p className="muted">
             {stats === null
               ? 'Chargement de ta progression…'
-              : `≈ ${stats.targetMin} min · ${stats.due > 0 ? `${stats.due} à réviser` : 'des nouveautés'}`}
+              : `≈ ${stats.targetMin} min · ${stats.due > 0 ? `${stats.due} à réviser` : 'rien à réviser, place aux nouveautés'}`}
           </p>
         </div>
         <button type="button" className="btn btn-primary btn-block" onClick={onStart} disabled={stats === null}>
@@ -170,10 +172,11 @@ interface AnnouncementProps {
   onBackup: () => void
   onPlacement: () => void
   onSkipPlacement: () => void
+  onJourney: () => void
 }
 
 /** L'annonce du moment, avec son action et, si elle se masque, une croix. */
-function Announcement({ kind, onDismiss, onRetry, onUpdate, onBackup, onPlacement, onSkipPlacement }: AnnouncementProps) {
+function Announcement({ kind, onDismiss, onRetry, onUpdate, onBackup, onPlacement, onSkipPlacement, onJourney }: AnnouncementProps) {
   const close = onDismiss && (
     <button type="button" className="icon-btn announce-close" aria-label="Masquer" onClick={onDismiss}>
       <Icon name="close" size={20} />
@@ -218,13 +221,14 @@ function Announcement({ kind, onDismiss, onRetry, onUpdate, onBackup, onPlacemen
     case 'season2':
       return (
         <section className="announce" aria-labelledby="saison-2">
-          <div className="announce-body">
-            <h2 id="saison-2">Saison 2 : la nouvelle vie</h2>
-            <p>
-              Ton voyage est fini, tu reviens vivre en Espagne. Dix nouvelles étapes pour viser le B1 : imparfait, futur,
-              conditionnel, subjonctif et donner ton avis.
-            </p>
-          </div>
+          {/* Une ligne d'action, comme la sauvegarde : la carte de session reste visible sur 360 × 640. */}
+          <h2 id="saison-2" className="announce-title">
+            Saison 2 : la nouvelle vie
+          </h2>
+          {/* Action secondaire : la seule surface rouge pleine de l'écran reste le bouton de session. */}
+          <button type="button" className="btn" onClick={onJourney}>
+            Voir le voyage
+          </button>
           {close}
         </section>
       )

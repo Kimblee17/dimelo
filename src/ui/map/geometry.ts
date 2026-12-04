@@ -8,6 +8,8 @@ export const LENS_RADIUS = 58
 export const LENS_ZOOM = 2.6
 /** Rayon de toucher autour d'une ville (22 unités ≈ 44 px à l'écran sur un téléphone). */
 export const TAP_RADIUS = 22
+/** Haut du bandeau de la loupe (« Étape N », ville), sous son centre : il cache la carte agrandie. */
+export const LENS_BAND_TOP = 14
 
 /**
  * Centre de la loupe : sur la ville, mais déplacé juste assez pour que le cercle reste entier dans le cadre.
@@ -45,6 +47,26 @@ export function nearestCity<K extends string>(
     }
   }
   return best
+}
+
+/**
+ * Ville touchée dans la loupe : une ville voisine visible dans la carte agrandie (hors bandeau) ;
+ * `null` pour lancer la loupe (l'étape en cours, le bandeau ou rien de proche).
+ * Le point touché est ramené dans le repère de la carte (inverse de `lensTransform`), et le rayon
+ * de toucher est divisé par le grossissement, pour garder la même taille sous le doigt.
+ */
+export function lensTarget<K extends string>(
+  points: Readonly<Record<K, Point>>,
+  tap: Point,
+  current: NoInfer<K>,
+  center: Point,
+  zoom = LENS_ZOOM,
+): K | null {
+  if (tap[1] >= center[1] + LENS_BAND_TOP) return null
+  const city = points[current]
+  const onMap: Point = [city[0] + (tap[0] - center[0]) / zoom, city[1] + (tap[1] - center[1]) / zoom]
+  const id = nearestCity(points, onMap, TAP_RADIUS / zoom)
+  return id === current ? null : id
 }
 
 const round = (value: number) => Math.round(value * 10) / 10

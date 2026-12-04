@@ -68,6 +68,14 @@ describe('écran Voyage', () => {
     expect(screen.queryByText(/^B1 : /)).not.toBeInTheDocument()
   })
 
+  it('une seule surface rojo pleine : la loupe ; le bouton sous la carte est secondaire', async () => {
+    const { engine } = await makeEngine()
+    renderJourney(engine)
+    const button = await screen.findByRole('button', { name: 'Lancer la session' })
+    expect(button).not.toHaveClass('btn-primary')
+    expect(document.querySelectorAll('.btn-primary')).toHaveLength(0)
+  })
+
   it('la loupe lance la session tant que la scène n’est pas prête', async () => {
     const { engine } = await makeEngine()
     const props = renderJourney(engine)
@@ -112,6 +120,21 @@ describe('écran Voyage', () => {
   })
 })
 
+describe('scène ouverte depuis Voyage', () => {
+  it('la croix ramène à Voyage, comme le bouton retour', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    render(<App engine={engine} />)
+    await user.click(within(await screen.findByRole('navigation', { name: 'Onglets' })).getByRole('button', { name: 'Voyage' }))
+    const list = await screen.findByRole('list', { name: 'Étapes du voyage' })
+    await user.click(within(list).getByRole('button', { name: /^1\. Madrid/ }))
+    await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Rejouer la scène' }))
+    await user.click(await screen.findByRole('button', { name: 'Quitter' }))
+    expect(await screen.findByRole('heading', { name: 'Voyage' })).toBeInTheDocument()
+  })
+})
+
 describe('accueil — carte de l’étape', () => {
   it('pendant le chargement : pas d’étape affichée, un état neutre', async () => {
     const { engine } = await makeEngine()
@@ -139,6 +162,21 @@ describe('accueil — carte de l’étape', () => {
     expect(await screen.findByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Voir le voyage — étape 11, Zaragoza' })).toBeInTheDocument()
     expect((await engine.homeStats(t0)).journeyDone).toBe(false)
+  })
+
+  it('l’annonce de la saison 2 a son action : « Voir le voyage » ouvre l’onglet Voyage', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    await finishSeason1(engine)
+    await engine.skipPlacement(t0)
+    render(<App engine={engine} />)
+    const announce = (await screen.findByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).closest('section')!
+    expect(within(announce).getByRole('button', { name: 'Masquer' })).toBeInTheDocument()
+    const action = within(announce).getByRole('button', { name: 'Voir le voyage' })
+    // Une seule surface rouge pleine : le bouton de session.
+    expect(action).not.toHaveClass('btn-primary')
+    await user.click(action)
+    expect(await screen.findByRole('heading', { name: 'Voyage' })).toBeInTheDocument()
   })
 
   it('l’annonce disparaît dès qu’un mot de Zaragoza a été vu', async () => {

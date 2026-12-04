@@ -137,6 +137,11 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeEnabled())
   })
 
+  it('accueil : sans rien à réviser, la session annonce des nouveautés', async () => {
+    render(<App engine={await makeEngine()} />)
+    expect(await screen.findByText(/^≈ \d+ min · rien à réviser, place aux nouveautés$/)).toBeInTheDocument()
+  })
+
   it('réglages : la durée choisie s’affiche sur l’accueil', async () => {
     const user = userEvent.setup()
     render(<App engine={await makeEngine()} />)
@@ -164,6 +169,18 @@ describe('App', () => {
     expect(await screen.findByRole('heading', { name: 'Déjà un peu d’espagnol ?' })).toBeInTheDocument()
     // La session du jour reste toujours affichée.
     expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeInTheDocument()
+  })
+
+  it('annonces : une annonce masquée le reste après un passage par un autre onglet', async () => {
+    const user = userEvent.setup()
+    render(<App engine={await makeEngine()} updateAvailable onUpdate={() => {}} />)
+    expect(await screen.findByText('Une nouvelle version est disponible.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Masquer' }))
+    await user.click(within(screen.getByRole('navigation', { name: 'Onglets' })).getByRole('button', { name: 'Voyage' }))
+    expect(await screen.findByRole('heading', { name: 'Voyage' })).toBeInTheDocument()
+    await user.click(within(screen.getByRole('navigation', { name: 'Onglets' })).getByRole('button', { name: 'Aujourd’hui' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeEnabled())
+    expect(screen.queryByText('Une nouvelle version est disponible.')).not.toBeInTheDocument()
   })
 
   it('onglets : Voyage et Carnet ; la barre disparaît en session', async () => {

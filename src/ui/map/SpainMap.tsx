@@ -1,5 +1,5 @@
 import { useId, type KeyboardEvent, type MouseEvent } from 'react'
-import { LENS_RADIUS, LENS_ZOOM, lensCenter, lensTransform, nearestCity, type Point } from './geometry'
+import { LENS_BAND_TOP, LENS_RADIUS, LENS_ZOOM, lensCenter, lensTarget, lensTransform, nearestCity, type Point } from './geometry'
 import { CITY_POINTS, INSET_PATH, MAP_HEIGHT, MAP_WIDTH, SPAIN_PATH } from './spain'
 
 export interface MapCity {
@@ -34,14 +34,29 @@ export function SpainMap({ cities, currentId, lensLabel, onLens, onCity }: Props
   const city = current ? CITY_POINTS[current.id] : undefined
   const center = city ? lensCenter(city, MAP_WIDTH, MAP_HEIGHT) : undefined
 
-  /** Toucher sur la carte : la ville la plus proche du doigt, convertie dans le repère du dessin. */
-  const tap = (event: MouseEvent<SVGSVGElement>) => {
-    const svg = event.currentTarget
-    const matrix = svg.getScreenCTM?.()
-    if (!matrix) return
+  /** Point touché, dans le repère du dessin ; `null` si le navigateur ne donne pas la géométrie. */
+  const toMap = (event: MouseEvent<SVGElement>): Point | null => {
+    const svg = event.currentTarget.ownerSVGElement ?? event.currentTarget
+    const matrix = (svg as SVGSVGElement).getScreenCTM?.()
+    if (!matrix) return null
     const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
-    const id = nearestCity(points, [p.x, p.y])
+    return [p.x, p.y]
+  }
+
+  /** Toucher sur la carte : la ville la plus proche du doigt. */
+  const tap = (event: MouseEvent<SVGSVGElement>) => {
+    const p = toMap(event)
+    const id = p && nearestCity(points, p)
     if (id) onCity(id)
+  }
+
+  /** Toucher sur la loupe : une ville réussie visible dans la carte agrandie ouvre sa fiche ; sinon, la loupe se lance. */
+  const lensTap = (event: MouseEvent<SVGGElement>) => {
+    event.stopPropagation()
+    const p = toMap(event)
+    const id = p && current && center ? lensTarget(points, p, current.id, center) : null
+    if (id) onCity(id)
+    else onLens()
   }
 
   const lensKey = (event: KeyboardEvent) => {
@@ -85,10 +100,7 @@ export function SpainMap({ cities, currentId, lensLabel, onLens, onCity }: Props
           role="button"
           tabIndex={0}
           aria-label={lensLabel}
-          onClick={(event) => {
-            event.stopPropagation()
-            onLens()
-          }}
+          onClick={lensTap}
           onKeyDown={lensKey}
         >
           {(center[0] !== city[0] || center[1] !== city[1]) && (
@@ -100,7 +112,7 @@ export function SpainMap({ cities, currentId, lensLabel, onLens, onCity }: Props
               <path d={SPAIN_PATH} className="land" strokeWidth={1 / LENS_ZOOM} />
               {dots(LENS_ZOOM)}
             </g>
-            <rect x={center[0] - LENS_RADIUS} y={center[1] + 14} width={LENS_RADIUS * 2} height={44} className="lens-band" />
+            <rect x={center[0] - LENS_RADIUS} y={center[1] + LENS_BAND_TOP} width={LENS_RADIUS * 2} height={44} className="lens-band" />
             <text x={center[0]} y={center[1] + 30} className="lens-step">
               Étape {current.order}
             </text>

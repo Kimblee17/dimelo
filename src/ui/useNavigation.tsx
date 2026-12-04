@@ -18,6 +18,16 @@ interface BackApi {
   back: () => void
 }
 
+/** Entrée d'historique de l'app : l'écran et sa profondeur au-dessus d'Aujourd'hui. */
+const entry = (name: string, depth: number) => ({ dimelo: name, depth })
+
+/** Profondeur d'une entrée de l'app trouvée au chargement ; 0 pour l'entrée de base ou une entrée inconnue. */
+function staleDepth(state: unknown): number {
+  if (typeof state !== 'object' || state === null || !('dimelo' in state) || !('depth' in state)) return 0
+  const depth = (state as { depth: unknown }).depth
+  return typeof depth === 'number' && Number.isInteger(depth) && depth > 0 ? depth : 0
+}
+
 /** Sans fournisseur (écran testé seul), personne ne gère le retour. */
 const BackContext = createContext<BackApi | null>(null)
 
@@ -30,6 +40,8 @@ export function useNavigation() {
   const ignored = useRef(0)
   const interceptor = useRef<(() => void) | null>(null)
   const layers = useRef<(() => void)[]>([])
+  /** Le retour à l'entrée de base après un rechargement est fait (une seule fois). */
+  const restored = useRef(false)
 
   const show = useCallback((next: Screen) => {
     current.current = next
@@ -55,10 +67,10 @@ export function useNavigation() {
       const from = current.current
       const switchTabs = isTab(from) && from.name !== 'home' && isTab(next)
       if ((options.replace || switchTabs || fromLayer) && depth.current > 0) {
-        window.history.replaceState({ dimelo: next.name }, '')
+        window.history.replaceState(entry(next.name, depth.current), '')
       } else {
-        window.history.pushState({ dimelo: next.name }, '')
         depth.current++
+        window.history.pushState(entry(next.name, depth.current), '')
       }
       show(next)
     },
@@ -71,6 +83,17 @@ export function useNavigation() {
   }, [show])
 
   useEffect(() => {
+    // Rechargement ou restauration de l'onglet sur une entrée de l'app (Android tue souvent une PWA en
+    // arrière-plan) : l'app repart d'Aujourd'hui, donc on revient à l'entrée de base. Une seule fois,
+    // même si le mode strict de React relance l'effet.
+    if (!restored.current) {
+      restored.current = true
+      const stale = staleDepth(window.history.state)
+      if (stale > 0) {
+        ignored.current++
+        window.history.go(-stale)
+      }
+    }
     const onPop = () => {
       if (ignored.current > 0) {
         ignored.current--
@@ -80,11 +103,15 @@ export function useNavigation() {
       const layer = layers.current.pop()
       if (layer) return layer()
       if (interceptor.current) return interceptor.current()
-      show(parentOf(current.current) ?? HOME)
+      const target = parentOf(current.current) ?? HOME
+      // Retour vers Aujourd'hui alors que des entrées restent au-dessus de la base (bilan qui a remplacé
+      // la session, onglet ouvert depuis une couche) : on les consomme, pour que le retour suivant ferme l'app.
+      if (target.name === 'home' && depth.current > 0) return goHome()
+      show(target)
     }
     window.addEventListener('popstate', onPop)
     return () => window.removeEventListener('popstate', onPop)
-  }, [show])
+  }, [goHome, show])
 
   const api = useMemo<BackApi>(
     () => ({
@@ -92,8 +119,8 @@ export function useNavigation() {
         interceptor.current = handler
       },
       pushLayer: (onBack) => {
-        window.history.pushState({ dimelo: 'layer' }, '')
         depth.current++
+        window.history.pushState(entry('layer', depth.current), '')
         layers.current.push(onBack)
       },
       back,

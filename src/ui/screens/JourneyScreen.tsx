@@ -121,7 +121,8 @@ export function JourneyScreen({ engine, onSettings, onStart, onScene, onConversa
                   {current.stage.title}
                 </h2>
                 <p className="muted">{stageStatus(current)}</p>
-                <button type="button" className="btn btn-primary btn-block" onClick={launch}>
+                {/* Une seule surface rouge pleine par écran : la loupe. Ce bouton la double, en secondaire. */}
+                <button type="button" className="btn btn-block" onClick={launch}>
                   {launchLabel}
                 </button>
               </>

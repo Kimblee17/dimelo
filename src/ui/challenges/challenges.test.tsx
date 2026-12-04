@@ -274,4 +274,24 @@ describe('bilan', () => {
     expect(screen.getByText('+3 mots bien installés')).toBeInTheDocument()
     expect(screen.getByRole('progressbar', { name: 'Mots bien installés' })).toHaveAttribute('aria-valuenow', '13')
   })
+
+  it('sans gain : le compte des mots installés s’accorde au singulier', () => {
+    const base: SessionSummary = {
+      done: 3,
+      correct: 1,
+      successRate: 0.33,
+      newCount: 0,
+      activeMs: 60_000,
+      succeeded: [],
+      toReview: [],
+      dueTomorrow: 0,
+      streak: 1,
+      stage: { city: 'Toledo', order: 2, itemCount: 30, readyBefore: 1, readyAfter: 1, sceneAvailable: false },
+    }
+    const { unmount } = render(<DoneScreen summary={base} onHome={vi.fn()} />)
+    expect(screen.getByText('1 mot sur 30 bien installé')).toBeInTheDocument()
+    unmount()
+    render(<DoneScreen summary={{ ...base, stage: { ...base.stage, readyBefore: 0, readyAfter: 0 } }} onHome={vi.fn()} />)
+    expect(screen.getByText('0 mot sur 30 bien installé')).toBeInTheDocument()
+  })
 })

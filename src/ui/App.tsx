@@ -3,6 +3,7 @@ import type { Engine, HomeStats } from '../app/engine'
 import { lazyAnthropic } from '../ai/lazy'
 import type { AiConnector } from '../ai/types'
 import { NO_SPEECH, type Speech } from '../speech'
+import type { AnnouncementKind } from './announcements'
 import { TabBar } from './components/TabBar'
 import { isTab, type Screen, type TabName } from './navigation'
 import { CarnetScreen } from './screens/CarnetScreen'
@@ -33,6 +34,9 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
   const [stats, setStats] = useState<HomeStats | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  // Masquer une annonce vaut jusqu'à la fermeture de l'app (rien n'est enregistré) : l'état vit ici,
+  // pas dans l'écran Aujourd'hui, démonté à chaque changement d'écran.
+  const [dismissed, setDismissed] = useState<ReadonlySet<AnnouncementKind>>(new Set())
 
   useEffect(() => {
     if (screen.name !== 'home') return
@@ -113,7 +117,8 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
       case 'carnet':
         return <CarnetScreen engine={engine} />
       case 'scene':
-        return <SceneScreen engine={engine} speech={speech} connectAi={connectAi} stageId={current.stageId} onDone={goHome} />
+        // La croix revient d'où l'on vient, comme le bouton retour ; la fin de scène mène à l'accueil.
+        return <SceneScreen engine={engine} speech={speech} connectAi={connectAi} stageId={current.stageId} onDone={goHome} onQuit={back} />
       case 'home':
         return (
           <TodayScreen
@@ -135,6 +140,8 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
             updateAvailable={updateAvailable}
             onUpdate={onUpdate}
             persistent={persistent}
+            dismissed={dismissed}
+            onDismiss={(kind) => setDismissed((previous) => new Set([...previous, kind]))}
           />
         )
     }
