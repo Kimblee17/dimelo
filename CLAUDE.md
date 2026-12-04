@@ -14,7 +14,7 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ## Reprendre le projet (lire ceci d'abord)
 
-**État au 2026-12-03** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android. **Saison 2 (B1)** en cours (design `docs/superpowers/specs/2026-12-03-saison-2-design.md`) : M8 (moteur, étapes 11-12) fusionné sur `main`, en attente de mise en ligne et de vérification Android ; 20 étapes déclarées dont 12 avec contenu, 7 temps, 64 verbes, niveau B1, 494 tests. Ensuite M9 : contenu des étapes 13 à 20.
+**État au 2026-12-03** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android. **Saison 2 (B1)** en cours (design `docs/superpowers/specs/2026-12-03-saison-2-design.md`) : M8 (moteur, étapes 11-12) en ligne et vérifié sur Android ; 20 étapes déclarées dont 12 avec contenu, 7 temps, 64 verbes, niveau B1, 494 tests. Ensuite M9 : contenu des étapes 13 à 20.
 
 **Quoi lire, dans l'ordre, et seulement si utile** :
 1. `A_FAIRE.md` (court) : prochaine étape et tâches ouvertes.

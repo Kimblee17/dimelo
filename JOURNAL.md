@@ -15,9 +15,15 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | Étapes 3-10 | Contenu de Valencia à Málaga (60 verbes en tout) | ✅ 2026-12-01 | ci-dessous |
 | M6 | Contenu personnel : import Anki/PDF, 959 mots importés, « Mon carnet », ajout manuel | ✅ 2026-12-01 | ci-dessous |
 | M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | ✅ 2026-12-03 | ci-dessous |
-| M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | fusionné 2026-12-03 | ci-dessous |
+| M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
 
 Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 391 tests au vert au dernier commit de contenu.
+
+---
+
+## 2026-12-04 — M8 vérifié sur Android
+
+- M8 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l’utilisateur sur Chrome Android : progression conservée, carte en deux saisons, accueil sans annonce ni jauge B1 pendant la saison 1. Prochaine étape : M9 (contenu des étapes 13 à 20).
 
 ---
 
