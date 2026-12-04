@@ -18,7 +18,15 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
 | M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | ✅ 2026-12-04 | ci-dessous |
 
-Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 506 tests au vert au dernier commit.
+Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 510 tests au vert au dernier commit.
+
+---
+
+## 2026-12-04 — Une place sur trois pour les conjugaisons des étapes passées
+
+- **Session** : nouvelle fonction pure `orderNewItems` (`session/fresh.ts`), utilisée par le moteur. L'étape en cours reste prioritaire, mais les conjugaisons des étapes passées (celles qu'ouvre un nouveau temps) prennent une place sur trois, par temps puis dans l'ordre du voyage ; le carnet garde la sienne. Vaut aussi pour la saison 1 (passé composé à Salamanca, indefinido à Málaga).
+- **Effet simulé** (6 nouveautés par session, étape suivante dès la scène disponible) : environ 40 conjugaisons arrivent par étape et il en reste une cinquantaine après Tenerife, au lieu de 312 ; en contrepartie, une étape demande environ 1,7 fois plus de sessions (Oviedo : 19 au lieu de 10).
+- 4 tests (510 en tout), typage et build au vert.
 
 ---
 

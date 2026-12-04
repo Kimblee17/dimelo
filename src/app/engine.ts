@@ -7,7 +7,7 @@ import {
   type PlannedChallenge,
   type ScoredChallenge,
 } from '../challenges/rotation'
-import { CARNET_A2_STAGE, CARNET_ID, makeUserItem, mixWithCarnet, withUserItems, type UserItem, type UserItemInput } from '../content/carnet'
+import { CARNET_A2_STAGE, CARNET_ID, makeUserItem, withUserItems, type UserItem, type UserItemInput } from '../content/carnet'
 import { themeLabel } from '../content/themes'
 import type { ConversationWord } from '../ai/types'
 import type { Content, Item, Level, Mission, Person, Stage, Tense } from '../content/types'
@@ -34,6 +34,7 @@ import { burstThemes, conjugationOpen } from '../progression/challenges'
 import { dayStreak, localDay } from '../progression/streak'
 import { TENSE_STAGE, unlockedTenses } from '../progression/tenses'
 import { directRecallIds } from '../session/direct'
+import { orderNewItems } from '../session/fresh'
 import { budgetFor, composeSession, DEFAULT_TARGET_MIN, type ReviewCandidate, type SessionStep } from '../session/compose'
 import { trimToPace } from '../session/pace'
 import { pickPerson, updatePersonErrors } from '../session/person'
@@ -320,7 +321,8 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
   /**
    * Ce qui peut être proposé : les items des étapes débloquées, et les conjugaisons des temps
    * qu'elles ont introduits (spec § 5.7). Les nouveautés viennent d'abord de l'étape en cours,
-   * puis des autres étapes débloquées, dans l'ordre du voyage (spec § 5.3, étape 3). « Mon carnet »
+   * puis des autres étapes débloquées, dans l'ordre du voyage (spec § 5.3, étape 3) ; les conjugaisons
+   * des étapes passées ont une place sur trois (`orderNewItems`). « Mon carnet »
    * fournit au plus une nouveauté sur trois tant que le voyage en a (spec M6 § 3) : ses mots A1 et
    * ceux de l'utilisateur sont toujours ouverts, ses mots A2 à partir de Santiago.
    */
@@ -337,10 +339,11 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
       const current = journey.current.stage.id
       const inJourney = fresh.filter((item) => item.stageId !== CARNET_ID)
       const carnet = fresh.filter((item) => item.stageId === CARNET_ID)
-      return mixWithCarnet(
-        [...inJourney.filter((item) => item.stageId === current), ...inJourney.filter((item) => item.stageId !== current)],
+      return orderNewItems(
+        inJourney,
         // Mots de l'utilisateur d'abord (le contenu les range du plus récent au plus ancien).
         [...carnet.filter((item) => item.source === 'user'), ...carnet.filter((item) => item.source !== 'user')],
+        current,
       )
     }
     const isOpenState = (s: ItemStateRow) => {

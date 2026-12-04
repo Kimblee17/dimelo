@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. La dette de M8-M9 est traitée ; la mesure des conjugaisons B1 montre qu'elles n'arrivent presque jamais (décision à prendre, ci-dessous). Prochaine étape : à choisir parmi les idées hors v1.
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. La dette de M8-M9 est traitée ; les conjugaisons des verbes déjà vus ont désormais une place sur trois parmi les nouveautés (à vérifier sur Android). Prochaine étape : à choisir parmi les idées hors v1.
 
 ## Saison 2 (B1)
 
@@ -14,7 +14,8 @@ Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Sais
 - [x] **M8 — Moteur et premières étapes** (en ligne, vérifié sur Android le 2026-12-04) : champ `season`, niveau B1, 4 nouveaux temps sur les 60 verbes, carte en deux sections, annonce, jauge B1, test limité à la saison 1, niveau dans les prompts, étapes 11 (Zaragoza) et 12 (Córdoba)
 - [x] **M9 — Contenu** (en ligne, vérifié sur Android le 2026-12-04) : générateur de conjugaisons corrigé (locutions, oler, averiguar, enviar, conseguir ; échec explicite sur reír), soler écarté des verbes, étapes 13 à 20 (359 items, 8 scènes, 8 missions, 16 verbes, 22 thèmes)
 - [x] Mesurer les cartes de conjugaison B1 qui arrivent une fois Oviedo débloquée : famine, pas afflux (`docs/dette-technique.md`, section M8)
-- [ ] Décider comment faire arriver les conjugaisons B1 des verbes déjà vus (environ 300 bloquées derrière les items de l'étape en cours), par exemple une place réservée dans la file des nouveautés comme pour le carnet
+- [x] Faire arriver les conjugaisons des verbes déjà vus : une place sur trois dans la file des nouveautés (`session/fresh.ts`)
+- [ ] Vérifier sur Android l'ordre des nouveautés, puis observer à l'usage si le rythme des étapes (environ 1,7 fois plus lent en simulation) reste acceptable
 
 ## En cours
 
