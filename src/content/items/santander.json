@@ -1,0 +1,2198 @@
+[
+  {
+    "id": "santander:la-receta",
+    "kind": "word",
+    "es": "la receta",
+    "fr": "l’ordonnance",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Para este jarabe hace falta que el médico te haga una ___.",
+        "fr": "Pour ce sirop, il faut que le médecin te fasse une ordonnance.",
+        "answer": "receta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le pharmacien veut que je lui montre l’ordonnance.",
+        "es": "El farmacéutico quiere que le enseñe la receta.",
+        "accept": [
+          "El farmacéutico quiere que le muestre la receta.",
+          "La farmacéutica quiere que le enseñe la receta."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tiene usted receta para este medicamento?",
+        "promptFr": "Dis que non, le médecin ne t’a pas donné d’ordonnance.",
+        "keywords": [
+          [
+            "no me ha dado",
+            "no me dio",
+            "no tengo"
+          ],
+          [
+            "receta"
+          ]
+        ],
+        "modelEs": "No, el médico no me ha dado receta."
+      }
+    ]
+  },
+  {
+    "id": "santander:pedir-cita",
+    "kind": "phrase",
+    "es": "pedir cita",
+    "fr": "prendre rendez-vous (chez le médecin)",
+    "accept": [
+      "pedir hora"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Te recomiendo que ___ cita con el médico cuanto antes.",
+        "fr": "Je te recommande de prendre rendez-vous chez le médecin au plus vite.",
+        "answer": "pidas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai pris rendez-vous au centre de santé pour lundi.",
+        "es": "He pedido cita en el centro de salud para el lunes.",
+        "accept": [
+          "Pedí cita en el centro de salud para el lunes.",
+          "He pedido hora en el centro de salud para el lunes."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Llevas una semana con tos, ¿no?",
+        "promptFr": "Dis que oui, et que tu vas prendre rendez-vous demain.",
+        "keywords": [
+          [
+            "cita",
+            "hora"
+          ],
+          [
+            "manana"
+          ]
+        ],
+        "modelEs": "Sí, mañana voy a pedir cita."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-centro-de-salud",
+    "kind": "word",
+    "es": "el centro de salud",
+    "fr": "le centre de santé (médecin de famille)",
+    "accept": [
+      "el ambulatorio"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Es mejor que vayas al ___ de salud por la mañana: hay menos gente.",
+        "fr": "Il vaut mieux que tu ailles au centre de santé le matin : il y a moins de monde.",
+        "answer": "centro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le centre de santé est à côté de la pharmacie.",
+        "es": "El centro de salud está al lado de la farmacia.",
+        "accept": [
+          "El centro de salud está junto a la farmacia."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No me encuentro bien desde ayer.",
+        "promptFr": "Conseille-lui d’aller au centre de santé.",
+        "keywords": [
+          [
+            "vayas",
+            "ve",
+            "ir",
+            "acercate"
+          ],
+          [
+            "centro de salud",
+            "medico",
+            "ambulatorio"
+          ]
+        ],
+        "modelEs": "Te aconsejo que vayas al centro de salud."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-consulta",
+    "kind": "word",
+    "es": "la consulta",
+    "fr": "le cabinet (du médecin), la consultation",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Es importante que llegues a la ___ diez minutos antes.",
+        "fr": "Il est important que tu arrives au cabinet dix minutes avant.",
+        "answer": "consulta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le médecin ne consulte pas le samedi.",
+        "es": "El médico no pasa consulta los sábados.",
+        "accept": [
+          "El médico no tiene consulta los sábados.",
+          "La médica no pasa consulta los sábados."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Centro de salud, buenos días, ¿dígame?",
+        "promptFr": "Demande si le docteur Gómez consulte aujourd’hui.",
+        "keywords": [
+          [
+            "doctor",
+            "doctora",
+            "medico"
+          ],
+          [
+            "gomez"
+          ],
+          [
+            "hoy"
+          ]
+        ],
+        "modelEs": "¿El doctor Gómez pasa consulta hoy?"
+      }
+    ]
+  },
+  {
+    "id": "santander:el-jarabe",
+    "kind": "word",
+    "es": "el jarabe",
+    "fr": "le sirop",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Es importante que tomes el ___ después de cada comida.",
+        "fr": "Il est important que tu prennes le sirop après chaque repas.",
+        "answer": "jarabe"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce sirop pour la toux est très efficace.",
+        "es": "Este jarabe para la tos es muy eficaz.",
+        "accept": [
+          "Este jarabe para la tos funciona muy bien."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenos días, ¿qué le pongo?",
+        "promptFr": "Demande un sirop contre la toux.",
+        "keywords": [
+          [
+            "jarabe"
+          ],
+          [
+            "tos"
+          ]
+        ],
+        "modelEs": "¿Me da un jarabe para la tos, por favor?"
+      }
+    ]
+  },
+  {
+    "id": "santander:la-tos",
+    "kind": "word",
+    "es": "la tos",
+    "fr": "la toux",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Con esa ___, es mejor que no fumes.",
+        "fr": "Avec cette toux, il vaut mieux que tu ne fumes pas.",
+        "answer": "tos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai de la toux depuis trois jours.",
+        "es": "Tengo tos desde hace tres días.",
+        "accept": [
+          "Llevo tres días con tos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Cuénteme, ¿qué le pasa?",
+        "promptFr": "Dis que tu tousses beaucoup la nuit.",
+        "keywords": [
+          [
+            "tos",
+            "toso"
+          ],
+          [
+            "noche",
+            "noches"
+          ]
+        ],
+        "modelEs": "Tengo mucha tos por la noche."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-alergia",
+    "kind": "word",
+    "es": "la alergia",
+    "fr": "l’allergie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Es importante que me diga si tiene alguna ___.",
+        "fr": "Il est important que vous me disiez si vous avez une allergie.",
+        "answer": "alergia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Au printemps, j’ai une allergie au pollen.",
+        "es": "En primavera tengo alergia al polen.",
+        "accept": [
+          "Tengo alergia al polen en primavera.",
+          "En primavera soy alérgico al polen.",
+          "En primavera soy alérgica al polen."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Es usted alérgico a algún medicamento?",
+        "promptFr": "Dis que oui, tu es allergique à la pénicilline.",
+        "keywords": [
+          [
+            "alergia",
+            "alergico",
+            "alergica"
+          ],
+          [
+            "penicilina"
+          ]
+        ],
+        "modelEs": "Sí, tengo alergia a la penicilina."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-insomnio",
+    "kind": "word",
+    "es": "el insomnio",
+    "fr": "l’insomnie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Para el ___, te recomiendo que no mires el móvil en la cama.",
+        "fr": "Contre l’insomnie, je te recommande de ne pas regarder ton portable au lit.",
+        "answer": "insomnio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Depuis le déménagement, je souffre d’insomnie.",
+        "es": "Desde la mudanza tengo insomnio.",
+        "accept": [
+          "Tengo insomnio desde la mudanza.",
+          "Desde la mudanza sufro de insomnio."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tienes mala cara. ¿Duermes bien?",
+        "promptFr": "Dis que non, tu fais de l’insomnie à cause du stress.",
+        "keywords": [
+          [
+            "insomnio",
+            "no duermo",
+            "duermo mal",
+            "no puedo dormir"
+          ],
+          [
+            "estres",
+            "estresado",
+            "estresada",
+            "nervios"
+          ]
+        ],
+        "modelEs": "No, tengo insomnio por el estrés."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-cansancio",
+    "kind": "word",
+    "es": "el cansancio",
+    "fr": "la fatigue",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Si el ___ continúa, quiero que vuelva a la consulta.",
+        "fr": "Si la fatigue continue, je veux que vous reveniez au cabinet.",
+        "answer": "cansancio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le soir, je ressens une grande fatigue.",
+        "es": "Por la noche siento mucho cansancio.",
+        "accept": [
+          "Siento mucho cansancio por la noche.",
+          "Por la noche tengo mucho cansancio."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y cómo se siente durante el día?",
+        "promptFr": "Dis que tu te sens très fatigué, sans énergie.",
+        "keywords": [
+          [
+            "me siento",
+            "estoy",
+            "tengo"
+          ],
+          [
+            "cansado",
+            "cansada",
+            "cansancio",
+            "agotado",
+            "agotada"
+          ]
+        ],
+        "modelEs": "Me siento muy cansado, sin energía."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-dieta",
+    "kind": "word",
+    "es": "la dieta",
+    "fr": "le régime",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La médica quiere que siga una ___ sin sal.",
+        "fr": "La médecin veut que je suive un régime sans sel.",
+        "answer": "dieta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis au régime depuis janvier.",
+        "es": "Estoy a dieta desde enero.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿No quieres postre?",
+        "promptFr": "Dis que non merci, tu es au régime.",
+        "keywords": [
+          [
+            "a dieta",
+            "haciendo dieta",
+            "de dieta"
+          ]
+        ],
+        "modelEs": "No, gracias, estoy a dieta."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-alimentacion",
+    "kind": "word",
+    "es": "la alimentación",
+    "fr": "l’alimentation",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Es importante que cuides tu ___: más fruta y menos azúcar.",
+        "fr": "Il est important que tu fasses attention à ton alimentation : plus de fruits et moins de sucre.",
+        "answer": "alimentación"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Une bonne alimentation est essentielle pour la santé.",
+        "es": "Una buena alimentación es fundamental para la salud.",
+        "accept": [
+          "Una buena alimentación es esencial para la salud."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué me recomiendas para tener más energía?",
+        "promptFr": "Conseille-lui de manger plus de légumes.",
+        "keywords": [
+          [
+            "comas",
+            "come",
+            "comer"
+          ],
+          [
+            "verdura",
+            "verduras"
+          ]
+        ],
+        "modelEs": "Te recomiendo que comas más verdura."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-gimnasio",
+    "kind": "word",
+    "es": "el gimnasio",
+    "fr": "la salle de sport",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sport"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Quiero que vengas conmigo al ___ esta tarde.",
+        "fr": "Je veux que tu viennes avec moi à la salle de sport cet après-midi.",
+        "answer": "gimnasio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me suis inscrit à la salle de sport du quartier.",
+        "es": "Me he apuntado al gimnasio del barrio.",
+        "accept": [
+          "Me apunté al gimnasio del barrio.",
+          "Me he inscrito en el gimnasio del barrio."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Sigues yendo al gimnasio?",
+        "promptFr": "Dis que oui, deux fois par semaine, après le travail.",
+        "keywords": [
+          [
+            "dos veces",
+            "dos dias"
+          ],
+          [
+            "trabajo"
+          ]
+        ],
+        "modelEs": "Sí, voy dos veces por semana, después del trabajo."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-entrenamiento",
+    "kind": "word",
+    "es": "el entrenamiento",
+    "fr": "l’entraînement",
+    "accept": [
+      "el entreno"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sport"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Antes del ___, es mejor que bebas mucha agua.",
+        "fr": "Avant l’entraînement, il vaut mieux que tu boives beaucoup d’eau.",
+        "answer": "entrenamiento"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’entraînement de foot est le mardi soir.",
+        "es": "El entrenamiento de fútbol es los martes por la noche.",
+        "accept": [
+          "El entrenamiento de fútbol es el martes por la noche.",
+          "El entrenamiento de fútbol es los martes por la tarde.",
+          "El entreno de fútbol es los martes por la noche."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vienes a tomar algo esta noche?",
+        "promptFr": "Dis que tu ne peux pas : tu as entraînement.",
+        "keywords": [
+          [
+            "no puedo"
+          ],
+          [
+            "entrenamiento",
+            "entreno",
+            "entrenar"
+          ]
+        ],
+        "modelEs": "No puedo, tengo entrenamiento."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-natacion",
+    "kind": "word",
+    "es": "la natación",
+    "fr": "la natation",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sport"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Para la espalda, te recomiendo la ___: es el deporte más completo.",
+        "fr": "Pour le dos, je te recommande la natation : c’est le sport le plus complet.",
+        "answer": "natación"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il vaut mieux que tu fasses de la natation.",
+        "es": "Es mejor que hagas natación.",
+        "accept": [
+          "Es mejor que practiques la natación.",
+          "Es mejor que practiques natación."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué deporte haces?",
+        "promptFr": "Dis que tu fais de la natation le week-end.",
+        "keywords": [
+          [
+            "natacion",
+            "nado",
+            "nadar"
+          ],
+          [
+            "fin de semana",
+            "fines de semana",
+            "sabados",
+            "domingos"
+          ]
+        ],
+        "modelEs": "Hago natación los fines de semana."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-siesta",
+    "kind": "word",
+    "es": "la siesta",
+    "fr": "la sieste",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Es mejor que la ___ no dure más de veinte minutos.",
+        "fr": "Il vaut mieux que la sieste ne dure pas plus de vingt minutes.",
+        "answer": "siesta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le dimanche, je fais toujours la sieste.",
+        "es": "Los domingos siempre me echo la siesta.",
+        "accept": [
+          "Los domingos siempre duermo la siesta.",
+          "Los domingos siempre me echo una siesta.",
+          "Los domingos siempre hago la siesta."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces después de comer?",
+        "promptFr": "Dis que tu fais une petite sieste.",
+        "keywords": [
+          [
+            "echo",
+            "duermo",
+            "hago"
+          ],
+          [
+            "siesta"
+          ]
+        ],
+        "modelEs": "Me echo una siesta corta."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-descanso",
+    "kind": "word",
+    "es": "el descanso",
+    "fr": "le repos",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Después del partido, hace falta que el cuerpo tenga un día de ___.",
+        "fr": "Après le match, il faut que le corps ait un jour de repos.",
+        "answer": "descanso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le médecin m’a recommandé une semaine de repos.",
+        "es": "El médico me ha recomendado una semana de descanso.",
+        "accept": [
+          "El médico me recomendó una semana de descanso.",
+          "La médica me ha recomendado una semana de descanso.",
+          "La médica me recomendó una semana de descanso."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana tengo partido, pero me duele la rodilla.",
+        "promptFr": "Dis-lui qu’il vaut mieux qu’il se repose.",
+        "keywords": [
+          [
+            "descanses",
+            "descansa",
+            "descansar"
+          ]
+        ],
+        "modelEs": "Es mejor que descanses un par de días."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-vacuna",
+    "kind": "word",
+    "es": "la vacuna",
+    "fr": "le vaccin",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Es importante que se ponga la ___ de la gripe antes del invierno.",
+        "fr": "Il est important que vous vous fassiez vacciner contre la grippe avant l’hiver.",
+        "answer": "vacuna"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me suis fait vacciner contre la grippe en octobre.",
+        "es": "Me puse la vacuna de la gripe en octubre.",
+        "accept": [
+          "Me he puesto la vacuna de la gripe en octubre.",
+          "Me vacuné de la gripe en octubre.",
+          "Me vacuné contra la gripe en octubre."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Se ha puesto ya la vacuna de la gripe?",
+        "promptFr": "Dis que pas encore, et demande si tu peux la faire aujourd’hui.",
+        "keywords": [
+          [
+            "todavia no",
+            "aun no",
+            "no me la he puesto"
+          ],
+          [
+            "hoy"
+          ]
+        ],
+        "modelEs": "Todavía no. ¿Puedo ponérmela hoy?"
+      }
+    ]
+  },
+  {
+    "id": "santander:el-analisis-de-sangre",
+    "kind": "word",
+    "es": "el análisis de sangre",
+    "fr": "la prise de sang",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Quiero que se haga un ___ de sangre la semana que viene.",
+        "fr": "Je veux que vous fassiez une prise de sang la semaine prochaine.",
+        "answer": "análisis"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pour la prise de sang, il faut venir à jeun.",
+        "es": "Para el análisis de sangre hay que venir en ayunas.",
+        "accept": [
+          "Para el análisis de sangre hay que ir en ayunas.",
+          "Hay que ir en ayunas al análisis de sangre."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana tiene el análisis de sangre a las ocho.",
+        "promptFr": "Demande si tu dois venir à jeun.",
+        "keywords": [
+          [
+            "ayunas",
+            "sin desayunar",
+            "sin comer"
+          ]
+        ],
+        "modelEs": "¿Tengo que venir en ayunas?"
+      }
+    ]
+  },
+  {
+    "id": "santander:el-sintoma",
+    "kind": "word",
+    "es": "el síntoma",
+    "fr": "le symptôme",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Si los ___ no mejoran, es importante que vuelva.",
+        "fr": "Si les symptômes ne s’améliorent pas, il est important que vous reveniez.",
+        "answer": "síntomas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quels symptômes avez-vous ?",
+        "es": "¿Qué síntomas tiene?",
+        "accept": [
+          "¿Qué síntomas tienes?",
+          "¿Qué síntomas tenéis?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué síntomas tiene?",
+        "promptFr": "Dis que tu as mal à la gorge et un peu de fièvre.",
+        "keywords": [
+          [
+            "garganta"
+          ],
+          [
+            "fiebre"
+          ]
+        ],
+        "modelEs": "Me duele la garganta y tengo un poco de fiebre."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-herida",
+    "kind": "word",
+    "es": "la herida",
+    "fr": "la blessure, la plaie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Es mejor que no te bañes hasta que se cierre la ___.",
+        "fr": "Il vaut mieux que tu ne te baignes pas avant que la plaie se referme.",
+        "answer": "herida"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il faut nettoyer la plaie avec de l’eau et du savon.",
+        "es": "Hay que limpiar la herida con agua y jabón.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me he cortado con un cristal en la playa.",
+        "promptFr": "Conseille-lui de nettoyer la plaie tout de suite.",
+        "keywords": [
+          [
+            "limpies",
+            "limpia",
+            "limpiar",
+            "laves",
+            "lava",
+            "lavar"
+          ],
+          [
+            "herida",
+            "corte"
+          ]
+        ],
+        "modelEs": "Te aconsejo que te limpies la herida ahora mismo."
+      }
+    ]
+  },
+  {
+    "id": "santander:los-estiramientos",
+    "kind": "word",
+    "es": "los estiramientos",
+    "fr": "les étirements",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sport"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Después de correr, te aconsejo que hagas ___.",
+        "fr": "Après avoir couru, je te conseille de faire des étirements.",
+        "answer": "estiramientos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je fais dix minutes d’étirements chaque matin.",
+        "es": "Hago diez minutos de estiramientos cada mañana.",
+        "accept": [
+          "Cada mañana hago diez minutos de estiramientos.",
+          "Hago diez minutos de estiramientos todas las mañanas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Siempre me duelen las piernas después de correr.",
+        "promptFr": "Demande-lui s’il fait des étirements.",
+        "keywords": [
+          [
+            "estiramientos",
+            "estiras"
+          ]
+        ],
+        "modelEs": "¿Haces estiramientos?"
+      }
+    ]
+  },
+  {
+    "id": "santander:agotado",
+    "kind": "word",
+    "es": "agotado",
+    "fr": "épuisé",
+    "accept": [
+      "agotada"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estás ___. Es mejor que te tomes unos días libres.",
+        "fr": "Tu es épuisé. Il vaut mieux que tu prennes quelques jours de congé.",
+        "answer": "agotado",
+        "accept": [
+          "agotada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Après le match, j’étais épuisé.",
+        "es": "Después del partido estaba agotado.",
+        "accept": [
+          "Después del partido estaba agotada.",
+          "Después del partido acabé agotado.",
+          "Después del partido acabé agotada."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal la semana?",
+        "promptFr": "Dis que tu es épuisé : tu as énormément travaillé.",
+        "keywords": [
+          [
+            "agotado",
+            "agotada",
+            "muerto",
+            "muerta",
+            "reventado",
+            "reventada"
+          ],
+          [
+            "trabajado",
+            "trabaje"
+          ]
+        ],
+        "modelEs": "Estoy agotado, he trabajado muchísimo."
+      }
+    ]
+  },
+  {
+    "id": "santander:estresado",
+    "kind": "word",
+    "es": "estresado",
+    "fr": "stressé",
+    "accept": [
+      "estresada"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Te veo muy ___. Quiero que hables con alguien.",
+        "fr": "Je te trouve très stressé. Je veux que tu parles à quelqu’un.",
+        "answer": "estresado",
+        "accept": [
+          "estresada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis stressée à cause des examens.",
+        "es": "Estoy estresada por los exámenes.",
+        "accept": [
+          "Estoy estresado por los exámenes."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te pasa? Te noto rara.",
+        "promptFr": "Dis que tu es stressée à cause de ton nouveau travail.",
+        "keywords": [
+          [
+            "estresada",
+            "estresado",
+            "estres",
+            "agobiada",
+            "agobiado",
+            "nerviosa",
+            "nervioso"
+          ],
+          [
+            "trabajo"
+          ]
+        ],
+        "modelEs": "Estoy estresada por el trabajo nuevo."
+      }
+    ]
+  },
+  {
+    "id": "santander:relajarse",
+    "kind": "phrase",
+    "es": "relajarse",
+    "fr": "se détendre",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es importante que te ___ antes de dormir.",
+        "fr": "Il est important que tu te détendes avant de dormir.",
+        "answer": "relajes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pour me détendre, je me promène au bord de la mer.",
+        "es": "Para relajarme, paseo junto al mar.",
+        "accept": [
+          "Para relajarme, paseo por la orilla del mar.",
+          "Para relajarme, doy un paseo junto al mar.",
+          "Para relajarme, doy paseos junto al mar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces para relajarte?",
+        "promptFr": "Dis que tu fais du yoga et que tu lis.",
+        "keywords": [
+          [
+            "yoga"
+          ],
+          [
+            "leo",
+            "leer",
+            "lectura"
+          ]
+        ],
+        "modelEs": "Hago yoga y leo."
+      }
+    ]
+  },
+  {
+    "id": "santander:es-importante-que",
+    "kind": "phrase",
+    "es": "es importante que",
+    "fr": "il est important que (+ subjonctif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es ___ que bebas dos litros de agua al día.",
+        "fr": "Il est important que tu boives deux litres d’eau par jour.",
+        "answer": "importante"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il est important que vous dormiez au moins sept heures.",
+        "es": "Es importante que duerma al menos siete horas.",
+        "accept": [
+          "Es importante que duermas al menos siete horas.",
+          "Es importante que duerman al menos siete horas.",
+          "Es importante que durmáis al menos siete horas.",
+          "Es importante que duerma por lo menos siete horas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Voy a empezar a correr la semana que viene.",
+        "promptFr": "Dis-lui qu’il est important qu’il commence doucement.",
+        "keywords": [
+          [
+            "importante",
+            "mejor",
+            "recomiendo",
+            "aconsejo"
+          ],
+          [
+            "empieces",
+            "comiences"
+          ],
+          [
+            "poco a poco",
+            "despacio",
+            "con calma",
+            "suave"
+          ]
+        ],
+        "modelEs": "Es importante que empieces poco a poco."
+      }
+    ]
+  },
+  {
+    "id": "santander:es-mejor-que",
+    "kind": "phrase",
+    "es": "es mejor que",
+    "fr": "il vaut mieux que (+ subjonctif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es ___ que no corras con este calor.",
+        "fr": "Il vaut mieux que tu ne coures pas par cette chaleur.",
+        "answer": "mejor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il vaut mieux que tu ailles à la pharmacie.",
+        "es": "Es mejor que vayas a la farmacia.",
+        "accept": [
+          "Será mejor que vayas a la farmacia.",
+          "Mejor que vayas a la farmacia."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo un poco de fiebre, pero esta noche quiero salir.",
+        "promptFr": "Dis-lui qu’il vaut mieux qu’il reste à la maison.",
+        "keywords": [
+          [
+            "mejor",
+            "deberias"
+          ],
+          [
+            "te quedes",
+            "quedarte",
+            "quedate"
+          ],
+          [
+            "casa"
+          ]
+        ],
+        "modelEs": "Es mejor que te quedes en casa."
+      }
+    ]
+  },
+  {
+    "id": "santander:te-recomiendo-que",
+    "kind": "phrase",
+    "es": "te recomiendo que",
+    "fr": "je te recommande de",
+    "accept": [
+      "le recomiendo que"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Te ___ que pruebes el yoga: a mí me va muy bien.",
+        "fr": "Je te recommande d’essayer le yoga : ça me fait beaucoup de bien.",
+        "answer": "recomiendo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je vous recommande de prendre ce médicament avec de l’eau.",
+        "es": "Le recomiendo que tome este medicamento con agua.",
+        "accept": [
+          "Te recomiendo que tomes este medicamento con agua.",
+          "Os recomiendo que toméis este medicamento con agua.",
+          "Les recomiendo que tomen este medicamento con agua."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No sé qué hacer para dormir mejor.",
+        "promptFr": "Recommande-lui de ne pas boire de café l’après-midi.",
+        "keywords": [
+          [
+            "recomiendo",
+            "aconsejo",
+            "mejor",
+            "deberias"
+          ],
+          [
+            "no tomes",
+            "no bebas",
+            "no tomar",
+            "no beber",
+            "evites",
+            "evita",
+            "evitar",
+            "deja",
+            "dejes"
+          ],
+          [
+            "cafe"
+          ]
+        ],
+        "modelEs": "Te recomiendo que no tomes café por la tarde."
+      }
+    ]
+  },
+  {
+    "id": "santander:te-aconsejo-que",
+    "kind": "phrase",
+    "es": "te aconsejo que",
+    "fr": "je te conseille de",
+    "accept": [
+      "le aconsejo que"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Te ___ que descanses un poco más.",
+        "fr": "Je te conseille de te reposer un peu plus.",
+        "answer": "aconsejo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je te conseille d’aller voir un kiné.",
+        "es": "Te aconsejo que vayas a un fisioterapeuta.",
+        "accept": [
+          "Te aconsejo que vayas al fisioterapeuta.",
+          "Te aconsejo que vayas al fisio.",
+          "Te aconsejo que vayas a un fisio."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Quiero ir en bici hasta Comillas, pero hace años que no monto.",
+        "promptFr": "Conseille-lui de s’entraîner un peu avant.",
+        "keywords": [
+          [
+            "entrenes",
+            "entrena",
+            "entrenar",
+            "prepares",
+            "preparate"
+          ],
+          [
+            "antes"
+          ]
+        ],
+        "modelEs": "Te aconsejo que entrenes un poco antes."
+      }
+    ]
+  },
+  {
+    "id": "santander:quiero-que",
+    "kind": "phrase",
+    "es": "quiero que",
+    "fr": "je veux que (+ subjonctif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero que ___ esta pastilla cada ocho horas.",
+        "fr": "Je veux que vous preniez ce cachet toutes les huit heures.",
+        "answer": "tome",
+        "accept": [
+          "tomes"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma mère veut que j’aille chez le médecin.",
+        "es": "Mi madre quiere que vaya al médico.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No me apetece ir al médico, seguro que no es nada.",
+        "promptFr": "Dis-lui que tu veux qu’il y aille quand même.",
+        "keywords": [
+          [
+            "quiero que"
+          ],
+          [
+            "vayas"
+          ]
+        ],
+        "modelEs": "Pues quiero que vayas igualmente."
+      }
+    ]
+  },
+  {
+    "id": "santander:hace-falta-que",
+    "kind": "phrase",
+    "es": "hace falta que",
+    "fr": "il faut que (+ subjonctif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No hace ___ que vuelva: ya está usted bien.",
+        "fr": "Ce n’est pas la peine que vous reveniez : vous allez bien maintenant.",
+        "answer": "falta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il faut que tu dormes plus.",
+        "es": "Hace falta que duermas más.",
+        "accept": [
+          "Tienes que dormir más.",
+          "Necesitas dormir más."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quieres que te acompañe al médico mañana?",
+        "promptFr": "Dis que ce n’est pas la peine qu’il t’accompagne.",
+        "keywords": [
+          [
+            "no hace falta",
+            "no es necesario",
+            "no te preocupes"
+          ],
+          [
+            "acompanes",
+            "vengas"
+          ]
+        ],
+        "modelEs": "No hace falta que me acompañes, gracias."
+      }
+    ]
+  },
+  {
+    "id": "santander:es-necesario-que",
+    "kind": "phrase",
+    "es": "es necesario que",
+    "fr": "il est nécessaire que (+ subjonctif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es ___ que guarde reposo una semana.",
+        "fr": "Il est nécessaire que vous restiez au repos une semaine.",
+        "answer": "necesario"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Est-il nécessaire que je revienne demain ?",
+        "es": "¿Es necesario que vuelva mañana?",
+        "accept": [
+          "¿Hace falta que vuelva mañana?",
+          "¿Tengo que volver mañana?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tiene usted la rodilla bastante inflamada.",
+        "promptFr": "Demande s’il est nécessaire que tu arrêtes le sport.",
+        "keywords": [
+          [
+            "necesario",
+            "hace falta",
+            "tengo que"
+          ],
+          [
+            "deje",
+            "dejar"
+          ],
+          [
+            "deporte"
+          ]
+        ],
+        "modelEs": "¿Es necesario que deje el deporte?"
+      }
+    ]
+  },
+  {
+    "id": "santander:que-descanses",
+    "kind": "phrase",
+    "es": "¡que descanses!",
+    "fr": "repose-toi bien !",
+    "accept": [
+      "que descanses"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Bueno, me voy. ¡Que ___ y que te mejores!",
+        "fr": "Bon, j’y vais. Repose-toi bien et remets-toi vite !",
+        "answer": "descanses"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Bonne nuit, repose-toi bien.",
+        "es": "Buenas noches, que descanses.",
+        "accept": [
+          "Buenas noches, descansa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me voy a la cama, estoy muerto.",
+        "promptFr": "Souhaite-lui de bien se reposer.",
+        "keywords": [
+          [
+            "descanses",
+            "descansa",
+            "duermas bien",
+            "dulces suenos"
+          ]
+        ],
+        "modelEs": "¡Que descanses!"
+      }
+    ]
+  },
+  {
+    "id": "santander:la-tension",
+    "kind": "word",
+    "es": "la tensión",
+    "fr": "la tension (artérielle)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Antes de la consulta, quiero que la enfermera le tome la ___.",
+        "fr": "Avant la consultation, je veux que l’infirmière vous prenne la tension.",
+        "answer": "tensión"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai la tension un peu haute.",
+        "es": "Tengo la tensión un poco alta.",
+        "accept": [
+          "Mi tensión está un poco alta."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenos días, ¿en qué puedo ayudarle?",
+        "promptFr": "Demande si on peut te prendre la tension ici.",
+        "keywords": [
+          [
+            "tension"
+          ],
+          [
+            "tomar",
+            "tomarme",
+            "toman",
+            "tomen",
+            "mirar",
+            "mirarme"
+          ]
+        ],
+        "modelEs": "¿Me pueden tomar la tensión aquí?"
+      }
+    ]
+  },
+  {
+    "id": "santander:estar-en-forma",
+    "kind": "phrase",
+    "es": "estar en forma",
+    "fr": "être en forme",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sport"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Para estar en ___ no hace falta que vayas al gimnasio todos los días.",
+        "fr": "Pour être en forme, ce n’est pas la peine que tu ailles à la salle tous les jours.",
+        "answer": "forma"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Depuis que je nage, je suis plus en forme.",
+        "es": "Desde que nado, estoy más en forma.",
+        "accept": [
+          "Estoy más en forma desde que nado."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Qué bien te veo! ¿Haces deporte?",
+        "promptFr": "Dis que oui, tu cours et tu es très en forme.",
+        "keywords": [
+          [
+            "corro",
+            "correr",
+            "running"
+          ],
+          [
+            "en forma"
+          ]
+        ],
+        "modelEs": "Sí, corro y estoy muy en forma."
+      }
+    ]
+  },
+  {
+    "id": "santander:estar-de-baja",
+    "kind": "phrase",
+    "es": "estar de baja",
+    "fr": "être en arrêt maladie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El médico quiere que esté de ___ una semana.",
+        "fr": "Le médecin veut que je sois en arrêt maladie une semaine.",
+        "answer": "baja"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma collègue est en arrêt maladie depuis lundi.",
+        "es": "Mi compañera está de baja desde el lunes.",
+        "accept": [
+          "Mi compañera de trabajo está de baja desde el lunes."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿No fuiste a trabajar ayer?",
+        "promptFr": "Dis que non, tu es en arrêt maladie à cause de ton dos.",
+        "keywords": [
+          [
+            "de baja"
+          ],
+          [
+            "espalda"
+          ]
+        ],
+        "modelEs": "No, estoy de baja por la espalda."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-fisioterapeuta",
+    "kind": "word",
+    "es": "el fisioterapeuta",
+    "fr": "le kiné",
+    "accept": [
+      "la fisioterapeuta",
+      "el fisio"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ quiere que haga estos ejercicios en casa.",
+        "fr": "Le kiné veut que je fasse ces exercices à la maison.",
+        "answer": "fisioterapeuta",
+        "accept": [
+          "fisio"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai rendez-vous chez le kiné jeudi.",
+        "es": "Tengo cita con el fisioterapeuta el jueves.",
+        "accept": [
+          "Tengo cita con el fisio el jueves.",
+          "El jueves tengo cita con el fisioterapeuta.",
+          "El jueves tengo cita con el fisio."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal la rodilla?",
+        "promptFr": "Dis que ça va mieux grâce au kiné.",
+        "keywords": [
+          [
+            "mejor"
+          ],
+          [
+            "fisio",
+            "fisioterapeuta"
+          ]
+        ],
+        "modelEs": "Mejor, gracias al fisioterapeuta."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-farmaceutico",
+    "kind": "word",
+    "es": "el farmacéutico",
+    "fr": "le pharmacien",
+    "accept": [
+      "la farmacéutica"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ me recomienda que tome este jarabe antes de dormir.",
+        "fr": "Le pharmacien me recommande de prendre ce sirop avant de dormir.",
+        "answer": "farmacéutico"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Demande conseil au pharmacien.",
+        "es": "Pide consejo al farmacéutico.",
+        "accept": [
+          "Pídele consejo al farmacéutico.",
+          "Pregúntale al farmacéutico."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No sé qué tomar para la alergia.",
+        "promptFr": "Conseille-lui de demander au pharmacien.",
+        "keywords": [
+          [
+            "preguntes",
+            "pregunta",
+            "preguntale",
+            "preguntar",
+            "pidas",
+            "pide"
+          ],
+          [
+            "farmaceutico",
+            "farmaceutica",
+            "farmacia"
+          ]
+        ],
+        "modelEs": "Te aconsejo que le preguntes al farmacéutico."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-pomada",
+    "kind": "word",
+    "es": "la pomada",
+    "fr": "la pommade",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Es mejor que te pongas esta ___ dos veces al día.",
+        "fr": "Il vaut mieux que tu mettes cette pommade deux fois par jour.",
+        "answer": "pomada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette pommade est pour les piqûres de moustique.",
+        "es": "Esta pomada es para las picaduras de mosquito.",
+        "accept": [
+          "Esta pomada es para las picaduras de mosquitos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenas tardes, ¿qué necesita?",
+        "promptFr": "Demande une pommade pour une brûlure.",
+        "keywords": [
+          [
+            "pomada",
+            "crema"
+          ],
+          [
+            "quemadura",
+            "quemaduras"
+          ]
+        ],
+        "modelEs": "Quería una pomada para una quemadura."
+      }
+    ]
+  },
+  {
+    "id": "santander:hacer-deporte",
+    "kind": "phrase",
+    "es": "hacer deporte",
+    "fr": "faire du sport",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sport"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es importante que los niños ___ deporte.",
+        "fr": "Il est important que les enfants fassent du sport.",
+        "answer": "hagan"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux faire plus de sport cette année.",
+        "es": "Quiero hacer más deporte este año.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué haces para desconectar del trabajo?",
+        "promptFr": "Dis que tu fais du sport : tu cours sur la plage.",
+        "keywords": [
+          [
+            "deporte",
+            "corro",
+            "correr"
+          ],
+          [
+            "playa"
+          ]
+        ],
+        "modelEs": "Hago deporte: corro por la playa."
+      }
+    ]
+  },
+  {
+    "id": "santander:estar-agobiado",
+    "kind": "phrase",
+    "es": "estar agobiado",
+    "fr": "être débordé, à bout",
+    "accept": [
+      "estar agobiada"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Si estás ___, te recomiendo que hables con tu jefe.",
+        "fr": "Si tu es débordé, je te recommande de parler à ton chef.",
+        "answer": "agobiado",
+        "accept": [
+          "agobiada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis débordée entre le travail et le déménagement.",
+        "es": "Estoy agobiada con el trabajo y la mudanza.",
+        "accept": [
+          "Estoy agobiado con el trabajo y la mudanza.",
+          "Estoy agobiada por el trabajo y la mudanza.",
+          "Estoy agobiado por el trabajo y la mudanza."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Estoy muy agobiado con tantas cosas.",
+        "promptFr": "Dis-lui que tu veux qu’il prenne un peu de repos.",
+        "keywords": [
+          [
+            "quiero que"
+          ],
+          [
+            "te tomes",
+            "descanses",
+            "pares",
+            "desconectes"
+          ]
+        ],
+        "modelEs": "Quiero que te tomes un descanso."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-bienestar",
+    "kind": "word",
+    "es": "el bienestar",
+    "fr": "le bien-être",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Para tu ___, es importante que tengas tiempo para ti.",
+        "fr": "Pour ton bien-être, il est important que tu aies du temps pour toi.",
+        "answer": "bienestar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le yoga améliore mon bien-être.",
+        "es": "El yoga mejora mi bienestar.",
+        "accept": []
+      }
+    ]
+  },
+  {
+    "id": "santander:la-gripe",
+    "kind": "word",
+    "es": "la gripe",
+    "fr": "la grippe",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Con esta ___, es mejor que te quedes en la cama.",
+        "fr": "Avec cette grippe, il vaut mieux que tu restes au lit.",
+        "answer": "gripe"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Toute ma famille a eu la grippe en janvier.",
+        "es": "Toda mi familia tuvo la gripe en enero.",
+        "accept": [
+          "Toda mi familia ha tenido la gripe en enero.",
+          "Toda mi familia pasó la gripe en enero."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no viniste a la oficina ayer?",
+        "promptFr": "Dis que tu avais la grippe.",
+        "keywords": [
+          [
+            "gripe"
+          ]
+        ],
+        "modelEs": "Porque tenía la gripe."
+      }
+    ]
+  },
+  {
+    "id": "santander:el-mareo",
+    "kind": "word",
+    "es": "el mareo",
+    "fr": "l’étourdissement, le mal des transports",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Si tienes ___ en el barco, te recomiendo que mires el horizonte.",
+        "fr": "Si tu as le mal de mer sur le bateau, je te recommande de regarder l’horizon.",
+        "answer": "mareo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le matin, j’ai des étourdissements.",
+        "es": "Por las mañanas tengo mareos.",
+        "accept": [
+          "Tengo mareos por las mañanas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tiene algún otro síntoma?",
+        "promptFr": "Dis que oui, des étourdissements quand tu te lèves.",
+        "keywords": [
+          [
+            "mareos",
+            "mareo",
+            "me mareo",
+            "mareado",
+            "mareada"
+          ],
+          [
+            "levanto",
+            "levantarme",
+            "me levanto"
+          ]
+        ],
+        "modelEs": "Sí, tengo mareos cuando me levanto."
+      }
+    ]
+  },
+  {
+    "id": "santander:la-rodilla",
+    "kind": "word",
+    "es": "la rodilla",
+    "fr": "le genou",
+    "accept": [],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "sante"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Para la ___, es importante que no corras durante un mes.",
+        "fr": "Pour ton genou, il est important que tu ne coures pas pendant un mois.",
+        "answer": "rodilla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me suis fait mal au genou en jouant au foot.",
+        "es": "Me hice daño en la rodilla jugando al fútbol.",
+        "accept": [
+          "Me he hecho daño en la rodilla jugando al fútbol."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué cojeas?",
+        "promptFr": "Dis que tu as mal au genou depuis le match.",
+        "keywords": [
+          [
+            "rodilla"
+          ],
+          [
+            "partido"
+          ]
+        ],
+        "modelEs": "Me duele la rodilla desde el partido."
+      }
+    ]
+  },
+  {
+    "id": "santander:cuidate",
+    "kind": "phrase",
+    "es": "¡cuídate!",
+    "fr": "prends soin de toi !",
+    "accept": [
+      "cuídate"
+    ],
+    "level": "B1",
+    "stageId": "santander",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Adiós, y ___ mucho, ¿eh?",
+        "fr": "Au revoir, et prends bien soin de toi, hein ?",
+        "answer": "cuídate"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux que tu prennes soin de toi.",
+        "es": "Quiero que te cuides.",
+        "accept": [
+          "Quiero que te cuides mucho."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me voy, que mañana madrugo.",
+        "promptFr": "Dis-lui au revoir et de prendre soin de lui.",
+        "keywords": [
+          [
+            "adios",
+            "hasta luego",
+            "chao",
+            "nos vemos",
+            "hasta pronto",
+            "hasta manana"
+          ],
+          [
+            "cuidate",
+            "que te cuides"
+          ]
+        ],
+        "modelEs": "¡Adiós, cuídate!"
+      }
+    ]
+  }
+]

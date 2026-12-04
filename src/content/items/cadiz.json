@@ -1,0 +1,2171 @@
+[
+  {
+    "id": "cadiz:de-repente",
+    "kind": "phrase",
+    "es": "de repente",
+    "fr": "tout à coup",
+    "accept": [
+      "de pronto"
+    ],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estábamos cenando y de ___ se fue la luz.",
+        "fr": "Nous étions en train de dîner et tout à coup, il y a eu une coupure de courant.",
+        "answer": "repente"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je lisais sur la plage quand tout à coup, une vague est arrivée.",
+        "es": "Leía en la playa cuando de repente llegó una ola.",
+        "accept": [
+          "Estaba leyendo en la playa cuando de repente llegó una ola.",
+          "Leía en la playa cuando de pronto llegó una ola.",
+          "Estaba leyendo en la playa cuando de pronto llegó una ola."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y qué pasó entonces?",
+        "promptFr": "Dis que tout à coup, un chien a pris ta serviette.",
+        "keywords": [
+          [
+            "de repente",
+            "de pronto"
+          ],
+          [
+            "perro"
+          ],
+          [
+            "toalla"
+          ]
+        ],
+        "modelEs": "De repente, un perro cogió mi toalla."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:mientras",
+    "kind": "word",
+    "es": "mientras",
+    "fr": "pendant que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ yo nadaba, alguien me robó la toalla.",
+        "fr": "Pendant que je nageais, quelqu’un m’a volé ma serviette.",
+        "answer": "Mientras"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pendant que nous attendions le bus, il a commencé à pleuvoir.",
+        "es": "Mientras esperábamos el autobús, empezó a llover.",
+        "accept": [
+          "Mientras esperábamos el autobús, se puso a llover."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo perdiste el móvil?",
+        "promptFr": "Dis que tu l’as perdu pendant que tu te baignais.",
+        "keywords": [
+          [
+            "lo perdi",
+            "se me perdio",
+            "lo he perdido"
+          ],
+          [
+            "mientras"
+          ],
+          [
+            "banaba",
+            "nadaba"
+          ]
+        ],
+        "modelEs": "Lo perdí mientras me bañaba."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:al-principio",
+    "kind": "phrase",
+    "es": "al principio",
+    "fr": "au début",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Al ___ no entendía nada, pero después me reí mucho.",
+        "fr": "Au début je ne comprenais rien, mais après j’ai beaucoup ri.",
+        "answer": "principio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Au début, l’eau était très froide.",
+        "es": "Al principio el agua estaba muy fría.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal tus primeros días en Cádiz?",
+        "promptFr": "Dis qu’au début tu ne connaissais personne, mais qu’ensuite tu t’es fait des amis.",
+        "keywords": [
+          [
+            "al principio"
+          ],
+          [
+            "no conocia"
+          ],
+          [
+            "amigos"
+          ]
+        ],
+        "modelEs": "Al principio no conocía a nadie, pero luego hice amigos."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:en-ese-momento",
+    "kind": "phrase",
+    "es": "en ese momento",
+    "fr": "à ce moment-là",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En ese ___ sonó mi móvil.",
+        "fr": "À ce moment-là, mon portable a sonné.",
+        "answer": "momento"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À ce moment-là, je ne savais pas quoi faire.",
+        "es": "En ese momento no sabía qué hacer.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué sentiste cuando viste la medusa?",
+        "promptFr": "Dis qu’à ce moment-là, tu as eu très peur.",
+        "keywords": [
+          [
+            "en ese momento"
+          ],
+          [
+            "miedo",
+            "me asuste",
+            "susto"
+          ]
+        ],
+        "modelEs": "En ese momento pasé mucho miedo."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:por-suerte",
+    "kind": "phrase",
+    "es": "por suerte",
+    "fr": "heureusement, par chance",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me caí de la bici, pero por ___ no me hice daño.",
+        "fr": "Je suis tombé de vélo, mais heureusement je ne me suis pas fait mal.",
+        "answer": "suerte"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Heureusement, un monsieur a trouvé mon portefeuille.",
+        "es": "Por suerte, un señor encontró mi cartera.",
+        "accept": [
+          "Por suerte, un señor ha encontrado mi cartera."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Perdiste el avión?",
+        "promptFr": "Dis que non : heureusement, il avait une heure de retard.",
+        "keywords": [
+          [
+            "por suerte",
+            "menos mal"
+          ],
+          [
+            "retraso",
+            "retrasado"
+          ]
+        ],
+        "modelEs": "No, por suerte tenía una hora de retraso."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:menos-mal-que",
+    "kind": "phrase",
+    "es": "menos mal que",
+    "fr": "heureusement que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Menos ___ que llevaba paraguas.",
+        "fr": "Heureusement que j’avais un parapluie.",
+        "answer": "mal"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Heureusement que tu étais là !",
+        "es": "¡Menos mal que estabas allí!",
+        "accept": [
+          "¡Menos mal que estabas ahí!",
+          "¡Menos mal que estabas tú!"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Al final el socorrista te ayudó, ¿no?",
+        "promptFr": "Dis que oui : heureusement qu’il était là.",
+        "keywords": [
+          [
+            "menos mal",
+            "por suerte"
+          ],
+          [
+            "estaba"
+          ]
+        ],
+        "modelEs": "Sí, menos mal que estaba allí."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:resulta-que",
+    "kind": "phrase",
+    "es": "resulta que",
+    "fr": "il se trouve que, en fait",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Resulta ___ el restaurante estaba cerrado.",
+        "fr": "Il se trouve que le restaurant était fermé.",
+        "answer": "que"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "En fait, le bus ne passait pas le dimanche.",
+        "es": "Resulta que el autobús no pasaba los domingos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué llegaste tan tarde?",
+        "promptFr": "Dis qu’en fait, il n’y avait pas de taxis à la gare.",
+        "keywords": [
+          [
+            "resulta que",
+            "es que"
+          ],
+          [
+            "no habia"
+          ],
+          [
+            "taxis",
+            "taxi"
+          ]
+        ],
+        "modelEs": "Resulta que no había taxis en la estación."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:total-que",
+    "kind": "phrase",
+    "es": "total, que",
+    "fr": "bref, au final",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Total, ___ nos quedamos sin cenar.",
+        "fr": "Bref, on est restés sans dîner.",
+        "answer": "que"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Bref, nous sommes rentrés trempés.",
+        "es": "Total, que volvimos empapados.",
+        "accept": [
+          "Total, que volvimos a casa empapados.",
+          "Total, que volvimos empapadas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y al final fuisteis a la playa?",
+        "promptFr": "Dis que non : bref, vous êtes restés au bar tout l’après-midi.",
+        "keywords": [
+          [
+            "total",
+            "al final"
+          ],
+          [
+            "nos quedamos"
+          ],
+          [
+            "bar"
+          ]
+        ],
+        "modelEs": "No. Total, que nos quedamos en el bar toda la tarde."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:al-rato",
+    "kind": "phrase",
+    "es": "al rato",
+    "fr": "peu après, un moment après",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Se fue la luz y al ___ volvió.",
+        "fr": "Le courant a été coupé et peu après il est revenu.",
+        "answer": "rato"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il pleuvait, mais peu après le soleil est sorti.",
+        "es": "Llovía, pero al rato salió el sol.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El autobús tardó mucho?",
+        "promptFr": "Dis que non : il est arrivé un moment après.",
+        "keywords": [
+          [
+            "al rato",
+            "enseguida",
+            "poco despues"
+          ],
+          [
+            "llego",
+            "vino"
+          ]
+        ],
+        "modelEs": "No, al rato llegó."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:sin-darme-cuenta",
+    "kind": "phrase",
+    "es": "sin darme cuenta",
+    "fr": "sans m’en rendre compte",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "connecteurs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Sin darme ___, me dejé la cartera en el bar.",
+        "fr": "Sans m’en rendre compte, j’ai oublié mon portefeuille au bar.",
+        "answer": "cuenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me suis endormi au soleil sans m’en rendre compte.",
+        "es": "Me dormí al sol sin darme cuenta.",
+        "accept": [
+          "Me quedé dormido al sol sin darme cuenta.",
+          "Me quedé dormida al sol sin darme cuenta.",
+          "Me he dormido al sol sin darme cuenta."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo te quemaste tanto?",
+        "promptFr": "Dis que tu t’es endormi sur la plage sans t’en rendre compte.",
+        "keywords": [
+          [
+            "me dormi",
+            "me quede dormido",
+            "me quede dormida"
+          ],
+          [
+            "sin darme cuenta"
+          ]
+        ],
+        "modelEs": "Me quedé dormido en la playa sin darme cuenta."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-anecdota",
+    "kind": "word",
+    "es": "la anécdota",
+    "fr": "l’anecdote",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mi tío siempre contaba la misma ___ en las cenas.",
+        "fr": "Mon oncle racontait toujours la même anecdote aux dîners.",
+        "answer": "anécdota"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai une anecdote très drôle sur ce voyage.",
+        "es": "Tengo una anécdota muy graciosa de ese viaje.",
+        "accept": [
+          "Tengo una anécdota muy divertida de ese viaje.",
+          "Tengo una anécdota muy graciosa sobre ese viaje.",
+          "Tengo una anécdota muy divertida sobre ese viaje."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tienes alguna anécdota de tus vacaciones?",
+        "promptFr": "Dis que oui, une très drôle : tu t’es perdu à Cadix.",
+        "keywords": [
+          [
+            "me perdi"
+          ],
+          [
+            "cadiz"
+          ]
+        ],
+        "modelEs": "Sí, una muy graciosa: me perdí en Cádiz."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-susto",
+    "kind": "word",
+    "es": "el susto",
+    "fr": "la frayeur",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "¡Qué ___ me di cuando vi la medusa!",
+        "fr": "Quelle frayeur quand j’ai vu la méduse !",
+        "answer": "susto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le chien m’a fait une sacrée frayeur.",
+        "es": "El perro me dio un susto enorme.",
+        "accept": [
+          "El perro me dio un buen susto.",
+          "El perro me dio un susto tremendo.",
+          "El perro me ha dado un susto enorme.",
+          "El perro me ha dado un buen susto."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te pasa? Estás blanco.",
+        "promptFr": "Dis que tu viens d’avoir une grosse frayeur : tu ne trouvais plus ton fils.",
+        "keywords": [
+          [
+            "susto"
+          ],
+          [
+            "no encontraba",
+            "no lo encontraba",
+            "no lo encontre",
+            "no encontre",
+            "no lo veia",
+            "no veia"
+          ],
+          [
+            "hijo"
+          ]
+        ],
+        "modelEs": "Me he dado un susto enorme: no encontraba a mi hijo."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:estaba-haciendo",
+    "kind": "phrase",
+    "es": "estaba haciendo",
+    "fr": "j’étais en train de faire",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estaba ___ la comida cuando llamaste.",
+        "fr": "J’étais en train de faire à manger quand tu as appelé.",
+        "answer": "haciendo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’étais en train de nager quand j’ai vu la méduse.",
+        "es": "Estaba nadando cuando vi la medusa.",
+        "accept": [
+          "Nadaba cuando vi la medusa.",
+          "Estaba bañándome cuando vi la medusa.",
+          "Me estaba bañando cuando vi la medusa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué estabas haciendo cuando empezó la tormenta?",
+        "promptFr": "Dis que tu étais en train de faire une promenade sur la plage.",
+        "keywords": [
+          [
+            "estaba dando",
+            "estaba paseando",
+            "paseaba",
+            "daba"
+          ],
+          [
+            "playa"
+          ]
+        ],
+        "modelEs": "Estaba dando un paseo por la playa."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:empezo-a",
+    "kind": "phrase",
+    "es": "empezó a",
+    "fr": "il (elle) a commencé à",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estábamos en la terraza cuando ___ a llover.",
+        "fr": "Nous étions sur la terrasse quand il a commencé à pleuvoir.",
+        "answer": "empezó"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bébé dormait, mais tout à coup il a commencé à pleurer.",
+        "es": "El bebé dormía, pero de repente empezó a llorar.",
+        "accept": [
+          "El bebé estaba durmiendo, pero de repente empezó a llorar.",
+          "El bebé dormía, pero de repente se puso a llorar.",
+          "El bebé dormía, pero de pronto empezó a llorar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué os fuisteis de la playa?",
+        "promptFr": "Dis qu’il y avait beaucoup de vent et qu’il a commencé à pleuvoir.",
+        "keywords": [
+          [
+            "hacia",
+            "habia"
+          ],
+          [
+            "viento",
+            "levante"
+          ],
+          [
+            "empezo a llover",
+            "se puso a llover"
+          ]
+        ],
+        "modelEs": "Hacía mucho viento y empezó a llover."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:me-di-cuenta-de",
+    "kind": "phrase",
+    "es": "me di cuenta de",
+    "fr": "je me suis rendu compte de",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En el tren me di ___ de que no tenía el billete.",
+        "fr": "Dans le train, je me suis rendu compte que je n’avais pas mon billet.",
+        "answer": "cuenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me suis rendu compte que la porte était ouverte.",
+        "es": "Me di cuenta de que la puerta estaba abierta.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo viste que no tenías la cartera?",
+        "promptFr": "Dis que tu t’en es rendu compte quand tu as voulu payer.",
+        "keywords": [
+          [
+            "me di cuenta"
+          ],
+          [
+            "pagar"
+          ]
+        ],
+        "modelEs": "Me di cuenta cuando fui a pagar."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:que-paso",
+    "kind": "phrase",
+    "es": "¿qué pasó?",
+    "fr": "qu’est-ce qui s’est passé ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué ___ ayer en la playa? ¡Había una ambulancia!",
+        "fr": "Qu’est-ce qui s’est passé hier sur la plage ? Il y avait une ambulance !",
+        "answer": "pasó"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne sais pas ce qui s’est passé, je dormais.",
+        "es": "No sé qué pasó, estaba durmiendo.",
+        "accept": [
+          "No sé lo que pasó, estaba durmiendo.",
+          "No sé qué pasó, dormía.",
+          "No sé qué ha pasado, estaba durmiendo.",
+          "No sé lo que ha pasado, estaba durmiendo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Ayer vi una ambulancia en la Caleta.",
+        "promptFr": "Demande ce qui s’est passé.",
+        "keywords": [
+          [
+            "que paso",
+            "que ha pasado",
+            "que ocurrio"
+          ]
+        ],
+        "modelEs": "¿Qué pasó?"
+      }
+    ]
+  },
+  {
+    "id": "cadiz:se-me-cayo",
+    "kind": "phrase",
+    "es": "se me cayó",
+    "fr": "j’ai fait tomber (sans le vouloir)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes",
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Se me ___ el helado en la arena.",
+        "fr": "J’ai fait tomber ma glace dans le sable.",
+        "answer": "cayó"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon portable est tombé dans l’eau pendant que je prenais une photo.",
+        "es": "Se me cayó el móvil al agua mientras hacía una foto.",
+        "accept": [
+          "Se me cayó el móvil al agua mientras sacaba una foto.",
+          "Se me ha caído el móvil al agua mientras hacía una foto.",
+          "Se me cayó el móvil al agua mientras estaba haciendo una foto."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué tienes las gafas rotas?",
+        "promptFr": "Dis qu’elles sont tombées par terre ce matin.",
+        "keywords": [
+          [
+            "se me cayeron",
+            "se me han caido",
+            "se cayeron",
+            "se han caido"
+          ],
+          [
+            "suelo"
+          ]
+        ],
+        "modelEs": "Se me cayeron al suelo esta mañana."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:lo-pase-fatal",
+    "kind": "phrase",
+    "es": "lo pasé fatal",
+    "fr": "j’ai passé un très mauvais moment",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me perdí en el centro y lo ___ fatal.",
+        "fr": "Je me suis perdu dans le centre et j’ai passé un très mauvais moment.",
+        "answer": "pasé"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il faisait très chaud dans le train et nous avons passé un sale moment.",
+        "es": "Hacía mucho calor en el tren y lo pasamos fatal.",
+        "accept": [
+          "Hacía muchísimo calor en el tren y lo pasamos fatal.",
+          "Hacía mucho calor en el tren y lo hemos pasado fatal."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el viaje en barco?",
+        "promptFr": "Dis que tu as passé un très mauvais moment : il y avait beaucoup de vagues.",
+        "keywords": [
+          [
+            "lo pase fatal",
+            "lo pase muy mal",
+            "lo he pasado fatal",
+            "lo he pasado muy mal"
+          ],
+          [
+            "olas"
+          ]
+        ],
+        "modelEs": "Lo pasé fatal: había muchas olas."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:que-verguenza",
+    "kind": "phrase",
+    "es": "¡qué vergüenza!",
+    "fr": "quelle honte !",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me caí delante de todo el mundo. ¡Qué ___!",
+        "fr": "Je suis tombé devant tout le monde. Quelle honte !",
+        "answer": "vergüenza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’avais tellement honte que je ne pouvais pas parler.",
+        "es": "Tenía tanta vergüenza que no podía hablar.",
+        "accept": [
+          "Me daba tanta vergüenza que no podía hablar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te caíste delante de toda la playa?",
+        "promptFr": "Dis que oui, et que tout le monde te regardait : quelle honte !",
+        "keywords": [
+          [
+            "miraba",
+            "miraban"
+          ],
+          [
+            "verguenza"
+          ]
+        ],
+        "modelEs": "Sí, y todo el mundo me miraba: ¡qué vergüenza!"
+      }
+    ]
+  },
+  {
+    "id": "cadiz:me-partia-de-risa",
+    "kind": "phrase",
+    "es": "me partía de risa",
+    "fr": "j’étais mort de rire",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi amigo contaba la historia y yo me ___ de risa.",
+        "fr": "Mon ami racontait l’histoire et moi, j’étais mort de rire.",
+        "answer": "partía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous étions morts de rire en regardant les photos.",
+        "es": "Nos partíamos de risa viendo las fotos.",
+        "accept": [
+          "Nos moríamos de risa viendo las fotos.",
+          "Nos partíamos de risa mirando las fotos.",
+          "Nos moríamos de risa mirando las fotos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y tu hermano qué hacía mientras tú buscabas las llaves?",
+        "promptFr": "Dis qu’il était mort de rire.",
+        "keywords": [
+          [
+            "se partia",
+            "se moria",
+            "se reia"
+          ]
+        ],
+        "modelEs": "Se partía de risa."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:gracioso",
+    "kind": "word",
+    "es": "gracioso",
+    "fr": "drôle",
+    "accept": [
+      "divertido"
+    ],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Lo más ___ fue la cara del camarero.",
+        "fr": "Le plus drôle, c’était la tête du serveur.",
+        "answer": "gracioso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "C’était une situation très drôle.",
+        "es": "Era una situación muy graciosa.",
+        "accept": [
+          "Fue una situación muy graciosa.",
+          "Era una situación muy divertida.",
+          "Fue una situación muy divertida."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿De qué te ríes?",
+        "promptFr": "Dis que tu te souviens d’une histoire très drôle de ton voyage.",
+        "keywords": [
+          [
+            "me acuerdo",
+            "recuerdo",
+            "me he acordado"
+          ],
+          [
+            "graciosa",
+            "divertida"
+          ]
+        ],
+        "modelEs": "Me acuerdo de una historia muy graciosa de mi viaje."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-ola",
+    "kind": "word",
+    "es": "la ola",
+    "fr": "la vague",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Una ___ enorme se llevó mis chanclas.",
+        "fr": "Une énorme vague a emporté mes tongs.",
+        "answer": "ola"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les vagues étaient très grandes ce jour-là.",
+        "es": "Las olas eran muy grandes aquel día.",
+        "accept": [
+          "Aquel día las olas eran muy grandes.",
+          "Ese día las olas eran muy grandes.",
+          "Las olas eran muy grandes ese día."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no te bañaste?",
+        "promptFr": "Dis qu’il y avait trop de vagues.",
+        "keywords": [
+          [
+            "habia"
+          ],
+          [
+            "olas"
+          ]
+        ],
+        "modelEs": "Porque había demasiadas olas."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-marea",
+    "kind": "word",
+    "es": "la marea",
+    "fr": "la marée",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mientras dormíamos, la ___ subió y nos mojó las toallas.",
+        "fr": "Pendant que nous dormions, la marée est montée et a mouillé nos serviettes.",
+        "answer": "marea"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À marée basse, on peut marcher jusqu’au château.",
+        "es": "Con la marea baja se puede andar hasta el castillo.",
+        "accept": [
+          "Con la marea baja se puede caminar hasta el castillo.",
+          "Con marea baja se puede andar hasta el castillo.",
+          "Con marea baja se puede caminar hasta el castillo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué está todo mojado?",
+        "promptFr": "Dis que la marée est montée pendant que vous vous baigniez.",
+        "keywords": [
+          [
+            "marea"
+          ],
+          [
+            "subio"
+          ],
+          [
+            "mientras"
+          ]
+        ],
+        "modelEs": "La marea subió mientras nos bañábamos."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-arena",
+    "kind": "word",
+    "es": "la arena",
+    "fr": "le sable",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ quemaba y no podíamos andar descalzos.",
+        "fr": "Le sable brûlait et nous ne pouvions pas marcher pieds nus.",
+        "answer": "arena"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’avais du sable partout, même dans mon sac.",
+        "es": "Tenía arena por todas partes, hasta en el bolso.",
+        "accept": [
+          "Tenía arena por todas partes, incluso en el bolso.",
+          "Tenía arena por todas partes, hasta en la mochila.",
+          "Tenía arena por todas partes, incluso en la mochila."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde están mis llaves?",
+        "promptFr": "Dis que tu crois qu’elles sont tombées dans le sable.",
+        "keywords": [
+          [
+            "creo"
+          ],
+          [
+            "se cayeron",
+            "se han caido",
+            "cayeron"
+          ],
+          [
+            "arena"
+          ]
+        ],
+        "modelEs": "Creo que se cayeron en la arena."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-toalla",
+    "kind": "word",
+    "es": "la toalla",
+    "fr": "la serviette (de bain)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Puse la ___ al lado de las rocas.",
+        "fr": "J’ai mis ma serviette à côté des rochers.",
+        "answer": "toalla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quand je suis revenu, ma serviette n’était plus là.",
+        "es": "Cuando volví, mi toalla ya no estaba.",
+        "accept": [
+          "Cuando volví, la toalla ya no estaba.",
+          "Cuando he vuelto, mi toalla ya no estaba.",
+          "Cuando he vuelto, la toalla ya no estaba."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué buscas?",
+        "promptFr": "Dis que tu cherches ta serviette : elle était ici il y a cinq minutes.",
+        "keywords": [
+          [
+            "toalla"
+          ],
+          [
+            "estaba"
+          ],
+          [
+            "cinco"
+          ]
+        ],
+        "modelEs": "Busco mi toalla: estaba aquí hace cinco minutos."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-sombrilla",
+    "kind": "word",
+    "es": "la sombrilla",
+    "fr": "le parasol",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "El viento se llevó la ___ y casi le da a un señor.",
+        "fr": "Le vent a emporté le parasol et il a failli toucher un monsieur.",
+        "answer": "sombrilla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous étions sous le parasol quand le vent s’est levé.",
+        "es": "Estábamos bajo la sombrilla cuando se levantó el viento.",
+        "accept": [
+          "Estábamos debajo de la sombrilla cuando se levantó el viento.",
+          "Estábamos bajo la sombrilla cuando empezó a hacer viento.",
+          "Estábamos debajo de la sombrilla cuando empezó a hacer viento."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Nos llevamos la sombrilla?",
+        "promptFr": "Dis que oui : la dernière fois, il faisait très chaud et il n’y avait pas d’ombre.",
+        "keywords": [
+          [
+            "hacia"
+          ],
+          [
+            "calor"
+          ],
+          [
+            "no habia sombra"
+          ]
+        ],
+        "modelEs": "Sí: la última vez hacía mucho calor y no había sombra."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-crema-solar",
+    "kind": "word",
+    "es": "la crema solar",
+    "fr": "la crème solaire",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Se me olvidó la crema ___ y me quemé.",
+        "fr": "J’ai oublié la crème solaire et j’ai pris un coup de soleil.",
+        "answer": "solar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n’avais pas de crème solaire, alors je suis rentré tôt.",
+        "es": "No tenía crema solar, así que volví pronto.",
+        "accept": [
+          "No tenía crema solar, entonces volví pronto.",
+          "No tenía crema solar, así que volví temprano.",
+          "No tenía crema solar, así que me volví pronto.",
+          "No llevaba crema solar, así que volví pronto."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Estás rojísimo! ¿Qué te pasó?",
+        "promptFr": "Dis que tu n’avais pas de crème solaire.",
+        "keywords": [
+          [
+            "no tenia",
+            "no llevaba",
+            "se me olvido",
+            "olvide"
+          ],
+          [
+            "crema"
+          ]
+        ],
+        "modelEs": "No llevaba crema solar."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-socorrista",
+    "kind": "word",
+    "es": "el socorrista",
+    "fr": "le maître-nageur sauveteur",
+    "accept": [
+      "la socorrista"
+    ],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ me vio y vino nadando muy rápido.",
+        "fr": "Le maître-nageur m’a vu et il est venu en nageant très vite.",
+        "answer": "socorrista"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le maître-nageur a sifflé parce qu’il y avait des méduses.",
+        "es": "El socorrista pitó porque había medusas.",
+        "accept": [
+          "El socorrista tocó el silbato porque había medusas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quién te ayudó?",
+        "promptFr": "Dis que c’est le maître-nageur : il était tout près.",
+        "keywords": [
+          [
+            "socorrista"
+          ],
+          [
+            "estaba"
+          ]
+        ],
+        "modelEs": "El socorrista: estaba muy cerca."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-medusa",
+    "kind": "word",
+    "es": "la medusa",
+    "fr": "la méduse",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Me picó una ___ mientras nadaba.",
+        "fr": "Une méduse m’a piqué pendant que je nageais.",
+        "answer": "medusa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y avait beaucoup de méduses, alors personne ne se baignait.",
+        "es": "Había muchas medusas, así que nadie se bañaba.",
+        "accept": [
+          "Había muchas medusas, entonces nadie se bañaba."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué saliste tan rápido del agua?",
+        "promptFr": "Dis qu’une méduse t’a piqué.",
+        "keywords": [
+          [
+            "me pico",
+            "me ha picado"
+          ],
+          [
+            "medusa"
+          ]
+        ],
+        "modelEs": "Porque me picó una medusa."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-chiringuito",
+    "kind": "word",
+    "es": "el chiringuito",
+    "fr": "la buvette de plage",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Comimos pescado frito en un ___ de la playa.",
+        "fr": "Nous avons mangé du poisson frit dans une buvette de la plage.",
+        "answer": "chiringuito"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous étions à la buvette de la plage quand l’orage a commencé.",
+        "es": "Estábamos en el chiringuito cuando empezó la tormenta.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde estabais cuando empezó a llover?",
+        "promptFr": "Dis que vous preniez une bière à la buvette de la plage.",
+        "keywords": [
+          [
+            "estabamos tomando",
+            "tomabamos",
+            "bebiamos",
+            "estabamos bebiendo"
+          ],
+          [
+            "cerveza",
+            "una cana"
+          ],
+          [
+            "chiringuito"
+          ]
+        ],
+        "modelEs": "Estábamos tomando una cerveza en el chiringuito."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:darse-un-bano",
+    "kind": "phrase",
+    "es": "darse un baño",
+    "fr": "se baigner, piquer une tête",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hacía tanto calor que nos dimos un ___.",
+        "fr": "Il faisait tellement chaud que nous nous sommes baignés.",
+        "answer": "baño"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je me baignais quand j’ai perdu mes lunettes.",
+        "es": "Me estaba dando un baño cuando perdí las gafas.",
+        "accept": [
+          "Estaba dándome un baño cuando perdí las gafas.",
+          "Me daba un baño cuando perdí las gafas.",
+          "Me estaba bañando cuando perdí las gafas.",
+          "Estaba bañándome cuando perdí las gafas.",
+          "Me bañaba cuando perdí las gafas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos a darnos un baño?",
+        "promptFr": "Dis que non : l’eau est trop froide aujourd’hui.",
+        "keywords": [
+          [
+            "agua"
+          ],
+          [
+            "fria"
+          ]
+        ],
+        "modelEs": "No, hoy el agua está demasiado fría."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:la-orilla",
+    "kind": "word",
+    "es": "la orilla",
+    "fr": "le bord de l’eau",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Dejamos las cosas en la ___ y la marea se las llevó.",
+        "fr": "Nous avons laissé nos affaires au bord de l’eau et la marée les a emportées.",
+        "answer": "orilla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les enfants jouaient au bord de l’eau.",
+        "es": "Los niños jugaban en la orilla.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde estaba tu hijo?",
+        "promptFr": "Dis qu’il jouait au bord de l’eau avec un seau.",
+        "keywords": [
+          [
+            "jugaba",
+            "estaba jugando"
+          ],
+          [
+            "orilla"
+          ]
+        ],
+        "modelEs": "Jugaba en la orilla con un cubo."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-levante",
+    "kind": "word",
+    "es": "el levante",
+    "fr": "le levant (vent d’est)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Con el ___, en Cádiz la arena vuela por todas partes.",
+        "fr": "Avec le levant, à Cadix, le sable vole partout.",
+        "answer": "levante"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce jour-là, il soufflait un levant très fort.",
+        "es": "Aquel día soplaba un levante muy fuerte.",
+        "accept": [
+          "Ese día soplaba un levante muy fuerte.",
+          "Aquel día había mucho levante.",
+          "Ese día había mucho levante."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Fuisteis a la playa el domingo?",
+        "promptFr": "Dis que non : il y avait beaucoup de levant.",
+        "keywords": [
+          [
+            "habia",
+            "hacia",
+            "soplaba"
+          ],
+          [
+            "levante"
+          ]
+        ],
+        "modelEs": "No, había mucho levante."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-chaparron",
+    "kind": "word",
+    "es": "el chaparrón",
+    "fr": "l’averse",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Volvíamos a casa cuando nos pilló un ___.",
+        "fr": "Nous rentrions à la maison quand une averse nous est tombée dessus.",
+        "answer": "chaparrón"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce n’était qu’une averse : dix minutes après, il faisait beau.",
+        "es": "Fue solo un chaparrón: a los diez minutos hacía sol.",
+        "accept": [
+          "Solo fue un chaparrón: a los diez minutos hacía sol.",
+          "Fue solo un chaparrón: diez minutos después hacía sol.",
+          "Fue solo un chaparrón: a los diez minutos hacía buen tiempo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué estás mojado?",
+        "promptFr": "Dis qu’une averse t’est tombée dessus pendant que tu rentrais.",
+        "keywords": [
+          [
+            "chaparron"
+          ],
+          [
+            "volvia",
+            "venia",
+            "iba"
+          ]
+        ],
+        "modelEs": "Me pilló un chaparrón mientras volvía a casa."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:empapado",
+    "kind": "word",
+    "es": "empapado",
+    "fr": "trempé",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Llegué a la oficina ___ de pies a cabeza.",
+        "fr": "Je suis arrivé au bureau trempé de la tête aux pieds.",
+        "answer": "empapado",
+        "accept": [
+          "empapada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous sommes rentrés trempés à l’hôtel.",
+        "es": "Volvimos empapados al hotel.",
+        "accept": [
+          "Volvimos al hotel empapados.",
+          "Llegamos empapados al hotel.",
+          "Llegamos al hotel empapados.",
+          "Volvimos empapadas al hotel."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Pero si estás empapado! ¿Qué te pasó?",
+        "promptFr": "Dis que tu n’avais pas de parapluie et qu’il a commencé à pleuvoir.",
+        "keywords": [
+          [
+            "no tenia",
+            "no llevaba"
+          ],
+          [
+            "paraguas"
+          ],
+          [
+            "empezo a llover",
+            "se puso a llover"
+          ]
+        ],
+        "modelEs": "No llevaba paraguas y empezó a llover."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:hacia",
+    "kind": "phrase",
+    "es": "hacía",
+    "fr": "il faisait (le temps)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ un día precioso cuando llegamos a Cádiz.",
+        "fr": "C’était une journée magnifique quand nous sommes arrivés à Cadix.",
+        "answer": "Hacía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il faisait très chaud, alors nous sommes allés à la plage.",
+        "es": "Hacía mucho calor, así que fuimos a la playa.",
+        "accept": [
+          "Hacía mucho calor, entonces fuimos a la playa.",
+          "Como hacía mucho calor, fuimos a la playa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tiempo hacía en Cádiz?",
+        "promptFr": "Dis qu’il faisait beau, mais qu’il y avait beaucoup de vent.",
+        "keywords": [
+          [
+            "hacia"
+          ],
+          [
+            "viento",
+            "levante"
+          ]
+        ],
+        "modelEs": "Hacía buen tiempo, pero había mucho viento."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:resbalar",
+    "kind": "word",
+    "es": "resbalar",
+    "fr": "glisser",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El suelo estaba mojado y ___ en la escalera.",
+        "fr": "Le sol était mouillé et j’ai glissé dans l’escalier.",
+        "answer": "resbalé"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les rochers glissaient beaucoup après la pluie.",
+        "es": "Las rocas resbalaban mucho después de la lluvia.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo te hiciste esa herida?",
+        "promptFr": "Dis que tu as glissé sur les rochers.",
+        "keywords": [
+          [
+            "resbale",
+            "me cai"
+          ],
+          [
+            "rocas"
+          ]
+        ],
+        "modelEs": "Me resbalé en las rocas."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:tropezar",
+    "kind": "word",
+    "es": "tropezar",
+    "fr": "trébucher",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Iba mirando el móvil y ___ con una silla.",
+        "fr": "Je marchais en regardant mon portable et j’ai trébuché sur une chaise.",
+        "answer": "tropecé"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le serveur a trébuché et il a renversé les boissons.",
+        "es": "El camarero tropezó y tiró las bebidas.",
+        "accept": [
+          "El camarero se tropezó y tiró las bebidas.",
+          "El camarero tropezó y derramó las bebidas.",
+          "El camarero se tropezó y derramó las bebidas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué te caíste?",
+        "promptFr": "Dis que tu as trébuché sur une pierre parce que tu ne regardais pas.",
+        "keywords": [
+          [
+            "tropece"
+          ],
+          [
+            "piedra"
+          ],
+          [
+            "no miraba"
+          ]
+        ],
+        "modelEs": "Tropecé con una piedra porque no miraba."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:torpe",
+    "kind": "word",
+    "es": "torpe",
+    "fr": "maladroit",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Soy muy ___: siempre se me cae todo.",
+        "fr": "Je suis très maladroit : je fais toujours tout tomber.",
+        "answer": "torpe"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quand j’étais petit, j’étais très maladroit.",
+        "es": "De pequeño era muy torpe.",
+        "accept": [
+          "Cuando era pequeño era muy torpe.",
+          "Cuando era niño era muy torpe.",
+          "De niño era muy torpe."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Se te ha caído otra vez el vaso?",
+        "promptFr": "Dis que oui : tu es très maladroit aujourd’hui.",
+        "keywords": [
+          [
+            "torpe"
+          ],
+          [
+            "hoy"
+          ]
+        ],
+        "modelEs": "Sí, hoy estoy muy torpe."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:me-quede-sin-bateria",
+    "kind": "phrase",
+    "es": "me quedé sin batería",
+    "fr": "je n’avais plus de batterie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "imprevus"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No pude llamarte porque me quedé sin ___.",
+        "fr": "Je n’ai pas pu t’appeler parce que je n’avais plus de batterie.",
+        "answer": "batería"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je cherchais l’hôtel quand je suis tombé en panne de batterie.",
+        "es": "Buscaba el hotel cuando me quedé sin batería.",
+        "accept": [
+          "Estaba buscando el hotel cuando me quedé sin batería.",
+          "Buscaba el hotel cuando el móvil se quedó sin batería.",
+          "Estaba buscando el hotel cuando el móvil se quedó sin batería."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no me contestaste anoche?",
+        "promptFr": "Dis que tu n’avais plus de batterie.",
+        "keywords": [
+          [
+            "sin bateria"
+          ]
+        ],
+        "modelEs": "Porque me quedé sin batería."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:llevaba",
+    "kind": "phrase",
+    "es": "llevaba",
+    "fr": "je portais, j’avais sur moi",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "anecdotes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No ___ dinero, así que no pude pagar el taxi.",
+        "fr": "Je n’avais pas d’argent sur moi, alors je n’ai pas pu payer le taxi.",
+        "answer": "llevaba"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le voleur portait une casquette rouge.",
+        "es": "El ladrón llevaba una gorra roja.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo era el chico que te ayudó?",
+        "promptFr": "Dis qu’il était grand et qu’il portait un maillot du Cádiz.",
+        "keywords": [
+          [
+            "era alto"
+          ],
+          [
+            "llevaba"
+          ],
+          [
+            "camiseta"
+          ]
+        ],
+        "modelEs": "Era alto y llevaba una camiseta del Cádiz."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:las-chanclas",
+    "kind": "word",
+    "es": "las chanclas",
+    "fr": "les tongs",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Iba en ___ y me resbalé en las rocas.",
+        "fr": "J’étais en tongs et j’ai glissé sur les rochers.",
+        "answer": "chanclas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pendant que je nageais, quelqu’un a pris mes tongs.",
+        "es": "Mientras nadaba, alguien se llevó mis chanclas.",
+        "accept": [
+          "Mientras nadaba, alguien cogió mis chanclas.",
+          "Mientras yo nadaba, alguien se llevó mis chanclas.",
+          "Mientras estaba nadando, alguien se llevó mis chanclas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué vas descalzo?",
+        "promptFr": "Dis qu’une vague a emporté tes tongs pendant que tu dormais.",
+        "keywords": [
+          [
+            "chanclas"
+          ],
+          [
+            "ola"
+          ],
+          [
+            "mientras",
+            "cuando"
+          ]
+        ],
+        "modelEs": "Una ola se llevó mis chanclas mientras dormía."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-banador",
+    "kind": "word",
+    "es": "el bañador",
+    "fr": "le maillot de bain",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "No me bañé porque no llevaba ___.",
+        "fr": "Je ne me suis pas baigné parce que je n’avais pas de maillot.",
+        "answer": "bañador"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’avais oublié mon maillot de bain à l’hôtel.",
+        "es": "Me había dejado el bañador en el hotel.",
+        "accept": [
+          "Se me había olvidado el bañador en el hotel.",
+          "Había olvidado el bañador en el hotel.",
+          "Me dejé el bañador en el hotel.",
+          "Se me olvidó el bañador en el hotel."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿No te bañas?",
+        "promptFr": "Dis que non : tu as oublié ton maillot de bain.",
+        "keywords": [
+          [
+            "banador"
+          ],
+          [
+            "olvidado",
+            "olvido",
+            "olvide",
+            "deje",
+            "dejado",
+            "no llevo",
+            "no tengo"
+          ]
+        ],
+        "modelEs": "No, se me ha olvidado el bañador."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-trueno",
+    "kind": "word",
+    "es": "el trueno",
+    "fr": "le tonnerre, le coup de tonnerre",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Estábamos durmiendo cuando un ___ nos despertó.",
+        "fr": "Nous dormions quand un coup de tonnerre nous a réveillés.",
+        "answer": "trueno"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le chien avait peur des coups de tonnerre.",
+        "es": "El perro tenía miedo de los truenos.",
+        "accept": [
+          "Al perro le daban miedo los truenos.",
+          "El perro tenía miedo a los truenos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué te despertaste anoche?",
+        "promptFr": "Dis qu’il y avait un orage et que les coups de tonnerre étaient très forts.",
+        "keywords": [
+          [
+            "habia",
+            "hubo"
+          ],
+          [
+            "truenos",
+            "trueno"
+          ]
+        ],
+        "modelEs": "Había tormenta y los truenos eran muy fuertes."
+      }
+    ]
+  },
+  {
+    "id": "cadiz:el-paseo-maritimo",
+    "kind": "word",
+    "es": "el paseo marítimo",
+    "fr": "la promenade du bord de mer",
+    "accept": [],
+    "level": "B1",
+    "stageId": "cadiz",
+    "tags": [
+      "plage",
+      "ville"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Íbamos en bici por el ___ marítimo cuando empezó a llover.",
+        "fr": "Nous faisions du vélo sur la promenade du bord de mer quand il a commencé à pleuvoir.",
+        "answer": "paseo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tous les soirs, les gens se promenaient sur le front de mer.",
+        "es": "Todas las tardes la gente paseaba por el paseo marítimo.",
+        "accept": [
+          "Todas las noches la gente paseaba por el paseo marítimo.",
+          "Cada tarde la gente paseaba por el paseo marítimo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde viste a Javi?",
+        "promptFr": "Dis que tu l’as vu sur la promenade du bord de mer pendant que tu courais.",
+        "keywords": [
+          [
+            "lo vi",
+            "le vi",
+            "lo he visto"
+          ],
+          [
+            "paseo maritimo"
+          ],
+          [
+            "corria",
+            "estaba corriendo"
+          ]
+        ],
+        "modelEs": "Lo vi en el paseo marítimo mientras corría."
+      }
+    ]
+  }
+]

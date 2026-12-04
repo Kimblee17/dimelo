@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { b1Forms } from './tenses'
+import verbs from '../../src/content/verbs.json'
+import { B1_TENSE_LIST, b1Forms } from './tenses'
 
 describe('b1Forms', () => {
   it('verbe régulier en -ar, -er, -ir', () => {
@@ -55,5 +56,39 @@ describe('b1Forms', () => {
     expect(b1Forms('dormir', 'duermo').subjuntivo).toEqual(['duerma', 'duermas', 'duerma', 'durmamos', 'durmáis', 'duerman'])
     expect(b1Forms('seguir', 'sigo').subjuntivo[3]).toBe('sigamos')
     expect(b1Forms('vestir', 'visto').subjuntivo[4]).toBe('vistáis')
+  })
+})
+
+describe('b1Forms — cas hors règles relevés en M8', () => {
+  it('locution : seul le premier mot se conjugue', () => {
+    expect(b1Forms('echar de menos', 'echo de menos').subjuntivo).toEqual([
+      'eche de menos', 'eches de menos', 'eche de menos', 'echemos de menos', 'echéis de menos', 'echen de menos',
+    ])
+    expect(b1Forms('echar de menos', 'echo de menos').futuro[0]).toBe('echaré de menos')
+  })
+
+  it('oler (huelo), averiguar (averigüe), enviar (envíe, enviemos), conseguir (consigamos)', () => {
+    expect(b1Forms('oler', 'huelo').subjuntivo).toEqual(['huela', 'huelas', 'huela', 'olamos', 'oláis', 'huelan'])
+    expect(b1Forms('oler', 'huelo').imperfecto[0]).toBe('olía')
+    expect(b1Forms('averiguar', 'averiguo').subjuntivo).toEqual([
+      'averigüe', 'averigües', 'averigüe', 'averigüemos', 'averigüéis', 'averigüen',
+    ])
+    expect(b1Forms('enviar', 'envío').subjuntivo).toEqual(['envíe', 'envíes', 'envíe', 'enviemos', 'enviéis', 'envíen'])
+    expect(b1Forms('reunirse', 'me reúno').subjuntivo[3]).toBe('nos reunamos')
+    expect(b1Forms('conseguir', 'consigo').subjuntivo).toEqual([
+      'consiga', 'consigas', 'consiga', 'consigamos', 'consigáis', 'consigan',
+    ])
+  })
+
+  it('échoue sur un infinitif accentué (reír) ou une forme « yo » inattendue', () => {
+    expect(() => b1Forms('reír', 'río')).toThrow(/à la main/)
+    expect(() => b1Forms('hablar', 'hablas')).toThrow(/inattendue/)
+  })
+
+  it('redonne exactement les formes relues de verbs.json', () => {
+    for (const verb of verbs) {
+      const computed = b1Forms(verb.infinitive, verb.forms.presente[0])
+      for (const tense of B1_TENSE_LIST) expect(computed[tense], `${verb.id} ${tense}`).toEqual(verb.forms[tense])
+    }
   })
 })

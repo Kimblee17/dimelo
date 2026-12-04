@@ -73,7 +73,8 @@ describe('MapScreen', () => {
     expect(stages[10]).toHaveTextContent('En cours')
     expect(stages[10]).toHaveAttribute('aria-current', 'step')
     expect(stages[11]).toHaveTextContent('Verrouillée')
-    expect(stages[12]).toHaveTextContent('Bientôt')
+    expect(stages[12]).toHaveTextContent('Verrouillée')
+    expect(screen.queryByText('Bientôt')).not.toBeInTheDocument()
     expect(screen.queryByText(/S’ouvre quand/)).not.toBeInTheDocument()
   })
 

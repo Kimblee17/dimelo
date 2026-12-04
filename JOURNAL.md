@@ -16,8 +16,19 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M6 | Contenu personnel : import Anki/PDF, 959 mots importés, « Mon carnet », ajout manuel | ✅ 2026-12-01 | ci-dessous |
 | M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | ✅ 2026-12-03 | ci-dessous |
 | M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
+| M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | fusionné 2026-12-04 | ci-dessous |
 
-Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 391 tests au vert au dernier commit de contenu.
+Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 500 tests au vert au dernier commit de contenu.
+
+---
+
+## 2026-12-04 — Fusion de M9 : contenu des étapes 13 à 20
+
+- **Générateur de conjugaisons** (dette de M8) : locutions conjuguées sur leur premier mot (« eche de menos »), o → hue (huela, olamos), gu → gü (averigüe), accent du yo retiré à nosotros (envíe, enviemos ; reúna, reunamos), verbes en -guir (consigamos) ; échec explicite sur un infinitif accentué (reír) ou une forme « yo » inattendue ; un test redonne exactement les formes relues des 80 verbes. « soler », défectif, n'est pas un verbe conjugué : il devient l'expression « solía + infinitif ».
+- **Contenu** : Oviedo (imparfait), Cádiz (imparfait et indefinido), Valladolid (impératif et enclitiques), Pamplona (futur), San Sebastián (donner son avis), Palma (conditionnel), Santander et Tenerife (subjonctif) : 359 items B1 (43 à 46 par étape, presque tous avec une situation), 8 scènes de 6 répliques, 8 missions, 16 verbes (recordar, crecer, contar, caerse, enviar, reunirse, celebrar, organizar, opinar, creer, deber, cambiar, cuidarse, sentirse, echar de menos, conseguir), 22 thèmes de rafale.
+- Écrit par sous-agents (deux étapes chacun) avec un contrôle commun ; une trentaine de mots qui doublaient le carnet importé ou une autre étape ont été retirés puis remplacés ; nouveau test : aucun mot de la saison 2 ne double un autre mot du socle.
+- Relecture de l'espagnol par deux sous-agents : aucune faute de langue, une erreur de fait corrigée (les gigantes de Pampelune sortent le matin), mots-clés élargis ou resserrés (groupes « no » ou « sin » seuls retirés), « me pondré » réécrit avec ponerse.
+- Vérifié dans le navigateur intégré en taille téléphone : carte des 20 étapes sans « Bientôt », nouveautés de San Sebastián en session. 500 tests, typage et build au vert.
 
 ---
 

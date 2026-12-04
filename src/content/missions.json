@@ -106,5 +106,77 @@
       { "id": "llaves", "fr": "Demander quand elle te donne les clés" },
       { "id": "correo", "fr": "Lui proposer de lui garder son courrier" }
     ],
-    "openingEs": "¡Hola! Oye, me voy una semana a casa de mi hija. ¿Me puedes hacer un favor?" }
+    "openingEs": "¡Hola! Oye, me voy una semana a casa de mi hija. ¿Me puedes hacer un favor?" },
+  { "id": "oviedo:mision", "stageId": "oviedo", "character": { "name": "Tomás", "roleFr": "ami asturien" },
+    "settingFr": "Chez lui, à Oviedo, ton ami Tomás te montre des photos de son enfance et te pose des questions sur la tienne.",
+    "goalFr": "Raconte ton enfance à Tomás.",
+    "steps": [
+      { "id": "lugar", "fr": "Dire où tu vivais et comment tu étais enfant" },
+      { "id": "costumbres", "fr": "Raconter ce que vous faisiez d’habitude l’été ou après l’école" },
+      { "id": "antes", "fr": "Dire une chose que tu faisais avant et que tu ne fais plus" }
+    ],
+    "openingEs": "Mira, en esta foto tenía ocho años: es el pueblo de mis abuelos. ¿Y tú? ¿Dónde pasabas los veranos de pequeño?" },
+  { "id": "cadiz:mision", "stageId": "cadiz", "character": { "name": "Rocío", "roleFr": "amie gaditane" },
+    "settingFr": "Sur une terrasse de Cadix, ton amie Rocío veut que tu lui racontes un imprévu qui t’est arrivé en voyage.",
+    "goalFr": "Raconte une anecdote à Rocío, du début à la fin.",
+    "steps": [
+      { "id": "marco", "fr": "Planter le décor : où tu étais, quel temps il faisait, ce que tu faisais" },
+      { "id": "suceso", "fr": "Raconter ce qui s’est passé tout à coup" },
+      { "id": "final", "fr": "Dire comment l’histoire s’est terminée" }
+    ],
+    "openingEs": "Oye, ¿a ti te ha pasado alguna vez algo raro de viaje? Cuéntamelo, que me encantan las anécdotas." },
+  { "id": "valladolid:mision", "stageId": "valladolid", "character": { "name": "Hugo", "roleFr": "le nouveau stagiaire" },
+    "settingFr": "Dans ton bureau à Valladolid, Hugo, le nouveau stagiaire, arrive pour sa première journée. C’est toi qui t’occupes de lui.",
+    "goalFr": "Explique à Hugo ce qu’il doit faire aujourd’hui.",
+    "steps": [
+      { "id": "correo", "fr": "Lui dire de lire ses e-mails et de répondre aux clients" },
+      { "id": "reunion", "fr": "Lui dire de venir à la réunion et d’apporter son ordinateur portable" },
+      { "id": "ayuda", "fr": "Lui dire de t’appeler ou de t’écrire s’il a un problème" }
+    ],
+    "openingEs": "Hola, buenos días. Soy Hugo, el nuevo becario. ¿Por dónde empiezo?" },
+  { "id": "pamplona:mision", "stageId": "pamplona", "character": { "name": "Maite", "roleFr": "une amie de Pampelune" },
+    "settingFr": "Maite t’appelle de Pampelune : tu viens passer un week-end chez elle pendant les fêtes, et elle veut tout organiser.",
+    "goalFr": "Organise avec Maite ton week-end des fêtes.",
+    "steps": [
+      { "id": "llegada", "fr": "Dire quand tu arriveras et comment tu viendras" },
+      { "id": "planes", "fr": "Dire ce que vous ferez chaque jour (défilé, feu d’artifice…)" },
+      { "id": "tiempo", "fr": "Parler de la météo prévue et de ce que tu emporteras" }
+    ],
+    "openingEs": "¡Hola! Qué ganas tengo de verte en fiestas. Cuéntame, ¿cuándo llegarás a Pamplona?" },
+  { "id": "donostia:mision", "stageId": "donostia", "character": { "name": "Ane", "roleFr": "journaliste à la radio locale" },
+    "settingFr": "Devant le Kursaal, pendant le festival de cinéma, une journaliste de la radio locale interroge les passants.",
+    "goalFr": "Donne ton avis au micro de la radio.",
+    "steps": [
+      { "id": "festival", "fr": "Dire ce que tu penses du festival et d’un film que tu as vu" },
+      { "id": "turismo", "fr": "Donner ton avis sur le tourisme dans la ville, avec un avantage et un inconvénient" },
+      { "id": "acuerdo", "fr": "Dire si tu es d’accord avec l’avis d’Ane, et pourquoi" }
+    ],
+    "openingEs": "¡Buenas tardes! Soy Ane, de Radio Donostia. ¿Tiene un minuto para darnos su opinión sobre el festival?" },
+  { "id": "palma:mision", "stageId": "palma", "character": { "name": "Toni", "roleFr": "un ami qui rêve de changer de vie" },
+    "settingFr": "Sur le port de Palma, ton ami Toni te confie qu’il pense quitter son travail pour ouvrir un petit hôtel à Sóller.",
+    "goalFr": "Aide Toni à y voir plus clair dans son projet.",
+    "steps": [
+      { "id": "opinion", "fr": "Lui dire si ce serait une bonne idée selon toi, et pourquoi" },
+      { "id": "consejos", "fr": "Lui donner deux conseils (« yo que tú… », « deberías… »)" },
+      { "id": "tu-sueno", "fr": "Lui raconter ce que tu aimerais faire, toi, avec plus de temps" }
+    ],
+    "openingEs": "Oye, ¿te puedo contar una cosa? Estoy pensando en dejar el trabajo y abrir un hotelito en Sóller. ¿Tú qué harías?" },
+  { "id": "santander:mision", "stageId": "santander", "character": { "name": "Nacho", "roleFr": "ton collègue de travail" },
+    "settingFr": "Sur la promenade du Sardinero, à Santander, ton collègue Nacho te raconte qu’il est épuisé et qu’il dort mal.",
+    "goalFr": "Aide Nacho à aller mieux grâce à tes conseils.",
+    "steps": [
+      { "id": "sintomas", "fr": "Lui demander ce qui ne va pas et depuis quand" },
+      { "id": "consejos", "fr": "Lui donner deux conseils (« es importante que… », « te recomiendo que… »)" },
+      { "id": "plan", "fr": "Lui proposer une activité à faire ensemble pour se détendre (« quiero que vengas… »)" }
+    ],
+    "openingEs": "Uf, perdona la cara que traigo. Llevo una semana durmiendo fatal y estoy agotado." },
+  { "id": "tenerife:mision", "stageId": "tenerife", "character": { "name": "Carlos", "roleFr": "ton ami qui part vivre à Madrid" },
+    "settingFr": "À Puerto de la Cruz, ton ami Carlos fête son départ pour Madrid. Vous parlez de vos années sur l’île.",
+    "goalFr": "Dis au revoir à Carlos et fais le bilan avec lui.",
+    "steps": [
+      { "id": "recuerdo", "fr": "Raconter un souvenir que vous avez vécu ensemble sur l’île" },
+      { "id": "deseos", "fr": "Lui souhaiter le meilleur pour sa nouvelle vie (« espero que… », « ojalá… »)" },
+      { "id": "reencuentro", "fr": "Prévoir quand vous vous reverrez (« cuando vuelvas… », « cuando tenga… »)" }
+    ],
+    "openingEs": "¡Qué bien que hayas venido! Todavía no me creo que mañana me vaya a Madrid." }
 ]

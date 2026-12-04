@@ -1,0 +1,2217 @@
+[
+  {
+    "id": "donostia:el-festival-de-cine",
+    "kind": "word",
+    "es": "el festival de cine",
+    "fr": "le festival de cinéma",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ de cine de San Sebastián es en septiembre.",
+        "fr": "Le festival de cinéma de Saint-Sébastien a lieu en septembre.",
+        "answer": "festival"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je crois que le festival est le meilleur moment pour venir.",
+        "es": "Creo que el festival es el mejor momento para venir.",
+        "accept": [
+          "Pienso que el festival es el mejor momento para venir.",
+          "Me parece que el festival es el mejor momento para venir."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vas a ir al festival de cine este año?",
+        "promptFr": "Dis que oui : tu penses que c’est une expérience unique.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que",
+            "para mi",
+            "en mi opinion"
+          ],
+          [
+            "unica",
+            "unico"
+          ]
+        ],
+        "modelEs": "Sí, creo que es una experiencia única."
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-actor",
+    "kind": "word",
+    "es": "el actor",
+    "fr": "l’acteur",
+    "accept": [
+      "la actriz"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Me parece que ese ___ es mejor en el teatro que en el cine.",
+        "fr": "Il me semble que cet acteur est meilleur au théâtre qu’au cinéma.",
+        "answer": "actor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’actrice principale a gagné un prix au festival.",
+        "es": "La actriz principal ganó un premio en el festival.",
+        "accept": [
+          "La actriz principal ha ganado un premio en el festival."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te pareció el actor principal?",
+        "promptFr": "Dis qu’à ton avis, il a été excellent.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que",
+            "para mi",
+            "en mi opinion",
+            "me parecio"
+          ],
+          [
+            "excelente",
+            "genial",
+            "buenisimo",
+            "muy bueno",
+            "estupendo"
+          ]
+        ],
+        "modelEs": "En mi opinión, estuvo excelente."
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-guion",
+    "kind": "word",
+    "es": "el guion",
+    "fr": "le scénario",
+    "accept": [
+      "el guión"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "La película es bonita, pero creo que el ___ es flojo.",
+        "fr": "Le film est beau, mais je crois que le scénario est faible.",
+        "answer": "guion",
+        "accept": [
+          "guión"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pour moi, le scénario est la partie la plus importante.",
+        "es": "Para mí, el guion es la parte más importante.",
+        "accept": [
+          "Para mí, el guion es lo más importante.",
+          "Para mí, el guión es la parte más importante."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "La película tiene unas imágenes preciosas, ¿verdad?",
+        "promptFr": "Dis que oui, mais qu’il te semble que le scénario est un peu lent.",
+        "keywords": [
+          [
+            "me parece que",
+            "creo que",
+            "pienso que",
+            "para mi",
+            "en mi opinion"
+          ],
+          [
+            "guion",
+            "historia"
+          ],
+          [
+            "lento",
+            "lenta"
+          ]
+        ],
+        "modelEs": "Sí, pero me parece que el guion es un poco lento."
+      }
+    ]
+  },
+  {
+    "id": "donostia:la-taquilla",
+    "kind": "word",
+    "es": "la taquilla",
+    "fr": "le guichet (de cinéma, de théâtre)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Las entradas se compran en la ___ del cine.",
+        "fr": "Les billets s’achètent au guichet du cinéma.",
+        "answer": "taquilla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y avait une longue queue devant le guichet.",
+        "es": "Había una cola larga delante de la taquilla.",
+        "accept": [
+          "Había una larga cola delante de la taquilla.",
+          "Había mucha cola delante de la taquilla."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde compramos las entradas? ¿En la taquilla?",
+        "promptFr": "Dis que tu crois qu’il vaut mieux les acheter sur internet.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que"
+          ],
+          [
+            "mejor"
+          ],
+          [
+            "internet",
+            "en linea",
+            "online",
+            "la web"
+          ]
+        ],
+        "modelEs": "Creo que es mejor comprarlas por internet."
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-estreno",
+    "kind": "word",
+    "es": "el estreno",
+    "fr": "la première (d’un film, d’une pièce)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ de la película es el viernes en el Kursaal.",
+        "fr": "La première du film a lieu vendredi au Kursaal.",
+        "answer": "estreno"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous sommes allés à la première avec des amis.",
+        "es": "Fuimos al estreno con unos amigos.",
+        "accept": [
+          "Hemos ido al estreno con unos amigos.",
+          "Fuimos al estreno con amigos.",
+          "Hemos ido al estreno con amigos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Fuiste al estreno ayer?",
+        "promptFr": "Dis que oui, et que l’ambiance t’a semblé incroyable.",
+        "keywords": [
+          [
+            "me parecio",
+            "me ha parecido",
+            "fue",
+            "estuvo"
+          ],
+          [
+            "increible",
+            "alucinante",
+            "genial"
+          ]
+        ],
+        "modelEs": "Sí, y el ambiente me pareció increíble."
+      }
+    ]
+  },
+  {
+    "id": "donostia:la-pantalla",
+    "kind": "word",
+    "es": "la pantalla",
+    "fr": "l’écran",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Creo que los niños pasan demasiado tiempo delante de la ___.",
+        "fr": "Je crois que les enfants passent trop de temps devant l’écran.",
+        "answer": "pantalla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le soir, j’essaie d’éviter les écrans.",
+        "es": "Por la noche intento evitar las pantallas.",
+        "accept": [
+          "Por las noches intento evitar las pantallas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mi hijo está todo el día con el móvil.",
+        "promptFr": "Dis que tu penses que c’est trop, et qu’il faut limiter les écrans.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que",
+            "me parece"
+          ],
+          [
+            "demasiado"
+          ],
+          [
+            "limitar",
+            "menos pantallas",
+            "menos tiempo"
+          ]
+        ],
+        "modelEs": "Pienso que es demasiado, hay que limitar las pantallas."
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-pintxo",
+    "kind": "word",
+    "es": "el pintxo",
+    "fr": "le pintxo (petite bouchée basque)",
+    "accept": [
+      "el pincho"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "En la Parte Vieja, cada bar tiene su ___ especial.",
+        "fr": "Dans la vieille ville, chaque bar a son pintxo spécial.",
+        "answer": "pintxo",
+        "accept": [
+          "pincho"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À mon avis, les pintxos de ce bar sont les meilleurs.",
+        "es": "En mi opinión, los pintxos de este bar son los mejores.",
+        "accept": [
+          "En mi opinión, los pinchos de este bar son los mejores.",
+          "Para mí, los pintxos de este bar son los mejores.",
+          "Creo que los pintxos de este bar son los mejores."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué pintxo me recomiendas?",
+        "promptFr": "Dis que tu crois que le meilleur, c’est celui aux champignons.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que",
+            "para mi",
+            "en mi opinion"
+          ],
+          [
+            "setas",
+            "champinones",
+            "hongos"
+          ]
+        ],
+        "modelEs": "Creo que el mejor es el de setas."
+      }
+    ]
+  },
+  {
+    "id": "donostia:la-barra",
+    "kind": "word",
+    "es": "la barra",
+    "fr": "le comptoir, le bar",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Aquí la gente come de pie en la ___.",
+        "fr": "Ici, les gens mangent debout au comptoir.",
+        "answer": "barra"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je préfère manger au comptoir : il y a plus d’ambiance.",
+        "es": "Prefiero comer en la barra: hay más ambiente.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Nos sentamos en una mesa o en la barra?",
+        "promptFr": "Dis que pour toi, le comptoir, c’est mieux.",
+        "keywords": [
+          [
+            "barra"
+          ],
+          [
+            "mejor",
+            "prefiero"
+          ]
+        ],
+        "modelEs": "Para mí, mejor en la barra."
+      }
+    ]
+  },
+  {
+    "id": "donostia:la-gastronomia",
+    "kind": "word",
+    "es": "la gastronomía",
+    "fr": "la gastronomie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mucha gente viene a San Sebastián por su ___.",
+        "fr": "Beaucoup de gens viennent à Saint-Sébastien pour sa gastronomie.",
+        "answer": "gastronomía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je pense que la gastronomie basque est la meilleure d’Espagne.",
+        "es": "Pienso que la gastronomía vasca es la mejor de España.",
+        "accept": [
+          "Creo que la gastronomía vasca es la mejor de España."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué es lo que más te gusta de esta ciudad?",
+        "promptFr": "Dis que c’est la gastronomie, sans aucun doute.",
+        "keywords": [
+          [
+            "gastronomia",
+            "comida"
+          ],
+          [
+            "sin duda",
+            "sin ninguna duda"
+          ]
+        ],
+        "modelEs": "La gastronomía, sin duda."
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-turismo",
+    "kind": "word",
+    "es": "el turismo",
+    "fr": "le tourisme",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ trae dinero, pero también problemas.",
+        "fr": "Le tourisme apporte de l’argent, mais aussi des problèmes.",
+        "answer": "turismo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "D’un côté, le tourisme aide le commerce ; de l’autre, il fait monter les prix.",
+        "es": "Por un lado, el turismo ayuda al comercio; por otro, hace subir los precios.",
+        "accept": [
+          "Por un lado, el turismo ayuda al comercio; por otro, sube los precios."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Crees que hay demasiado turismo en la ciudad?",
+        "promptFr": "Dis que oui, tu crois qu’il y a trop de touristes en été.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que"
+          ],
+          [
+            "demasiados turistas",
+            "demasiado turismo",
+            "muchos turistas"
+          ],
+          [
+            "verano"
+          ]
+        ],
+        "modelEs": "Sí, creo que hay demasiados turistas en verano."
+      }
+    ]
+  },
+  {
+    "id": "donostia:masificado",
+    "kind": "word",
+    "es": "masificado",
+    "fr": "bondé, envahi (par la foule)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En agosto, la playa de la Concha está ___.",
+        "fr": "En août, la plage de la Concha est bondée.",
+        "answer": "masificada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il me semble que le centre est trop envahi par les touristes.",
+        "es": "Me parece que el centro está demasiado masificado.",
+        "accept": [
+          "Creo que el centro está demasiado masificado."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te parece la Parte Vieja en verano?",
+        "promptFr": "Dis qu’à ton avis, elle est trop bondée.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que",
+            "para mi",
+            "en mi opinion"
+          ],
+          [
+            "masificada",
+            "llena de gente",
+            "demasiada gente",
+            "masificado"
+          ]
+        ],
+        "modelEs": "En mi opinión, está demasiado masificada."
+      }
+    ]
+  },
+  {
+    "id": "donostia:la-vivienda",
+    "kind": "word",
+    "es": "la vivienda",
+    "fr": "le logement (en général)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "El precio de la ___ es el gran problema de la ciudad.",
+        "fr": "Le prix du logement est le grand problème de la ville.",
+        "answer": "vivienda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les jeunes ont du mal à trouver un logement.",
+        "es": "A los jóvenes les cuesta encontrar vivienda.",
+        "accept": [
+          "A los jóvenes les cuesta encontrar una vivienda.",
+          "Los jóvenes tienen problemas para encontrar vivienda."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Los pisos turísticos suben el precio de la vivienda.",
+        "promptFr": "Dis que tu es d’accord : c’est un problème sérieux.",
+        "keywords": [
+          [
+            "estoy de acuerdo",
+            "tienes razon",
+            "es verdad"
+          ],
+          [
+            "problema"
+          ]
+        ],
+        "modelEs": "Estoy de acuerdo, es un problema serio."
+      }
+    ]
+  },
+  {
+    "id": "donostia:cada-vez-mas",
+    "kind": "phrase",
+    "es": "cada vez más",
+    "fr": "de plus en plus",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hay ___ vez más pisos turísticos en el centro.",
+        "fr": "Il y a de plus en plus d’appartements touristiques dans le centre.",
+        "answer": "cada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je crois que les gens lisent de moins en moins.",
+        "es": "Creo que la gente lee cada vez menos.",
+        "accept": [
+          "Pienso que la gente lee cada vez menos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el barrio? ¿Ha cambiado mucho?",
+        "promptFr": "Dis que oui : il y a de plus en plus de touristes.",
+        "keywords": [
+          [
+            "cada vez mas"
+          ],
+          [
+            "turistas",
+            "turismo"
+          ]
+        ],
+        "modelEs": "Sí, hay cada vez más turistas."
+      }
+    ]
+  },
+  {
+    "id": "donostia:las-redes-sociales",
+    "kind": "word",
+    "es": "las redes sociales",
+    "fr": "les réseaux sociaux",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Me parece que las ___ sociales nos quitan mucho tiempo.",
+        "fr": "Il me semble que les réseaux sociaux nous prennent beaucoup de temps.",
+        "answer": "redes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je pense que les réseaux sociaux ont des avantages et des inconvénients.",
+        "es": "Pienso que las redes sociales tienen ventajas e inconvenientes.",
+        "accept": [
+          "Creo que las redes sociales tienen ventajas e inconvenientes.",
+          "Pienso que las redes sociales tienen ventajas y desventajas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Usas mucho las redes sociales?",
+        "promptFr": "Dis que non, et que tu crois qu’elles sont une perte de temps.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que",
+            "me parecen"
+          ],
+          [
+            "perdida de tiempo"
+          ]
+        ],
+        "modelEs": "No, creo que son una pérdida de tiempo."
+      }
+    ]
+  },
+  {
+    "id": "donostia:enganchado",
+    "kind": "word",
+    "es": "enganchado",
+    "fr": "accro",
+    "accept": [
+      "enganchada"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi hermano está ___ al móvil todo el día.",
+        "fr": "Mon frère est accro à son portable toute la journée.",
+        "answer": "enganchado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je crois que beaucoup de jeunes sont accros aux jeux vidéo.",
+        "es": "Creo que muchos jóvenes están enganchados a los videojuegos.",
+        "accept": [
+          "Pienso que muchos jóvenes están enganchados a los videojuegos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No puedo dejar de mirar el móvil.",
+        "promptFr": "Dis-lui en riant que tu crois qu’il est accro.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que"
+          ],
+          [
+            "enganchado",
+            "enganchada"
+          ]
+        ],
+        "modelEs": "¡Creo que estás enganchado!"
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-debate",
+    "kind": "word",
+    "es": "el debate",
+    "fr": "le débat",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Ayer vimos un ___ en la tele sobre el turismo.",
+        "fr": "Hier, nous avons regardé un débat à la télé sur le tourisme.",
+        "answer": "debate"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le débat était intéressant, mais un peu long.",
+        "es": "El debate fue interesante, pero un poco largo.",
+        "accept": [
+          "El debate era interesante, pero un poco largo.",
+          "El debate ha sido interesante, pero un poco largo."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-inconveniente",
+    "kind": "word",
+    "es": "el inconveniente",
+    "fr": "l’inconvénient",
+    "accept": [
+      "la desventaja"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El único ___ es el precio.",
+        "fr": "Le seul inconvénient, c’est le prix.",
+        "answer": "inconveniente"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pour moi, le plus grand inconvénient, c’est la pluie.",
+        "es": "Para mí, el mayor inconveniente es la lluvia.",
+        "accept": [
+          "Para mí, el inconveniente más grande es la lluvia.",
+          "Para mí, la mayor desventaja es la lluvia."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué es lo peor de vivir aquí?",
+        "promptFr": "Dis que l’inconvénient, ce sont les prix : tout est très cher.",
+        "keywords": [
+          [
+            "inconveniente",
+            "desventaja",
+            "lo peor"
+          ],
+          [
+            "precios",
+            "caro",
+            "carisimo",
+            "caros",
+            "cara"
+          ]
+        ],
+        "modelEs": "El inconveniente son los precios: todo es muy caro."
+      }
+    ]
+  },
+  {
+    "id": "donostia:polemico",
+    "kind": "word",
+    "es": "polémico",
+    "fr": "controversé, polémique",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es un tema muy ___: cada uno tiene su opinión.",
+        "fr": "C’est un sujet très controversé : chacun a son avis.",
+        "answer": "polémico"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le film a une fin très controversée.",
+        "es": "La película tiene un final muy polémico.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has visto esa película? Mucha gente la odia.",
+        "promptFr": "Dis qu’elle est controversée, mais que toi, tu l’as aimée.",
+        "keywords": [
+          [
+            "polemica"
+          ],
+          [
+            "me ha gustado",
+            "me gusto",
+            "me encanto",
+            "me ha encantado"
+          ]
+        ],
+        "modelEs": "Es polémica, pero a mí me ha gustado."
+      }
+    ]
+  },
+  {
+    "id": "donostia:emocionante",
+    "kind": "word",
+    "es": "emocionante",
+    "fr": "palpitant, émouvant",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El final de la película es muy ___.",
+        "fr": "La fin du film est palpitante.",
+        "answer": "emocionante"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je crois que c’est le film le plus palpitant du festival.",
+        "es": "Creo que es la película más emocionante del festival.",
+        "accept": [
+          "Pienso que es la película más emocionante del festival."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal el partido de la Real ayer?",
+        "promptFr": "Dis qu’il t’a semblé très palpitant.",
+        "keywords": [
+          [
+            "me parecio",
+            "me ha parecido",
+            "fue",
+            "ha sido",
+            "estuvo"
+          ],
+          [
+            "emocionante"
+          ]
+        ],
+        "modelEs": "Me pareció muy emocionante."
+      }
+    ]
+  },
+  {
+    "id": "donostia:merecer-la-pena",
+    "kind": "phrase",
+    "es": "merecer la pena",
+    "fr": "valoir la peine",
+    "accept": [
+      "valer la pena"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Creo que la exposición ___ la pena.",
+        "fr": "Je crois que l’exposition vaut la peine.",
+        "answer": "merece",
+        "accept": [
+          "vale"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le voyage en vaut vraiment la peine.",
+        "es": "El viaje merece mucho la pena.",
+        "accept": [
+          "El viaje vale mucho la pena.",
+          "El viaje merece realmente la pena.",
+          "El viaje de verdad merece la pena."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vale la pena subir al monte Igueldo?",
+        "promptFr": "Dis que oui : tu crois que ça vaut la peine pour la vue.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que"
+          ],
+          [
+            "merece la pena",
+            "vale la pena"
+          ],
+          [
+            "vistas",
+            "vista"
+          ]
+        ],
+        "modelEs": "Sí, creo que merece la pena por las vistas."
+      }
+    ]
+  },
+  {
+    "id": "donostia:creo-que",
+    "kind": "phrase",
+    "es": "creo que",
+    "fr": "je crois que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Yo ___ que esta película va a ganar el premio.",
+        "fr": "Je crois que ce film va gagner le prix.",
+        "answer": "creo",
+        "accept": [
+          "pienso"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je crois que tu as raison.",
+        "es": "Creo que tienes razón.",
+        "accept": [
+          "Pienso que tienes razón."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Va a llover mañana?",
+        "promptFr": "Dis que tu crois que oui.",
+        "keywords": [
+          [
+            "creo que si",
+            "pienso que si",
+            "me parece que si"
+          ]
+        ],
+        "modelEs": "Creo que sí."
+      }
+    ]
+  },
+  {
+    "id": "donostia:pienso-que",
+    "kind": "phrase",
+    "es": "pienso que",
+    "fr": "je pense que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Yo ___ que la ciudad es más bonita en invierno.",
+        "fr": "Je pense que la ville est plus jolie en hiver.",
+        "answer": "pienso",
+        "accept": [
+          "creo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je pense que le centre est trop cher pour vivre.",
+        "es": "Pienso que el centro es demasiado caro para vivir.",
+        "accept": [
+          "Creo que el centro es demasiado caro para vivir."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué piensas del nuevo museo?",
+        "promptFr": "Dis que tu penses qu’il est très moderne, mais un peu froid.",
+        "keywords": [
+          [
+            "pienso que",
+            "creo que",
+            "me parece",
+            "para mi",
+            "en mi opinion"
+          ],
+          [
+            "moderno"
+          ],
+          [
+            "frio"
+          ]
+        ],
+        "modelEs": "Pienso que es muy moderno, pero un poco frío."
+      }
+    ]
+  },
+  {
+    "id": "donostia:me-parece-que",
+    "kind": "phrase",
+    "es": "me parece que",
+    "fr": "il me semble que, je trouve que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me ___ que el bar está cerrado hoy.",
+        "fr": "Il me semble que le bar est fermé aujourd’hui.",
+        "answer": "parece"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il me semble que ce restaurant est plus cher qu’avant.",
+        "es": "Me parece que este restaurante es más caro que antes.",
+        "accept": [
+          "Creo que este restaurante es más caro que antes."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Está abierto el museo los lunes?",
+        "promptFr": "Dis qu’il te semble que non.",
+        "keywords": [
+          [
+            "me parece que no",
+            "creo que no"
+          ]
+        ],
+        "modelEs": "Me parece que no."
+      }
+    ]
+  },
+  {
+    "id": "donostia:en-mi-opinion",
+    "kind": "phrase",
+    "es": "en mi opinión",
+    "fr": "à mon avis",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En mi ___, es la playa más bonita de España.",
+        "fr": "À mon avis, c’est la plus belle plage d’Espagne.",
+        "answer": "opinión"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À mon avis, la ville est plus jolie en automne.",
+        "es": "En mi opinión, la ciudad es más bonita en otoño.",
+        "accept": [
+          "En mi opinión, la ciudad es más bonita en el otoño."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuál es la mejor época para visitar San Sebastián?",
+        "promptFr": "Dis qu’à ton avis, c’est septembre, pendant le festival.",
+        "keywords": [
+          [
+            "en mi opinion",
+            "creo que",
+            "para mi",
+            "pienso que"
+          ],
+          [
+            "septiembre"
+          ],
+          [
+            "festival"
+          ]
+        ],
+        "modelEs": "En mi opinión, septiembre, durante el festival."
+      }
+    ]
+  },
+  {
+    "id": "donostia:estoy-de-acuerdo",
+    "kind": "phrase",
+    "es": "estoy de acuerdo",
+    "fr": "je suis d’accord",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estoy de ___ contigo: es demasiado caro.",
+        "fr": "Je suis d’accord avec toi : c’est trop cher.",
+        "answer": "acuerdo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis d’accord avec toi sur ce point.",
+        "es": "Estoy de acuerdo contigo en eso.",
+        "accept": [
+          "Estoy de acuerdo contigo en este punto.",
+          "En eso estoy de acuerdo contigo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Creo que el centro tiene que ser solo para peatones y bicis.",
+        "promptFr": "Dis que tu es d’accord avec lui.",
+        "keywords": [
+          [
+            "estoy de acuerdo",
+            "tienes razon"
+          ]
+        ],
+        "modelEs": "Estoy de acuerdo contigo."
+      }
+    ]
+  },
+  {
+    "id": "donostia:no-estoy-de-acuerdo",
+    "kind": "phrase",
+    "es": "no estoy de acuerdo",
+    "fr": "je ne suis pas d’accord",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Lo siento, pero ___ estoy de acuerdo.",
+        "fr": "Désolé, mais je ne suis pas d’accord.",
+        "answer": "no"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne suis pas d’accord avec mon frère.",
+        "es": "No estoy de acuerdo con mi hermano.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El cine español es muy aburrido.",
+        "promptFr": "Dis que tu n’es pas d’accord : il y a de très bons films.",
+        "keywords": [
+          [
+            "no estoy de acuerdo"
+          ],
+          [
+            "peliculas"
+          ]
+        ],
+        "modelEs": "No estoy de acuerdo, hay películas muy buenas."
+      }
+    ]
+  },
+  {
+    "id": "donostia:tienes-razon",
+    "kind": "phrase",
+    "es": "tienes razón",
+    "fr": "tu as raison",
+    "accept": [
+      "tiene razón"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tienes ___: el bar de la esquina es mejor.",
+        "fr": "Tu as raison : le bar du coin est meilleur.",
+        "answer": "razón"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu as raison, c’est trop tard pour aller au cinéma.",
+        "es": "Tienes razón, es demasiado tarde para ir al cine.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Este pintxo está mucho más rico que el otro.",
+        "promptFr": "Dis qu’il a raison.",
+        "keywords": [
+          [
+            "tienes razon",
+            "tiene razon",
+            "es verdad",
+            "estoy de acuerdo"
+          ]
+        ],
+        "modelEs": "Tienes razón."
+      }
+    ]
+  },
+  {
+    "id": "donostia:depende",
+    "kind": "word",
+    "es": "depende",
+    "fr": "ça dépend",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Te gusta el cine? Pues ___ de la película.",
+        "fr": "Tu aimes le cinéma ? Eh bien, ça dépend du film.",
+        "answer": "depende"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça dépend du jour : le lundi, c’est plus calme.",
+        "es": "Depende del día: los lunes son más tranquilos.",
+        "accept": [
+          "Depende del día: los lunes hay más tranquilidad."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Es caro comer en la Parte Vieja?",
+        "promptFr": "Dis que ça dépend du bar.",
+        "keywords": [
+          [
+            "depende"
+          ],
+          [
+            "bar",
+            "sitio"
+          ]
+        ],
+        "modelEs": "Depende del bar."
+      }
+    ]
+  },
+  {
+    "id": "donostia:por-un-lado-por-otro",
+    "kind": "phrase",
+    "es": "por un lado… por otro",
+    "fr": "d’un côté… de l’autre",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Por un lado es bonito; por ___, es muy caro.",
+        "fr": "D’un côté c’est joli ; de l’autre, c’est très cher.",
+        "answer": "otro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "D’un côté j’aime la ville, de l’autre il pleut beaucoup.",
+        "es": "Por un lado me gusta la ciudad, por otro llueve mucho.",
+        "accept": [
+          "Por un lado me gusta la ciudad; por otro, llueve mucho."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te gusta vivir aquí?",
+        "promptFr": "Dis que d’un côté oui, c’est magnifique, mais que de l’autre c’est très cher.",
+        "keywords": [
+          [
+            "por un lado"
+          ],
+          [
+            "por otro"
+          ],
+          [
+            "caro",
+            "carisimo"
+          ]
+        ],
+        "modelEs": "Por un lado sí, es precioso; por otro, es muy caro."
+      }
+    ]
+  },
+  {
+    "id": "donostia:que-opinas-de",
+    "kind": "phrase",
+    "es": "¿qué opinas de…?",
+    "fr": "qu’est-ce que tu penses de… ?",
+    "accept": [
+      "¿qué piensas de…?"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué ___ de la nueva película de Almodóvar?",
+        "fr": "Qu’est-ce que tu penses du nouveau film d’Almodóvar ?",
+        "answer": "opinas",
+        "accept": [
+          "piensas"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu’est-ce que vous pensez du festival, madame ?",
+        "es": "¿Qué opina usted del festival, señora?",
+        "accept": [
+          "¿Qué opina del festival, señora?",
+          "¿Qué piensa usted del festival, señora?",
+          "¿Qué piensa del festival, señora?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Acabo de ver la nueva serie de Netflix. ¡Qué final!",
+        "promptFr": "Demande-lui ce qu’il en a pensé.",
+        "keywords": [
+          [
+            "que opinas",
+            "que piensas",
+            "que te parece",
+            "que te ha parecido",
+            "que te parecio"
+          ]
+        ],
+        "modelEs": "¿Y qué te ha parecido?"
+      }
+    ]
+  },
+  {
+    "id": "donostia:que-te-parece",
+    "kind": "phrase",
+    "es": "¿qué te parece…?",
+    "fr": "qu’est-ce que tu penses de… ?, ça te dit… ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué te ___ si vamos al cine esta noche?",
+        "fr": "Qu’est-ce que tu dirais d’aller au cinéma ce soir ?",
+        "answer": "parece"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu’est-ce que tu penses de ce bar ?",
+        "es": "¿Qué te parece este bar?",
+        "accept": [
+          "¿Qué opinas de este bar?",
+          "¿Qué piensas de este bar?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te parece si cenamos en el puerto?",
+        "promptFr": "Dis que ça te semble une très bonne idée.",
+        "keywords": [
+          [
+            "me parece"
+          ],
+          [
+            "buena idea",
+            "idea muy buena",
+            "gran idea",
+            "genial",
+            "estupendo"
+          ]
+        ],
+        "modelEs": "Me parece una idea muy buena."
+      }
+    ]
+  },
+  {
+    "id": "donostia:me-parece-bien",
+    "kind": "phrase",
+    "es": "me parece bien",
+    "fr": "ça me va, je trouve ça bien",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Quedamos a las ocho? Me parece ___.",
+        "fr": "On se retrouve à huit heures ? Ça me va.",
+        "answer": "bien"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je trouve ça bien d’aller au cinéma ce soir.",
+        "es": "Me parece bien ir al cine esta noche.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos a tomar algo a la Parte Vieja?",
+        "promptFr": "Dis que ça te va.",
+        "keywords": [
+          [
+            "me parece bien",
+            "vale",
+            "genial",
+            "perfecto",
+            "de acuerdo"
+          ]
+        ],
+        "modelEs": "Vale, me parece bien."
+      }
+    ]
+  },
+  {
+    "id": "donostia:sin-duda",
+    "kind": "phrase",
+    "es": "sin duda",
+    "fr": "sans aucun doute",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es, sin ___, el mejor pintxo de la ciudad.",
+        "fr": "C’est, sans aucun doute, le meilleur pintxo de la ville.",
+        "answer": "duda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Sans aucun doute, la Concha est la plus belle plage.",
+        "es": "Sin duda, la Concha es la playa más bonita.",
+        "accept": [
+          "Sin ninguna duda, la Concha es la playa más bonita."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "donostia:es-verdad",
+    "kind": "phrase",
+    "es": "es verdad",
+    "fr": "c’est vrai",
+    "accept": [
+      "es cierto"
+    ],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es ___ que la ciudad es cara, pero merece la pena.",
+        "fr": "C’est vrai que la ville est chère, mais ça vaut la peine.",
+        "answer": "verdad"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "C’est vrai qu’ici les gens sont très aimables.",
+        "es": "Es verdad que aquí la gente es muy amable.",
+        "accept": [
+          "Es cierto que aquí la gente es muy amable.",
+          "Es verdad que la gente aquí es muy amable."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Aquí llueve mucho, ¿no?",
+        "promptFr": "Dis que c’est vrai, mais que c’est pour ça que tout est si vert.",
+        "keywords": [
+          [
+            "es verdad",
+            "es cierto",
+            "tienes razon"
+          ],
+          [
+            "verde"
+          ]
+        ],
+        "modelEs": "Es verdad, pero por eso todo está tan verde."
+      }
+    ]
+  },
+  {
+    "id": "donostia:desde-mi-punto-de-vista",
+    "kind": "phrase",
+    "es": "desde mi punto de vista",
+    "fr": "de mon point de vue",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Desde mi punto de ___, el tráfico es el mayor problema.",
+        "fr": "De mon point de vue, la circulation est le plus gros problème.",
+        "answer": "vista"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "De mon point de vue, le tourisme est positif.",
+        "es": "Desde mi punto de vista, el turismo es positivo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Es bueno el turismo para la ciudad?",
+        "promptFr": "Dis que de ton point de vue, oui, mais avec moins de touristes.",
+        "keywords": [
+          [
+            "desde mi punto de vista",
+            "en mi opinion",
+            "creo que",
+            "para mi",
+            "pienso que"
+          ],
+          [
+            "menos turistas",
+            "menos gente"
+          ]
+        ],
+        "modelEs": "Desde mi punto de vista, sí, pero con menos turistas."
+      }
+    ]
+  },
+  {
+    "id": "donostia:segun",
+    "kind": "word",
+    "es": "según",
+    "fr": "d’après, selon",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hay más turistas que nunca, ___ el periódico.",
+        "fr": "Il y a plus de touristes que jamais, d’après le journal.",
+        "answer": "según"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "D’après mon voisin, ce bar est le meilleur du quartier.",
+        "es": "Según mi vecino, este bar es el mejor del barrio.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde se comen los mejores pintxos?",
+        "promptFr": "Dis que, d’après ton ami, c’est dans la Parte Vieja.",
+        "keywords": [
+          [
+            "segun"
+          ],
+          [
+            "parte vieja"
+          ]
+        ],
+        "modelEs": "Según mi amigo, en la Parte Vieja."
+      }
+    ]
+  },
+  {
+    "id": "donostia:lo-que-pasa-es-que",
+    "kind": "phrase",
+    "es": "lo que pasa es que",
+    "fr": "le problème, c’est que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me encanta el cine; lo que ___ es que las entradas son caras.",
+        "fr": "J’adore le cinéma ; le problème, c’est que les billets sont chers.",
+        "answer": "pasa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux venir ; le problème, c’est que je travaille demain.",
+        "es": "Quiero ir; lo que pasa es que mañana trabajo.",
+        "accept": [
+          "Quiero ir, lo que pasa es que trabajo mañana.",
+          "Quiero ir; lo que pasa es que trabajo mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿No vienes al concierto esta noche?",
+        "promptFr": "Dis que tu en as envie, mais que le problème, c’est que tu es très fatigué.",
+        "keywords": [
+          [
+            "lo que pasa es que",
+            "el problema es que"
+          ],
+          [
+            "cansado",
+            "cansada"
+          ]
+        ],
+        "modelEs": "Me apetece, lo que pasa es que estoy muy cansado."
+      }
+    ]
+  },
+  {
+    "id": "donostia:a-mi-modo-de-ver",
+    "kind": "phrase",
+    "es": "a mi modo de ver",
+    "fr": "à mon sens, selon moi",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "A mi modo de ___, el festival es demasiado caro.",
+        "fr": "À mon sens, le festival est trop cher.",
+        "answer": "ver"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À mon sens, la ville est plus belle sans voitures.",
+        "es": "A mi modo de ver, la ciudad es más bonita sin coches.",
+        "accept": [
+          "En mi opinión, la ciudad es más bonita sin coches."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Crees que la película va a ganar la Concha de Oro?",
+        "promptFr": "Dis qu’à ton sens, oui : c’est la meilleure du festival.",
+        "keywords": [
+          [
+            "a mi modo de ver",
+            "en mi opinion",
+            "creo que",
+            "pienso que",
+            "para mi"
+          ],
+          [
+            "la mejor"
+          ]
+        ],
+        "modelEs": "A mi modo de ver, sí: es la mejor del festival."
+      }
+    ]
+  },
+  {
+    "id": "donostia:no-tengo-claro",
+    "kind": "phrase",
+    "es": "no tengo claro",
+    "fr": "je ne suis pas sûr, je ne sais pas trop",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No tengo ___ si me gustó la película.",
+        "fr": "Je ne sais pas trop si le film m’a plu.",
+        "answer": "claro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne sais pas trop si c’est une bonne idée.",
+        "es": "No tengo claro si es una buena idea.",
+        "accept": [
+          "No tengo nada claro si es una buena idea."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te mudarías al centro?",
+        "promptFr": "Dis que tu ne sais pas trop : c’est très cher.",
+        "keywords": [
+          [
+            "no tengo claro",
+            "no lo tengo claro",
+            "no se"
+          ],
+          [
+            "caro",
+            "carisimo"
+          ]
+        ],
+        "modelEs": "No lo tengo claro, es muy caro."
+      }
+    ]
+  },
+  {
+    "id": "donostia:estoy-a-favor",
+    "kind": "phrase",
+    "es": "estoy a favor",
+    "fr": "je suis pour",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion",
+      "debats"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estoy a ___ de cerrar el centro a los coches.",
+        "fr": "Je suis pour fermer le centre aux voitures.",
+        "answer": "favor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis pour plus de pistes cyclables en ville.",
+        "es": "Estoy a favor de más carriles bici en la ciudad.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué opinas de limitar los pisos turísticos?",
+        "promptFr": "Dis que tu es pour : les loyers sont trop chers.",
+        "keywords": [
+          [
+            "estoy a favor",
+            "me parece bien"
+          ],
+          [
+            "alquileres",
+            "alquiler",
+            "precios",
+            "caros"
+          ]
+        ],
+        "modelEs": "Estoy a favor, los alquileres están demasiado caros."
+      }
+    ]
+  },
+  {
+    "id": "donostia:estoy-en-contra",
+    "kind": "phrase",
+    "es": "estoy en contra",
+    "fr": "je suis contre",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion",
+      "debats"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estoy en ___ de construir más hoteles en la playa.",
+        "fr": "Je suis contre la construction de nouveaux hôtels sur la plage.",
+        "answer": "contra"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes voisins sont contre le nouveau parking.",
+        "es": "Mis vecinos están en contra del nuevo aparcamiento.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Quieren poner una tasa a los turistas. ¿Qué te parece?",
+        "promptFr": "Dis que tu es contre : à ton avis, ce n’est pas la solution.",
+        "keywords": [
+          [
+            "estoy en contra",
+            "no estoy de acuerdo"
+          ],
+          [
+            "solucion"
+          ]
+        ],
+        "modelEs": "Estoy en contra, creo que no es la solución."
+      }
+    ]
+  },
+  {
+    "id": "donostia:opino-que",
+    "kind": "phrase",
+    "es": "opino que",
+    "fr": "je pense que, j’estime que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "opinion"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Yo ___ que el cine vasco es muy original.",
+        "fr": "Je pense que le cinéma basque est très original.",
+        "answer": "opino",
+        "accept": [
+          "pienso",
+          "creo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon amie pense que le festival est trop long.",
+        "es": "Mi amiga opina que el festival es demasiado largo.",
+        "accept": [
+          "Mi amiga piensa que el festival es demasiado largo.",
+          "Mi amiga cree que el festival es demasiado largo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y tú qué opinas de los precios de los pintxos?",
+        "promptFr": "Dis que tu penses qu’ils sont un peu chers, mais délicieux.",
+        "keywords": [
+          [
+            "opino que",
+            "creo que",
+            "pienso que",
+            "me parece que",
+            "me parecen"
+          ],
+          [
+            "caros"
+          ],
+          [
+            "buenisimos",
+            "riquisimos",
+            "deliciosos",
+            "muy ricos",
+            "muy buenos"
+          ]
+        ],
+        "modelEs": "Opino que son un poco caros, pero buenísimos."
+      }
+    ]
+  },
+  {
+    "id": "donostia:la-cartelera",
+    "kind": "word",
+    "es": "la cartelera",
+    "fr": "le programme (des films, des spectacles)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "¿Has mirado la ___? Hay una película francesa esta noche.",
+        "fr": "Tu as regardé le programme ? Il y a un film français ce soir.",
+        "answer": "cartelera"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette semaine, le programme des cinémas est très intéressant.",
+        "es": "Esta semana la cartelera de cine es muy interesante.",
+        "accept": [
+          "Esta semana, la cartelera es muy interesante."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué película vamos a ver esta noche?",
+        "promptFr": "Dis que tu ne sais pas, et que tu vas regarder le programme.",
+        "keywords": [
+          [
+            "cartelera"
+          ]
+        ],
+        "modelEs": "No sé, voy a mirar la cartelera."
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-documental",
+    "kind": "word",
+    "es": "el documental",
+    "fr": "le documentaire",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Anoche vimos un ___ sobre la cocina vasca.",
+        "fr": "Hier soir, nous avons regardé un documentaire sur la cuisine basque.",
+        "answer": "documental"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je trouve que les documentaires sont plus intéressants que les séries.",
+        "es": "Me parece que los documentales son más interesantes que las series.",
+        "accept": [
+          "Creo que los documentales son más interesantes que las series."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te gustó el documental sobre el mar?",
+        "promptFr": "Dis que oui, tu l’as trouvé très intéressant.",
+        "keywords": [
+          [
+            "me parecio",
+            "me ha parecido",
+            "me gusto",
+            "me ha gustado"
+          ],
+          [
+            "interesante",
+            "interesantisimo"
+          ]
+        ],
+        "modelEs": "Sí, me pareció muy interesante."
+      }
+    ]
+  },
+  {
+    "id": "donostia:la-exposicion",
+    "kind": "word",
+    "es": "la exposición",
+    "fr": "l’exposition",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "culture"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ de fotografía del museo San Telmo es gratis.",
+        "fr": "L’exposition de photographie du musée San Telmo est gratuite.",
+        "answer": "exposición"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À mon avis, l’exposition est trop petite.",
+        "es": "En mi opinión, la exposición es demasiado pequeña.",
+        "accept": [
+          "Para mí, la exposición es demasiado pequeña."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos a ver la exposición de Chillida?",
+        "promptFr": "Dis que ça te va, mais que tu crois qu’elle ferme à huit heures.",
+        "keywords": [
+          [
+            "me parece bien",
+            "vale",
+            "genial",
+            "perfecto"
+          ],
+          [
+            "creo que",
+            "me parece que"
+          ],
+          [
+            "ocho"
+          ]
+        ],
+        "modelEs": "Vale, pero creo que cierra a las ocho."
+      }
+    ]
+  },
+  {
+    "id": "donostia:el-carril-bici",
+    "kind": "word",
+    "es": "el carril bici",
+    "fr": "la piste cyclable",
+    "accept": [],
+    "level": "B1",
+    "stageId": "donostia",
+    "tags": [
+      "debats"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ bici va desde la playa hasta la universidad.",
+        "fr": "La piste cyclable va de la plage jusqu’à l’université.",
+        "answer": "carril"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je crois que la ville a besoin de plus de pistes cyclables.",
+        "es": "Creo que la ciudad necesita más carriles bici.",
+        "accept": [
+          "Pienso que la ciudad necesita más carriles bici."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Es fácil moverse en bici por aquí?",
+        "promptFr": "Dis que oui : il y a des pistes cyclables partout.",
+        "keywords": [
+          [
+            "carril bici",
+            "carriles bici"
+          ],
+          [
+            "por todas partes",
+            "en todas partes",
+            "por toda la ciudad",
+            "muchos"
+          ]
+        ],
+        "modelEs": "Sí, hay carriles bici por todas partes."
+      }
+    ]
+  }
+]
