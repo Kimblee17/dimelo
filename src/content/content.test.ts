@@ -9,6 +9,7 @@ import toledoJson from './items/toledo.json'
 import scenesJson from './scenes.json'
 import verbsJson from './verbs.json'
 import { THEME_LABELS } from './themes'
+import { normalizeEs } from './normalize'
 import type { Stage } from './types'
 
 const valid = {
@@ -250,9 +251,28 @@ describe('contenu livré — voyage (M5a)', () => {
     }
   })
 
+  it('saison 2 : aucun mot ne double un autre mot ou expression du socle (verbes à part)', () => {
+    const words = content.items.filter((i) => i.kind !== 'verb' && i.source === 'core')
+    const seen = new Map<string, string>()
+    for (const item of words) {
+      const key = normalizeEs(item.es)
+      const season = content.stages.find((s) => s.id === item.stageId)?.season
+      if (season === 2) expect(seen.get(key), `${item.id} double ${seen.get(key)}`).toBeUndefined()
+      seen.set(key, item.id)
+    }
+  })
+
+  it('saison 2 : 2 verbes B1 par étape, dont un pronominal et une locution conjugués avec leur suite', () => {
+    expect(content.verbsById.get('caerse')!.forms.indefinido[2]).toBe('se cayó')
+    expect(content.verbsById.get('echar-de-menos')!.forms.subjuntivo[0]).toBe('eche de menos')
+    expect(content.verbsById.get('conseguir')!.forms.subjuntivo[3]).toBe('consigamos')
+    expect(content.verbsById.get('enviar')!.forms.subjuntivo[3]).toBe('enviemos')
+    expect(content.verbsById.has('soler')).toBe(false)
+  })
+
   it('saison 2 : chaque étape qui a du contenu a 40 items B1 avec phrase à trous et phrase, 30 situations, 2 verbes, une mission', () => {
     const stages = content.stages.filter((s) => s.season === 2 && content.items.some((i) => i.stageId === s.id))
-    expect(stages.map((s) => s.id)).toContain('zaragoza')
+    expect(stages).toHaveLength(10)
     for (const stage of stages) {
       const items = content.items.filter((i) => i.stageId === stage.id && i.kind !== 'verb')
       expect(items.length, stage.id).toBeGreaterThanOrEqual(40)

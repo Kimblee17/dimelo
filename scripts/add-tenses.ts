@@ -2,6 +2,7 @@
  * Complète src/content/verbs.json avec les temps de la saison 2 qui manquent (imparfait, futur,
  * conditionnel, subjonctif présent), calculés par scripts/lib/tenses.ts. Un temps déjà présent
  * n'est jamais remplacé : une forme corrigée à la main reste telle quelle.
+ * Le script échoue sur un verbe que le générateur ne sait pas conjuguer (reír) : relire chaque nouveau verbe.
  * Usage : node scripts/add-tenses.ts
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -13,9 +14,11 @@ const verbs = JSON.parse(readFileSync(path, 'utf8')) as RawVerb[]
 
 let added = 0
 for (const verb of verbs) {
+  const missing = B1_TENSE_LIST.filter((tense) => !verb.forms[tense])
+  if (missing.length === 0) continue
+  // Lève une erreur sur un verbe hors des règles du générateur (reír) : l'écrire à la main.
   const computed = b1Forms(verb.infinitive, verb.forms.presente[0])
-  for (const tense of B1_TENSE_LIST) {
-    if (verb.forms[tense]) continue
+  for (const tense of missing) {
     verb.forms[tense] = computed[tense]
     added++
   }

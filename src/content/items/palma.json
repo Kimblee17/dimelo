@@ -1,0 +1,2124 @@
+[
+  {
+    "id": "palma:me-gustaria",
+    "kind": "phrase",
+    "es": "me gustaría",
+    "fr": "j’aimerais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me ___ vivir cerca del mar.",
+        "fr": "J’aimerais vivre près de la mer.",
+        "answer": "gustaría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’aimerais passer l’été à Majorque.",
+        "es": "Me gustaría pasar el verano en Mallorca.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué harías con un mes de vacaciones?",
+        "promptFr": "Dis que tu aimerais faire le tour des îles Baléares.",
+        "keywords": [
+          [
+            "me gustaria",
+            "me encantaria",
+            "haria",
+            "querria",
+            "recorreria",
+            "visitaria"
+          ],
+          [
+            "islas",
+            "baleares"
+          ]
+        ],
+        "modelEs": "Me gustaría recorrer las islas Baleares."
+      }
+    ]
+  },
+  {
+    "id": "palma:te-gustaria",
+    "kind": "phrase",
+    "es": "¿te gustaría…?",
+    "fr": "ça te plairait de… ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Te ___ venir conmigo a Menorca?",
+        "fr": "Ça te plairait de venir avec moi à Minorque ?",
+        "answer": "gustaría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Vous aimeriez visiter la cathédrale, madame ?",
+        "es": "¿Le gustaría visitar la catedral, señora?",
+        "accept": [
+          "¿A usted le gustaría visitar la catedral, señora?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Este fin de semana no tengo planes.",
+        "promptFr": "Demande-lui s’il aimerait aller à la plage avec toi.",
+        "keywords": [
+          [
+            "te gustaria",
+            "te apetece",
+            "quieres",
+            "te apeteceria"
+          ],
+          [
+            "playa"
+          ]
+        ],
+        "modelEs": "¿Te gustaría ir a la playa conmigo?"
+      }
+    ]
+  },
+  {
+    "id": "palma:me-encantaria",
+    "kind": "phrase",
+    "es": "me encantaría",
+    "fr": "j’adorerais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me ___ ir, pero tengo que trabajar.",
+        "fr": "J’adorerais y aller, mais je dois travailler.",
+        "answer": "encantaría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’adorerais passer un an sur une île.",
+        "es": "Me encantaría pasar un año en una isla.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te vienes a cenar a casa el sábado?",
+        "promptFr": "Dis que tu adorerais.",
+        "keywords": [
+          [
+            "me encantaria",
+            "me gustaria mucho"
+          ]
+        ],
+        "modelEs": "¡Me encantaría!"
+      }
+    ]
+  },
+  {
+    "id": "palma:preferiria",
+    "kind": "word",
+    "es": "preferiría",
+    "fr": "je préférerais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy ___ quedarme en casa: estoy cansado.",
+        "fr": "Aujourd’hui, je préférerais rester à la maison : je suis fatigué.",
+        "answer": "preferiría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je préférerais un hôtel plus calme, loin du centre.",
+        "es": "Preferiría un hotel más tranquilo, lejos del centro.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos en coche o en bici?",
+        "promptFr": "Dis que tu préférerais y aller à vélo.",
+        "keywords": [
+          [
+            "preferiria",
+            "prefiero",
+            "mejor"
+          ],
+          [
+            "bici",
+            "bicicleta"
+          ]
+        ],
+        "modelEs": "Preferiría ir en bici."
+      }
+    ]
+  },
+  {
+    "id": "palma:querria",
+    "kind": "word",
+    "es": "querría",
+    "fr": "je voudrais",
+    "accept": [
+      "quería"
+    ],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "politesse"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Buenos días, ___ reservar una mesa para cuatro.",
+        "fr": "Bonjour, je voudrais réserver une table pour quatre.",
+        "answer": "querría",
+        "accept": [
+          "quería"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je voudrais une chambre avec vue sur la mer.",
+        "es": "Querría una habitación con vistas al mar.",
+        "accept": [
+          "Quería una habitación con vistas al mar.",
+          "Me gustaría una habitación con vistas al mar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hotel Almudaina, buenas tardes.",
+        "promptFr": "Dis poliment que tu voudrais une chambre pour deux nuits.",
+        "keywords": [
+          [
+            "querria",
+            "queria",
+            "me gustaria"
+          ],
+          [
+            "habitacion"
+          ],
+          [
+            "dos noches"
+          ]
+        ],
+        "modelEs": "Buenas tardes, querría una habitación para dos noches."
+      }
+    ]
+  },
+  {
+    "id": "palma:podrias",
+    "kind": "word",
+    "es": "¿podrías…?",
+    "fr": "tu pourrais… ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "politesse"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Oye, ¿___ ayudarme con la maleta?",
+        "fr": "Dis, tu pourrais m’aider avec la valise ?",
+        "answer": "podrías"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu pourrais parler un peu plus lentement ?",
+        "es": "¿Podrías hablar un poco más despacio?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Voy al supermercado, ¿necesitas algo?",
+        "promptFr": "Demande-lui s’il pourrait t’acheter du pain.",
+        "keywords": [
+          [
+            "podrias",
+            "puedes"
+          ],
+          [
+            "pan"
+          ]
+        ],
+        "modelEs": "Sí, ¿podrías comprarme pan?"
+      }
+    ]
+  },
+  {
+    "id": "palma:podria-usted",
+    "kind": "word",
+    "es": "¿podría…?",
+    "fr": "pourriez-vous… ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "politesse"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Perdone, ¿___ decirme dónde está la parada del autobús?",
+        "fr": "Excusez-moi, pourriez-vous me dire où est l’arrêt de bus ?",
+        "answer": "podría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pourriez-vous m’apporter la carte, s’il vous plaît ?",
+        "es": "¿Podría traerme la carta, por favor?",
+        "accept": [
+          "¿Me podría traer la carta, por favor?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Recepción, ¿qué desea?",
+        "promptFr": "Demande poliment si on pourrait te changer de chambre.",
+        "keywords": [
+          [
+            "podria",
+            "puede"
+          ],
+          [
+            "cambiar",
+            "cambiarme"
+          ],
+          [
+            "habitacion"
+          ]
+        ],
+        "modelEs": "¿Podría cambiarme de habitación, por favor?"
+      }
+    ]
+  },
+  {
+    "id": "palma:te-importaria",
+    "kind": "phrase",
+    "es": "¿te importaría…?",
+    "fr": "ça t’embêterait de… ?",
+    "accept": [
+      "¿le importaría…?"
+    ],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "politesse"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Te ___ cerrar la ventana? Hace frío.",
+        "fr": "Ça t’embêterait de fermer la fenêtre ? Il fait froid.",
+        "answer": "importaría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça vous dérangerait de nous prendre en photo ?",
+        "es": "¿Le importaría hacernos una foto?",
+        "accept": [
+          "¿Le importaría sacarnos una foto?",
+          "¿Te importaría hacernos una foto?",
+          "¿Te importaría sacarnos una foto?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hola, ¿te ayudo en algo?",
+        "promptFr": "Demande-lui si ça l’embêterait de surveiller ton sac un moment.",
+        "keywords": [
+          [
+            "te importaria",
+            "te importa",
+            "podrias"
+          ],
+          [
+            "mochila",
+            "bolso",
+            "bolsa"
+          ],
+          [
+            "momento",
+            "un rato"
+          ]
+        ],
+        "modelEs": "Sí, ¿te importaría vigilarme la mochila un momento?"
+      }
+    ]
+  },
+  {
+    "id": "palma:deberia",
+    "kind": "word",
+    "es": "debería",
+    "fr": "je devrais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estoy cansadísimo: ___ dormir más.",
+        "fr": "Je suis épuisé : je devrais dormir plus.",
+        "answer": "debería"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je devrais appeler mes parents plus souvent.",
+        "es": "Debería llamar a mis padres más a menudo.",
+        "accept": [
+          "Debería llamar más a menudo a mis padres.",
+          "Tendría que llamar a mis padres más a menudo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Siempre llegas tarde al trabajo.",
+        "promptFr": "Dis que c’est vrai, et que tu devrais te lever plus tôt.",
+        "keywords": [
+          [
+            "deberia",
+            "tendria que"
+          ],
+          [
+            "levantarme",
+            "levantar"
+          ],
+          [
+            "antes",
+            "mas temprano",
+            "pronto"
+          ]
+        ],
+        "modelEs": "Es verdad, debería levantarme antes."
+      }
+    ]
+  },
+  {
+    "id": "palma:deberias",
+    "kind": "word",
+    "es": "deberías",
+    "fr": "tu devrais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Tienes fiebre: ___ ir al médico.",
+        "fr": "Tu as de la fièvre : tu devrais aller chez le médecin.",
+        "answer": "deberías"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu devrais visiter Sóller, c’est un village magnifique.",
+        "es": "Deberías visitar Sóller, es un pueblo precioso.",
+        "accept": [
+          "Tendrías que visitar Sóller, es un pueblo precioso."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me duele mucho la espalda.",
+        "promptFr": "Dis-lui qu’il devrait se reposer un peu.",
+        "keywords": [
+          [
+            "deberias",
+            "tendrias que"
+          ],
+          [
+            "descansar"
+          ]
+        ],
+        "modelEs": "Deberías descansar un poco."
+      }
+    ]
+  },
+  {
+    "id": "palma:yo-que-tu",
+    "kind": "phrase",
+    "es": "yo que tú…",
+    "fr": "à ta place, je…",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Yo que ___, cogería el barco a Menorca.",
+        "fr": "À ta place, je prendrais le bateau pour Minorque.",
+        "answer": "tú",
+        "accept": [
+          "tu"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À ta place, je réserverais l’hôtel maintenant.",
+        "es": "Yo que tú, reservaría el hotel ahora.",
+        "accept": [
+          "Yo en tu lugar reservaría el hotel ahora.",
+          "En tu lugar, reservaría el hotel ahora.",
+          "Yo que tú, reservaría ya el hotel."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No sé si alquilar un coche o ir en autobús.",
+        "promptFr": "Dis qu’à sa place, tu louerais une voiture.",
+        "keywords": [
+          [
+            "yo que tu",
+            "en tu lugar",
+            "yo en tu lugar"
+          ],
+          [
+            "alquilaria",
+            "cogeria"
+          ],
+          [
+            "coche"
+          ]
+        ],
+        "modelEs": "Yo que tú, alquilaría un coche."
+      }
+    ]
+  },
+  {
+    "id": "palma:en-tu-lugar",
+    "kind": "phrase",
+    "es": "en tu lugar",
+    "fr": "à ta place",
+    "accept": [
+      "en su lugar"
+    ],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En tu ___, no aceptaría ese trabajo.",
+        "fr": "À ta place, je n’accepterais pas ce travail.",
+        "answer": "lugar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À votre place, je ne paierais pas autant.",
+        "es": "En su lugar, yo no pagaría tanto.",
+        "accept": [
+          "Yo en su lugar no pagaría tanto.",
+          "En tu lugar, yo no pagaría tanto.",
+          "Yo en tu lugar no pagaría tanto."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me han ofrecido un trabajo en Madrid, pero me encanta Palma.",
+        "promptFr": "Dis qu’à sa place, tu resterais à Palma.",
+        "keywords": [
+          [
+            "en tu lugar",
+            "yo que tu"
+          ],
+          [
+            "me quedaria"
+          ],
+          [
+            "palma",
+            "aqui"
+          ]
+        ],
+        "modelEs": "En tu lugar, me quedaría en Palma."
+      }
+    ]
+  },
+  {
+    "id": "palma:seria",
+    "kind": "word",
+    "es": "sería",
+    "fr": "ce serait",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Vivir en un velero ___ una aventura increíble.",
+        "fr": "Vivre sur un voilier serait une aventure incroyable.",
+        "answer": "sería"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce serait plus simple d’y aller en avion.",
+        "es": "Sería más fácil ir en avión.",
+        "accept": [
+          "Sería más sencillo ir en avión."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y si nos vamos a vivir al campo?",
+        "promptFr": "Dis que ce serait génial, mais très compliqué.",
+        "keywords": [
+          [
+            "seria"
+          ],
+          [
+            "genial",
+            "estupendo",
+            "fantastico",
+            "increible"
+          ],
+          [
+            "complicado",
+            "dificil"
+          ]
+        ],
+        "modelEs": "Sería genial, pero muy complicado."
+      }
+    ]
+  },
+  {
+    "id": "palma:tendria",
+    "kind": "word",
+    "es": "tendría",
+    "fr": "j’aurais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Con un trabajo en Palma, ___ más tiempo para mí.",
+        "fr": "Avec un travail à Palma, j’aurais plus de temps pour moi.",
+        "answer": "tendría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avec un jardin, nous aurions un chien.",
+        "es": "Con un jardín, tendríamos un perro.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué quieres trabajar desde casa?",
+        "promptFr": "Dis que tu aurais plus de temps pour ta famille.",
+        "keywords": [
+          [
+            "tendria"
+          ],
+          [
+            "tiempo"
+          ],
+          [
+            "familia"
+          ]
+        ],
+        "modelEs": "Porque tendría más tiempo para mi familia."
+      }
+    ]
+  },
+  {
+    "id": "palma:haria",
+    "kind": "word",
+    "es": "haría",
+    "fr": "je ferais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Con más tiempo, ___ deporte todos los días.",
+        "fr": "Avec plus de temps, je ferais du sport tous les jours.",
+        "answer": "haría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu’est-ce que tu ferais avec un an de vacances ?",
+        "es": "¿Qué harías con un año de vacaciones?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué harías con un día libre en Palma?",
+        "promptFr": "Dis que tu ferais une excursion en bateau.",
+        "keywords": [
+          [
+            "haria"
+          ],
+          [
+            "excursion",
+            "paseo"
+          ],
+          [
+            "barco"
+          ]
+        ],
+        "modelEs": "Haría una excursión en barco."
+      }
+    ]
+  },
+  {
+    "id": "palma:iria",
+    "kind": "word",
+    "es": "iría",
+    "fr": "j’irais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Con más dinero, ___ a Japón.",
+        "fr": "Avec plus d’argent, j’irais au Japon.",
+        "answer": "iría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Moi, j’irais à Ibiza en septembre : il y a moins de monde.",
+        "es": "Yo iría a Ibiza en septiembre: hay menos gente.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Adónde irías de vacaciones?",
+        "promptFr": "Dis que tu irais en Islande pour voir les aurores boréales.",
+        "keywords": [
+          [
+            "iria"
+          ],
+          [
+            "islandia"
+          ]
+        ],
+        "modelEs": "Iría a Islandia a ver las auroras boreales."
+      }
+    ]
+  },
+  {
+    "id": "palma:podria",
+    "kind": "word",
+    "es": "podría",
+    "fr": "je pourrais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Con un coche, ___ visitar toda la isla.",
+        "fr": "Avec une voiture, je pourrais visiter toute l’île.",
+        "answer": "podría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous pourrions dîner sur le port ce soir.",
+        "es": "Podríamos cenar en el puerto esta noche.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No sé qué hacer este domingo.",
+        "promptFr": "Propose-lui qu’on pourrait aller à la plage d’Es Trenc.",
+        "keywords": [
+          [
+            "podriamos",
+            "podemos",
+            "por que no"
+          ],
+          [
+            "playa",
+            "es trenc"
+          ]
+        ],
+        "modelEs": "Podríamos ir a la playa de Es Trenc."
+      }
+    ]
+  },
+  {
+    "id": "palma:lo-ideal-seria",
+    "kind": "phrase",
+    "es": "lo ideal sería",
+    "fr": "l’idéal serait",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Lo ___ sería trabajar solo cuatro días a la semana.",
+        "fr": "L’idéal serait de travailler seulement quatre jours par semaine.",
+        "answer": "ideal"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’idéal serait de partir tôt pour éviter la chaleur.",
+        "es": "Lo ideal sería salir temprano para evitar el calor.",
+        "accept": [
+          "Lo ideal sería salir pronto para evitar el calor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo es mejor visitar Mallorca?",
+        "promptFr": "Dis que l’idéal serait en mai ou en octobre.",
+        "keywords": [
+          [
+            "lo ideal seria",
+            "lo mejor seria",
+            "seria mejor"
+          ],
+          [
+            "mayo"
+          ],
+          [
+            "octubre"
+          ]
+        ],
+        "modelEs": "Lo ideal sería en mayo o en octubre."
+      }
+    ]
+  },
+  {
+    "id": "palma:no-estaria-mal",
+    "kind": "phrase",
+    "es": "no estaría mal",
+    "fr": "ce ne serait pas mal",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Un café ahora no ___ mal.",
+        "fr": "Un café maintenant, ce ne serait pas mal.",
+        "answer": "estaría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce ne serait pas mal d’avoir une maison à la campagne.",
+        "es": "No estaría mal tener una casa en el campo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y si alquilamos una casa en Deià este verano?",
+        "promptFr": "Dis que ce ne serait pas mal du tout.",
+        "keywords": [
+          [
+            "no estaria nada mal",
+            "no estaria mal",
+            "seria genial"
+          ]
+        ],
+        "modelEs": "¡No estaría nada mal!"
+      }
+    ]
+  },
+  {
+    "id": "palma:valdria-la-pena",
+    "kind": "phrase",
+    "es": "valdría la pena",
+    "fr": "ça vaudrait la peine",
+    "accept": [
+      "merecería la pena"
+    ],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Creo que ___ la pena ir a Cabrera.",
+        "fr": "Je crois que ça vaudrait la peine d’aller à Cabrera.",
+        "answer": "valdría",
+        "accept": [
+          "merecería"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça vaudrait la peine de rester une semaine de plus.",
+        "es": "Valdría la pena quedarse una semana más.",
+        "accept": [
+          "Merecería la pena quedarse una semana más."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Hay una excursión a la Serra de Tramuntana, pero es cara.",
+        "promptFr": "Dis que tu crois que ça vaudrait la peine.",
+        "keywords": [
+          [
+            "creo que",
+            "pienso que",
+            "me parece que"
+          ],
+          [
+            "valdria la pena",
+            "mereceria la pena",
+            "vale la pena",
+            "merece la pena"
+          ]
+        ],
+        "modelEs": "Creo que valdría la pena."
+      }
+    ]
+  },
+  {
+    "id": "palma:me-vendria-bien",
+    "kind": "phrase",
+    "es": "me vendría bien",
+    "fr": "ça me ferait du bien, ça m’arrangerait",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Una semana de vacaciones me ___ muy bien.",
+        "fr": "Une semaine de vacances me ferait beaucoup de bien.",
+        "answer": "vendría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Un peu de soleil nous ferait du bien.",
+        "es": "Un poco de sol nos vendría bien.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Pareces cansado. ¿Quieres un café?",
+        "promptFr": "Dis que oui, ça te ferait du bien.",
+        "keywords": [
+          [
+            "me vendria bien",
+            "me sentaria bien",
+            "me iria bien"
+          ]
+        ],
+        "modelEs": "Sí, me vendría bien."
+      }
+    ]
+  },
+  {
+    "id": "palma:dar-la-vuelta-al-mundo",
+    "kind": "phrase",
+    "es": "dar la vuelta al mundo",
+    "fr": "faire le tour du monde",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me encantaría dar la ___ al mundo en velero.",
+        "fr": "J’adorerais faire le tour du monde en voilier.",
+        "answer": "vuelta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avec plus de temps, je ferais le tour du monde.",
+        "es": "Con más tiempo, daría la vuelta al mundo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuál sería tu viaje ideal?",
+        "promptFr": "Dis que ce serait faire le tour du monde en train.",
+        "keywords": [
+          [
+            "vuelta al mundo"
+          ],
+          [
+            "tren"
+          ]
+        ],
+        "modelEs": "Dar la vuelta al mundo en tren."
+      }
+    ]
+  },
+  {
+    "id": "palma:el-velero",
+    "kind": "word",
+    "es": "el velero",
+    "fr": "le voilier",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Con un ___, podría visitar todas las calas.",
+        "fr": "Avec un voilier, je pourrais visiter toutes les criques.",
+        "answer": "velero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon oncle a un voilier dans le port de Palma.",
+        "es": "Mi tío tiene un velero en el puerto de Palma.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mi padre tiene un velero. ¿Te apetece salir a navegar el domingo?",
+        "promptFr": "Dis que tu adorerais, mais que tu as le mal de mer.",
+        "keywords": [
+          [
+            "me encantaria",
+            "me gustaria"
+          ],
+          [
+            "me mareo",
+            "mareo"
+          ]
+        ],
+        "modelEs": "Me encantaría, pero me mareo en los barcos."
+      }
+    ]
+  },
+  {
+    "id": "palma:la-cala",
+    "kind": "word",
+    "es": "la cala",
+    "fr": "la crique",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Esta ___ es pequeña, pero el agua es transparente.",
+        "fr": "Cette crique est petite, mais l’eau est transparente.",
+        "answer": "cala"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous pourrions nous baigner dans une crique demain.",
+        "es": "Mañana podríamos bañarnos en una cala.",
+        "accept": [
+          "Podríamos bañarnos en una cala mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos a la playa grande o a una cala?",
+        "promptFr": "Dis que tu préférerais une crique : il y aurait moins de monde.",
+        "keywords": [
+          [
+            "preferiria",
+            "prefiero",
+            "mejor"
+          ],
+          [
+            "cala"
+          ],
+          [
+            "menos gente"
+          ]
+        ],
+        "modelEs": "Preferiría una cala, habría menos gente."
+      }
+    ]
+  },
+  {
+    "id": "palma:el-ano-sabatico",
+    "kind": "word",
+    "es": "el año sabático",
+    "fr": "l’année sabbatique",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Me gustaría tomarme un año ___ para viajar.",
+        "fr": "J’aimerais prendre une année sabbatique pour voyager.",
+        "answer": "sabático"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avec une année sabbatique, j’apprendrais le japonais.",
+        "es": "Con un año sabático, aprendería japonés.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué harías con un año sabático?",
+        "promptFr": "Dis que tu voyagerais en Amérique du Sud.",
+        "keywords": [
+          [
+            "viajaria",
+            "iria",
+            "recorreria"
+          ],
+          [
+            "sudamerica",
+            "america del sur",
+            "latinoamerica"
+          ]
+        ],
+        "modelEs": "Viajaría por Sudamérica."
+      }
+    ]
+  },
+  {
+    "id": "palma:cambiar-de-vida",
+    "kind": "phrase",
+    "es": "cambiar de vida",
+    "fr": "changer de vie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "A veces me gustaría ___ de vida y vivir en el campo.",
+        "fr": "Parfois, j’aimerais changer de vie et vivre à la campagne.",
+        "answer": "cambiar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon amie a changé de vie : elle vit à Majorque.",
+        "es": "Mi amiga ha cambiado de vida: vive en Mallorca.",
+        "accept": [
+          "Mi amiga cambió de vida: vive en Mallorca.",
+          "Mi amiga ha cambiado de vida: ahora vive en Mallorca."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Estoy harto de la ciudad y del tráfico.",
+        "promptFr": "Demande-lui s’il aimerait changer de vie.",
+        "keywords": [
+          [
+            "te gustaria",
+            "quieres",
+            "querrias"
+          ],
+          [
+            "cambiar de vida"
+          ]
+        ],
+        "modelEs": "¿Te gustaría cambiar de vida?"
+      }
+    ]
+  },
+  {
+    "id": "palma:dejar-el-trabajo",
+    "kind": "phrase",
+    "es": "dejar el trabajo",
+    "fr": "quitter son travail",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Yo no ___ el trabajo: es demasiado arriesgado.",
+        "fr": "Moi, je ne quitterais pas mon travail : c’est trop risqué.",
+        "answer": "dejaría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma sœur aimerait quitter son travail pour voyager.",
+        "es": "A mi hermana le gustaría dejar el trabajo para viajar.",
+        "accept": [
+          "A mi hermana le gustaría dejar su trabajo para viajar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Estoy pensando en dejar el trabajo y abrir un bar.",
+        "promptFr": "Dis qu’à sa place, tu y réfléchirais bien d’abord.",
+        "keywords": [
+          [
+            "yo que tu",
+            "en tu lugar",
+            "yo en tu lugar"
+          ],
+          [
+            "pensaria"
+          ]
+        ],
+        "modelEs": "Yo que tú, lo pensaría bien primero."
+      }
+    ]
+  },
+  {
+    "id": "palma:los-ahorros",
+    "kind": "word",
+    "es": "los ahorros",
+    "fr": "les économies",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Con mis ___, podría viajar seis meses.",
+        "fr": "Avec mes économies, je pourrais voyager six mois.",
+        "answer": "ahorros"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai dépensé toutes mes économies pendant le voyage.",
+        "es": "Me gasté todos mis ahorros en el viaje.",
+        "accept": [
+          "Me he gastado todos mis ahorros en el viaje.",
+          "Gasté todos mis ahorros en el viaje.",
+          "He gastado todos mis ahorros en el viaje."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo vas a pagar el viaje?",
+        "promptFr": "Dis que tu vas le payer avec tes économies.",
+        "keywords": [
+          [
+            "ahorros"
+          ]
+        ],
+        "modelEs": "Lo voy a pagar con mis ahorros."
+      }
+    ]
+  },
+  {
+    "id": "palma:la-loteria",
+    "kind": "word",
+    "es": "la lotería",
+    "fr": "la loterie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Con el dinero de la ___, compraría una casa en Deià.",
+        "fr": "Avec l’argent de la loterie, j’achèterais une maison à Deià.",
+        "answer": "lotería"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne joue jamais à la loterie.",
+        "es": "Nunca juego a la lotería.",
+        "accept": [
+          "No juego nunca a la lotería."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué harías con el premio de la lotería?",
+        "promptFr": "Dis que tu en donnerais une partie à ta famille.",
+        "keywords": [
+          [
+            "daria"
+          ],
+          [
+            "familia"
+          ]
+        ],
+        "modelEs": "Daría una parte a mi familia."
+      }
+    ]
+  },
+  {
+    "id": "palma:jubilarse",
+    "kind": "word",
+    "es": "jubilarse",
+    "fr": "prendre sa retraite",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me gustaría ___ en Mallorca.",
+        "fr": "J’aimerais prendre ma retraite à Majorque.",
+        "answer": "jubilarme"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon père a pris sa retraite l’année dernière.",
+        "es": "Mi padre se jubiló el año pasado.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde vivirías de jubilado?",
+        "promptFr": "Dis que tu vivrais dans un village près de la mer.",
+        "keywords": [
+          [
+            "viviria",
+            "me gustaria vivir"
+          ],
+          [
+            "pueblo"
+          ],
+          [
+            "mar",
+            "playa",
+            "costa"
+          ]
+        ],
+        "modelEs": "Viviría en un pueblo cerca del mar."
+      }
+    ]
+  },
+  {
+    "id": "palma:aconsejar",
+    "kind": "word",
+    "es": "aconsejar",
+    "fr": "conseiller",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿Qué me ___ visitar en Palma?",
+        "fr": "Qu’est-ce que tu me conseilles de visiter à Palma ?",
+        "answer": "aconsejas",
+        "accept": [
+          "recomiendas"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le médecin m’a conseillé de marcher davantage.",
+        "es": "El médico me aconsejó caminar más.",
+        "accept": [
+          "El médico me ha aconsejado caminar más.",
+          "El médico me aconsejó andar más.",
+          "El médico me ha aconsejado andar más."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué me aconsejas para aprender español?",
+        "promptFr": "Dis-lui qu’il devrait regarder des séries en espagnol.",
+        "keywords": [
+          [
+            "deberias",
+            "tendrias que",
+            "yo que tu"
+          ],
+          [
+            "series"
+          ],
+          [
+            "espanol"
+          ]
+        ],
+        "modelEs": "Deberías ver series en español."
+      }
+    ]
+  },
+  {
+    "id": "palma:la-escapada",
+    "kind": "word",
+    "es": "la escapada",
+    "fr": "l’escapade, le petit voyage",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Una ___ de fin de semana a Sóller sería perfecta.",
+        "fr": "Une escapade d’un week-end à Sóller serait parfaite.",
+        "answer": "escapada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous avons fait une petite escapade à la montagne.",
+        "es": "Hicimos una pequeña escapada a la montaña.",
+        "accept": [
+          "Hemos hecho una pequeña escapada a la montaña.",
+          "Hicimos una escapada a la montaña."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo tres días libres en mayo.",
+        "promptFr": "Dis-lui qu’il pourrait faire une escapade à Minorque.",
+        "keywords": [
+          [
+            "podrias",
+            "deberias"
+          ],
+          [
+            "escapada",
+            "ir"
+          ],
+          [
+            "menorca"
+          ]
+        ],
+        "modelEs": "Podrías hacer una escapada a Menorca."
+      }
+    ]
+  },
+  {
+    "id": "palma:la-puesta-de-sol",
+    "kind": "word",
+    "es": "la puesta de sol",
+    "fr": "le coucher de soleil",
+    "accept": [
+      "el atardecer"
+    ],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ de sol desde la catedral es preciosa.",
+        "fr": "Le coucher de soleil depuis la cathédrale est magnifique.",
+        "answer": "puesta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’aimerais voir le coucher de soleil depuis le phare.",
+        "es": "Me gustaría ver la puesta de sol desde el faro.",
+        "accept": [
+          "Me gustaría ver el atardecer desde el faro."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué hora salimos para el faro de Formentor?",
+        "promptFr": "Dis que tu partirais vers six heures, pour voir le coucher de soleil.",
+        "keywords": [
+          [
+            "saldria",
+            "saldriamos"
+          ],
+          [
+            "seis"
+          ],
+          [
+            "puesta de sol",
+            "atardecer"
+          ]
+        ],
+        "modelEs": "Saldría a las seis, para ver la puesta de sol."
+      }
+    ]
+  },
+  {
+    "id": "palma:navegar",
+    "kind": "word",
+    "es": "navegar",
+    "fr": "naviguer, faire du bateau",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me gustaría aprender a ___ en velero.",
+        "fr": "J’aimerais apprendre à naviguer en voilier.",
+        "answer": "navegar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avec plus de temps, j’apprendrais à naviguer.",
+        "es": "Con más tiempo, aprendería a navegar.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Sabes navegar?",
+        "promptFr": "Dis que non, mais que tu adorerais apprendre.",
+        "keywords": [
+          [
+            "me encantaria",
+            "me gustaria"
+          ],
+          [
+            "aprender"
+          ]
+        ],
+        "modelEs": "No, pero me encantaría aprender."
+      }
+    ]
+  },
+  {
+    "id": "palma:con-mas-tiempo",
+    "kind": "phrase",
+    "es": "con más tiempo",
+    "fr": "avec plus de temps",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "hypotheses"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Con más ___, leería muchos más libros.",
+        "fr": "Avec plus de temps, je lirais beaucoup plus de livres.",
+        "answer": "tiempo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avec plus de temps, nous visiterions toute l’île.",
+        "es": "Con más tiempo, visitaríamos toda la isla.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué no haces deporte?",
+        "promptFr": "Dis qu’avec plus de temps, tu en ferais tous les jours.",
+        "keywords": [
+          [
+            "con mas tiempo"
+          ],
+          [
+            "haria"
+          ],
+          [
+            "todos los dias"
+          ]
+        ],
+        "modelEs": "Con más tiempo, haría deporte todos los días."
+      }
+    ]
+  },
+  {
+    "id": "palma:el-voluntariado",
+    "kind": "word",
+    "es": "el voluntariado",
+    "fr": "le bénévolat",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Me gustaría hacer un ___ en una ONG.",
+        "fr": "J’aimerais faire du bénévolat dans une ONG.",
+        "answer": "voluntariado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bénévolat serait une belle expérience pour toi.",
+        "es": "El voluntariado sería una buena experiencia para ti.",
+        "accept": [
+          "El voluntariado sería una bonita experiencia para ti."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Quiero hacer algo útil este verano.",
+        "promptFr": "Dis-lui qu’il pourrait faire du bénévolat.",
+        "keywords": [
+          [
+            "podrias",
+            "deberias"
+          ],
+          [
+            "voluntariado",
+            "voluntario",
+            "voluntaria"
+          ]
+        ],
+        "modelEs": "Podrías hacer un voluntariado."
+      }
+    ]
+  },
+  {
+    "id": "palma:montar-un-negocio",
+    "kind": "phrase",
+    "es": "montar un negocio",
+    "fr": "monter une affaire",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Con mis ahorros, ___ un negocio pequeño.",
+        "fr": "Avec mes économies, je monterais une petite affaire.",
+        "answer": "montaría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon cousin aimerait monter une affaire à Palma.",
+        "es": "A mi primo le gustaría montar un negocio en Palma.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tipo de negocio montarías?",
+        "promptFr": "Dis que tu monterais un petit café avec des livres.",
+        "keywords": [
+          [
+            "montaria",
+            "abriria"
+          ],
+          [
+            "cafeteria",
+            "cafe"
+          ],
+          [
+            "libros"
+          ]
+        ],
+        "modelEs": "Montaría una pequeña cafetería con libros."
+      }
+    ]
+  },
+  {
+    "id": "palma:la-tranquilidad",
+    "kind": "word",
+    "es": "la tranquilidad",
+    "fr": "la tranquillité, le calme",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "En el pueblo tendríamos más ___.",
+        "fr": "Au village, nous aurions plus de tranquillité.",
+        "answer": "tranquilidad"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce dont j’ai besoin, c’est de tranquillité.",
+        "es": "Lo que necesito es tranquilidad.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué te gustaría vivir en Mallorca?",
+        "promptFr": "Dis que c’est pour la tranquillité et la mer.",
+        "keywords": [
+          [
+            "tranquilidad",
+            "calma"
+          ],
+          [
+            "mar"
+          ]
+        ],
+        "modelEs": "Por la tranquilidad y el mar."
+      }
+    ]
+  },
+  {
+    "id": "palma:el-estres",
+    "kind": "word",
+    "es": "el estrés",
+    "fr": "le stress",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Con menos ___, dormiría mejor.",
+        "fr": "Avec moins de stress, je dormirais mieux.",
+        "answer": "estrés"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le stress du travail me fatigue beaucoup.",
+        "es": "El estrés del trabajo me cansa mucho.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Últimamente duermo muy mal.",
+        "promptFr": "Dis-lui qu’il devrait faire du yoga contre le stress.",
+        "keywords": [
+          [
+            "deberias",
+            "tendrias que",
+            "yo que tu"
+          ],
+          [
+            "yoga"
+          ],
+          [
+            "estres"
+          ]
+        ],
+        "modelEs": "Deberías hacer yoga contra el estrés."
+      }
+    ]
+  },
+  {
+    "id": "palma:que-harias-tu",
+    "kind": "phrase",
+    "es": "¿qué harías tú?",
+    "fr": "qu’est-ce que tu ferais, toi ?",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No sé qué hacer. ¿Qué ___ tú en mi lugar?",
+        "fr": "Je ne sais pas quoi faire. Qu’est-ce que tu ferais à ma place ?",
+        "answer": "harías"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu’est-ce que vous feriez à ma place ?",
+        "es": "¿Qué haría usted en mi lugar?",
+        "accept": [
+          "¿Qué haría en mi lugar?",
+          "¿Qué harías tú en mi lugar?",
+          "¿Qué harías en mi lugar?",
+          "¿Qué haríais en mi lugar?",
+          "¿Qué haríais vosotros en mi lugar?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Yo en tu lugar no iría a Ibiza en agosto.",
+        "promptFr": "Demande-lui ce qu’il ferait, lui.",
+        "keywords": [
+          [
+            "que harias",
+            "tu que harias"
+          ]
+        ],
+        "modelEs": "¿Y tú qué harías?"
+      }
+    ]
+  },
+  {
+    "id": "palma:me-haria-ilusion",
+    "kind": "phrase",
+    "es": "me haría ilusión",
+    "fr": "ça me ferait très plaisir",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me haría mucha ___ conocer a tus padres.",
+        "fr": "Ça me ferait très plaisir de rencontrer tes parents.",
+        "answer": "ilusión"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça me ferait très plaisir de te voir cet été.",
+        "es": "Me haría mucha ilusión verte este verano.",
+        "accept": [
+          "Me haría ilusión verte este verano."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vienes a mi boda en Mallorca?",
+        "promptFr": "Dis que ça te ferait très plaisir.",
+        "keywords": [
+          [
+            "me haria ilusion",
+            "me haria mucha ilusion",
+            "me encantaria"
+          ]
+        ],
+        "modelEs": "¡Me haría mucha ilusión!"
+      }
+    ]
+  },
+  {
+    "id": "palma:sonar-con",
+    "kind": "phrase",
+    "es": "soñar con",
+    "fr": "rêver de",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Siempre he ___ con vivir junto al mar.",
+        "fr": "J’ai toujours rêvé de vivre au bord de la mer.",
+        "answer": "soñado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma mère rêve de visiter Majorque.",
+        "es": "Mi madre sueña con visitar Mallorca.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Con qué sueñas?",
+        "promptFr": "Dis que tu rêves d’avoir un petit bateau.",
+        "keywords": [
+          [
+            "sueno con"
+          ],
+          [
+            "barco",
+            "velero"
+          ]
+        ],
+        "modelEs": "Sueño con tener un pequeño barco."
+      }
+    ]
+  },
+  {
+    "id": "palma:la-finca",
+    "kind": "word",
+    "es": "la finca",
+    "fr": "la propriété (à la campagne)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "reves"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mis tíos tienen una ___ con olivos cerca de Sóller.",
+        "fr": "Mon oncle et ma tante ont une propriété avec des oliviers près de Sóller.",
+        "answer": "finca"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avec plus d’argent, j’achèterais une propriété à la campagne.",
+        "es": "Con más dinero, compraría una finca en el campo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué harías con una finca en Mallorca?",
+        "promptFr": "Dis que tu la transformerais en petit hôtel.",
+        "keywords": [
+          [
+            "la convertiria",
+            "convertiria",
+            "la transformaria",
+            "transformaria",
+            "haria",
+            "montaria",
+            "abriria"
+          ],
+          [
+            "hotel",
+            "hotelito"
+          ]
+        ],
+        "modelEs": "La convertiría en un pequeño hotel."
+      }
+    ]
+  },
+  {
+    "id": "palma:darse-un-capricho",
+    "kind": "phrase",
+    "es": "darse un capricho",
+    "fr": "se faire plaisir, s’offrir un petit luxe",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "envies"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este fin de semana me voy a dar un ___: cena en el puerto.",
+        "fr": "Ce week-end, je vais me faire plaisir : dîner sur le port.",
+        "answer": "capricho"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "De temps en temps, il faut se faire plaisir.",
+        "es": "De vez en cuando hay que darse un capricho.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "He cobrado la paga extra. ¿Qué hago con ella?",
+        "promptFr": "Dis-lui qu’à sa place, tu t’offrirais un petit luxe.",
+        "keywords": [
+          [
+            "yo que tu",
+            "en tu lugar",
+            "yo en tu lugar"
+          ],
+          [
+            "capricho",
+            "caprichito"
+          ]
+        ],
+        "modelEs": "Yo que tú, me daría un capricho."
+      }
+    ]
+  },
+  {
+    "id": "palma:convendria",
+    "kind": "word",
+    "es": "convendría",
+    "fr": "il vaudrait mieux, il faudrait",
+    "accept": [],
+    "level": "B1",
+    "stageId": "palma",
+    "tags": [
+      "conseils"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Creo que ___ reservar el barco con antelación.",
+        "fr": "Je crois qu’il vaudrait mieux réserver le bateau à l’avance.",
+        "answer": "convendría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il vaudrait mieux partir avant midi, à cause de la chaleur.",
+        "es": "Convendría salir antes de mediodía, por el calor.",
+        "accept": [
+          "Convendría salir antes del mediodía, por el calor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana vamos a la Serra de Tramuntana.",
+        "promptFr": "Dis qu’il vaudrait mieux emporter beaucoup d’eau.",
+        "keywords": [
+          [
+            "convendria",
+            "seria mejor",
+            "deberiais",
+            "deberiamos"
+          ],
+          [
+            "agua"
+          ]
+        ],
+        "modelEs": "Convendría llevar mucha agua."
+      }
+    ]
+  }
+]

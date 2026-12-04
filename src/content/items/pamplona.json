@@ -1,0 +1,2106 @@
+[
+  {
+    "id": "pamplona:las-fiestas",
+    "kind": "word",
+    "es": "las fiestas",
+    "fr": "les fêtes (de la ville)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Las ___ de San Fermín empezarán el seis de julio.",
+        "fr": "Les fêtes de la San Fermín commenceront le six juillet.",
+        "answer": "fiestas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette année, je passerai les fêtes à Pampelune.",
+        "es": "Este año pasaré las fiestas en Pamplona.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vendrás a las fiestas este año?",
+        "promptFr": "Dis que oui, tu viendras le premier week-end.",
+        "keywords": [
+          [
+            "vendre",
+            "ire",
+            "estare"
+          ],
+          [
+            "fin de semana",
+            "finde"
+          ]
+        ],
+        "modelEs": "Sí, vendré el primer fin de semana."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-chupinazo",
+    "kind": "word",
+    "es": "el chupinazo",
+    "fr": "la fusée qui ouvre les fêtes",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ abrirá las fiestas a las doce del mediodía.",
+        "fr": "La fusée ouvrira les fêtes à midi.",
+        "answer": "chupinazo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y aura beaucoup de monde sur la place pour le chupinazo.",
+        "es": "Habrá mucha gente en la plaza para el chupinazo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué hora es el chupinazo?",
+        "promptFr": "Dis que ce sera à midi et qu’il y aura beaucoup de monde.",
+        "keywords": [
+          [
+            "doce",
+            "mediodia"
+          ],
+          [
+            "habra"
+          ],
+          [
+            "gente"
+          ]
+        ],
+        "modelEs": "Será a las doce y habrá muchísima gente."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-panuelo",
+    "kind": "word",
+    "es": "el pañuelo",
+    "fr": "le foulard",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Todos llevarán el ___ rojo al cuello.",
+        "fr": "Tout le monde portera le foulard rouge autour du cou.",
+        "answer": "pañuelo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je mettrai un foulard rouge et une chemise blanche.",
+        "es": "Me pondré un pañuelo rojo y una camisa blanca.",
+        "accept": [
+          "Llevaré un pañuelo rojo y una camisa blanca."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué ropa te pondrás para las fiestas?",
+        "promptFr": "Dis que tu t’habilleras en blanc, avec le foulard rouge.",
+        "keywords": [
+          [
+            "ire",
+            "me pondre",
+            "me vestire",
+            "llevare"
+          ],
+          [
+            "blanco"
+          ],
+          [
+            "panuelo"
+          ]
+        ],
+        "modelEs": "Iré de blanco, con el pañuelo rojo."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:los-fuegos-artificiales",
+    "kind": "word",
+    "es": "los fuegos artificiales",
+    "fr": "le feu d’artifice",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Esta noche habrá fuegos ___ en la Ciudadela.",
+        "fr": "Ce soir, il y aura un feu d’artifice à la Citadelle.",
+        "answer": "artificiales"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous verrons le feu d’artifice depuis le pont.",
+        "es": "Veremos los fuegos artificiales desde el puente.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hacemos esta noche?",
+        "promptFr": "Propose d’aller voir le feu d’artifice : il commencera à onze heures.",
+        "keywords": [
+          [
+            "fuegos"
+          ],
+          [
+            "empezaran",
+            "seran",
+            "empiezan",
+            "son"
+          ],
+          [
+            "once"
+          ]
+        ],
+        "modelEs": "Vamos a ver los fuegos artificiales: empezarán a las once."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-encierro",
+    "kind": "word",
+    "es": "el encierro",
+    "fr": "le lâcher de taureaux dans les rues",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mañana el ___ empezará a las ocho en punto.",
+        "fr": "Demain, l’encierro commencera à huit heures pile.",
+        "answer": "encierro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne courrai pas l’encierro, je le regarderai à la télé.",
+        "es": "No correré el encierro, lo veré en la tele.",
+        "accept": [
+          "No correré el encierro, lo veré en la televisión."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vas a correr el encierro?",
+        "promptFr": "Dis que non : c’est dangereux, tu le regarderas à la télévision.",
+        "keywords": [
+          [
+            "tele",
+            "television",
+            "peligroso"
+          ],
+          [
+            "lo vere",
+            "lo mirare",
+            "lo voy a ver"
+          ]
+        ],
+        "modelEs": "No, es peligroso. Lo veré en la tele."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-desfile",
+    "kind": "word",
+    "es": "el desfile",
+    "fr": "le défilé",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ pasará por esta calle a las once.",
+        "fr": "Le défilé passera dans cette rue à onze heures.",
+        "answer": "desfile"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les enfants adoreront le défilé.",
+        "es": "A los niños les encantará el desfile.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por dónde pasará el desfile?",
+        "promptFr": "Dis qu’il passera par la rue Estafeta vers dix heures.",
+        "keywords": [
+          [
+            "pasara"
+          ],
+          [
+            "estafeta"
+          ],
+          [
+            "diez"
+          ]
+        ],
+        "modelEs": "Pasará por la calle Estafeta hacia las diez."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:los-gigantes-y-cabezudos",
+    "kind": "phrase",
+    "es": "los gigantes y cabezudos",
+    "fr": "les géants et les grosses têtes",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Los niños seguirán a los gigantes y ___ por el casco viejo.",
+        "fr": "Les enfants suivront les géants et les grosses têtes dans la vieille ville.",
+        "answer": "cabezudos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les géants sortiront demain matin.",
+        "es": "Los gigantes saldrán mañana por la mañana.",
+        "accept": [
+          "Los gigantes y cabezudos saldrán mañana por la mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mis hijos quieren ver a los gigantes.",
+        "promptFr": "Dis qu’ils sortiront demain à neuf heures et demie.",
+        "keywords": [
+          [
+            "saldran"
+          ],
+          [
+            "nueve y media"
+          ]
+        ],
+        "modelEs": "Saldrán mañana a las nueve y media."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-verbena",
+    "kind": "word",
+    "es": "la verbena",
+    "fr": "la fête populaire (le soir, en plein air)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "En agosto habrá una ___ en la plaza del barrio.",
+        "fr": "En août, il y aura une fête populaire sur la place du quartier.",
+        "answer": "verbena"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce soir, nous danserons à la fête du quartier.",
+        "es": "Esta noche bailaremos en la verbena del barrio.",
+        "accept": [
+          "Esta noche bailaremos en las fiestas del barrio."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vienes a la verbena del sábado?",
+        "promptFr": "Dis que oui, et que tu amèneras tes cousins.",
+        "keywords": [
+          [
+            "llevare",
+            "traere",
+            "vendre con",
+            "ire con"
+          ],
+          [
+            "primos"
+          ]
+        ],
+        "modelEs": "Sí, y traeré a mis primos."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-pena",
+    "kind": "word",
+    "es": "la peña",
+    "fr": "l’association festive (peña)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Este año entraré en una ___ con mis amigos.",
+        "fr": "Cette année, j’entrerai dans une peña avec mes amis.",
+        "answer": "peña"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les peñas défileront avec leur fanfare.",
+        "es": "Las peñas desfilarán con su charanga.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Comeremos con la peña de tu hermano?",
+        "promptFr": "Dis que oui, ils vous garderont une place.",
+        "keywords": [
+          [
+            "guardaran",
+            "reservaran",
+            "dejaran"
+          ],
+          [
+            "sitio",
+            "plaza",
+            "silla",
+            "mesa"
+          ]
+        ],
+        "modelEs": "Sí, nos guardarán un sitio."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-charanga",
+    "kind": "word",
+    "es": "la charanga",
+    "fr": "la fanfare",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ tocará en la plaza toda la tarde.",
+        "fr": "La fanfare jouera sur la place tout l’après-midi.",
+        "answer": "charanga"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On entendra la fanfare depuis le balcon.",
+        "es": "Oiremos la charanga desde el balcón.",
+        "accept": [
+          "Se oirá la charanga desde el balcón."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Habrá música en la calle?",
+        "promptFr": "Dis que oui, il y aura des fanfares partout.",
+        "keywords": [
+          [
+            "habra"
+          ],
+          [
+            "charangas",
+            "musica",
+            "bandas"
+          ]
+        ],
+        "modelEs": "Sí, habrá charangas por todas partes."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-programa-de-fiestas",
+    "kind": "word",
+    "es": "el programa de fiestas",
+    "fr": "le programme des fêtes",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "He mirado el ___ de fiestas: mañana habrá un concierto.",
+        "fr": "J’ai regardé le programme des fêtes : demain, il y aura un concert.",
+        "answer": "programa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le programme sortira la semaine prochaine.",
+        "es": "El programa saldrá la semana que viene.",
+        "accept": [
+          "El programa saldrá la próxima semana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué habrá mañana?",
+        "promptFr": "Dis que tu ne sais pas : tu regarderas le programme.",
+        "keywords": [
+          [
+            "mirare",
+            "consultare",
+            "vere",
+            "leere"
+          ],
+          [
+            "programa"
+          ]
+        ],
+        "modelEs": "No lo sé, miraré el programa."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-feria",
+    "kind": "word",
+    "es": "la feria",
+    "fr": "la fête foraine",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Los niños subirán a las atracciones de la ___.",
+        "fr": "Les enfants monteront dans les manèges de la fête foraine.",
+        "answer": "feria"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La fête foraine ouvrira tous les soirs jusqu’à minuit.",
+        "es": "La feria abrirá todas las noches hasta medianoche.",
+        "accept": [
+          "La feria abrirá todas las noches hasta las doce."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Llevamos a los niños a la feria?",
+        "promptFr": "Dis oui, demain : ils seront ravis.",
+        "keywords": [
+          [
+            "manana"
+          ],
+          [
+            "estaran",
+            "se pondran"
+          ],
+          [
+            "encantados",
+            "contentos",
+            "felices"
+          ]
+        ],
+        "modelEs": "Sí, mañana. Estarán encantados."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:disfrazarse",
+    "kind": "word",
+    "es": "disfrazarse",
+    "fr": "se déguiser",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En carnaval nos ___ de piratas.",
+        "fr": "Au carnaval, nous nous déguiserons en pirates.",
+        "answer": "disfrazaremos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu te déguiseras en quoi ?",
+        "es": "¿De qué te disfrazarás?",
+        "accept": [
+          "¿De qué te vas a disfrazar?"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿De qué te disfrazarás en carnaval?",
+        "promptFr": "Dis que tu te déguiseras en astronaute.",
+        "keywords": [
+          [
+            "me disfrazare",
+            "ire",
+            "me voy a disfrazar"
+          ],
+          [
+            "astronauta"
+          ]
+        ],
+        "modelEs": "Me disfrazaré de astronauta."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:dentro-de",
+    "kind": "phrase",
+    "es": "dentro de",
+    "fr": "dans (+ durée)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "previsions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Te llamaré ___ de una hora.",
+        "fr": "Je t’appellerai dans une heure.",
+        "answer": "dentro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Dans deux ans, j’aurai mon propre appartement.",
+        "es": "Dentro de dos años tendré mi propio piso.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo vuelves a Francia?",
+        "promptFr": "Dis que tu reviendras dans trois semaines.",
+        "keywords": [
+          [
+            "volvere",
+            "ire",
+            "regresare"
+          ],
+          [
+            "tres semanas"
+          ]
+        ],
+        "modelEs": "Volveré dentro de tres semanas."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:a-lo-mejor",
+    "kind": "phrase",
+    "es": "a lo mejor",
+    "fr": "peut-être",
+    "accept": [
+      "quizás"
+    ],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "previsions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "A lo ___ vamos al concierto, todavía no lo sé.",
+        "fr": "On ira peut-être au concert, je ne sais pas encore.",
+        "answer": "mejor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Peut-être que je viendrai avec ma sœur.",
+        "es": "A lo mejor vengo con mi hermana.",
+        "accept": [
+          "Quizás venga con mi hermana.",
+          "A lo mejor voy con mi hermana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vendrás a cenar el sábado?",
+        "promptFr": "Dis que peut-être, tu ne sais pas encore.",
+        "keywords": [
+          [
+            "a lo mejor",
+            "quizas",
+            "quiza",
+            "tal vez",
+            "puede que",
+            "igual"
+          ],
+          [
+            "no lo se",
+            "no se",
+            "todavia"
+          ]
+        ],
+        "modelEs": "A lo mejor, todavía no lo sé."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-pronostico",
+    "kind": "word",
+    "es": "el pronóstico",
+    "fr": "les prévisions météo",
+    "accept": [
+      "la previsión"
+    ],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Según el ___, mañana lloverá en Pamplona.",
+        "fr": "D’après la météo, il pleuvra demain à Pampelune.",
+        "answer": "pronóstico"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "D’après la météo, il fera beau tout le week-end.",
+        "es": "Según el pronóstico, hará buen tiempo todo el fin de semana.",
+        "accept": [
+          "Según la previsión, hará buen tiempo todo el fin de semana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué dice el pronóstico para mañana?",
+        "promptFr": "Dis qu’il pleuvra le matin, mais qu’il fera beau l’après-midi.",
+        "keywords": [
+          [
+            "llovera"
+          ],
+          [
+            "buen tiempo",
+            "sol"
+          ]
+        ],
+        "modelEs": "Lloverá por la mañana, pero por la tarde hará buen tiempo."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-tormenta",
+    "kind": "word",
+    "es": "la tormenta",
+    "fr": "l’orage",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Esta tarde habrá ___: coge el paraguas.",
+        "fr": "Cet après-midi, il y aura de l’orage : prends ton parapluie.",
+        "answer": "tormenta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y aura de l’orage ce soir, nous resterons à la maison.",
+        "es": "Esta noche habrá tormenta, nos quedaremos en casa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cenamos en la terraza esta noche?",
+        "promptFr": "Dis que non, il y aura sûrement de l’orage.",
+        "keywords": [
+          [
+            "habra",
+            "va a haber"
+          ],
+          [
+            "tormenta"
+          ]
+        ],
+        "modelEs": "No, seguramente habrá tormenta."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:las-temperaturas",
+    "kind": "word",
+    "es": "las temperaturas",
+    "fr": "les températures",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mañana las ___ bajarán cinco grados.",
+        "fr": "Demain, les températures baisseront de cinq degrés.",
+        "answer": "temperaturas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les températures monteront ce week-end.",
+        "es": "Las temperaturas subirán este fin de semana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Hará frío en la sierra?",
+        "promptFr": "Dis que oui, les températures baisseront la nuit.",
+        "keywords": [
+          [
+            "bajaran"
+          ],
+          [
+            "noche"
+          ]
+        ],
+        "modelEs": "Sí, las temperaturas bajarán por la noche."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:despejado",
+    "kind": "word",
+    "es": "despejado",
+    "fr": "dégagé (ciel)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "meteo"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana el cielo estará ___ y hará sol.",
+        "fr": "Demain, le ciel sera dégagé et il fera soleil.",
+        "answer": "despejado"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le ciel sera dégagé pour le feu d’artifice.",
+        "es": "El cielo estará despejado para los fuegos artificiales.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Veremos bien los fuegos esta noche?",
+        "promptFr": "Dis que oui, le ciel sera dégagé.",
+        "keywords": [
+          [
+            "estara",
+            "sera"
+          ],
+          [
+            "despejado"
+          ]
+        ],
+        "modelEs": "Sí, el cielo estará despejado."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:habra",
+    "kind": "phrase",
+    "es": "habrá",
+    "fr": "il y aura",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "previsions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana ___ un concierto en la plaza del Castillo.",
+        "fr": "Demain, il y aura un concert sur la place du Château.",
+        "answer": "habrá"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il y aura beaucoup de touristes cette année.",
+        "es": "Habrá muchos turistas este año.",
+        "accept": [
+          "Este año habrá muchos turistas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Habrá algo para los niños?",
+        "promptFr": "Dis que oui, il y aura des jeux dans le parc.",
+        "keywords": [
+          [
+            "habra"
+          ],
+          [
+            "juegos",
+            "atracciones",
+            "actividades"
+          ],
+          [
+            "parque"
+          ]
+        ],
+        "modelEs": "Sí, habrá juegos en el parque."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:tendre-que",
+    "kind": "phrase",
+    "es": "tendré que",
+    "fr": "je devrai",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana ___ que coger el primer autobús.",
+        "fr": "Demain, je devrai prendre le premier bus.",
+        "answer": "tendré"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous devrons réserver l’hôtel à l’avance.",
+        "es": "Tendremos que reservar el hotel con antelación.",
+        "accept": [
+          "Tendremos que reservar el hotel antes."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vamos en coche a Pamplona?",
+        "promptFr": "Dis que oui, mais que vous devrez partir tôt.",
+        "keywords": [
+          [
+            "tendremos que",
+            "habra que"
+          ],
+          [
+            "salir",
+            "irnos"
+          ],
+          [
+            "pronto",
+            "temprano"
+          ]
+        ],
+        "modelEs": "Sí, pero tendremos que salir pronto."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:lo-hare",
+    "kind": "phrase",
+    "es": "lo haré",
+    "fr": "je le ferai",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No te preocupes, lo ___ mañana sin falta.",
+        "fr": "Ne t’inquiète pas, je le ferai demain sans faute.",
+        "answer": "haré"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Qu’est-ce que tu feras cet été ?",
+        "es": "¿Qué harás este verano?",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Puedes comprar las entradas?",
+        "promptFr": "Dis que oui, tu le feras ce soir.",
+        "keywords": [
+          [
+            "lo hare",
+            "las comprare"
+          ],
+          [
+            "esta noche",
+            "esta tarde"
+          ]
+        ],
+        "modelEs": "Sí, lo haré esta noche."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:saldremos",
+    "kind": "phrase",
+    "es": "saldremos",
+    "fr": "nous partirons",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana ___ de casa a las siete.",
+        "fr": "Demain, nous partirons de la maison à sept heures.",
+        "answer": "saldremos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le train partira à huit heures et quart.",
+        "es": "El tren saldrá a las ocho y cuarto.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué hora salimos hacia Pamplona?",
+        "promptFr": "Dis que vous partirez à six heures, pour éviter la circulation.",
+        "keywords": [
+          [
+            "saldremos",
+            "nos iremos"
+          ],
+          [
+            "seis"
+          ]
+        ],
+        "modelEs": "Saldremos a las seis, para evitar el tráfico."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:podre",
+    "kind": "phrase",
+    "es": "podré",
+    "fr": "je pourrai",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Con este trabajo no ___ ir a las fiestas.",
+        "fr": "Avec ce travail, je ne pourrai pas aller aux fêtes.",
+        "answer": "podré"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tu pourras dormir chez mes parents.",
+        "es": "Podrás dormir en casa de mis padres.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Podrás venir el día siete?",
+        "promptFr": "Dis que non, tu ne pourras pas : tu travailleras.",
+        "keywords": [
+          [
+            "no podre"
+          ],
+          [
+            "trabajare",
+            "tendre que trabajar",
+            "trabajo"
+          ]
+        ],
+        "modelEs": "No, no podré: trabajaré ese día."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:vendre",
+    "kind": "phrase",
+    "es": "vendré",
+    "fr": "je viendrai",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mis padres ___ el fin de semana.",
+        "fr": "Mes parents viendront le week-end.",
+        "answer": "vendrán"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes amis de Bordeaux viendront aussi.",
+        "es": "Mis amigos de Burdeos también vendrán.",
+        "accept": [
+          "También vendrán mis amigos de Burdeos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quién vendrá contigo?",
+        "promptFr": "Dis que ta sœur et son copain viendront.",
+        "keywords": [
+          [
+            "hermana"
+          ],
+          [
+            "novio",
+            "pareja",
+            "chico"
+          ],
+          [
+            "vendran"
+          ]
+        ],
+        "modelEs": "Vendrán mi hermana y su novio."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:te-lo-dire",
+    "kind": "phrase",
+    "es": "te lo diré",
+    "fr": "je te le dirai",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta noche te lo ___: todavía no lo sé.",
+        "fr": "Je te le dirai ce soir : je ne le sais pas encore.",
+        "answer": "diré"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je te dirai l’heure demain.",
+        "es": "Mañana te diré la hora.",
+        "accept": [
+          "Te diré la hora mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué hora quedamos?",
+        "promptFr": "Dis que tu ne sais pas encore : tu le lui diras ce soir.",
+        "keywords": [
+          [
+            "te lo dire",
+            "te dire",
+            "te avisare",
+            "te lo digo",
+            "te aviso"
+          ],
+          [
+            "esta noche",
+            "esta tarde",
+            "luego"
+          ]
+        ],
+        "modelEs": "Todavía no lo sé. Te lo diré esta noche."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:querra",
+    "kind": "phrase",
+    "es": "querrá",
+    "fr": "il voudra, elle voudra",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "previsions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Seguro que tu hermano ___ venir con nosotros.",
+        "fr": "Ton frère voudra sûrement venir avec nous.",
+        "answer": "querrá"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les enfants voudront voir les géants.",
+        "es": "Los niños querrán ver a los gigantes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Invitamos a Íñigo?",
+        "promptFr": "Dis oui : il voudra sûrement venir.",
+        "keywords": [
+          [
+            "querra"
+          ],
+          [
+            "venir"
+          ]
+        ],
+        "modelEs": "Sí, seguro que querrá venir."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:lo-sabre",
+    "kind": "phrase",
+    "es": "lo sabré",
+    "fr": "je le saurai",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "previsions"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana ___ si tengo vacaciones en julio.",
+        "fr": "Demain, je saurai si j’ai des vacances en juillet.",
+        "answer": "sabré"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous saurons le programme vendredi.",
+        "es": "Sabremos el programa el viernes.",
+        "accept": [
+          "El viernes sabremos el programa."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tendrás vacaciones en julio?",
+        "promptFr": "Dis que tu le sauras la semaine prochaine.",
+        "keywords": [
+          [
+            "sabre"
+          ],
+          [
+            "semana"
+          ]
+        ],
+        "modelEs": "Lo sabré la semana que viene."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:me-pondre",
+    "kind": "phrase",
+    "es": "me pondré",
+    "fr": "je mettrai (un vêtement)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Para la cena me ___ la camisa nueva.",
+        "fr": "Pour le dîner, je mettrai la chemise neuve.",
+        "answer": "pondré"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il fera froid ce soir : je mettrai un pull.",
+        "es": "Esta noche hará frío: me pondré un jersey.",
+        "accept": [
+          "Esta noche hará frío, me pondré un jersey.",
+          "Esta noche va a hacer frío: me pondré un jersey.",
+          "Hará frío esta noche: me pondré un jersey."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué te pondrás para la boda de tu prima?",
+        "promptFr": "Dis que tu mettras un costume bleu.",
+        "keywords": [
+          [
+            "me pondre",
+            "llevare",
+            "me voy a poner"
+          ],
+          [
+            "traje"
+          ],
+          [
+            "azul"
+          ]
+        ],
+        "modelEs": "Me pondré un traje azul."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:hacer-planes",
+    "kind": "phrase",
+    "es": "hacer planes",
+    "fr": "faire des projets",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este verano no haremos ___: improvisaremos.",
+        "fr": "Cet été, nous ne ferons pas de projets : nous improviserons.",
+        "answer": "planes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ce week-end, nous ferons des projets pour l’été.",
+        "es": "Este fin de semana haremos planes para el verano.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué harás cuando termine el curso?",
+        "promptFr": "Dis que tu ne sais pas : tu n’as pas encore fait de projets.",
+        "keywords": [
+          [
+            "no se",
+            "no lo se",
+            "ni idea"
+          ],
+          [
+            "planes"
+          ]
+        ],
+        "modelEs": "No lo sé, todavía no he hecho planes."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:ahorrar",
+    "kind": "word",
+    "es": "ahorrar",
+    "fr": "économiser",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este año ___ para hacer un viaje a Japón.",
+        "fr": "Cette année, j’économiserai pour faire un voyage au Japon.",
+        "answer": "ahorraré"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous économiserons pour acheter une voiture.",
+        "es": "Ahorraremos para comprarnos un coche.",
+        "accept": [
+          "Ahorraremos para comprar un coche."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te irás de vacaciones en agosto?",
+        "promptFr": "Dis que non : tu économiseras pour l’année prochaine.",
+        "keywords": [
+          [
+            "ano que viene",
+            "proximo ano"
+          ],
+          [
+            "ahorrare",
+            "voy a ahorrar"
+          ]
+        ],
+        "modelEs": "No, ahorraré para el año que viene."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:con-antelacion",
+    "kind": "phrase",
+    "es": "con antelación",
+    "fr": "à l’avance",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Para San Fermín hay que reservar el hotel con ___.",
+        "fr": "Pour la San Fermín, il faut réserver l’hôtel à l’avance.",
+        "answer": "antelación"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous achèterons les billets à l’avance.",
+        "es": "Compraremos las entradas con antelación.",
+        "accept": [
+          "Compraremos los billetes con antelación."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo reservamos el hotel?",
+        "promptFr": "Dis : bientôt, sinon il n’y aura plus de chambres.",
+        "keywords": [
+          [
+            "pronto",
+            "ya",
+            "cuanto antes",
+            "ahora"
+          ],
+          [
+            "no habra",
+            "no quedaran"
+          ],
+          [
+            "habitaciones"
+          ]
+        ],
+        "modelEs": "Pronto; si no, no habrá habitaciones."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:madrugar",
+    "kind": "word",
+    "es": "madrugar",
+    "fr": "se lever tôt",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El día siete tendremos que ___ para ver el encierro.",
+        "fr": "Le sept, nous devrons nous lever tôt pour voir l’encierro.",
+        "answer": "madrugar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n’aime pas me lever tôt, mais demain je le ferai.",
+        "es": "No me gusta madrugar, pero mañana lo haré.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El encierro empieza a las ocho.",
+        "promptFr": "Dis que vous devrez vous lever très tôt.",
+        "keywords": [
+          [
+            "tendremos que",
+            "habra que"
+          ],
+          [
+            "madrugar",
+            "levantarnos pronto",
+            "levantarnos temprano"
+          ]
+        ],
+        "modelEs": "Tendremos que madrugar mucho."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:trasnochar",
+    "kind": "word",
+    "es": "trasnochar",
+    "fr": "se coucher très tard",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Esta noche ___: hay conciertos hasta las tres.",
+        "fr": "Ce soir, nous nous coucherons très tard : il y a des concerts jusqu’à trois heures.",
+        "answer": "trasnocharemos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pendant les fêtes, les gens se couchent très tard.",
+        "es": "En fiestas la gente trasnocha mucho.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te quedarás hasta el final del concierto?",
+        "promptFr": "Dis que non : demain tu travailles, tu ne veux pas te coucher tard.",
+        "keywords": [
+          [
+            "trabajo",
+            "trabajar",
+            "trabajare"
+          ],
+          [
+            "trasnochar",
+            "acostarme tarde"
+          ]
+        ],
+        "modelEs": "No, mañana trabajo y no quiero trasnochar."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-casco-viejo",
+    "kind": "word",
+    "es": "el casco viejo",
+    "fr": "la vieille ville",
+    "accept": [
+      "el casco antiguo"
+    ],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Las peñas desfilarán por el ___ viejo.",
+        "fr": "Les peñas défileront dans la vieille ville.",
+        "answer": "casco"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous logerons dans un hôtel de la vieille ville.",
+        "es": "Nos alojaremos en un hotel del casco viejo.",
+        "accept": [
+          "Dormiremos en un hotel del casco viejo.",
+          "Nos alojaremos en un hotel del casco antiguo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde quedamos el siete por la mañana?",
+        "promptFr": "Dis : dans la vieille ville, devant la mairie.",
+        "keywords": [
+          [
+            "casco viejo",
+            "casco antiguo"
+          ],
+          [
+            "ayuntamiento"
+          ]
+        ],
+        "modelEs": "En el casco viejo, delante del Ayuntamiento."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-recorrido",
+    "kind": "word",
+    "es": "el recorrido",
+    "fr": "le parcours",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ del encierro mide más de ochocientos metros.",
+        "fr": "Le parcours de l’encierro mesure plus de huit cents mètres.",
+        "answer": "recorrido"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le parcours du défilé passera devant notre hôtel.",
+        "es": "El recorrido del desfile pasará delante de nuestro hotel.",
+        "accept": [
+          "El recorrido del desfile pasará por delante de nuestro hotel."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Sabes el recorrido de la procesión?",
+        "promptFr": "Dis que non, tu le chercheras sur internet.",
+        "keywords": [
+          [
+            "lo buscare",
+            "lo mirare",
+            "lo consultare",
+            "buscare",
+            "mirare"
+          ],
+          [
+            "internet"
+          ]
+        ],
+        "modelEs": "No, lo buscaré en internet."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-procesion",
+    "kind": "word",
+    "es": "la procesión",
+    "fr": "la procession",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ de San Fermín saldrá a las diez de la mañana.",
+        "fr": "La procession de la San Fermín partira à dix heures du matin.",
+        "answer": "procesión"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma grand-mère ira voir la procession.",
+        "es": "Mi abuela irá a ver la procesión.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Iréis a la procesión?",
+        "promptFr": "Dis que oui, vous irez avec tes grands-parents.",
+        "keywords": [
+          [
+            "iremos"
+          ],
+          [
+            "abuelos"
+          ]
+        ],
+        "modelEs": "Sí, iremos con mis abuelos."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:festivo",
+    "kind": "word",
+    "es": "festivo",
+    "fr": "férié",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El lunes es ___: no abrirán las tiendas.",
+        "fr": "Lundi, c’est férié : les magasins n’ouvriront pas.",
+        "answer": "festivo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le sept juillet est férié à Pampelune.",
+        "es": "El siete de julio es festivo en Pamplona.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿El jueves trabajas?",
+        "promptFr": "Dis que non, c’est un jour férié : tu dormiras jusqu’à midi.",
+        "keywords": [
+          [
+            "festivo"
+          ],
+          [
+            "dormire"
+          ]
+        ],
+        "modelEs": "No, es festivo: dormiré hasta mediodía."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:brindar",
+    "kind": "word",
+    "es": "brindar",
+    "fr": "trinquer",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En la boda ___ por los novios.",
+        "fr": "Au mariage, nous trinquerons aux mariés.",
+        "answer": "brindaremos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À minuit, nous trinquerons avec du cava.",
+        "es": "A medianoche brindaremos con cava.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Por fin hemos terminado el proyecto!",
+        "promptFr": "Propose de trinquer ce soir pour fêter ça.",
+        "keywords": [
+          [
+            "brindaremos",
+            "brindamos",
+            "brindemos",
+            "vamos a brindar"
+          ],
+          [
+            "esta noche"
+          ]
+        ],
+        "modelEs": "¡Esta noche brindaremos para celebrarlo!"
+      }
+    ]
+  },
+  {
+    "id": "pamplona:hacer-puente",
+    "kind": "phrase",
+    "es": "hacer puente",
+    "fr": "faire le pont",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "projets"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El jueves es festivo, así que el viernes haremos ___.",
+        "fr": "Jeudi est férié, alors vendredi nous ferons le pont.",
+        "answer": "puente"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Cette année, beaucoup de gens feront le pont en décembre.",
+        "es": "Este año mucha gente hará puente en diciembre.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Trabajarás el viernes?",
+        "promptFr": "Dis que non : tu feras le pont et tu iras à la montagne.",
+        "keywords": [
+          [
+            "hare puente",
+            "voy a hacer puente"
+          ],
+          [
+            "ire",
+            "me ire",
+            "me voy"
+          ],
+          [
+            "montana"
+          ]
+        ],
+        "modelEs": "No, haré puente e iré a la montaña."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-cohete",
+    "kind": "word",
+    "es": "el cohete",
+    "fr": "la fusée (de feu d’artifice)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "A las doce lanzarán el ___ desde el balcón del Ayuntamiento.",
+        "fr": "À midi, on lancera la fusée depuis le balcon de la mairie.",
+        "answer": "cohete"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les enfants auront peur du bruit des fusées.",
+        "es": "Los niños tendrán miedo del ruido de los cohetes.",
+        "accept": [
+          "A los niños les dará miedo el ruido de los cohetes."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quién lanzará el cohete este año?",
+        "promptFr": "Dis que ce sera une association du quartier.",
+        "keywords": [
+          [
+            "lanzara",
+            "sera"
+          ],
+          [
+            "asociacion"
+          ]
+        ],
+        "modelEs": "Lo lanzará una asociación del barrio."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-amanecer",
+    "kind": "word",
+    "es": "el amanecer",
+    "fr": "le lever du soleil, l’aube",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Bailaremos en la plaza hasta el ___.",
+        "fr": "Nous danserons sur la place jusqu’au lever du soleil.",
+        "answer": "amanecer"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous rentrerons à l’hôtel à l’aube.",
+        "es": "Volveremos al hotel al amanecer.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué hora volveréis a casa?",
+        "promptFr": "Dis que vous rentrerez au lever du soleil.",
+        "keywords": [
+          [
+            "volveremos",
+            "llegaremos",
+            "estaremos"
+          ],
+          [
+            "amanecer"
+          ]
+        ],
+        "modelEs": "Volveremos al amanecer."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-multitud",
+    "kind": "word",
+    "es": "la multitud",
+    "fr": "la foule",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Habrá una ___ enorme en la plaza del Ayuntamiento.",
+        "fr": "Il y aura une foule énorme sur la place de la mairie.",
+        "answer": "multitud"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n’aime pas la foule, je resterai sur le balcon.",
+        "es": "No me gusta la multitud, me quedaré en el balcón.",
+        "accept": [
+          "No me gustan las multitudes, me quedaré en el balcón."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Iremos al chupinazo en la plaza?",
+        "promptFr": "Dis que non : il y aura trop de monde, vous le regarderez depuis un bar.",
+        "keywords": [
+          [
+            "habra",
+            "va a haber"
+          ],
+          [
+            "gente",
+            "multitud"
+          ],
+          [
+            "veremos",
+            "miraremos",
+            "vamos a ver"
+          ]
+        ],
+        "modelEs": "No, habrá demasiada gente. Lo veremos desde un bar."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:la-orquesta",
+    "kind": "word",
+    "es": "la orquesta",
+    "fr": "l’orchestre (de bal)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Esta noche tocará una ___ en la verbena.",
+        "fr": "Ce soir, un orchestre jouera à la fête populaire.",
+        "answer": "orquesta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’orchestre jouera jusqu’à trois heures du matin.",
+        "es": "La orquesta tocará hasta las tres de la madrugada.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué música habrá en la verbena?",
+        "promptFr": "Dis qu’il y aura un orchestre et qu’il jouera des chansons des années quatre-vingt.",
+        "keywords": [
+          [
+            "habra"
+          ],
+          [
+            "orquesta"
+          ],
+          [
+            "ochenta"
+          ]
+        ],
+        "modelEs": "Habrá una orquesta y tocará canciones de los ochenta."
+      }
+    ]
+  },
+  {
+    "id": "pamplona:el-balcon",
+    "kind": "word",
+    "es": "el balcón",
+    "fr": "le balcon",
+    "accept": [],
+    "level": "B1",
+    "stageId": "pamplona",
+    "tags": [
+      "fetes"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Veremos el encierro desde el ___ de mi tía.",
+        "fr": "Nous verrons l’encierro depuis le balcon de ma tante.",
+        "answer": "balcón"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon ami louera un balcon pour voir le défilé.",
+        "es": "Mi amigo alquilará un balcón para ver el desfile.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Desde dónde verás los fuegos artificiales?",
+        "promptFr": "Dis que tu les verras depuis le balcon de ton hôtel.",
+        "keywords": [
+          [
+            "los vere",
+            "vere",
+            "los mirare"
+          ],
+          [
+            "balcon"
+          ]
+        ],
+        "modelEs": "Los veré desde el balcón de mi hotel."
+      }
+    ]
+  }
+]

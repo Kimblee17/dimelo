@@ -426,9 +426,10 @@ describe('engine — défis (M5b)', () => {
   it('rotation : rafale, puis conjugaison, puis scène express ; chaque défi tient compte des acquis', async () => {
     const { engine, repo } = await setup(() => 0.3)
     await engine.finishScene('madrid', [3, 3, 3, 3], t0)
-    // Mots ouverts du thème : ceux du voyage et les A1 du carnet (ses A2 attendent Santiago).
+    // Mots ouverts du thème : ceux de la saison 1 et les A1 du carnet (ses A2 attendent Santiago).
+    const season1 = new Set(engine.content.stages.filter((s) => s.season === 1).map((s) => s.id))
     const famille = engine.content.items
-      .filter((i) => i.kind === 'word' && i.tags.includes('famille') && (i.stageId !== 'carnet' || i.level === 'A1'))
+      .filter((i) => i.kind === 'word' && i.tags.includes('famille') && (season1.has(i.stageId) || (i.stageId === 'carnet' && i.level === 'A1')))
       .map((i) => i.id)
     await reach(engine, repo, famille.slice(0, 10), 2)
     await reach(engine, repo, VERBS, 1)
@@ -456,9 +457,10 @@ describe('engine — défis (M5b)', () => {
   it('rotation : un défi passé sans être joué compte comme vu, le suivant change', async () => {
     const { engine, repo } = await setup(() => 0.3)
     await engine.finishScene('madrid', [3, 3, 3, 3], t0)
-    // Mots ouverts du thème : ceux du voyage et les A1 du carnet (ses A2 attendent Santiago).
+    // Mots ouverts du thème : ceux de la saison 1 et les A1 du carnet (ses A2 attendent Santiago).
+    const season1 = new Set(engine.content.stages.filter((s) => s.season === 1).map((s) => s.id))
     const famille = engine.content.items
-      .filter((i) => i.kind === 'word' && i.tags.includes('famille') && (i.stageId !== 'carnet' || i.level === 'A1'))
+      .filter((i) => i.kind === 'word' && i.tags.includes('famille') && (season1.has(i.stageId) || (i.stageId === 'carnet' && i.level === 'A1')))
       .map((i) => i.id)
     await reach(engine, repo, famille.slice(0, 10), 2)
     await reach(engine, repo, VERBS, 1)

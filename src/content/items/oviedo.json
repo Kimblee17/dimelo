@@ -1,0 +1,1987 @@
+[
+  {
+    "id": "oviedo:la-infancia",
+    "kind": "word",
+    "es": "la infancia",
+    "fr": "l’enfance",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Pasé toda mi ___ en Oviedo.",
+        "fr": "J’ai passé toute mon enfance à Oviedo.",
+        "answer": "infancia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pendant mon enfance, nous vivions près de la mer.",
+        "es": "En mi infancia vivíamos cerca del mar.",
+        "accept": [
+          "Durante mi infancia vivíamos cerca del mar."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde pasaste tu infancia?",
+        "promptFr": "Dis que tu l’as passée dans un village, chez tes grands-parents.",
+        "keywords": [
+          [
+            "pueblo"
+          ],
+          [
+            "abuelos"
+          ]
+        ],
+        "modelEs": "La pasé en un pueblo, en casa de mis abuelos."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-recreo",
+    "kind": "word",
+    "es": "el recreo",
+    "fr": "la récréation",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "En el ___ jugábamos al fútbol.",
+        "fr": "À la récré, on jouait au foot.",
+        "answer": "recreo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La récréation durait une demi-heure.",
+        "es": "El recreo duraba media hora.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hacíais en el recreo?",
+        "promptFr": "Dis que vous jouiez au ballon dans la cour.",
+        "keywords": [
+          [
+            "jugabamos"
+          ],
+          [
+            "pelota",
+            "balon",
+            "futbol"
+          ]
+        ],
+        "modelEs": "Jugábamos a la pelota en el patio."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-juguete",
+    "kind": "word",
+    "es": "el juguete",
+    "fr": "le jouet",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mi ___ favorito era un tren de madera.",
+        "fr": "Mon jouet préféré était un train en bois.",
+        "answer": "juguete"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avant, les enfants avaient moins de jouets.",
+        "es": "Antes los niños tenían menos juguetes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuál era tu juguete favorito?",
+        "promptFr": "Dis que c’était un vélo rouge.",
+        "keywords": [
+          [
+            "era"
+          ],
+          [
+            "bici",
+            "bicicleta"
+          ],
+          [
+            "roja"
+          ]
+        ],
+        "modelEs": "Era una bici roja."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:la-muneca",
+    "kind": "word",
+    "es": "la muñeca",
+    "fr": "la poupée",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mi hermana siempre dormía con su ___.",
+        "fr": "Ma sœur dormait toujours avec sa poupée.",
+        "answer": "muñeca"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma grand-mère me fabriquait des poupées en tissu.",
+        "es": "Mi abuela me hacía muñecas de tela.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Jugabas con muñecas de pequeña?",
+        "promptFr": "Dis que non, tu préférais jouer au foot.",
+        "keywords": [
+          [
+            "preferia",
+            "me gustaba mas",
+            "me gustaba jugar"
+          ],
+          [
+            "futbol"
+          ]
+        ],
+        "modelEs": "No, prefería jugar al fútbol."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-columpio",
+    "kind": "word",
+    "es": "el columpio",
+    "fr": "la balançoire",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "En el parque había un ___ y un tobogán.",
+        "fr": "Dans le parc, il y avait une balançoire et un toboggan.",
+        "answer": "columpio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je passais des heures sur la balançoire.",
+        "es": "Me pasaba horas en el columpio.",
+        "accept": [
+          "Pasaba horas en el columpio."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hacías en el parque?",
+        "promptFr": "Dis que tu montais sur les balançoires avec ton frère.",
+        "keywords": [
+          [
+            "montaba",
+            "subia",
+            "jugaba"
+          ],
+          [
+            "columpios",
+            "columpio"
+          ]
+        ],
+        "modelEs": "Me montaba en los columpios con mi hermano."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:travieso",
+    "kind": "word",
+    "es": "travieso",
+    "fr": "turbulent, espiègle",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "De pequeño era muy ___: siempre hacía tonterías.",
+        "fr": "Petit, j’étais très turbulent : je faisais toujours des bêtises.",
+        "answer": "travieso"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon frère était plus turbulent que moi.",
+        "es": "Mi hermano era más travieso que yo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo eras de niño?",
+        "promptFr": "Dis que tu étais très turbulent et que tu ne restais jamais tranquille.",
+        "keywords": [
+          [
+            "era"
+          ],
+          [
+            "travieso",
+            "traviesa"
+          ]
+        ],
+        "modelEs": "Era muy travieso, nunca estaba quieto."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:timido",
+    "kind": "word",
+    "es": "tímido",
+    "fr": "timide",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando era niño era muy ___ y no hablaba en clase.",
+        "fr": "Quand j’étais enfant, j’étais très timide et je ne parlais pas en classe.",
+        "answer": "tímido",
+        "accept": [
+          "tímida"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avant, j’étais timide, mais plus maintenant.",
+        "es": "Antes era tímido, pero ya no.",
+        "accept": [
+          "Antes era tímida, pero ya no.",
+          "Antes era tímido, pero ahora no.",
+          "Antes era tímida, pero ahora no."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Eras tímido de pequeño?",
+        "promptFr": "Dis que oui : tu ne parlais presque pas avec les autres enfants.",
+        "keywords": [
+          [
+            "no hablaba"
+          ],
+          [
+            "ninos",
+            "otros"
+          ]
+        ],
+        "modelEs": "Sí, casi no hablaba con los otros niños."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:la-pandilla",
+    "kind": "word",
+    "es": "la pandilla",
+    "fr": "la bande (de copains)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Los sábados salía con mi ___ del barrio.",
+        "fr": "Le samedi, je sortais avec ma bande du quartier.",
+        "answer": "pandilla"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous étions une bande de six amis.",
+        "es": "Éramos una pandilla de seis amigos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Con quién jugabas en verano?",
+        "promptFr": "Dis que tu jouais avec une bande d’enfants du village.",
+        "keywords": [
+          [
+            "jugaba"
+          ],
+          [
+            "pandilla",
+            "grupo"
+          ]
+        ],
+        "modelEs": "Jugaba con una pandilla de niños del pueblo."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-companero-de-clase",
+    "kind": "word",
+    "es": "el compañero de clase",
+    "fr": "le camarade de classe",
+    "accept": [
+      "la compañera de clase"
+    ],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mi ___ de clase vivía en mi misma calle.",
+        "fr": "Mon camarade de classe habitait dans la même rue que moi.",
+        "answer": "compañero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je vois encore deux camarades de classe.",
+        "es": "Todavía veo a dos compañeros de clase.",
+        "accept": [
+          "Sigo viendo a dos compañeros de clase.",
+          "Todavía veo a dos compañeras de clase."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te acuerdas de tus compañeros de clase?",
+        "promptFr": "Dis que tu te souviens de quelques-uns, mais pas de tous.",
+        "keywords": [
+          [
+            "me acuerdo",
+            "recuerdo"
+          ],
+          [
+            "todos"
+          ]
+        ],
+        "modelEs": "Me acuerdo de algunos, pero no de todos."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:los-dibujos-animados",
+    "kind": "word",
+    "es": "los dibujos animados",
+    "fr": "les dessins animés",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance",
+      "loisirs"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Por las mañanas veía ___ animados antes del colegio.",
+        "fr": "Le matin, je regardais des dessins animés avant l’école.",
+        "answer": "dibujos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le samedi, nous regardions les dessins animés en pyjama.",
+        "es": "Los sábados veíamos los dibujos animados en pijama.",
+        "accept": [
+          "Los sábados veíamos dibujos animados en pijama."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Veías mucho la tele de pequeño?",
+        "promptFr": "Dis que oui, tu regardais des dessins animés tous les après-midi.",
+        "keywords": [
+          [
+            "veia"
+          ],
+          [
+            "dibujos"
+          ]
+        ],
+        "modelEs": "Sí, veía dibujos animados todas las tardes."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-cumpleanos",
+    "kind": "word",
+    "es": "el cumpleaños",
+    "fr": "l’anniversaire",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Para mi ___ siempre había tarta de chocolate.",
+        "fr": "Pour mon anniversaire, il y avait toujours un gâteau au chocolat.",
+        "answer": "cumpleaños"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À chaque anniversaire, mon oncle organisait une fête.",
+        "es": "En cada cumpleaños mi tío organizaba una fiesta.",
+        "accept": [
+          "Cada cumpleaños mi tío organizaba una fiesta."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo celebrabas tu cumpleaños?",
+        "promptFr": "Dis que tu faisais une fête avec tes amis de l’école.",
+        "keywords": [
+          [
+            "hacia",
+            "celebraba",
+            "organizaba"
+          ],
+          [
+            "fiesta"
+          ]
+        ],
+        "modelEs": "Hacía una fiesta con mis amigos del colegio."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:los-reyes-magos",
+    "kind": "word",
+    "es": "los Reyes Magos",
+    "fr": "les Rois mages",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El seis de enero los ___ Magos nos traían regalos.",
+        "fr": "Le six janvier, les Rois mages nous apportaient des cadeaux.",
+        "answer": "Reyes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Enfant, j’écrivais une lettre aux Rois mages.",
+        "es": "De niño escribía una carta a los Reyes Magos.",
+        "accept": [
+          "De niña escribía una carta a los Reyes Magos.",
+          "De pequeño escribía una carta a los Reyes Magos.",
+          "De pequeña escribía una carta a los Reyes Magos.",
+          "Cuando era niño escribía una carta a los Reyes Magos.",
+          "Cuando era niña escribía una carta a los Reyes Magos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "En Francia, ¿quién traía los regalos cuando eras niño?",
+        "promptFr": "Dis que c’était le père Noël, le 25 décembre.",
+        "keywords": [
+          [
+            "papa noel"
+          ],
+          [
+            "veinticinco"
+          ]
+        ],
+        "modelEs": "Los traía Papá Noel, el veinticinco de diciembre."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:jugar-al-escondite",
+    "kind": "phrase",
+    "es": "jugar al escondite",
+    "fr": "jouer à cache-cache",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance",
+      "loisirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mis primos y yo jugábamos al ___ en el jardín.",
+        "fr": "Mes cousins et moi jouions à cache-cache dans le jardin.",
+        "answer": "escondite"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous jouions à cache-cache jusqu’à la nuit.",
+        "es": "Jugábamos al escondite hasta la noche.",
+        "accept": [
+          "Jugábamos al escondite hasta que se hacía de noche."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿A qué jugabais en la calle?",
+        "promptFr": "Dis que vous jouiez à cache-cache et au ballon.",
+        "keywords": [
+          [
+            "jugabamos"
+          ],
+          [
+            "escondite"
+          ]
+        ],
+        "modelEs": "Jugábamos al escondite y a la pelota."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:subirse-a-los-arboles",
+    "kind": "phrase",
+    "es": "subirse a los árboles",
+    "fr": "grimper aux arbres",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi hermano y yo nos ___ a los árboles del huerto.",
+        "fr": "Mon frère et moi grimpions aux arbres du potager.",
+        "answer": "subíamos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma mère avait peur quand je grimpais aux arbres.",
+        "es": "Mi madre tenía miedo cuando me subía a los árboles.",
+        "accept": [
+          "A mi madre le daba miedo cuando me subía a los árboles.",
+          "Mi madre tenía miedo cuando yo me subía a los árboles.",
+          "Mi madre tenía miedo cuando trepaba a los árboles."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Eras un niño tranquilo?",
+        "promptFr": "Dis que non : tu grimpais tout le temps aux arbres.",
+        "keywords": [
+          [
+            "subia",
+            "trepaba"
+          ],
+          [
+            "arboles"
+          ]
+        ],
+        "modelEs": "No, me subía a los árboles todo el tiempo."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:la-merienda",
+    "kind": "word",
+    "es": "la merienda",
+    "fr": "le goûter",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance",
+      "nourriture"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "De ___ comíamos pan con chocolate.",
+        "fr": "Au goûter, nous mangions du pain avec du chocolat.",
+        "answer": "merienda"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Après l’école, ma grand-mère nous préparait le goûter.",
+        "es": "Después del colegio, mi abuela nos preparaba la merienda.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tomabas de merienda?",
+        "promptFr": "Dis que tu mangeais un sandwich au jambon.",
+        "keywords": [
+          [
+            "comia",
+            "tomaba"
+          ],
+          [
+            "bocadillo",
+            "sandwich"
+          ]
+        ],
+        "modelEs": "Me comía un bocadillo de jamón."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:la-mochila",
+    "kind": "word",
+    "es": "la mochila",
+    "fr": "le cartable, le sac à dos",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mi ___ del colegio pesaba muchísimo.",
+        "fr": "Mon cartable pesait très lourd.",
+        "answer": "mochila"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je portais toujours un cartable rouge.",
+        "es": "Siempre llevaba una mochila roja.",
+        "accept": [
+          "Llevaba siempre una mochila roja."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué llevabas en la mochila?",
+        "promptFr": "Dis que tu y mettais tes livres et ton goûter.",
+        "keywords": [
+          [
+            "libros"
+          ],
+          [
+            "merienda",
+            "bocadillo"
+          ]
+        ],
+        "modelEs": "Llevaba los libros y la merienda."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-uniforme",
+    "kind": "word",
+    "es": "el uniforme",
+    "fr": "l’uniforme",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "En mi colegio todos llevábamos ___ azul.",
+        "fr": "Dans mon école, nous portions tous un uniforme bleu.",
+        "answer": "uniforme"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je n’aimais pas l’uniforme de l’école.",
+        "es": "No me gustaba el uniforme del colegio.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Llevabas uniforme en el colegio?",
+        "promptFr": "Dis que non : en France, vous n’en portiez pas.",
+        "keywords": [
+          [
+            "no llevabamos",
+            "no se llevaba",
+            "no llevaba",
+            "no habia",
+            "no teniamos",
+            "no tenia"
+          ],
+          [
+            "francia"
+          ]
+        ],
+        "modelEs": "No, en Francia no llevábamos uniforme."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:de-pequeno",
+    "kind": "phrase",
+    "es": "de pequeño",
+    "fr": "quand j’étais petit",
+    "accept": [
+      "de pequeña"
+    ],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "De ___ vivía en un pueblo de Asturias.",
+        "fr": "Quand j’étais petit, je vivais dans un village des Asturies.",
+        "answer": "pequeño",
+        "accept": [
+          "pequeña"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Petite, j’avais peur du noir.",
+        "es": "De pequeña tenía miedo a la oscuridad.",
+        "accept": [
+          "De pequeña me daba miedo la oscuridad.",
+          "Cuando era pequeña tenía miedo a la oscuridad.",
+          "De pequeña tenía miedo de la oscuridad.",
+          "De niña tenía miedo a la oscuridad."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué querías ser de pequeño?",
+        "promptFr": "Dis que petit, tu voulais être pompier.",
+        "keywords": [
+          [
+            "queria"
+          ],
+          [
+            "bombero",
+            "bombera"
+          ]
+        ],
+        "modelEs": "De pequeño quería ser bombero."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:cuando-era-nino",
+    "kind": "phrase",
+    "es": "cuando era niño",
+    "fr": "quand j’étais enfant",
+    "accept": [
+      "cuando era niña"
+    ],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando ___ niño, pasaba los veranos en la playa.",
+        "fr": "Quand j’étais enfant, je passais les étés à la plage.",
+        "answer": "era"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quand j’étais enfant, il n’y avait pas de portables.",
+        "es": "Cuando era niño no había móviles.",
+        "accept": [
+          "Cuando era niña no había móviles.",
+          "Cuando era pequeño no había móviles.",
+          "Cuando era pequeña no había móviles."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te gustaba leer cuando eras niño?",
+        "promptFr": "Dis que oui : quand tu étais enfant, tu lisais beaucoup de BD.",
+        "keywords": [
+          [
+            "leia"
+          ],
+          [
+            "comics",
+            "tebeos",
+            "historietas"
+          ]
+        ],
+        "modelEs": "Sí, cuando era niño leía muchos cómics."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:me-acuerdo-de",
+    "kind": "phrase",
+    "es": "me acuerdo de",
+    "fr": "je me souviens de",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me ___ de la casa de mis abuelos.",
+        "fr": "Je me souviens de la maison de mes grands-parents.",
+        "answer": "acuerdo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne me souviens pas du nom de mon institutrice.",
+        "es": "No me acuerdo del nombre de mi maestra.",
+        "accept": [
+          "No recuerdo el nombre de mi maestra."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te acuerdas de tu primer día de colegio?",
+        "promptFr": "Dis que oui : tu pleurais beaucoup.",
+        "keywords": [
+          [
+            "lloraba"
+          ]
+        ],
+        "modelEs": "Sí, me acuerdo: lloraba mucho."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:ya-no",
+    "kind": "phrase",
+    "es": "ya no",
+    "fr": "ne… plus",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Antes jugaba al tenis, pero ___ no juego.",
+        "fr": "Avant je jouais au tennis, mais je n’y joue plus.",
+        "answer": "ya"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avant je fumais, mais plus maintenant.",
+        "es": "Antes fumaba, pero ya no.",
+        "accept": [
+          "Antes fumaba, pero ahora ya no."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Sigues viviendo en tu pueblo?",
+        "promptFr": "Dis que non, tu n’y vis plus : maintenant tu vis à Oviedo.",
+        "keywords": [
+          [
+            "ya no"
+          ],
+          [
+            "oviedo"
+          ]
+        ],
+        "modelEs": "No, ya no vivo allí: ahora vivo en Oviedo."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:en-aquella-epoca",
+    "kind": "phrase",
+    "es": "en aquella época",
+    "fr": "à cette époque-là",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En aquella ___ no teníamos ordenador en casa.",
+        "fr": "À cette époque-là, nous n’avions pas d’ordinateur à la maison.",
+        "answer": "época"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À cette époque, mon père travaillait à la mine.",
+        "es": "En aquella época mi padre trabajaba en la mina.",
+        "accept": [
+          "En esa época mi padre trabajaba en la mina."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tu madre trabajaba en aquella época?",
+        "promptFr": "Dis que oui : à cette époque, elle était infirmière.",
+        "keywords": [
+          [
+            "era",
+            "trabajaba"
+          ],
+          [
+            "enfermera"
+          ]
+        ],
+        "modelEs": "Sí, en aquella época era enfermera."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-album-de-fotos",
+    "kind": "word",
+    "es": "el álbum de fotos",
+    "fr": "l’album photo",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mi abuela guardaba un ___ de fotos de toda la familia.",
+        "fr": "Ma grand-mère gardait un album photo de toute la famille.",
+        "answer": "álbum"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Dans cet album, j’ai cinq ans.",
+        "es": "En este álbum tengo cinco años.",
+        "accept": [
+          "En este álbum salgo con cinco años.",
+          "En las fotos de este álbum tengo cinco años."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quién es este niño del álbum?",
+        "promptFr": "Dis que c’est toi : tu avais six ans.",
+        "keywords": [
+          [
+            "soy yo"
+          ],
+          [
+            "tenia"
+          ],
+          [
+            "seis"
+          ]
+        ],
+        "modelEs": "Soy yo: tenía seis años."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:inolvidable",
+    "kind": "word",
+    "es": "inolvidable",
+    "fr": "inoubliable",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Aquel verano en Asturias fue ___.",
+        "fr": "Cet été-là dans les Asturies a été inoubliable.",
+        "answer": "inolvidable"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les vacances chez mon oncle étaient inoubliables.",
+        "es": "Las vacaciones en casa de mi tío eran inolvidables.",
+        "accept": [
+          "Las vacaciones en casa de mi tío fueron inolvidables."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal los veranos en el pueblo?",
+        "promptFr": "Dis qu’ils étaient inoubliables : tu étais libre toute la journée.",
+        "keywords": [
+          [
+            "inolvidables"
+          ],
+          [
+            "libre",
+            "libres"
+          ]
+        ],
+        "modelEs": "Eran inolvidables: era libre todo el día."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:cuando-tenia-anos",
+    "kind": "phrase",
+    "es": "cuando tenía… años",
+    "fr": "quand j’avais… ans",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando ___ diez años, nos mudamos a Oviedo.",
+        "fr": "Quand j’avais dix ans, nous avons déménagé à Oviedo.",
+        "answer": "tenía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quand j’avais sept ans, je voulais un chien.",
+        "es": "Cuando tenía siete años quería un perro.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo aprendiste a nadar?",
+        "promptFr": "Dis que tu as appris quand tu avais cinq ans.",
+        "keywords": [
+          [
+            "tenia"
+          ],
+          [
+            "cinco"
+          ]
+        ],
+        "modelEs": "Aprendí cuando tenía cinco años."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:solia",
+    "kind": "phrase",
+    "es": "solía…",
+    "fr": "j’avais l’habitude de (+ infinitif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "habitudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Los domingos ___ comer en casa de mis abuelos.",
+        "fr": "Le dimanche, j’avais l’habitude de déjeuner chez mes grands-parents.",
+        "answer": "solía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon père avait l’habitude de se lever à six heures.",
+        "es": "Mi padre solía levantarse a las seis.",
+        "accept": [
+          "Mi padre se solía levantar a las seis."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hacíais los domingos en tu familia?",
+        "promptFr": "Dis que vous aviez l’habitude de faire une promenade après le déjeuner.",
+        "keywords": [
+          [
+            "soliamos",
+            "ibamos",
+            "dabamos"
+          ],
+          [
+            "paseo",
+            "pasear"
+          ]
+        ],
+        "modelEs": "Solíamos dar un paseo después de comer."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:todos-los-veranos",
+    "kind": "phrase",
+    "es": "todos los veranos",
+    "fr": "tous les étés",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "habitudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Todos los ___ íbamos a la playa de Gijón.",
+        "fr": "Tous les étés, nous allions à la plage de Gijón.",
+        "answer": "veranos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tous les étés, mon cousin venait de Madrid.",
+        "es": "Todos los veranos mi primo venía de Madrid.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Ibais de vacaciones en verano?",
+        "promptFr": "Dis que tous les étés, vous alliez camper à la montagne.",
+        "keywords": [
+          [
+            "ibamos"
+          ],
+          [
+            "camping",
+            "acampar"
+          ],
+          [
+            "montana"
+          ]
+        ],
+        "modelEs": "Sí, todos los veranos íbamos de camping a la montaña."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:cada-vez-que",
+    "kind": "phrase",
+    "es": "cada vez que",
+    "fr": "chaque fois que",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "habitudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cada ___ que iba al pueblo, mi abuela me hacía un pastel.",
+        "fr": "Chaque fois que j’allais au village, ma grand-mère me faisait un gâteau.",
+        "answer": "vez"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Chaque fois qu’il pleuvait, nous restions à la maison.",
+        "es": "Cada vez que llovía, nos quedábamos en casa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tus padres se enfadaban mucho contigo?",
+        "promptFr": "Dis que oui, chaque fois que tu rentrais tard.",
+        "keywords": [
+          [
+            "cada vez que",
+            "siempre que",
+            "cuando"
+          ],
+          [
+            "volvia",
+            "llegaba"
+          ],
+          [
+            "tarde"
+          ]
+        ],
+        "modelEs": "Sí, cada vez que volvía tarde."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:de-vez-en-cuando",
+    "kind": "phrase",
+    "es": "de vez en cuando",
+    "fr": "de temps en temps",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "habitudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "De vez en ___ mi padre nos llevaba al cine.",
+        "fr": "De temps en temps, mon père nous emmenait au cinéma.",
+        "answer": "cuando"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "De temps en temps, nous mangions au restaurant.",
+        "es": "De vez en cuando comíamos en un restaurante.",
+        "accept": [
+          "De vez en cuando comíamos fuera."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Veías a tus primos a menudo?",
+        "promptFr": "Dis que tu les voyais de temps en temps, à Noël.",
+        "keywords": [
+          [
+            "los veia",
+            "los veiamos"
+          ],
+          [
+            "de vez en cuando",
+            "a veces"
+          ],
+          [
+            "navidad"
+          ]
+        ],
+        "modelEs": "Los veía de vez en cuando, en Navidad."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:a-menudo",
+    "kind": "phrase",
+    "es": "a menudo",
+    "fr": "souvent",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "habitudes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "De niño iba a ___ a casa de mi tía.",
+        "fr": "Enfant, j’allais souvent chez ma tante.",
+        "answer": "menudo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous allions souvent à la rivière avec nos amis.",
+        "es": "Íbamos a menudo al río con nuestros amigos.",
+        "accept": [
+          "A menudo íbamos al río con nuestros amigos.",
+          "Íbamos a menudo al río con los amigos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Ibas mucho al cine de pequeño?",
+        "promptFr": "Dis que non, pas souvent : il n’y avait pas de cinéma dans ton village.",
+        "keywords": [
+          [
+            "no habia"
+          ],
+          [
+            "cine"
+          ]
+        ],
+        "modelEs": "No, no iba a menudo: no había cine en mi pueblo."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:era",
+    "kind": "phrase",
+    "es": "era",
+    "fr": "j’étais, c’était (imparfait de ser)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi abuelo ___ minero y muy simpático.",
+        "fr": "Mon grand-père était mineur et très sympathique.",
+        "answer": "era"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon village était petit, mais très joli.",
+        "es": "Mi pueblo era pequeño, pero muy bonito.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo era tu casa?",
+        "promptFr": "Dis qu’elle était vieille et qu’elle avait un grand jardin.",
+        "keywords": [
+          [
+            "era"
+          ],
+          [
+            "vieja",
+            "antigua"
+          ],
+          [
+            "jardin"
+          ]
+        ],
+        "modelEs": "Era vieja y tenía un jardín grande."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:iba",
+    "kind": "phrase",
+    "es": "iba",
+    "fr": "j’allais (imparfait de ir)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Todos los días ___ al colegio en autobús.",
+        "fr": "Tous les jours, j’allais à l’école en bus.",
+        "answer": "iba"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le dimanche, ma famille allait à la messe.",
+        "es": "Los domingos mi familia iba a misa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo ibas al colegio?",
+        "promptFr": "Dis que tu y allais à vélo avec ta sœur.",
+        "keywords": [
+          [
+            "iba",
+            "ibamos"
+          ],
+          [
+            "bici",
+            "bicicleta"
+          ]
+        ],
+        "modelEs": "Iba en bici con mi hermana."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:veia",
+    "kind": "phrase",
+    "es": "veía",
+    "fr": "je voyais (imparfait de ver)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Desde mi ventana ___ las montañas.",
+        "fr": "De ma fenêtre, je voyais les montagnes.",
+        "answer": "veía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je voyais mes grands-parents tous les week-ends.",
+        "es": "Veía a mis abuelos todos los fines de semana.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Veías mucho a tus abuelos?",
+        "promptFr": "Dis que tu les voyais tous les dimanches.",
+        "keywords": [
+          [
+            "los veia"
+          ],
+          [
+            "domingos"
+          ]
+        ],
+        "modelEs": "Los veía todos los domingos."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:jugaba",
+    "kind": "phrase",
+    "es": "jugaba",
+    "fr": "je jouais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mi hermana ___ al baloncesto en el equipo del barrio.",
+        "fr": "Ma sœur jouait au basket dans l’équipe du quartier.",
+        "answer": "jugaba"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je jouais aux cartes avec mon grand-père.",
+        "es": "Jugaba a las cartas con mi abuelo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Hacías deporte de pequeño?",
+        "promptFr": "Dis que tu jouais au tennis le mercredi.",
+        "keywords": [
+          [
+            "jugaba"
+          ],
+          [
+            "tenis"
+          ],
+          [
+            "miercoles"
+          ]
+        ],
+        "modelEs": "Sí, jugaba al tenis los miércoles."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:tenia",
+    "kind": "phrase",
+    "es": "tenía",
+    "fr": "j’avais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "De pequeño ___ un perro que se llamaba Toby.",
+        "fr": "Petit, j’avais un chien qui s’appelait Toby.",
+        "answer": "tenía"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma grand-mère avait une maison près de la mer.",
+        "es": "Mi abuela tenía una casa cerca del mar.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tenías mascotas?",
+        "promptFr": "Dis que tu avais un chat noir.",
+        "keywords": [
+          [
+            "tenia"
+          ],
+          [
+            "gato"
+          ]
+        ],
+        "modelEs": "Sí, tenía un gato negro."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:viviamos",
+    "kind": "phrase",
+    "es": "vivíamos",
+    "fr": "nous vivions",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mis padres y yo ___ en un piso pequeño del centro.",
+        "fr": "Mes parents et moi vivions dans un petit appartement du centre.",
+        "answer": "vivíamos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Nous vivions près de la cathédrale.",
+        "es": "Vivíamos cerca de la catedral.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vivíais en una casa o en un piso?",
+        "promptFr": "Dis que vous viviez dans un appartement au quatrième étage.",
+        "keywords": [
+          [
+            "viviamos"
+          ],
+          [
+            "piso"
+          ],
+          [
+            "cuarto"
+          ]
+        ],
+        "modelEs": "Vivíamos en un cuarto piso."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:habia",
+    "kind": "phrase",
+    "es": "había",
+    "fr": "il y avait",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En mi calle ___ una panadería y un quiosco.",
+        "fr": "Dans ma rue, il y avait une boulangerie et un kiosque.",
+        "answer": "había"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avant, il y avait moins de voitures en ville.",
+        "es": "Antes había menos coches en la ciudad.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué había en tu barrio?",
+        "promptFr": "Dis qu’il y avait un parc et une piscine.",
+        "keywords": [
+          [
+            "habia"
+          ],
+          [
+            "parque"
+          ],
+          [
+            "piscina"
+          ]
+        ],
+        "modelEs": "Había un parque y una piscina."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:me-aburria",
+    "kind": "phrase",
+    "es": "me aburría",
+    "fr": "je m’ennuyais",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "souvenirs"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En las clases de historia me ___ mucho.",
+        "fr": "En cours d’histoire, je m’ennuyais beaucoup.",
+        "answer": "aburría"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le dimanche après-midi, je m’ennuyais à la maison.",
+        "es": "Los domingos por la tarde me aburría en casa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal los domingos en el pueblo?",
+        "promptFr": "Dis que tu t’ennuyais un peu : il n’y avait rien à faire.",
+        "keywords": [
+          [
+            "me aburria",
+            "era aburrido"
+          ],
+          [
+            "no habia nada"
+          ]
+        ],
+        "modelEs": "Me aburría un poco: no había nada que hacer."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:la-sidra",
+    "kind": "word",
+    "es": "la sidra",
+    "fr": "le cidre",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "nourriture"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "En Asturias la ___ se sirve desde muy alto.",
+        "fr": "Dans les Asturies, le cidre se sert de très haut.",
+        "answer": "sidra"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon père buvait du cidre avec ses amis.",
+        "es": "Mi padre bebía sidra con sus amigos.",
+        "accept": [
+          "Mi padre tomaba sidra con sus amigos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has probado la sidra asturiana?",
+        "promptFr": "Dis que oui : ton grand-père en buvait toujours.",
+        "keywords": [
+          [
+            "bebia",
+            "tomaba"
+          ],
+          [
+            "abuelo"
+          ]
+        ],
+        "modelEs": "Sí: mi abuelo siempre la bebía."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-nieto",
+    "kind": "word",
+    "es": "el nieto",
+    "fr": "le petit-fils",
+    "accept": [
+      "la nieta"
+    ],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "famille"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mi abuela tenía doce ___ y se acordaba de todos los cumpleaños.",
+        "fr": "Ma grand-mère avait douze petits-enfants et se souvenait de tous les anniversaires.",
+        "answer": "nietos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon grand-père racontait des histoires à ses petits-enfants.",
+        "es": "Mi abuelo contaba historias a sus nietos.",
+        "accept": [
+          "Mi abuelo les contaba historias a sus nietos.",
+          "Mi abuelo contaba cuentos a sus nietos.",
+          "Mi abuelo les contaba cuentos a sus nietos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuántos nietos tenían tus abuelos?",
+        "promptFr": "Dis qu’ils en avaient huit.",
+        "keywords": [
+          [
+            "tenian"
+          ],
+          [
+            "ocho"
+          ]
+        ],
+        "modelEs": "Tenían ocho nietos."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:el-tebeo",
+    "kind": "word",
+    "es": "el tebeo",
+    "fr": "la BD (pour enfants)",
+    "accept": [
+      "el cómic"
+    ],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance",
+      "loisirs"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Me gastaba la paga en ___ de aventuras.",
+        "fr": "Je dépensais mon argent de poche en BD d’aventures.",
+        "answer": "tebeos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon oncle me prêtait ses vieilles BD.",
+        "es": "Mi tío me prestaba sus tebeos viejos.",
+        "accept": [
+          "Mi tío me dejaba sus tebeos viejos.",
+          "Mi tío me prestaba sus viejos tebeos.",
+          "Mi tío me prestaba sus cómics viejos.",
+          "Mi tío me dejaba sus cómics viejos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué leías de pequeño?",
+        "promptFr": "Dis que tu lisais des BD tous les soirs.",
+        "keywords": [
+          [
+            "leia"
+          ],
+          [
+            "tebeos",
+            "comics"
+          ]
+        ],
+        "modelEs": "Leía tebeos todas las noches."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:la-granja",
+    "kind": "word",
+    "es": "la granja",
+    "fr": "la ferme",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mis tíos tenían una ___ con vacas y gallinas.",
+        "fr": "Mon oncle et ma tante avaient une ferme avec des vaches et des poules.",
+        "answer": "granja"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’été, j’aidais à la ferme de mon oncle et ma tante.",
+        "es": "En verano ayudaba en la granja de mis tíos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hacías en la granja?",
+        "promptFr": "Dis que tu donnais à manger aux poules.",
+        "keywords": [
+          [
+            "daba de comer"
+          ],
+          [
+            "gallinas"
+          ]
+        ],
+        "modelEs": "Daba de comer a las gallinas."
+      }
+    ]
+  },
+  {
+    "id": "oviedo:la-paga",
+    "kind": "word",
+    "es": "la paga",
+    "fr": "l’argent de poche",
+    "accept": [],
+    "level": "B1",
+    "stageId": "oviedo",
+    "tags": [
+      "enfance"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mis padres me daban una ___ de cinco euros a la semana.",
+        "fr": "Mes parents me donnaient cinq euros d’argent de poche par semaine.",
+        "answer": "paga"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Avec mon argent de poche, j’achetais des bonbons.",
+        "es": "Con mi paga compraba caramelos.",
+        "accept": [
+          "Con mi paga me compraba caramelos.",
+          "Con la paga compraba caramelos.",
+          "Con la paga me compraba caramelos.",
+          "Con la paga me compraba chuches.",
+          "Con mi paga compraba chuches."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te daban paga tus padres?",
+        "promptFr": "Dis que oui, deux euros chaque dimanche.",
+        "keywords": [
+          [
+            "dos euros"
+          ],
+          [
+            "domingo"
+          ]
+        ],
+        "modelEs": "Sí, me daban dos euros cada domingo."
+      }
+    ]
+  }
+]

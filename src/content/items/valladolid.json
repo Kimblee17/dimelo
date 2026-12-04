@@ -1,0 +1,2271 @@
+[
+  {
+    "id": "valladolid:el-companero-de-trabajo",
+    "kind": "word",
+    "es": "el compañero de trabajo",
+    "fr": "le collègue de travail",
+    "accept": [
+      "la compañera de trabajo"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mi ___ de trabajo me ha enseñado toda la oficina.",
+        "fr": "Mon collègue m’a fait visiter tout le bureau.",
+        "answer": "compañero",
+        "accept": [
+          "compañera"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ma collègue m’aide toujours avec l’ordinateur.",
+        "es": "Mi compañera de trabajo siempre me ayuda con el ordenador.",
+        "accept": [
+          "Mi compañera siempre me ayuda con el ordenador.",
+          "Mi compañera de trabajo me ayuda siempre con el ordenador."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Quién es la chica de la mesa de al lado?",
+        "promptFr": "Dis que c’est Marta, une collègue, et dis-lui de venir : tu vas la lui présenter.",
+        "keywords": [
+          [
+            "companera",
+            "colega"
+          ],
+          [
+            "ven",
+            "vente",
+            "venga"
+          ]
+        ],
+        "modelEs": "Es Marta, una compañera. Ven, te la presento."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-correo-electronico",
+    "kind": "word",
+    "es": "el correo electrónico",
+    "fr": "l’e-mail, le courriel",
+    "accept": [
+      "el correo",
+      "el email"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "courriels"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Te he mandado un correo ___ con el horario.",
+        "fr": "Je t’ai envoyé un e-mail avec les horaires.",
+        "answer": "electrónico"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Envoie-moi un e-mail avec les documents.",
+        "es": "Envíame un correo con los documentos.",
+        "accept": [
+          "Mándame un correo con los documentos.",
+          "Envíame un correo electrónico con los documentos.",
+          "Mándame un correo electrónico con los documentos.",
+          "Envíame un email con los documentos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo te paso la información del cliente?",
+        "promptFr": "Demande-lui de te l’envoyer par e-mail.",
+        "keywords": [
+          [
+            "mandamela",
+            "enviamela",
+            "pasamela",
+            "mandamelo",
+            "enviamelo",
+            "pasamelo",
+            "me la mandas",
+            "me la envias",
+            "me la pasas",
+            "me lo mandas",
+            "me lo envias",
+            "me lo pasas"
+          ],
+          [
+            "correo",
+            "email",
+            "mail"
+          ]
+        ],
+        "modelEs": "Mándamela por correo."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-archivo",
+    "kind": "word",
+    "es": "el archivo",
+    "fr": "le fichier",
+    "accept": [
+      "el fichero"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Guarda el ___ en la carpeta compartida.",
+        "fr": "Enregistre le fichier dans le dossier partagé.",
+        "answer": "archivo",
+        "accept": [
+          "fichero"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ouvre le fichier et lis le premier paragraphe.",
+        "es": "Abre el archivo y lee el primer párrafo.",
+        "accept": [
+          "Abre el fichero y lee el primer párrafo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No encuentro el archivo del presupuesto.",
+        "promptFr": "Dis-lui de le chercher dans le dossier des clients.",
+        "keywords": [
+          [
+            "buscalo",
+            "busca",
+            "miralo",
+            "mira"
+          ],
+          [
+            "carpeta"
+          ]
+        ],
+        "modelEs": "Búscalo en la carpeta de clientes."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-carpeta",
+    "kind": "word",
+    "es": "la carpeta",
+    "fr": "le dossier, la chemise",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Pon las facturas en esta ___ azul.",
+        "fr": "Mets les factures dans cette chemise bleue.",
+        "answer": "carpeta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai créé un dossier pour le nouveau projet.",
+        "es": "He creado una carpeta para el nuevo proyecto.",
+        "accept": [
+          "Creé una carpeta para el nuevo proyecto.",
+          "He creado una carpeta para el proyecto nuevo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde guardo estos papeles?",
+        "promptFr": "Dis-lui de les mettre dans la chemise rouge.",
+        "keywords": [
+          [
+            "ponlos",
+            "guardalos",
+            "metelos",
+            "dejalos"
+          ],
+          [
+            "carpeta"
+          ]
+        ],
+        "modelEs": "Ponlos en la carpeta roja."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-ordenador-portatil",
+    "kind": "word",
+    "es": "el ordenador portátil",
+    "fr": "l’ordinateur portable",
+    "accept": [
+      "el portátil"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Coge el ordenador ___ y ven a mi despacho.",
+        "fr": "Prends l’ordinateur portable et viens dans mon bureau.",
+        "answer": "portátil"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon ordinateur portable ne s’allume pas.",
+        "es": "Mi ordenador portátil no se enciende.",
+        "accept": [
+          "Mi portátil no se enciende."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana trabajas desde casa, ¿no?",
+        "promptFr": "Dis que oui, et demande si tu peux emporter l’ordinateur portable.",
+        "keywords": [
+          [
+            "puedo"
+          ],
+          [
+            "portatil",
+            "ordenador"
+          ]
+        ],
+        "modelEs": "Sí. ¿Puedo llevarme el portátil?"
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-impresora",
+    "kind": "word",
+    "es": "la impresora",
+    "fr": "l’imprimante",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La ___ del segundo piso no funciona: usa la de aquí.",
+        "fr": "L’imprimante du deuxième étage ne marche pas : utilise celle d’ici.",
+        "answer": "impresora"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Imprime le contrat et donne-le-moi.",
+        "es": "Imprime el contrato y dámelo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "La impresora no tiene papel.",
+        "promptFr": "Dis-lui d’en prendre dans le placard.",
+        "keywords": [
+          [
+            "coge",
+            "saca",
+            "busca",
+            "coja",
+            "saque"
+          ],
+          [
+            "armario"
+          ]
+        ],
+        "modelEs": "Coge papel del armario."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-sala-de-reuniones",
+    "kind": "word",
+    "es": "la sala de reuniones",
+    "fr": "la salle de réunion",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Venga a la ___ de reuniones a las diez, por favor.",
+        "fr": "Venez dans la salle de réunion à dix heures, s’il vous plaît.",
+        "answer": "sala"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La salle de réunion est au troisième étage.",
+        "es": "La sala de reuniones está en la tercera planta.",
+        "accept": [
+          "La sala de reuniones está en el tercer piso."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde nos vemos para la reunión?",
+        "promptFr": "Dis-lui de venir dans la salle de réunion à onze heures.",
+        "keywords": [
+          [
+            "ven",
+            "vente",
+            "venga"
+          ],
+          [
+            "sala"
+          ],
+          [
+            "once"
+          ]
+        ],
+        "modelEs": "Ven a la sala de reuniones a las once."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-orden-del-dia",
+    "kind": "phrase",
+    "es": "el orden del día",
+    "fr": "l’ordre du jour",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mándame el orden del ___ antes de la reunión.",
+        "fr": "Envoie-moi l’ordre du jour avant la réunion.",
+        "answer": "día"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "L’ordre du jour a trois points.",
+        "es": "El orden del día tiene tres puntos.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué temas vamos a tratar hoy?",
+        "promptFr": "Dis-lui de regarder l’ordre du jour : tu le lui as envoyé hier.",
+        "keywords": [
+          [
+            "mira",
+            "miralo",
+            "lee",
+            "leete",
+            "consulta",
+            "revisa"
+          ],
+          [
+            "orden del dia"
+          ]
+        ],
+        "modelEs": "Mira el orden del día: te lo envié ayer."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-informe",
+    "kind": "word",
+    "es": "el informe",
+    "fr": "le rapport",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Termina el ___ y mándaselo al director.",
+        "fr": "Termine le rapport et envoie-le au directeur.",
+        "answer": "informe"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai lu ton rapport : il est très clair.",
+        "es": "He leído tu informe: está muy claro.",
+        "accept": [
+          "Leí tu informe: está muy claro.",
+          "He leído tu informe, está muy claro."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has terminado ya el informe?",
+        "promptFr": "Dis que presque, et demande-lui de te donner encore une heure.",
+        "keywords": [
+          [
+            "dame",
+            "deme",
+            "dejame"
+          ],
+          [
+            "una hora"
+          ]
+        ],
+        "modelEs": "Casi. Dame una hora más."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-cliente",
+    "kind": "word",
+    "es": "el cliente",
+    "fr": "le client",
+    "accept": [
+      "la clienta"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Llama al ___ y dile que llegamos tarde.",
+        "fr": "Appelle le client et dis-lui que nous arrivons en retard.",
+        "answer": "cliente"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le client attend à l’accueil.",
+        "es": "El cliente espera en la recepción.",
+        "accept": [
+          "El cliente está esperando en la recepción."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Ha llamado un cliente. Quiere hablar contigo.",
+        "promptFr": "Dis-lui de noter son numéro : tu le rappelles à quatre heures.",
+        "keywords": [
+          [
+            "apunta",
+            "apuntalo",
+            "anota",
+            "anotalo",
+            "apunte",
+            "anote"
+          ],
+          [
+            "numero"
+          ],
+          [
+            "cuatro"
+          ]
+        ],
+        "modelEs": "Apunta su número: lo llamo yo a las cuatro."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-jornada",
+    "kind": "word",
+    "es": "la jornada",
+    "fr": "la journée de travail",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mi ___ empieza a las ocho y termina a las tres.",
+        "fr": "Ma journée de travail commence à huit heures et finit à trois heures.",
+        "answer": "jornada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le vendredi, nous travaillons en journée continue.",
+        "es": "Los viernes hacemos jornada intensiva.",
+        "accept": [
+          "Los viernes tenemos jornada intensiva."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué horario tienes?",
+        "promptFr": "Dis que tu travailles de huit heures à trois heures, en journée continue.",
+        "keywords": [
+          [
+            "ocho"
+          ],
+          [
+            "tres"
+          ]
+        ],
+        "modelEs": "Trabajo de ocho a tres: jornada intensiva."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-despacho",
+    "kind": "word",
+    "es": "el despacho",
+    "fr": "le bureau (la pièce)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Pasa a mi ___ y cierra la puerta.",
+        "fr": "Entre dans mon bureau et ferme la porte.",
+        "answer": "despacho"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le bureau de la directrice est au fond du couloir.",
+        "es": "El despacho de la directora está al fondo del pasillo.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde dejo estas cartas para la directora?",
+        "promptFr": "Dis-lui de les laisser sur la table de son bureau.",
+        "keywords": [
+          [
+            "dejalas",
+            "ponlas"
+          ],
+          [
+            "despacho"
+          ]
+        ],
+        "modelEs": "Déjalas en la mesa de su despacho."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-contrasena",
+    "kind": "word",
+    "es": "la contraseña",
+    "fr": "le mot de passe",
+    "accept": [
+      "la clave"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Apunta la ___ del wifi: es muy larga.",
+        "fr": "Note le mot de passe du wifi : il est très long.",
+        "answer": "contraseña",
+        "accept": [
+          "clave"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Change ton mot de passe tous les trois mois.",
+        "es": "Cambia tu contraseña cada tres meses.",
+        "accept": [
+          "Cambia la contraseña cada tres meses."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuál es la contraseña del wifi?",
+        "promptFr": "Dis que tu ne t’en souviens pas, et dis-lui de la demander à Marta.",
+        "keywords": [
+          [
+            "pidesela",
+            "preguntasela",
+            "preguntaselo",
+            "preguntale",
+            "pidele",
+            "pregunta",
+            "pide"
+          ],
+          [
+            "marta"
+          ]
+        ],
+        "modelEs": "No me acuerdo. Pídesela a Marta."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:adjuntar",
+    "kind": "word",
+    "es": "adjuntar",
+    "fr": "joindre (un fichier)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "courriels"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "No te olvides de ___ el archivo al correo.",
+        "fr": "N’oublie pas de joindre le fichier à l’e-mail.",
+        "answer": "adjuntar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Joignez la facture à l’e-mail, s’il vous plaît.",
+        "es": "Adjunte la factura al correo, por favor.",
+        "accept": [
+          "Adjunta la factura al correo, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No veo el documento en tu correo.",
+        "promptFr": "Dis que tu as oublié de le joindre, et demande-lui d’attendre une minute.",
+        "keywords": [
+          [
+            "se me ha olvidado",
+            "se me olvido",
+            "he olvidado",
+            "olvide",
+            "me he olvidado",
+            "me olvide"
+          ],
+          [
+            "espera",
+            "espere"
+          ]
+        ],
+        "modelEs": "Se me ha olvidado adjuntarlo. Espera un minuto."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:reenviar",
+    "kind": "word",
+    "es": "reenviar",
+    "fr": "transférer (un e-mail)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "courriels"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Este correo es para Pablo: ___ ahora mismo.",
+        "fr": "Cet e-mail est pour Pablo : transfère-le-lui tout de suite.",
+        "answer": "reenvíaselo",
+        "accept": [
+          "mándaselo",
+          "envíaselo",
+          "pásaselo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Transfère-moi le message du client.",
+        "es": "Reenvíame el mensaje del cliente.",
+        "accept": [
+          "Reenvíame el correo del cliente."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me ha llegado un correo de la directora para ti.",
+        "promptFr": "Demande-lui de te le transférer.",
+        "keywords": [
+          [
+            "mandamelo",
+            "enviamelo",
+            "pasamelo",
+            "reenviamelo",
+            "me lo mandas",
+            "me lo envias",
+            "me lo pasas",
+            "me lo reenvias"
+          ]
+        ],
+        "modelEs": "Reenvíamelo, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:poner-en-copia",
+    "kind": "phrase",
+    "es": "poner en copia",
+    "fr": "mettre en copie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "courriels"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Pon a Luis en ___ en el correo.",
+        "fr": "Mets Luis en copie dans l’e-mail.",
+        "answer": "copia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mettez-moi en copie, s’il vous plaît.",
+        "es": "Póngame en copia, por favor.",
+        "accept": [
+          "Ponme en copia, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Voy a escribir al cliente.",
+        "promptFr": "Dis-lui de te mettre en copie.",
+        "keywords": [
+          [
+            "ponme",
+            "pongame"
+          ],
+          [
+            "copia"
+          ]
+        ],
+        "modelEs": "Ponme en copia, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-firma",
+    "kind": "word",
+    "es": "la firma",
+    "fr": "la signature",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Falta tu ___ en la última página.",
+        "fr": "Il manque ta signature à la dernière page.",
+        "answer": "firma"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Signez ici, s’il vous plaît.",
+        "es": "Firme aquí, por favor.",
+        "accept": [
+          "Firma aquí, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde firmo?",
+        "promptFr": "Dis-lui (en le vouvoyant) de signer en bas de la page.",
+        "keywords": [
+          [
+            "firme",
+            "firma"
+          ],
+          [
+            "abajo",
+            "final",
+            "pie"
+          ]
+        ],
+        "modelEs": "Firme abajo, al final de la página."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-fotocopia",
+    "kind": "word",
+    "es": "la fotocopia",
+    "fr": "la photocopie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Hazme dos ___ de este documento.",
+        "fr": "Fais-moi deux photocopies de ce document.",
+        "answer": "fotocopias",
+        "accept": [
+          "copias"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Faites une photocopie de votre passeport.",
+        "es": "Haga una fotocopia de su pasaporte.",
+        "accept": [
+          "Haz una fotocopia de tu pasaporte."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Necesitas algo más?",
+        "promptFr": "Dis oui, et demande-lui de te faire trois photocopies de ce contrat.",
+        "keywords": [
+          [
+            "hazme",
+            "haz",
+            "me haces",
+            "puedes hacer"
+          ],
+          [
+            "tres"
+          ],
+          [
+            "fotocopias",
+            "copias"
+          ]
+        ],
+        "modelEs": "Sí, hazme tres fotocopias de este contrato."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-pausa",
+    "kind": "word",
+    "es": "la pausa",
+    "fr": "la pause",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Vamos a hacer una ___ de diez minutos.",
+        "fr": "On va faire une pause de dix minutes.",
+        "answer": "pausa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "À onze heures, nous faisons la pause café.",
+        "es": "A las once hacemos la pausa del café.",
+        "accept": [
+          "A las once hacemos una pausa para el café.",
+          "A las once hacemos la pausa para el café.",
+          "A las once paramos para tomar café."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Estoy cansadísima.",
+        "promptFr": "Propose-lui une pause : dis-lui de venir prendre un café.",
+        "keywords": [
+          [
+            "ven",
+            "vente",
+            "vamos"
+          ],
+          [
+            "cafe"
+          ]
+        ],
+        "modelEs": "Ven, vamos a tomar un café."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:ocupado",
+    "kind": "word",
+    "es": "ocupado",
+    "fr": "occupé",
+    "accept": [
+      "ocupada"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ahora estoy ___: llámame en media hora.",
+        "fr": "Je suis occupé : appelle-moi dans une demi-heure.",
+        "answer": "ocupado",
+        "accept": [
+          "ocupada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La directrice est occupée, attendez ici.",
+        "es": "La directora está ocupada, espere aquí.",
+        "accept": [
+          "La directora está ocupada, espera aquí.",
+          "La directora está ocupada, esperen aquí."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tienes un momento?",
+        "promptFr": "Dis que tu es occupé maintenant, et dis-lui de revenir dans dix minutes.",
+        "keywords": [
+          [
+            "ocupado",
+            "ocupada",
+            "liado",
+            "liada"
+          ],
+          [
+            "vuelve",
+            "ven",
+            "pasate",
+            "vuelva",
+            "venga"
+          ],
+          [
+            "diez"
+          ]
+        ],
+        "modelEs": "Ahora estoy ocupado. Vuelve en diez minutos."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:dimelo",
+    "kind": "phrase",
+    "es": "dímelo",
+    "fr": "dis-le-moi",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Si tienes algún problema, ___.",
+        "fr": "Si tu as un problème, dis-le-moi.",
+        "answer": "dímelo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Si vous avez une question, dites-le-moi.",
+        "es": "Si tiene alguna pregunta, dígamelo.",
+        "accept": [
+          "Si tienes alguna pregunta, dímelo.",
+          "Si tiene alguna duda, dígamelo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo una idea para el proyecto, pero no sé si es buena.",
+        "promptFr": "Dis-lui de te la dire.",
+        "keywords": [
+          [
+            "dimela",
+            "dime",
+            "cuentamela",
+            "cuentame"
+          ]
+        ],
+        "modelEs": "A ver, dímela."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:mandamelo",
+    "kind": "phrase",
+    "es": "mándamelo",
+    "fr": "envoie-le-moi",
+    "accept": [
+      "envíamelo"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¿El presupuesto? ___ cuando puedas.",
+        "fr": "Le devis ? Envoie-le-moi quand tu peux.",
+        "answer": "Mándamelo",
+        "accept": [
+          "Envíamelo",
+          "Pásamelo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les photos ? Envoie-les-moi ce soir.",
+        "es": "¿Las fotos? Mándamelas esta noche.",
+        "accept": [
+          "¿Las fotos? Envíamelas esta noche.",
+          "¿Las fotos? Pásamelas esta noche."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo las fotos de la presentación en el móvil.",
+        "promptFr": "Demande-lui de te les envoyer.",
+        "keywords": [
+          [
+            "mandamelas",
+            "enviamelas",
+            "pasamelas",
+            "me las mandas",
+            "me las envias",
+            "me las pasas"
+          ]
+        ],
+        "modelEs": "Mándamelas, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:envielo",
+    "kind": "phrase",
+    "es": "envíelo",
+    "fr": "envoyez-le",
+    "accept": [
+      "mándelo"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "El contrato está firmado: ___ hoy, por favor.",
+        "fr": "Le contrat est signé : envoyez-le aujourd’hui, s’il vous plaît.",
+        "answer": "envíelo",
+        "accept": [
+          "mándelo"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Envoyez-le à cette adresse, s’il vous plaît.",
+        "es": "Envíelo a esta dirección, por favor.",
+        "accept": [
+          "Mándelo a esta dirección, por favor.",
+          "Envíalo a esta dirección, por favor.",
+          "Mándalo a esta dirección, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Adónde envío el paquete, señora?",
+        "promptFr": "Dis-lui (en le vouvoyant) de l’envoyer au bureau de Madrid.",
+        "keywords": [
+          [
+            "envielo",
+            "mandelo",
+            "envialo",
+            "mandalo"
+          ],
+          [
+            "madrid"
+          ]
+        ],
+        "modelEs": "Envíelo a la oficina de Madrid."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:llamame",
+    "kind": "phrase",
+    "es": "llámame",
+    "fr": "appelle-moi",
+    "accept": [
+      "llámeme"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Si hay algún problema, ___ al móvil.",
+        "fr": "S’il y a un problème, appelle-moi sur mon portable.",
+        "answer": "llámame",
+        "accept": [
+          "llámeme"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Appelez-moi demain matin, s’il vous plaît.",
+        "es": "Llámeme mañana por la mañana, por favor.",
+        "accept": [
+          "Llámame mañana por la mañana, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Te escribo luego con los detalles.",
+        "promptFr": "Dis-lui plutôt de t’appeler : c’est plus rapide.",
+        "keywords": [
+          [
+            "llamame",
+            "me llamas",
+            "llameme"
+          ],
+          [
+            "mas rapido"
+          ]
+        ],
+        "modelEs": "Mejor llámame, es más rápido."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:hazlo-asi",
+    "kind": "phrase",
+    "es": "hazlo así",
+    "fr": "fais-le comme ça",
+    "accept": [
+      "hágalo así"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mira, ___ así: primero guardas y luego cierras.",
+        "fr": "Regarde, fais-le comme ça : d’abord tu enregistres, puis tu fermes.",
+        "answer": "hazlo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Faites-le comme ça, c’est plus simple.",
+        "es": "Hágalo así, es más sencillo.",
+        "accept": [
+          "Hazlo así, es más sencillo.",
+          "Hágalo así, es más fácil.",
+          "Hazlo así, es más fácil."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo hago la tabla? ¿Así está bien?",
+        "promptFr": "Dis que non, et montre-lui : dis-lui de la faire comme ça.",
+        "keywords": [
+          [
+            "hazla",
+            "hazlo"
+          ],
+          [
+            "asi"
+          ]
+        ],
+        "modelEs": "No, mira: hazla así."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:ven-a-verme",
+    "kind": "phrase",
+    "es": "ven a verme",
+    "fr": "viens me voir",
+    "accept": [
+      "venga a verme"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Después de la reunión, ___ a verme a mi despacho.",
+        "fr": "Après la réunion, viens me voir dans mon bureau.",
+        "answer": "ven",
+        "accept": [
+          "venga"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Venez me voir demain à neuf heures.",
+        "es": "Venga a verme mañana a las nueve.",
+        "accept": [
+          "Ven a verme mañana a las nueve."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No entiendo bien el programa nuevo.",
+        "promptFr": "Dis-lui de venir te voir après le déjeuner.",
+        "keywords": [
+          [
+            "ven",
+            "pasate",
+            "venga"
+          ],
+          [
+            "comer",
+            "comida",
+            "almuerzo"
+          ]
+        ],
+        "modelEs": "Ven a verme después de comer."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:ten-cuidado",
+    "kind": "phrase",
+    "es": "ten cuidado",
+    "fr": "fais attention",
+    "accept": [
+      "tenga cuidado"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ cuidado con ese archivo: es el único que tenemos.",
+        "fr": "Fais attention à ce fichier : c’est le seul que nous avons.",
+        "answer": "Ten",
+        "accept": [
+          "Tenga"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Faites attention, le sol est mouillé.",
+        "es": "Tenga cuidado, el suelo está mojado.",
+        "accept": [
+          "Ten cuidado, el suelo está mojado."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Voy a borrar los correos viejos.",
+        "promptFr": "Dis-lui de faire attention avec ceux des clients.",
+        "keywords": [
+          [
+            "ten cuidado",
+            "cuidado"
+          ],
+          [
+            "clientes"
+          ]
+        ],
+        "modelEs": "Ten cuidado con los de los clientes."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:sal-antes",
+    "kind": "phrase",
+    "es": "sal antes",
+    "fr": "pars plus tôt",
+    "accept": [
+      "salga antes"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Hoy es viernes: ___ antes si quieres.",
+        "fr": "Aujourd’hui, c’est vendredi : pars plus tôt si tu veux.",
+        "answer": "sal",
+        "accept": [
+          "vete"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Partez à cinq heures, il y a des embouteillages.",
+        "es": "Salga a las cinco, hay atascos.",
+        "accept": [
+          "Sal a las cinco, hay atascos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Tengo médico a las seis.",
+        "promptFr": "Dis-lui de partir plus tôt aujourd’hui.",
+        "keywords": [
+          [
+            "sal",
+            "vete",
+            "salga",
+            "vayase",
+            "marchate"
+          ],
+          [
+            "antes",
+            "pronto",
+            "temprano"
+          ]
+        ],
+        "modelEs": "Pues hoy sal antes."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:haga-el-favor-de",
+    "kind": "phrase",
+    "es": "haga el favor de",
+    "fr": "veuillez, ayez l’amabilité de",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Haga el ___ de cerrar la puerta.",
+        "fr": "Veuillez fermer la porte.",
+        "answer": "favor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ayez l’amabilité d’attendre dehors.",
+        "es": "Haga el favor de esperar fuera.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Perdone, ¿puedo pasar a ver al director?",
+        "promptFr": "Dis-lui (en le vouvoyant) de bien vouloir attendre un moment.",
+        "keywords": [
+          [
+            "espere",
+            "haga el favor",
+            "aguarde"
+          ],
+          [
+            "momento",
+            "un rato",
+            "minuto"
+          ]
+        ],
+        "modelEs": "Haga el favor de esperar un momento."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:tenga",
+    "kind": "phrase",
+    "es": "tenga",
+    "fr": "tenez (en donnant quelque chose)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___, aquí tiene su tarjeta de acceso.",
+        "fr": "Tenez, voici votre badge.",
+        "answer": "Tenga"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Tiens, voici les clés du bureau.",
+        "es": "Toma, aquí tienes las llaves de la oficina.",
+        "accept": [
+          "Ten, aquí tienes las llaves de la oficina."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Me deja un bolígrafo, por favor?",
+        "promptFr": "Dis oui et donne-lui-en un, en le vouvoyant.",
+        "keywords": [
+          [
+            "tenga",
+            "aqui tiene"
+          ]
+        ],
+        "modelEs": "Sí, claro. Tenga."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:venga",
+    "kind": "phrase",
+    "es": "¡venga!",
+    "fr": "allez ! (pour encourager)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¡___, que ya casi terminamos!",
+        "fr": "Allez, on a presque fini !",
+        "answer": "Venga",
+        "accept": [
+          "Vamos"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Allez, viens, on va être en retard !",
+        "es": "¡Venga, ven, que llegamos tarde!",
+        "accept": [
+          "¡Venga, vamos, que llegamos tarde!"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Estoy muy nervioso por la presentación.",
+        "promptFr": "Encourage-le, et dis-lui de respirer et de commencer.",
+        "keywords": [
+          [
+            "venga",
+            "animo",
+            "vamos"
+          ],
+          [
+            "respira"
+          ]
+        ],
+        "modelEs": "¡Venga! Respira y empieza."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:digame",
+    "kind": "phrase",
+    "es": "dígame",
+    "fr": "allô (au travail), je vous écoute",
+    "accept": [
+      "diga"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Oficina de Valladolid, ¿___?",
+        "fr": "Bureau de Valladolid, je vous écoute.",
+        "answer": "dígame",
+        "accept": [
+          "diga"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Dites-moi de quoi vous avez besoin.",
+        "es": "Dígame qué necesita.",
+        "accept": [
+          "Dime qué necesitas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenos días, le llamo por lo de la factura.",
+        "promptFr": "Réponds poliment pour qu’il continue : tu l’écoutes.",
+        "keywords": [
+          [
+            "digame",
+            "diga",
+            "le escucho",
+            "cuenteme"
+          ]
+        ],
+        "modelEs": "Sí, dígame."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:paseme-con",
+    "kind": "phrase",
+    "es": "páseme con",
+    "fr": "passez-moi (quelqu’un, au téléphone)",
+    "accept": [
+      "pásame con"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Buenos días, ___ con el señor Gil, por favor.",
+        "fr": "Bonjour, passez-moi monsieur Gil, s’il vous plaît.",
+        "answer": "páseme",
+        "accept": [
+          "póngame"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Passe-moi Marta, s’il te plaît.",
+        "es": "Pásame con Marta, por favor.",
+        "accept": [
+          "Pásame a Marta, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Recepción, buenos días.",
+        "promptFr": "Demande-lui (en la vouvoyant) de te passer le service des ventes.",
+        "keywords": [
+          [
+            "pasame",
+            "paseme",
+            "me pasa",
+            "me pone",
+            "pongame"
+          ],
+          [
+            "ventas",
+            "comercial"
+          ]
+        ],
+        "modelEs": "Buenos días, páseme con el departamento de ventas."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:espera-un-momento",
+    "kind": "phrase",
+    "es": "espera un momento",
+    "fr": "attends un instant",
+    "accept": [
+      "espere un momento"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ un momento, que busco el número.",
+        "fr": "Attends un instant, je cherche le numéro.",
+        "answer": "Espera",
+        "accept": [
+          "Espere"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Attendez un instant, je vous passe la directrice.",
+        "es": "Espere un momento, le paso con la directora.",
+        "accept": [
+          "Espera un momento, te paso con la directora."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Está Marta?",
+        "promptFr": "Dis-lui d’attendre un instant : tu vas la chercher.",
+        "keywords": [
+          [
+            "espera",
+            "espere"
+          ],
+          [
+            "momento",
+            "segundo",
+            "minuto"
+          ]
+        ],
+        "modelEs": "Espera un momento, voy a buscarla."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:sientese",
+    "kind": "phrase",
+    "es": "siéntese",
+    "fr": "asseyez-vous",
+    "accept": [
+      "siéntate"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Pase y ___, por favor.",
+        "fr": "Entrez et asseyez-vous, s’il vous plaît.",
+        "answer": "siéntese"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Assieds-toi ici, à côté de la fenêtre.",
+        "es": "Siéntate aquí, al lado de la ventana.",
+        "accept": [
+          "Siéntate aquí, junto a la ventana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Buenos días, vengo a la entrevista de las diez.",
+        "promptFr": "Dis-lui (en le vouvoyant) d’entrer et de s’asseoir.",
+        "keywords": [
+          [
+            "pase",
+            "entre",
+            "adelante"
+          ],
+          [
+            "sientese",
+            "tome asiento"
+          ]
+        ],
+        "modelEs": "Buenos días, pase y siéntese, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:ponte-en-contacto-con",
+    "kind": "phrase",
+    "es": "ponte en contacto con",
+    "fr": "contacte, prends contact avec",
+    "accept": [
+      "póngase en contacto con"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "consignes"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ en contacto con el proveedor esta semana.",
+        "fr": "Contacte le fournisseur cette semaine.",
+        "answer": "Ponte",
+        "accept": [
+          "Póngase"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Contactez le service technique, s’il vous plaît.",
+        "es": "Póngase en contacto con el servicio técnico, por favor.",
+        "accept": [
+          "Ponte en contacto con el servicio técnico, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El ordenador no funciona otra vez.",
+        "promptFr": "Dis-lui de contacter le service informatique.",
+        "keywords": [
+          [
+            "ponte en contacto",
+            "llama",
+            "escribe",
+            "contacta",
+            "habla"
+          ],
+          [
+            "informatica",
+            "informatico",
+            "tecnico"
+          ]
+        ],
+        "modelEs": "Ponte en contacto con el servicio de informática."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-teletrabajo",
+    "kind": "word",
+    "es": "el teletrabajo",
+    "fr": "le télétravail",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Los viernes hago ___: trabajo desde casa.",
+        "fr": "Le vendredi, je fais du télétravail : je travaille de chez moi.",
+        "answer": "teletrabajo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Dans mon entreprise, il y a du télétravail deux jours par semaine.",
+        "es": "En mi empresa hay teletrabajo dos días a la semana.",
+        "accept": [
+          "En mi empresa hay teletrabajo dos días por semana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana hay huelga de autobuses.",
+        "promptFr": "Dis-lui de faire du télétravail demain.",
+        "keywords": [
+          [
+            "haz teletrabajo",
+            "teletrabaja",
+            "trabaja desde casa",
+            "quedate en casa"
+          ]
+        ],
+        "modelEs": "Pues mañana haz teletrabajo."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-becario",
+    "kind": "word",
+    "es": "el becario",
+    "fr": "le stagiaire",
+    "accept": [
+      "la becaria"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "El ___ nuevo empieza el lunes: enséñale la oficina.",
+        "fr": "Le nouveau stagiaire commence lundi : fais-lui visiter le bureau.",
+        "answer": "becario",
+        "accept": [
+          "becaria"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La stagiaire m’aide avec les e-mails des clients.",
+        "es": "La becaria me ayuda con los correos de los clientes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El becario no sabe qué hacer.",
+        "promptFr": "Dis-lui de lui expliquer le nouveau projet.",
+        "keywords": [
+          [
+            "explicale",
+            "explicaselo",
+            "cuentale"
+          ],
+          [
+            "proyecto"
+          ]
+        ],
+        "modelEs": "Explícale el proyecto nuevo."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-presupuesto",
+    "kind": "word",
+    "es": "el presupuesto",
+    "fr": "le devis, le budget",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Pide un ___ a tres empresas diferentes.",
+        "fr": "Demande un devis à trois entreprises différentes.",
+        "answer": "presupuesto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le budget de cette année est plus petit.",
+        "es": "El presupuesto de este año es más pequeño.",
+        "accept": [
+          "El presupuesto de este año es menor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El cliente quiere saber cuánto cuesta.",
+        "promptFr": "Dis-lui de lui envoyer le devis aujourd’hui.",
+        "keywords": [
+          [
+            "mandale",
+            "enviale",
+            "pasale"
+          ],
+          [
+            "presupuesto"
+          ]
+        ],
+        "modelEs": "Mándale el presupuesto hoy."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:urgente",
+    "kind": "word",
+    "es": "urgente",
+    "fr": "urgent",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Es ___: llama al cliente ahora mismo.",
+        "fr": "C’est urgent : appelle le client tout de suite.",
+        "answer": "urgente"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai un message urgent pour la directrice.",
+        "es": "Tengo un mensaje urgente para la directora.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Es urgente este correo?",
+        "promptFr": "Dis que oui, et dis-lui d’y répondre avant midi.",
+        "keywords": [
+          [
+            "contestalo",
+            "respondelo",
+            "contesta",
+            "responde"
+          ],
+          [
+            "mediodia",
+            "las doce"
+          ]
+        ],
+        "modelEs": "Sí, contéstalo antes del mediodía."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-proveedor",
+    "kind": "word",
+    "es": "el proveedor",
+    "fr": "le fournisseur",
+    "accept": [
+      "la proveedora"
+    ],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Llama al ___ y pregúntale cuándo llega el pedido.",
+        "fr": "Appelle le fournisseur et demande-lui quand arrive la commande.",
+        "answer": "proveedor"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le fournisseur nous a envoyé la facture ce matin.",
+        "es": "El proveedor nos ha enviado la factura esta mañana.",
+        "accept": [
+          "El proveedor nos envió la factura esta mañana."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El pedido del proveedor llega tarde otra vez.",
+        "promptFr": "Dis-lui d’appeler le fournisseur et de lui demander une autre date.",
+        "keywords": [
+          [
+            "llamalo",
+            "llamale",
+            "llama",
+            "escribele",
+            "escribe"
+          ],
+          [
+            "fecha",
+            "dia"
+          ]
+        ],
+        "modelEs": "Llámalo y pídele otra fecha."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:imprimir",
+    "kind": "word",
+    "es": "imprimir",
+    "fr": "imprimer",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Antes de la reunión, ___ diez copias del informe.",
+        "fr": "Avant la réunion, imprime dix copies du rapport.",
+        "answer": "imprime",
+        "accept": [
+          "imprima"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Imprimez le document en couleur, s’il vous plaît.",
+        "es": "Imprima el documento en color, por favor.",
+        "accept": [
+          "Imprime el documento en color, por favor.",
+          "Imprima el documento a color, por favor."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Necesitas el contrato en papel?",
+        "promptFr": "Dis que oui, et demande-lui de te l’imprimer.",
+        "keywords": [
+          [
+            "imprimemelo",
+            "me lo imprimes",
+            "imprimelo",
+            "imprimamelo"
+          ]
+        ],
+        "modelEs": "Sí, imprímemelo, por favor."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-nomina",
+    "kind": "word",
+    "es": "la nómina",
+    "fr": "la fiche de paie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Me ha llegado la ___ de este mes por correo.",
+        "fr": "J’ai reçu ma fiche de paie de ce mois-ci par e-mail.",
+        "answer": "nómina"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Garde tes fiches de paie : tu vas en avoir besoin.",
+        "es": "Guarda tus nóminas: las vas a necesitar.",
+        "accept": [
+          "Guarda tus nóminas, las vas a necesitar.",
+          "Guarda tus nóminas: las necesitarás."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "No encuentro mi nómina de marzo.",
+        "promptFr": "Dis-lui de la demander aux ressources humaines.",
+        "keywords": [
+          [
+            "pidesela",
+            "pidela",
+            "pidele",
+            "pide",
+            "preguntale",
+            "pregunta",
+            "preguntaselo"
+          ],
+          [
+            "recursos humanos",
+            "personal",
+            "rrhh"
+          ]
+        ],
+        "modelEs": "Pídesela a Recursos Humanos."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:la-fecha-limite",
+    "kind": "phrase",
+    "es": "la fecha límite",
+    "fr": "la date limite",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "La fecha ___ para mandar el informe es el viernes.",
+        "fr": "La date limite pour envoyer le rapport est vendredi.",
+        "answer": "límite"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Notez la date limite dans votre agenda.",
+        "es": "Apunte la fecha límite en su agenda.",
+        "accept": [
+          "Apunta la fecha límite en tu agenda.",
+          "Anote la fecha límite en su agenda.",
+          "Anota la fecha límite en tu agenda."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Hasta cuándo tengo para terminar la traducción?",
+        "promptFr": "Dis que la date limite est lundi, et dis-lui de la noter.",
+        "keywords": [
+          [
+            "lunes"
+          ],
+          [
+            "apuntala",
+            "anotala",
+            "apuntatela",
+            "apunta",
+            "anota"
+          ]
+        ],
+        "modelEs": "La fecha límite es el lunes. Apúntala."
+      }
+    ]
+  },
+  {
+    "id": "valladolid:el-departamento",
+    "kind": "word",
+    "es": "el departamento",
+    "fr": "le service, le département",
+    "accept": [],
+    "level": "B1",
+    "stageId": "valladolid",
+    "tags": [
+      "bureau"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Pregunta en el ___ de ventas: ellos lo saben.",
+        "fr": "Demande au service des ventes : eux, ils le savent.",
+        "answer": "departamento"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je travaille au service comptabilité depuis un an.",
+        "es": "Trabajo en el departamento de contabilidad desde hace un año.",
+        "accept": [
+          "Llevo un año en el departamento de contabilidad."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Dónde está el departamento de informática?",
+        "promptFr": "Dis-lui de prendre l’ascenseur et de monter au troisième étage.",
+        "keywords": [
+          [
+            "coge",
+            "sube",
+            "coja",
+            "suba"
+          ],
+          [
+            "tercer",
+            "tercera"
+          ]
+        ],
+        "modelEs": "Coge el ascensor y sube a la tercera planta."
+      }
+    ]
+  }
+]

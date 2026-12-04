@@ -11,6 +11,14 @@ import granadaJson from './items/granada.json'
 import malagaJson from './items/malaga.json'
 import zaragozaJson from './items/zaragoza.json'
 import cordobaJson from './items/cordoba.json'
+import oviedoJson from './items/oviedo.json'
+import cadizJson from './items/cadiz.json'
+import valladolidJson from './items/valladolid.json'
+import pamplonaJson from './items/pamplona.json'
+import donostiaJson from './items/donostia.json'
+import palmaJson from './items/palma.json'
+import santanderJson from './items/santander.json'
+import tenerifeJson from './items/tenerife.json'
 import carnetJson from './items/carnet.json'
 import scenesJson from './scenes.json'
 import missionsJson from './missions.json'
@@ -77,7 +85,7 @@ export function buildContent(
 }
 
 export function loadContent(): Content {
-  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson, ...zaragozaJson, ...cordobaJson, ...carnetJson], [...verbsJson], [...scenesJson], [...missionsJson])
+  const { content, errors } = buildContent(stagesJson as Stage[], [...madridJson, ...toledoJson, ...valenciaJson, ...barcelonaJson, ...bilbaoJson, ...santiagoJson, ...salamancaJson, ...sevillaJson, ...granadaJson, ...malagaJson, ...zaragozaJson, ...cordobaJson, ...oviedoJson, ...cadizJson, ...valladolidJson, ...pamplonaJson, ...donostiaJson, ...palmaJson, ...santanderJson, ...tenerifeJson, ...carnetJson], [...verbsJson], [...scenesJson], [...missionsJson])
   for (const error of errors) console.warn(`[contenu] ${error}`)
   return content
 }

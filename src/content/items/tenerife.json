@@ -1,0 +1,2101 @@
+[
+  {
+    "id": "tenerife:la-nostalgia",
+    "kind": "word",
+    "es": "la nostalgia",
+    "fr": "la nostalgie",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Cuando vuelvas a Francia, seguro que sentirás ___ de la isla.",
+        "fr": "Quand tu rentreras en France, tu auras sûrement la nostalgie de l’île.",
+        "answer": "nostalgia"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Parfois, j’ai la nostalgie de ma ville.",
+        "es": "A veces siento nostalgia de mi ciudad.",
+        "accept": [
+          "A veces tengo nostalgia de mi ciudad.",
+          "A veces echo de menos mi ciudad."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Nunca sientes nostalgia de Francia?",
+        "promptFr": "Dis que si, parfois, surtout à Noël.",
+        "keywords": [
+          [
+            "a veces",
+            "de vez en cuando"
+          ],
+          [
+            "navidad",
+            "navidades"
+          ]
+        ],
+        "modelEs": "Sí, a veces, sobre todo en Navidad."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:la-morrina",
+    "kind": "word",
+    "es": "la morriña",
+    "fr": "le mal du pays",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Ojalá no tengas mucha ___ el primer invierno.",
+        "fr": "Pourvu que tu n’aies pas trop le mal du pays le premier hiver.",
+        "answer": "morriña"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le premier mois, j’avais beaucoup le mal du pays.",
+        "es": "El primer mes tenía mucha morriña.",
+        "accept": [
+          "El primer mes tuve mucha morriña."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Tuviste morriña al principio?",
+        "promptFr": "Dis que oui, beaucoup, mais que maintenant c’est passé.",
+        "keywords": [
+          [
+            "mucha",
+            "muchisima",
+            "bastante"
+          ],
+          [
+            "se me ha pasado",
+            "se me paso",
+            "ya no",
+            "paso"
+          ]
+        ],
+        "modelEs": "Sí, mucha, pero ya se me ha pasado."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:hacer-balance",
+    "kind": "phrase",
+    "es": "hacer balance",
+    "fr": "faire le bilan",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Antes de que acabe el año, quiero hacer ___.",
+        "fr": "Avant que l’année se termine, je veux faire le bilan.",
+        "answer": "balance"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Après deux ans en Espagne, je fais le bilan.",
+        "es": "Después de dos años en España, hago balance.",
+        "accept": [
+          "Tras dos años en España, hago balance."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Si haces balance de estos dos años, ¿qué dirías?",
+        "promptFr": "Dis que le bilan est très positif.",
+        "keywords": [
+          [
+            "positivo",
+            "positiva",
+            "bueno",
+            "buenisimo"
+          ]
+        ],
+        "modelEs": "El balance es muy positivo."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:la-despedida",
+    "kind": "word",
+    "es": "la despedida",
+    "fr": "l’adieu, la fête d’adieu",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Espero que vengas a mi fiesta de ___ el sábado.",
+        "fr": "J’espère que tu viendras à ma fête d’adieu samedi.",
+        "answer": "despedida"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes amis m’ont organisé une fête d’adieu.",
+        "es": "Mis amigos me han organizado una fiesta de despedida.",
+        "accept": [
+          "Mis amigos me organizaron una fiesta de despedida."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Vas a hacer algo antes de irte?",
+        "promptFr": "Dis que oui, une petite fête d’adieu sur la plage.",
+        "keywords": [
+          [
+            "despedida",
+            "fiesta"
+          ],
+          [
+            "playa"
+          ]
+        ],
+        "modelEs": "Sí, una pequeña fiesta de despedida en la playa."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:despedirse",
+    "kind": "phrase",
+    "es": "despedirse",
+    "fr": "dire au revoir, faire ses adieux",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Quiero que nos ___ con una buena cena.",
+        "fr": "Je veux qu’on se dise au revoir autour d’un bon dîner.",
+        "answer": "despidamos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis parti sans dire au revoir à personne.",
+        "es": "Me fui sin despedirme de nadie.",
+        "accept": [
+          "Me he ido sin despedirme de nadie."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te vas ya? ¡Pero si no te has despedido de Marta!",
+        "promptFr": "Dis que tu lui as dit au revoir ce matin.",
+        "keywords": [
+          [
+            "me he despedido",
+            "me despedi",
+            "le he dicho adios",
+            "le dije adios"
+          ],
+          [
+            "manana"
+          ]
+        ],
+        "modelEs": "Sí, me he despedido de ella esta mañana."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:volver-a-verse",
+    "kind": "phrase",
+    "es": "volver a verse",
+    "fr": "se revoir",
+    "accept": [
+      "volver a vernos"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Ojalá nos ___ a ver pronto.",
+        "fr": "Pourvu qu’on se revoie bientôt.",
+        "answer": "volvamos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "On s’est revus deux ans plus tard à Madrid.",
+        "es": "Nos volvimos a ver dos años después en Madrid.",
+        "accept": [
+          "Volvimos a vernos dos años después en Madrid.",
+          "Nos volvimos a ver dos años más tarde en Madrid."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Bueno, pues… ¡hasta pronto!",
+        "promptFr": "Dis que tu espères que vous vous reverrez bientôt.",
+        "keywords": [
+          [
+            "espero que",
+            "ojala"
+          ],
+          [
+            "volvamos a ver",
+            "volvamos a vernos",
+            "veamos"
+          ]
+        ],
+        "modelEs": "Espero que nos volvamos a ver pronto."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:el-cambio",
+    "kind": "word",
+    "es": "el cambio",
+    "fr": "le changement",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Venir a vivir aquí fue un ___ muy grande.",
+        "fr": "Venir vivre ici a été un très grand changement.",
+        "answer": "cambio"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Au début, le changement a été difficile.",
+        "es": "Al principio el cambio fue difícil.",
+        "accept": [
+          "Al principio el cambio fue duro.",
+          "Al principio, el cambio fue difícil."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te costó el cambio de vida?",
+        "promptFr": "Dis que oui, au début c’était dur, mais que maintenant tu es très content.",
+        "keywords": [
+          [
+            "al principio",
+            "al comienzo"
+          ],
+          [
+            "contento",
+            "contenta",
+            "feliz"
+          ]
+        ],
+        "modelEs": "Sí, al principio fue duro, pero ahora estoy muy contento."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:el-reto",
+    "kind": "word",
+    "es": "el reto",
+    "fr": "le défi",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Aprender español ha sido un ___ enorme para mí.",
+        "fr": "Apprendre l’espagnol a été un défi énorme pour moi.",
+        "answer": "reto"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mon prochain défi : monter au sommet du Teide.",
+        "es": "Mi próximo reto: subir a la cima del Teide.",
+        "accept": [
+          "Mi próximo reto es subir a la cima del Teide."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuál ha sido tu mayor reto aquí?",
+        "promptFr": "Dis que c’était de parler espagnol au travail.",
+        "keywords": [
+          [
+            "hablar"
+          ],
+          [
+            "espanol"
+          ],
+          [
+            "trabajo"
+          ]
+        ],
+        "modelEs": "Fue hablar español en el trabajo."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:la-meta",
+    "kind": "word",
+    "es": "la meta",
+    "fr": "l’objectif, le but",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Mi ___ es que mi familia venga a vivir aquí.",
+        "fr": "Mon objectif, c’est que ma famille vienne vivre ici.",
+        "answer": "meta"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’ai atteint mon objectif : je parle espagnol.",
+        "es": "He alcanzado mi meta: hablo español.",
+        "accept": [
+          "Alcancé mi meta: hablo español.",
+          "He cumplido mi meta: hablo español.",
+          "He conseguido mi meta: hablo español."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué metas tienes para el año que viene?",
+        "promptFr": "Dis que tu veux trouver un meilleur travail.",
+        "keywords": [
+          [
+            "quiero",
+            "me gustaria",
+            "espero"
+          ],
+          [
+            "trabajo"
+          ]
+        ],
+        "modelEs": "Quiero encontrar un trabajo mejor."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:cumplir-un-sueno",
+    "kind": "phrase",
+    "es": "cumplir un sueño",
+    "fr": "réaliser un rêve",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Vivir junto al mar era mi sueño, y lo he ___.",
+        "fr": "Vivre au bord de la mer était mon rêve, et je l’ai réalisé.",
+        "answer": "cumplido"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’espère que tu réaliseras tous tes rêves.",
+        "es": "Espero que cumplas todos tus sueños.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Por qué viniste a vivir a Canarias?",
+        "promptFr": "Dis que c’était ton rêve depuis que tu étais petit.",
+        "keywords": [
+          [
+            "sueno"
+          ],
+          [
+            "pequeno",
+            "pequena",
+            "nino",
+            "nina",
+            "chico",
+            "chica"
+          ]
+        ],
+        "modelEs": "Era mi sueño desde que era pequeño."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:me-hace-ilusion",
+    "kind": "phrase",
+    "es": "me hace ilusión",
+    "fr": "ça me fait très plaisir, je m’en réjouis",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me hace mucha ___ que vengáis a verme.",
+        "fr": "Ça me fait très plaisir que vous veniez me voir.",
+        "answer": "ilusión"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça me fait très plaisir de revoir mes amis de Paris.",
+        "es": "Me hace mucha ilusión volver a ver a mis amigos de París.",
+        "accept": [
+          "Me hace mucha ilusión ver otra vez a mis amigos de París."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "En mayo voy a visitarte a Tenerife.",
+        "promptFr": "Dis que ça te fait très plaisir.",
+        "keywords": [
+          [
+            "ilusion",
+            "me alegro",
+            "que bien",
+            "genial",
+            "me encanta"
+          ]
+        ],
+        "modelEs": "¡Me hace mucha ilusión!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:orgulloso",
+    "kind": "word",
+    "es": "orgulloso",
+    "fr": "fier",
+    "accept": [
+      "orgullosa"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Estoy muy ___ de todo lo que he conseguido aquí.",
+        "fr": "Je suis très fier de tout ce que j’ai réussi ici.",
+        "answer": "orgulloso",
+        "accept": [
+          "orgullosa"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Mes parents sont fiers de moi.",
+        "es": "Mis padres están orgullosos de mí.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Ya hablas español perfectamente!",
+        "promptFr": "Dis que tu es fier de tes progrès.",
+        "keywords": [
+          [
+            "orgulloso",
+            "orgullosa"
+          ],
+          [
+            "progresos",
+            "progreso",
+            "avances"
+          ]
+        ],
+        "modelEs": "Estoy orgulloso de mis progresos."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:agradecido",
+    "kind": "word",
+    "es": "agradecido",
+    "fr": "reconnaissant",
+    "accept": [
+      "agradecida"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Os estoy muy ___ por vuestra ayuda.",
+        "fr": "Je vous suis très reconnaissant pour votre aide.",
+        "answer": "agradecido",
+        "accept": [
+          "agradecida"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis reconnaissante envers les gens de l’île.",
+        "es": "Estoy agradecida a la gente de la isla.",
+        "accept": [
+          "Estoy agradecido a la gente de la isla."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Te ayudamos con mucho gusto, ¿eh?",
+        "promptFr": "Dis que tu leur es très reconnaissant pour tout.",
+        "keywords": [
+          [
+            "agradecido",
+            "agradecida",
+            "gracias"
+          ],
+          [
+            "todo"
+          ]
+        ],
+        "modelEs": "Os estoy muy agradecido por todo."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:emocionado",
+    "kind": "word",
+    "es": "emocionado",
+    "fr": "ému",
+    "accept": [
+      "emocionada"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando leí vuestra carta, me quedé muy ___.",
+        "fr": "Quand j’ai lu votre lettre, j’ai été très ému.",
+        "answer": "emocionado",
+        "accept": [
+          "emocionada"
+        ]
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Elle était très émue pendant la fête d’adieu.",
+        "es": "Estaba muy emocionada durante la fiesta de despedida.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué sentiste cuando te dimos la sorpresa?",
+        "promptFr": "Dis que tu étais très ému et que tu as pleuré.",
+        "keywords": [
+          [
+            "emocionado",
+            "emocionada",
+            "emocion"
+          ],
+          [
+            "llore",
+            "he llorado"
+          ]
+        ],
+        "modelEs": "Estaba muy emocionado y lloré."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:la-tristeza",
+    "kind": "word",
+    "es": "la tristeza",
+    "fr": "la tristesse",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Me voy con ___, pero también con mucha alegría.",
+        "fr": "Je pars avec de la tristesse, mais aussi avec beaucoup de joie.",
+        "answer": "tristeza"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pourvu que la tristesse passe vite.",
+        "es": "Ojalá la tristeza pase pronto.",
+        "accept": [
+          "Ojalá se pase pronto la tristeza.",
+          "Ojalá la tristeza pase rápido."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Estás triste porque se va Lucía?",
+        "promptFr": "Dis que oui, un peu, mais que tu espères qu’elle reviendra bientôt.",
+        "keywords": [
+          [
+            "espero que",
+            "ojala"
+          ],
+          [
+            "vuelva"
+          ]
+        ],
+        "modelEs": "Sí, un poco, pero espero que vuelva pronto."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:echar-raices",
+    "kind": "phrase",
+    "es": "echar raíces",
+    "fr": "prendre racine, s’enraciner",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Al final he echado ___ en la isla.",
+        "fr": "Finalement, j’ai pris racine sur l’île.",
+        "answer": "raíces"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’espère que tu prendras racine ici.",
+        "es": "Espero que eches raíces aquí.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Crees que te quedarás aquí para siempre?",
+        "promptFr": "Dis que oui, tu as pris racine ici.",
+        "keywords": [
+          [
+            "raices"
+          ]
+        ],
+        "modelEs": "Sí, aquí he echado raíces."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:adaptarse",
+    "kind": "phrase",
+    "es": "adaptarse",
+    "fr": "s’adapter",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me ___ muy rápido al ritmo de vida canario.",
+        "fr": "Je me suis très vite adapté au rythme de vie canarien.",
+        "answer": "adapté"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il est important que les enfants s’adaptent à leur nouvelle école.",
+        "es": "Es importante que los niños se adapten al nuevo colegio.",
+        "accept": [
+          "Es importante que los niños se adapten a su nuevo colegio.",
+          "Es importante que los niños se adapten al colegio nuevo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te ha costado adaptarte?",
+        "promptFr": "Dis que non, tu t’es adapté très vite.",
+        "keywords": [
+          [
+            "me he adaptado",
+            "me adapte"
+          ],
+          [
+            "rapido",
+            "pronto",
+            "enseguida"
+          ]
+        ],
+        "modelEs": "No, me he adaptado muy rápido."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:acostumbrarse",
+    "kind": "phrase",
+    "es": "acostumbrarse",
+    "fr": "s’habituer",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando te ___ al calor, ya no querrás volver.",
+        "fr": "Quand tu te seras habitué à la chaleur, tu ne voudras plus repartir.",
+        "answer": "acostumbres"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je ne me suis jamais habitué à dîner à dix heures.",
+        "es": "Nunca me he acostumbrado a cenar a las diez.",
+        "accept": [
+          "Nunca me acostumbré a cenar a las diez.",
+          "No me he acostumbrado nunca a cenar a las diez."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Ya te has acostumbrado a los horarios de aquí?",
+        "promptFr": "Dis que oui : maintenant tu déjeunes à trois heures, comme tout le monde.",
+        "keywords": [
+          [
+            "como a las",
+            "almuerzo a las",
+            "comer a las",
+            "comemos a las"
+          ],
+          [
+            "tres"
+          ]
+        ],
+        "modelEs": "Sí, ahora como a las tres, como todo el mundo."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:el-acento",
+    "kind": "word",
+    "es": "el acento",
+    "fr": "l’accent",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Mis amigos dicen que ya tengo ___ canario.",
+        "fr": "Mes amis disent que j’ai déjà l’accent canarien.",
+        "answer": "acento"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Au début, je ne comprenais pas l’accent d’ici.",
+        "es": "Al principio no entendía el acento de aquí.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Ya hablas con acento canario!",
+        "promptFr": "Dis que ce n’est pas vrai : tu as encore l’accent français.",
+        "keywords": [
+          [
+            "todavia",
+            "aun",
+            "sigo"
+          ],
+          [
+            "frances"
+          ]
+        ],
+        "modelEs": "¡Qué va! Todavía tengo acento francés."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:la-soledad",
+    "kind": "word",
+    "es": "la soledad",
+    "fr": "la solitude",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Los primeros meses sentí mucha ___.",
+        "fr": "Les premiers mois, je me suis senti très seul.",
+        "answer": "soledad"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "La solitude, c’est ce qui a été le plus difficile.",
+        "es": "La soledad fue lo más difícil.",
+        "accept": [
+          "Lo más difícil fue la soledad.",
+          "La soledad ha sido lo más difícil."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué fue lo más difícil al llegar?",
+        "promptFr": "Dis que c’était la solitude : tu ne connaissais personne.",
+        "keywords": [
+          [
+            "soledad",
+            "solo",
+            "sola"
+          ],
+          [
+            "no conocia"
+          ]
+        ],
+        "modelEs": "La soledad: no conocía a nadie."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:espero-que",
+    "kind": "phrase",
+    "es": "espero que",
+    "fr": "j’espère que (+ subjonctif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "___ que te guste tu nuevo trabajo.",
+        "fr": "J’espère que ton nouveau travail te plaira.",
+        "answer": "espero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "J’espère que tu viendras me voir cet été.",
+        "es": "Espero que vengas a verme este verano.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana empiezo en el hospital nuevo.",
+        "promptFr": "Dis-lui que tu espères que tout se passera bien.",
+        "keywords": [
+          [
+            "espero que",
+            "ojala"
+          ],
+          [
+            "vaya bien",
+            "salga bien",
+            "todo bien",
+            "vaya genial"
+          ]
+        ],
+        "modelEs": "Espero que todo te vaya bien."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:ojala",
+    "kind": "phrase",
+    "es": "ojalá",
+    "fr": "pourvu que, si seulement",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "¡___ haga buen tiempo para la excursión!",
+        "fr": "Pourvu qu’il fasse beau pour l’excursion !",
+        "answer": "ojalá"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Pourvu que tu trouves un appartement près de la mer.",
+        "es": "Ojalá encuentres un piso cerca del mar.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana tengo la entrevista de trabajo.",
+        "promptFr": "Dis-lui « pourvu que tu obtiennes le poste ! ».",
+        "keywords": [
+          [
+            "ojala",
+            "espero que"
+          ],
+          [
+            "consigas",
+            "te den",
+            "te lo den",
+            "te cojan"
+          ]
+        ],
+        "modelEs": "¡Ojalá lo consigas!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:cuando-tenga-tiempo",
+    "kind": "phrase",
+    "es": "cuando tenga tiempo",
+    "fr": "quand j’aurai le temps",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando ___ tiempo, iré a ver las ballenas.",
+        "fr": "Quand j’aurai le temps, j’irai voir les baleines.",
+        "answer": "tenga"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Quand j’aurai le temps, je t’appellerai.",
+        "es": "Cuando tenga tiempo, te llamaré.",
+        "accept": [
+          "Cuando tenga tiempo, te llamo.",
+          "Te llamaré cuando tenga tiempo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cuándo vas a subir al Teide?",
+        "promptFr": "Dis que tu y monteras quand tu auras le temps.",
+        "keywords": [
+          [
+            "cuando tenga tiempo",
+            "cuando pueda",
+            "cuando tenga un rato"
+          ]
+        ],
+        "modelEs": "Subiré cuando tenga tiempo."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:cuando-vuelvas",
+    "kind": "phrase",
+    "es": "cuando vuelvas",
+    "fr": "quand tu reviendras",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando ___ a la isla, te llevo a La Laguna.",
+        "fr": "Quand tu reviendras sur l’île, je t’emmènerai à La Laguna.",
+        "answer": "vuelvas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Appelle-moi quand tu rentreras en France.",
+        "es": "Llámame cuando vuelvas a Francia.",
+        "accept": [
+          "Llámame cuando llegues a Francia."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me voy a Madrid un mes.",
+        "promptFr": "Dis-lui que vous ferez une fête quand il reviendra.",
+        "keywords": [
+          [
+            "cuando vuelvas",
+            "cuando regreses"
+          ],
+          [
+            "fiesta"
+          ]
+        ],
+        "modelEs": "Cuando vuelvas, haremos una fiesta."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:que-te-vaya-bien",
+    "kind": "phrase",
+    "es": "¡que te vaya bien!",
+    "fr": "bonne continuation !",
+    "accept": [
+      "que te vaya bien"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Adiós, Marta, ¡que te ___ muy bien en Madrid!",
+        "fr": "Au revoir, Marta, bonne continuation à Madrid !",
+        "answer": "vaya"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Bonne continuation dans ton nouveau travail !",
+        "es": "¡Que te vaya bien en el nuevo trabajo!",
+        "accept": [
+          "¡Que te vaya bien en tu nuevo trabajo!",
+          "¡Que te vaya bien en el trabajo nuevo!"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Bueno, me voy. Mañana empiezo en Barcelona.",
+        "promptFr": "Souhaite-lui bonne continuation.",
+        "keywords": [
+          [
+            "que te vaya bien",
+            "que te vaya muy bien",
+            "que te vaya genial",
+            "suerte"
+          ]
+        ],
+        "modelEs": "¡Que te vaya muy bien!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:mantener-el-contacto",
+    "kind": "phrase",
+    "es": "mantener el contacto",
+    "fr": "garder le contact",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Espero que ___ el contacto aunque estemos lejos.",
+        "fr": "J’espère qu’on gardera le contact même si on est loin.",
+        "answer": "mantengamos"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je garde le contact avec mes amis de Lyon.",
+        "es": "Mantengo el contacto con mis amigos de Lyon.",
+        "accept": [
+          "Sigo en contacto con mis amigos de Lyon."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me da mucha pena que te vayas…",
+        "promptFr": "Dis-lui que tu veux que vous gardiez le contact.",
+        "keywords": [
+          [
+            "contacto",
+            "hablando",
+            "escribiendonos"
+          ]
+        ],
+        "modelEs": "Quiero que mantengamos el contacto."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:la-videollamada",
+    "kind": "word",
+    "es": "la videollamada",
+    "fr": "l’appel vidéo",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "gender": "f",
+    "cloze": [
+      {
+        "es": "Cuando estés en Francia, hacemos una ___ cada domingo.",
+        "fr": "Quand tu seras en France, on fera un appel vidéo chaque dimanche.",
+        "answer": "videollamada"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Hier soir, j’ai fait un appel vidéo avec ma mère.",
+        "es": "Anoche hice una videollamada con mi madre.",
+        "accept": [
+          "Ayer por la noche hice una videollamada con mi madre."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo hablas con tu familia?",
+        "promptFr": "Dis que vous faites un appel vidéo tous les dimanches.",
+        "keywords": [
+          [
+            "videollamada",
+            "video"
+          ],
+          [
+            "domingos",
+            "domingo"
+          ]
+        ],
+        "modelEs": "Hacemos una videollamada todos los domingos."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:poco-a-poco",
+    "kind": "phrase",
+    "es": "poco a poco",
+    "fr": "petit à petit",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Poco a ___ he encontrado mi sitio.",
+        "fr": "Petit à petit, j’ai trouvé ma place.",
+        "answer": "poco"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Petit à petit, je me suis fait des amis.",
+        "es": "Poco a poco hice amigos.",
+        "accept": [
+          "Poco a poco he hecho amigos."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Y cómo aprendiste tanto español?",
+        "promptFr": "Dis : petit à petit, en parlant avec les voisins.",
+        "keywords": [
+          [
+            "poco a poco"
+          ],
+          [
+            "vecinos"
+          ]
+        ],
+        "modelEs": "Poco a poco, hablando con los vecinos."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:desde-que-llegue",
+    "kind": "phrase",
+    "es": "desde que llegué",
+    "fr": "depuis que je suis arrivé",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Desde que ___ a Tenerife, no he vuelto a tener frío.",
+        "fr": "Depuis que je suis arrivé à Tenerife, je n’ai plus jamais eu froid.",
+        "answer": "llegué"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Depuis que je suis arrivée, tout a changé.",
+        "es": "Desde que llegué, todo ha cambiado.",
+        "accept": [
+          "Desde que llegué todo ha cambiado."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué tal estos dos años en la isla?",
+        "promptFr": "Dis que depuis que tu es arrivé, tu as énormément appris.",
+        "keywords": [
+          [
+            "desde que llegue",
+            "desde que vine",
+            "desde que estoy aqui"
+          ],
+          [
+            "aprendido"
+          ]
+        ],
+        "modelEs": "Desde que llegué, he aprendido muchísimo."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:el-volcan",
+    "kind": "word",
+    "es": "el volcán",
+    "fr": "le volcan",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "nature"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Quiero que subamos al ___ antes de que te vayas.",
+        "fr": "Je veux qu’on monte sur le volcan avant que tu partes.",
+        "answer": "volcán"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Le Teide est le volcan le plus haut d’Espagne.",
+        "es": "El Teide es el volcán más alto de España.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Has subido alguna vez al volcán?",
+        "promptFr": "Dis que oui, l’année dernière, avec des amis.",
+        "keywords": [
+          [
+            "subi",
+            "he subido",
+            "fui"
+          ],
+          [
+            "ano pasado"
+          ]
+        ],
+        "modelEs": "Sí, subí el año pasado con unos amigos."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:el-paisaje",
+    "kind": "word",
+    "es": "el paisaje",
+    "fr": "le paysage",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "nature"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Echaré de menos estos ___.",
+        "fr": "Ces paysages vont me manquer.",
+        "answer": "paisajes"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Les paysages du nord de l’île sont très verts.",
+        "es": "Los paisajes del norte de la isla son muy verdes.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué es lo que más te gusta de Tenerife?",
+        "promptFr": "Dis que ce sont les paysages et la mer.",
+        "keywords": [
+          [
+            "paisajes",
+            "paisaje"
+          ],
+          [
+            "mar"
+          ]
+        ],
+        "modelEs": "Los paisajes y el mar."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:sentirse-como-en-casa",
+    "kind": "phrase",
+    "es": "sentirse como en casa",
+    "fr": "se sentir comme chez soi",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Aquí me siento como en ___.",
+        "fr": "Ici, je me sens comme chez moi.",
+        "answer": "casa"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je veux que tu te sentes comme chez toi.",
+        "es": "Quiero que te sientas como en casa.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Te sientes ya de aquí?",
+        "promptFr": "Dis que oui, tu te sens comme chez toi.",
+        "keywords": [
+          [
+            "como en casa"
+          ]
+        ],
+        "modelEs": "Sí, me siento como en casa."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:nada-mas-llegar",
+    "kind": "phrase",
+    "es": "nada más llegar",
+    "fr": "dès l’arrivée, à peine arrivé",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Nada más ___, me fui a la playa.",
+        "fr": "À peine arrivé, je suis allé à la plage.",
+        "answer": "llegar"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Dès mon arrivée, j’ai cherché du travail.",
+        "es": "Nada más llegar, busqué trabajo.",
+        "accept": [
+          "Nada más llegar busqué trabajo.",
+          "Nada más llegar, empecé a buscar trabajo."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Qué hiciste el primer día?",
+        "promptFr": "Dis que dès ton arrivée, tu t’es baigné dans la mer.",
+        "keywords": [
+          [
+            "nada mas llegar",
+            "al llegar",
+            "en cuanto llegue"
+          ],
+          [
+            "bane",
+            "bano",
+            "mar"
+          ]
+        ],
+        "modelEs": "Nada más llegar, me bañé en el mar."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:que-tengas-suerte",
+    "kind": "phrase",
+    "es": "¡que tengas suerte!",
+    "fr": "bonne chance !",
+    "accept": [
+      "que tengas suerte"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Mañana es tu primer día en el trabajo nuevo: ¡que ___ mucha suerte!",
+        "fr": "Demain, c’est ton premier jour dans ton nouveau travail : bonne chance !",
+        "answer": "tengas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Bonne chance pour ton examen de vendredi !",
+        "es": "¡Que tengas suerte en el examen del viernes!",
+        "accept": [
+          "¡Que tengas mucha suerte en el examen del viernes!",
+          "¡Suerte en el examen del viernes!"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "El lunes empiezo a buscar piso en Madrid.",
+        "promptFr": "Souhaite-lui bonne chance.",
+        "keywords": [
+          [
+            "suerte",
+            "que te vaya bien"
+          ]
+        ],
+        "modelEs": "¡Que tengas mucha suerte!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:en-cuanto-llegues",
+    "kind": "phrase",
+    "es": "en cuanto llegues",
+    "fr": "dès que tu arriveras",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "En cuanto ___ a Madrid, mándame un mensaje.",
+        "fr": "Dès que tu arriveras à Madrid, envoie-moi un message.",
+        "answer": "llegues"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Appelle-moi dès que tu arriveras à l’aéroport.",
+        "es": "Llámame en cuanto llegues al aeropuerto.",
+        "accept": [
+          "Llámame nada más llegar al aeropuerto.",
+          "Llámame cuando llegues al aeropuerto."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mi vuelo sale mañana a las seis.",
+        "promptFr": "Dis-lui de t’écrire dès qu’il arrivera.",
+        "keywords": [
+          [
+            "en cuanto llegues",
+            "cuando llegues",
+            "nada mas llegar"
+          ],
+          [
+            "escribeme",
+            "escribas",
+            "mandame",
+            "llamame",
+            "avisame",
+            "me escribes",
+            "me avisas",
+            "me llamas"
+          ]
+        ],
+        "modelEs": "Escríbeme en cuanto llegues."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:que-lo-pases-bien",
+    "kind": "phrase",
+    "es": "¡que lo pases bien!",
+    "fr": "amuse-toi bien !",
+    "accept": [
+      "que lo pases bien"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Disfruta del viaje y ¡que lo ___ muy bien!",
+        "fr": "Profite du voyage et amuse-toi bien !",
+        "answer": "pases"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Amusez-vous bien à la fête !",
+        "es": "¡Que lo paséis bien en la fiesta!",
+        "accept": [
+          "¡Que lo pasen bien en la fiesta!",
+          "¡Pasadlo bien en la fiesta!"
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Esta noche me voy al carnaval de Santa Cruz.",
+        "promptFr": "Dis-lui de bien s’amuser.",
+        "keywords": [
+          [
+            "que lo pases bien",
+            "pasalo bien",
+            "disfruta",
+            "que disfrutes",
+            "que te diviertas",
+            "diviertete"
+          ]
+        ],
+        "modelEs": "¡Que lo pases bien!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:me-alegro-de-que",
+    "kind": "phrase",
+    "es": "me alegro de que",
+    "fr": "je suis content que (+ subjonctif)",
+    "accept": [
+      "me alegra que"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me ___ de que estés tan contento en la isla.",
+        "fr": "Je suis content que tu sois si heureux sur l’île.",
+        "answer": "alegro"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis contente que tu viennes à ma fête.",
+        "es": "Me alegro de que vengas a mi fiesta.",
+        "accept": [
+          "Me alegra que vengas a mi fiesta."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Al final me quedo a vivir en Tenerife!",
+        "promptFr": "Dis que tu es content qu’il reste.",
+        "keywords": [
+          [
+            "me alegro",
+            "me alegra",
+            "que bien",
+            "que alegria"
+          ],
+          [
+            "te quedes"
+          ]
+        ],
+        "modelEs": "¡Me alegro mucho de que te quedes!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:me-da-pena-que",
+    "kind": "phrase",
+    "es": "me da pena que",
+    "fr": "ça me fait de la peine que (+ subjonctif)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Me da ___ que te vayas tan lejos.",
+        "fr": "Ça me rend triste que tu partes si loin.",
+        "answer": "pena"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ça me fait de la peine que tu ne puisses pas venir.",
+        "es": "Me da pena que no puedas venir.",
+        "accept": [
+          "Me da mucha pena que no puedas venir.",
+          "Me da lástima que no puedas venir."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Este año no puedo ir a la cena de Navidad.",
+        "promptFr": "Dis que ça te fait de la peine qu’il ne vienne pas.",
+        "keywords": [
+          [
+            "me da pena",
+            "que pena",
+            "me da lastima",
+            "lastima",
+            "me sabe mal"
+          ],
+          [
+            "vengas",
+            "puedas"
+          ]
+        ],
+        "modelEs": "Me da pena que no vengas."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:siento-que-te-vayas",
+    "kind": "phrase",
+    "es": "siento que te vayas",
+    "fr": "je suis désolé que tu partes",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Siento mucho que te ___: te vamos a echar de menos.",
+        "fr": "Je suis vraiment désolé que tu partes : tu vas nous manquer.",
+        "answer": "vayas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je suis désolée que tu sois malade.",
+        "es": "Siento que estés enfermo.",
+        "accept": [
+          "Siento que estés enferma.",
+          "Siento mucho que estés enfermo.",
+          "Siento mucho que estés enferma."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Mañana me voy de la isla.",
+        "promptFr": "Dis que tu es désolé qu’il parte.",
+        "keywords": [
+          [
+            "siento",
+            "me da pena",
+            "que pena",
+            "lastima"
+          ],
+          [
+            "te vayas",
+            "te marches"
+          ]
+        ],
+        "modelEs": "Siento mucho que te vayas."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:antes-de-que-te-vayas",
+    "kind": "phrase",
+    "es": "antes de que te vayas",
+    "fr": "avant que tu partes",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Antes de que te ___, quiero darte un regalo.",
+        "fr": "Avant que tu partes, je veux te donner un cadeau.",
+        "answer": "vayas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Appelle-moi avant que l’avion décolle.",
+        "es": "Llámame antes de que despegue el avión.",
+        "accept": [
+          "Llámame antes de que el avión despegue."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "Me voy el domingo.",
+        "promptFr": "Dis que tu veux le voir avant qu’il parte.",
+        "keywords": [
+          [
+            "antes de que te vayas",
+            "antes de irte",
+            "antes del domingo"
+          ],
+          [
+            "verte",
+            "vernos",
+            "quedar",
+            "veamos"
+          ]
+        ],
+        "modelEs": "Quiero verte antes de que te vayas."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:hasta-que-vuelvas",
+    "kind": "phrase",
+    "es": "hasta que vuelvas",
+    "fr": "jusqu’à ce que tu reviennes",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "souhaits"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Te guardo la bici hasta que ___.",
+        "fr": "Je te garde ton vélo jusqu’à ce que tu reviennes.",
+        "answer": "vuelvas"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je resterai ici jusqu’à ce que tu reviennes.",
+        "es": "Me quedaré aquí hasta que vuelvas.",
+        "accept": [
+          "Me quedo aquí hasta que vuelvas."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Puedes cuidar de mis plantas este verano?",
+        "promptFr": "Dis que oui, tu t’en occupes jusqu’à ce qu’elle revienne.",
+        "keywords": [
+          [
+            "hasta que vuelvas",
+            "hasta que regreses"
+          ]
+        ],
+        "modelEs": "Sí, las cuido hasta que vuelvas."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:cuando-quieras",
+    "kind": "phrase",
+    "es": "cuando quieras",
+    "fr": "quand tu veux",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Puedes venir a casa cuando ___.",
+        "fr": "Tu peux venir à la maison quand tu veux.",
+        "answer": "quieras"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Viens me voir quand tu voudras.",
+        "es": "Ven a verme cuando quieras.",
+        "accept": []
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Puedo ir a visitarte a Tenerife algún día?",
+        "promptFr": "Dis que oui, quand il veut.",
+        "keywords": [
+          [
+            "cuando quieras",
+            "cuando te apetezca",
+            "cuando puedas"
+          ]
+        ],
+        "modelEs": "¡Claro, cuando quieras!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:el-abrazo",
+    "kind": "word",
+    "es": "el abrazo",
+    "fr": "l’accolade (« un abrazo » : je t’embrasse)",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "amitie"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Antes de irme, le di un ___ muy fuerte.",
+        "fr": "Avant de partir, je l’ai serré très fort dans mes bras.",
+        "answer": "abrazo"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Je t’embrasse fort, à bientôt.",
+        "es": "Un abrazo muy fuerte, hasta pronto.",
+        "accept": [
+          "Un abrazo fuerte, hasta pronto."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¡Bueno, me voy ya!",
+        "promptFr": "Dis-lui de te serrer dans ses bras avant de partir.",
+        "keywords": [
+          [
+            "abrazo",
+            "abrazame",
+            "abrazarte",
+            "abrazarnos"
+          ]
+        ],
+        "modelEs": "¡Ven aquí, dame un abrazo antes de irte!"
+      }
+    ]
+  },
+  {
+    "id": "tenerife:empezar-de-cero",
+    "kind": "phrase",
+    "es": "empezar de cero",
+    "fr": "repartir de zéro",
+    "accept": [
+      "empezar desde cero"
+    ],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "bilan"
+    ],
+    "source": "core",
+    "cloze": [
+      {
+        "es": "Cuando llegué, tuve que empezar de ___.",
+        "fr": "Quand je suis arrivé, j’ai dû repartir de zéro.",
+        "answer": "cero"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Il n’est jamais trop tard pour repartir de zéro.",
+        "es": "Nunca es tarde para empezar de cero.",
+        "accept": [
+          "Nunca es demasiado tarde para empezar de cero.",
+          "Nunca es tarde para empezar desde cero."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿No fue difícil dejarlo todo en Francia?",
+        "promptFr": "Dis que si : tu as dû repartir de zéro.",
+        "keywords": [
+          [
+            "de cero",
+            "desde cero"
+          ]
+        ],
+        "modelEs": "Sí, tuve que empezar de cero."
+      }
+    ]
+  },
+  {
+    "id": "tenerife:el-carino",
+    "kind": "word",
+    "es": "el cariño",
+    "fr": "l’affection, la tendresse",
+    "accept": [],
+    "level": "B1",
+    "stageId": "tenerife",
+    "tags": [
+      "sentiments"
+    ],
+    "source": "core",
+    "gender": "m",
+    "cloze": [
+      {
+        "es": "Espero que recuerdes esta isla con ___.",
+        "fr": "J’espère que tu te souviendras de cette île avec tendresse.",
+        "answer": "cariño"
+      }
+    ],
+    "sentences": [
+      {
+        "fr": "Ici, les gens m’ont accueilli avec beaucoup d’affection.",
+        "es": "Aquí la gente me recibió con mucho cariño.",
+        "accept": [
+          "Aquí la gente me ha recibido con mucho cariño.",
+          "Aquí la gente me acogió con mucho cariño."
+        ]
+      }
+    ],
+    "situations": [
+      {
+        "promptEs": "¿Cómo te trataron cuando llegaste?",
+        "promptFr": "Dis que les voisins t’ont reçu avec beaucoup d’affection.",
+        "keywords": [
+          [
+            "carino"
+          ],
+          [
+            "vecinos"
+          ]
+        ],
+        "modelEs": "Los vecinos me recibieron con mucho cariño."
+      }
+    ]
+  }
+]

@@ -1,9 +1,11 @@
 /**
  * Conjugue un verbe aux temps de la saison 2 (imparfait, futur, conditionnel, subjonctif présent)
  * à partir de son infinitif et de sa forme « yo » au présent (saison 2 § 2). Couvre les verbes du
- * contenu : irréguliers connus, changements de radical (détectés depuis le yo), orthographe (c → qu, g → gu, z → c) et verbes
- * pronominaux. Un verbe hors de ces cas (oler : huelo) se corrige à la main dans verbs.json : le script ne
- * remplace jamais un temps déjà présent.
+ * contenu : irréguliers connus, changements de radical (détectés depuis le yo, y compris o → hue : huelo),
+ * accent sur le yo (envío, reúno), verbes en -guir (sigo), orthographe (c → qu, g → gu, gu → gü, z → c),
+ * verbes pronominaux et locutions (« echar de menos » : seul le premier mot se conjugue).
+ * Un verbe que ces règles ne savent pas conjuguer (infinitif accentué : reír) fait échouer le script :
+ * il s'écrit à la main dans verbs.json, et le script ne remplace jamais un temps déjà présent.
  */
 type Forms = [string, string, string, string, string, string]
 
@@ -30,14 +32,13 @@ const SUBJUNCTIVE: Record<string, Forms> = {
   saber: ['sepa', 'sepas', 'sepa', 'sepamos', 'sepáis', 'sepan'],
   haber: ['haya', 'hayas', 'haya', 'hayamos', 'hayáis', 'hayan'],
 }
-/** Verbes dont le yo ne laisse pas deviner le radical de nosotros / vosotros (seguir : sigo, mais sigamos). */
-const SUBJ_NOS_STEM: Record<string, string> = { seguir: 'sig' }
 
-type StemChange = 'e>ie' | 'e>i' | 'o>ue' | 'u>ue'
+type StemChange = 'e>ie' | 'e>i' | 'o>ue' | 'o>hue' | 'u>ue'
 const CHANGES: [StemChange, string, string][] = [
   ['e>ie', 'e', 'ie'],
   ['e>i', 'e', 'i'],
   ['o>ue', 'o', 'ue'],
+  ['o>hue', 'o', 'hue'],
   ['u>ue', 'u', 'ue'],
 ]
 const lastVowel = (root: string) => root.search(/[aeiou][^aeiou]*$/)
@@ -45,6 +46,7 @@ const swapLastVowel = (root: string, to: string) => {
   const at = lastVowel(root)
   return root.slice(0, at) + to + root.slice(at + 1)
 }
+const unaccent = (s: string) => s.replace('í', 'i').replace('ú', 'u')
 
 /** Changement de radical du présent, déduit en comparant le radical du yo à celui de l'infinitif. */
 function stemChange(root: string, yoStem: string): StemChange | undefined {
@@ -52,17 +54,23 @@ function stemChange(root: string, yoStem: string): StemChange | undefined {
   return CHANGES.find(([, from, to]) => root[lastVowel(root)] === from && swapLastVowel(root, to) === yoStem)?.[0]
 }
 
-/** Radical de nosotros / vosotros : celui de l'infinitif en -ar / -er (queramos), i ou u en -ir (sintamos, durmamos, pidamos). */
+/**
+ * Radical de nosotros / vosotros : celui de l'infinitif en -ar / -er (queramos, olamos), i ou u en -ir
+ * (sintamos, durmamos, pidamos, sigamos), sinon celui du yo sans son accent (hagamos, enviemos).
+ */
 function nosotrosStem(base: string, root: string, yoStem: string): string {
-  if (SUBJ_NOS_STEM[base]) return SUBJ_NOS_STEM[base]
-  const change = stemChange(root, yoStem)
-  if (!change) return yoStem
+  // Verbes en -guir : le u de l'infinitif tombe devant a (seguir : sigo, sigamos).
+  const guir = base.endsWith('guir')
+  const change = stemChange(root, guir ? yoStem + 'u' : yoStem)
+  if (!change) return unaccent(yoStem)
   if (!base.endsWith('ir')) return root
-  return swapLastVowel(root, change === 'o>ue' ? 'u' : 'i')
+  const stem = swapLastVowel(root, change === 'o>ue' ? 'u' : 'i')
+  return guir ? stem.slice(0, -1) : stem
 }
 
-/** Orthographe devant e (subjonctif des verbes en -ar) : busque, pague, cruce. */
+/** Orthographe devant e (subjonctif des verbes en -ar) : busque, pague, cruce, averigüe. */
 function beforeE(stem: string): string {
+  if (stem.endsWith('gu')) return stem.slice(0, -1) + 'ü'
   if (stem.endsWith('c')) return stem.slice(0, -1) + 'qu'
   if (stem.endsWith('g')) return stem + 'u'
   if (stem.endsWith('z')) return stem.slice(0, -1) + 'c'
@@ -71,13 +79,24 @@ function beforeE(stem: string): string {
 
 const six = (stem: string, endings: string[]) => endings.map((ending) => stem + ending) as Forms
 
-/** Les quatre temps de la saison 2. `presentYo` : forme « yo » du présent, avec ou sans pronom (« me levanto »). */
+/**
+ * Les quatre temps de la saison 2. `presentYo` : forme « yo » du présent, avec pronom (« me levanto »)
+ * et, pour une locution, avec la suite (« echo de menos »). Lève une erreur sur un infinitif accentué.
+ */
 export function b1Forms(infinitive: string, presentYo: string): Record<B1Tense, Forms> {
-  const reflexive = infinitive.endsWith('se')
-  const base = reflexive ? infinitive.slice(0, -2) : infinitive
+  const [head, ...restWords] = infinitive.split(' ')
+  const rest = restWords.length ? ' ' + restWords.join(' ') : ''
+  if (/[áéíóú]/.test(head)) throw new Error(`${infinitive} : infinitif accentué, à conjuguer à la main dans verbs.json`)
+  const reflexive = head.endsWith('se')
+  const base = reflexive ? head.slice(0, -2) : head
   const ending = base.slice(-2)
+  if (!['ar', 'er', 'ir'].includes(ending)) throw new Error(`${infinitive} : infinitif non reconnu`)
   const root = base.slice(0, -2)
-  const yo = presentYo.split(' ').at(-1)!
+  const yoWords = presentYo.split(' ')
+  const yo = yoWords[reflexive ? 1 : 0]
+  if (!yo || !yo.endsWith('o') && !['soy', 'estoy', 'voy', 'doy', 'he', 'sé'].includes(yo)) {
+    throw new Error(`${infinitive} : forme « yo » inattendue (${presentYo})`)
+  }
 
   const imperfecto =
     IMPERFECT[base] ??
@@ -97,8 +116,8 @@ export function b1Forms(infinitive: string, presentYo: string): Record<B1Tense, 
   }
 
   const forms: Record<B1Tense, Forms> = { imperfecto, futuro, condicional, subjuntivo }
-  if (!reflexive) return forms
+  const finish = (form: string, person: number) => (reflexive ? `${REFLEXIVE[person]} ` : '') + form + rest
   return Object.fromEntries(
-    B1_TENSE_LIST.map((tense) => [tense, forms[tense].map((form, person) => `${REFLEXIVE[person]} ${form}`) as Forms]),
+    B1_TENSE_LIST.map((tense) => [tense, forms[tense].map(finish) as Forms]),
   ) as Record<B1Tense, Forms>
 }
