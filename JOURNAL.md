@@ -22,6 +22,12 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-04 — Dette de M8-M9 vérifiée sur Android
+
+- Mise en ligne réussie (GitHub Pages) et vérifiée par l’utilisateur sur Chrome Android : la carte s’ouvre bien sur l’étape en cours.
+
+---
+
 ## 2026-12-04 — Dette de M8-M9 : test du rappel direct B1, carte, npm audit
 
 - **Moteur** : test qui valide le test de positionnement, réussit Zaragoza et Córdoba (Oviedo ouvre l'imparfait), puis vérifie que les conjugaisons à l'imparfait des étapes validées arrivent par la découverte, jamais en rappel direct. Contrôlé en retirant l'exclusion de `src/session/direct.ts` : le test échoue.
