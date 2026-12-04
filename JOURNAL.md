@@ -22,6 +22,12 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-04 — Prototype et plan du redesign (M10)
+
+- **Spec relue et validée par l'utilisateur**, puis mise à jour avec les écarts du prototype : libellés « Commencer / Reprendre la session » gardés, bouton d'ajout du carnet en haut, carte de session qui peut déborder d'environ 45 px en 360 × 640 quand l'offre du test s'affiche (premier lancement seulement), projection maison avec `d3-geo` (`d3-composite-projections` ne se charge pas sous Node 24), annonce et fiche gardées dans leur écran.
+- **Prototype complet** sur la branche locale `proto-m10` (worktree du scratchpad, commit `73b670b`) : charte et Nunito, icônes Tabler, onglets, retour d'Android relié à l'historique (couches et intercepteur), carte de l'Espagne avec loupe, Aujourd'hui, Voyage, bilan en deux temps, vibration. 547 tests (dont contraste des 14 paires de la charte), typage et build sous `/dimelo/` au vert ; police en précache ; bundle +26 Ko. Vérifié dans le navigateur intégré en 360 × 640 et 375 × 812.
+- **Plan** (`docs/superpowers/plans/2026-12-04-m10-redesign.md`) : revue du prototype par un modèle fort, vague de correctifs, fusion `--no-ff`, vérification et mise en ligne sur accord.
+
 ## 2026-12-04 — Design du redesign (M10)
 
 - **Analyse** de l'interface en taille téléphone : bouton de session sous la ligne de flottaison, encarts empilés, navigation incohérente, retour Android qui ferme l'app, session sans compteur ni actions en bas, bilan sans sentiment d'avancée, carte en liste de fiches, deux polices.

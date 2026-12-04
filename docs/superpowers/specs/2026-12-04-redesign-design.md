@@ -100,11 +100,11 @@ De haut en bas :
 3. **Annonce** (zéro ou une) : un seul emplacement. Priorité : stockage indisponible > lecture impossible > mise à jour disponible > test de positionnement > saison 2 > rappel de sauvegarde. Chaque annonce a son action et une croix pour la masquer ; masquer la cache jusqu'à la fermeture de l'app (état React, rien en base). Les annonces non masquables : stockage indisponible et lecture impossible. Le test de positionnement garde ses deux boutons (« Faire le test », « Non merci »).
 4. **Carte d'étape** (azafrán) : « Étape 17 · San Sebastián », titre espagnol, barre de progression rojo vers la scène (`readyCount / itemCount`, repère à 70 %), phrase d'état courte. Si la scène est disponible : bouton secondaire « Jouer la scène ». Toucher la carte ouvre l'onglet Voyage.
 5. **Espace flexible** : pousse le bloc suivant en bas.
-6. **Carte « Session du jour »** (blanche), collée au-dessus de la barre d'onglets : « Session du jour », sous-titre « ≈ 12 min · 14 à réviser » (« Rien à réviser, place aux nouveautés » si 0), bouton principal rojo pleine largeur « Commencer » ou « Reprendre ».
+6. **Carte « Session du jour »** (blanche), collée au-dessus de la barre d'onglets : « Session du jour », sous-titre « ≈ 12 min · 14 à réviser » (« Rien à réviser, place aux nouveautés » si 0), bouton principal rojo pleine largeur « Commencer la session » ou « Reprendre la session » (libellés gardés : ils disent ce que le bouton lance).
 
 Disparaissent de l'accueil : les trois chiffres (à réviser, mots vus, maîtrisés) et les jauges A1/A2/B1, déplacés dans Voyage (§ 5.4) ; le bouton « Mon carnet » (onglet) ; la ligne de série (remontée en haut).
 
-Le bloc du bas doit tenir sans défilement sur un écran de 360 × 640 px avec une annonce affichée ; vérifié en taille téléphone.
+Le bloc du bas doit tenir sans défilement sur un écran de 360 × 640 px avec une annonce d'une ligne d'action (sauvegarde, mise à jour, saison 2) ; vérifié en taille téléphone. Seule l'offre du test de positionnement, plus haute et affichée au premier lancement seulement, peut pousser la carte de session d'environ 45 px sous la ligne de flottaison (décision du prototype : accepté).
 
 ### 5.2 Session
 
@@ -137,6 +137,7 @@ De haut en bas : en-tête « Voyage » + roue crantée ; la carte ; un bandeau s
 - **Toucher une ville réussie** : ouvre une **fiche** (panneau du bas) : ville, titre, thème, grammaire, date de la scène réussie, boutons « Rejouer la scène » et, si une clé IA est enregistrée, « Conversation ». Zone de toucher de 44 px autour de chaque puce (cercle invisible) ; les villes proches (côte nord) sont départagées en prenant la plus proche du doigt.
 - Toucher une ville verrouillée : la fiche affiche son titre et « Réussis la scène de l'étape précédente pour l'ouvrir ».
 - Si le voyage est fini (les 20 étapes réussies) : pas de loupe, un bandeau « Voyage terminé, ¡enhorabuena! ».
+- La fiche d'une étape ouverte dont la scène est prête propose « Jouer la scène » ; une étape réussie, « Rejouer la scène » (jamais les deux). Le bouton retour d'Android ferme la fiche avant de quitter l'onglet.
 
 **Bandeau sous la carte** : nom de l'étape en cours, phrase d'état (`stageStatus`), et le bouton correspondant à la loupe (pour qui ne pense pas à toucher la carte).
 
@@ -146,13 +147,13 @@ De haut en bas : en-tête « Voyage » + roue crantée ; la carte ; un bandeau s
 
 **Données de la carte** :
 - Script `scripts/build-map.ts` (Node 24), lancé à la main, qui produit `src/ui/map/spain.ts` : le tracé SVG de l'Espagne (chemin simplifié), le tracé de l'encadré des Canaries, la `viewBox`, et la position `[x, y]` de chaque ville d'étape dans ce repère.
-- Source : frontières Natural Earth au 1:50 m (domaine public) via le paquet `world-atlas` ; projection `geoConicConformalSpain` de `d3-composite-projections` ; `d3-geo` et `topojson-client`. Ces paquets sont des **dépendances de développement** seulement : l'app ne charge aucune bibliothèque de carte.
+- Source : frontières Natural Earth au 1:50 m (domaine public) via le paquet `world-atlas` ; projection conique conforme de `d3-geo` (`geoConicConformal().rotate([3.5, 0]).parallels([36, 43])`), les Canaries projetées à part et placées dans l'encadré à l'échelle 0,7 (`d3-composite-projections` ne se charge pas sous Node 24) ; `topojson-client`. Ces paquets sont des **dépendances de développement** seulement : l'app ne charge aucune bibliothèque de carte.
 - Coordonnées des villes : longitude et latitude ajoutées à chaque étape dans `stages.json` (champ `coords: [lon, lat]`), validées par `content/validate.ts` (présentes, dans les limites de l'Espagne). Le script lit ces coordonnées ; un test vérifie que `spain.ts` a une position pour chaque étape.
 - Poids visé du tracé : moins de 30 Ko.
 
 ### 5.5 Carnet
 
-Même contenu et mêmes fonctions qu'aujourd'hui, nouvelle charte : en-tête « Carnet », recherche, liste en lignes séparées (et non en cartes), bouton d'ajout de mot en bas. Onglet de la barre.
+Même contenu et mêmes fonctions qu'aujourd'hui, nouvelle charte : en-tête « Carnet », recherche, liste en lignes séparées (et non en cartes). Le bouton d'ajout reste en haut, sous l'en-tête (en bas, il se confondait avec la barre d'onglets). Le formulaire d'ajout est une couche : le bouton retour d'Android le ferme. Onglet de la barre.
 
 ### 5.6 Autres écrans (charte seulement)
 
@@ -163,18 +164,19 @@ Réglages, test de positionnement, scène, conversation, défis : nouvelle chart
 - Les modules de logique purs ne changent pas. Ajouts côté moteur (`app/engine.ts`) limités à : `SessionSummary` (§ 5.3) et `HomeStats.week`, sept booléens (lundi à dimanche de la semaine en cours : au moins une session terminée ce jour-là), lus dans la table des sessions existante, sans changer la version de la base.
 - Nouveaux fichiers UI :
   - `ui/navigation.ts` (pur) : écrans, parent de chaque écran.
-  - `ui/components/TabBar.tsx`, `ui/components/Icon.tsx` (réexporte les icônes Tabler utilisées), `ui/components/Announcement.tsx`, `ui/components/BottomSheet.tsx`.
+  - `ui/useNavigation.tsx` (historique du navigateur, couches et intercepteur du retour), `ui/announcements.ts` (pur : choix de l'annonce), `ui/haptics.ts` (vibration), `ui/stageStatus.ts` (sorti de `MapScreen.tsx`).
+  - `ui/components/TabBar.tsx`, `ui/components/Icon.tsx` (importe une à une les icônes Tabler utilisées), `ui/components/ScreenHeader.tsx` (titre, roue crantée ou flèche de retour). L'annonce et la fiche d'étape restent dans leur écran (un seul usage chacune).
   - `ui/map/spain.ts` (généré), `ui/map/SpainMap.tsx` (dessin, loupe, puces, toucher), `ui/map/geometry.ts` (pur : placement de la loupe dans le cadre, ville la plus proche d'un toucher).
   - `ui/screens/TodayScreen.tsx` remplace `Home.tsx` ; `ui/screens/JourneyScreen.tsx` remplace `MapScreen.tsx` (la fonction `stageStatus` est conservée).
 - `theme.css` est réécrit autour des nouvelles variables ; les classes inutilisées sont supprimées.
-- Nouvelles dépendances : `@fontsource-variable/nunito`, `@tabler/icons-react` ; en développement : `world-atlas`, `d3-geo`, `d3-composite-projections`, `topojson-client`.
+- Nouvelles dépendances : `@fontsource-variable/nunito`, `@tabler/icons-react` ; en développement : `world-atlas`, `d3-geo`, `topojson-client` (et leurs types).
 
 ## 7. Tests
 
 - `navigation.ts` : parent de chaque écran.
 - `geometry.ts` : la loupe reste dans le cadre aux quatre bords ; la ville la plus proche d'un toucher, y compris sur la côte nord.
 - Contenu : chaque étape a des coordonnées valides ; `spain.ts` contient une position par étape.
-- Contraste : chaque paire texte/fond de la charte ≥ 4,5:1 (calcul à partir des valeurs de § 3.1).
+- Contraste : chaque paire texte/fond de la charte ≥ 4,5:1, calculée à partir des variables lues dans `theme.css` (`ui/theme.test.ts`).
 - Interface (Testing Library, en adaptant les tests existants) :
   - Aujourd'hui : bouton de session présent avec ou sans annonce ; une seule annonce à la fois, dans l'ordre de priorité ; la croix masque l'annonce.
   - Onglets : passage d'un onglet à l'autre ; barre absente en session.

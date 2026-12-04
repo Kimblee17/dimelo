@@ -6,14 +6,16 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. La dette de M8-M9 est traitée ; les conjugaisons des verbes déjà vus ont désormais une place sur trois parmi les nouveautés (à vérifier sur Android). Prochaine étape : **M10, redesign « un rituel en un geste »** (design `docs/superpowers/specs/2026-12-04-redesign-design.md`), spec à faire relire par l'utilisateur avant le plan.
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. La dette de M8-M9 est traitée ; les conjugaisons des verbes déjà vus ont désormais une place sur trois parmi les nouveautés (à vérifier sur Android). Prochaine étape : **M10, redesign « un rituel en un geste »** (design `docs/superpowers/specs/2026-12-04-redesign-design.md`), spec validée, prototype prêt sur la branche locale `proto-m10`, plan `docs/superpowers/plans/2026-12-04-m10-redesign.md` à exécuter (revue, correctifs, fusion).
 
 ## Redesign (M10)
 
 - [x] Analyse UX/UI et design (onglets, roue crantée, retour Android, carte de l'Espagne avec loupe, Nunito, couleurs 60/30/10)
-- [ ] Relecture de la spec par l'utilisateur
-- [ ] Prototype dans un worktree, puis plan dans `docs/superpowers/plans/`
-- [ ] Exécution, vérification en taille téléphone, mise en ligne (sur accord), vérification Android
+- [x] Relecture de la spec par l'utilisateur
+- [x] Prototype dans un worktree (`proto-m10`), puis plan `docs/superpowers/plans/2026-12-04-m10-redesign.md`
+- [ ] Revue du prototype et vague de correctifs
+- [ ] Fusion, vérification en taille téléphone, mise en ligne (sur accord), vérification Android
+- [ ] Plus tard : la durée choisie dans les réglages s'affiche en rojo (deuxième surface rouge de l'écran), à passer en azafrán
 
 ## Saison 2 (B1)
 
