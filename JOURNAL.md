@@ -17,10 +17,17 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | ✅ 2026-12-03 | ci-dessous |
 | M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
 | M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | ✅ 2026-12-04 | ci-dessous |
+| M10 | Redesign : charte cal / azafrán / rojo, Nunito, onglets, retour Android, carte de l'Espagne avec loupe, bilan en deux temps | fusionné, à vérifier sur Android | ci-dessous |
 
-Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 510 tests au vert au dernier commit.
+Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 565 tests au vert au dernier commit.
 
 ---
+
+## 2026-12-04 — Fusion de M10 (redesign)
+
+- **Revue du prototype** par un modèle fort : 0 critique, 5 importantes, 10 mineures. Corrigées : retour d'Android qui laissait une entrée d'historique en trop (bilan, formulaire du carnet), profondeur d'historique perdue au rechargement (désormais dans `history.state`), annonce masquée qui revenait au changement d'onglet (état remonté dans `App`), deux surfaces rojo sur Voyage, croix de la scène alignée sur le retour, marge de zone sûre en bas, « 1 mot », texte de la loupe ≥ 12,5 px, CSS en double, action « Voir le voyage » sur l'annonce de la saison 2.
+- **Loupe réduite** (décision de l'utilisateur) : rayon 42 au lieu de 58, zoom 2 au lieu de 2,6 ; villes réussies cachées sous la loupe : 22 → 11 sur tout le voyage. Le nom de la ville passe sous l'anneau (au-dessus près du bas du cadre), sur une étiquette rojo ; toucher ce nom lance l'étape.
+- Fusion `--no-ff` de `proto-m10` ; 565 tests, typage et build au vert. Dette relevée : `docs/dette-technique.md`, section M10.
 
 ## 2026-12-04 — Prototype et plan du redesign (M10)
 

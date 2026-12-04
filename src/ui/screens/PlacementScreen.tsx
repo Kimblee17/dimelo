@@ -6,6 +6,7 @@ import { NO_SPEECH, type Speech } from '../../speech'
 import { DEFAULT_MS } from '../../srs/rating'
 import { ExerciseCard, type ExerciseResult } from '../exercises/ExerciseCard'
 import { useVoice } from '../useVoice'
+import { Icon } from '../components/Icon'
 
 interface Props {
   engine: Engine
@@ -108,12 +109,12 @@ export function PlacementScreen({ engine, onDone, backLabel = 'Retour à l’acc
     return (
       <main className="screen">
         <div className="session-top">
+          <button type="button" className="icon-btn" aria-label="Quitter" onClick={onDone}>
+            <Icon name="close" />
+          </button>
           <div className="progress" role="progressbar" aria-label="Questions" aria-valuemin={0} aria-valuemax={total} aria-valuenow={asked}>
             <div style={{ width: `${(asked / total) * 100}%` }} />
           </div>
-          <button type="button" className="btn btn-ghost" onClick={onDone}>
-            Quitter
-          </button>
         </div>
         <p className="muted">
           Étape {info?.order} · {info?.city} — question {phase.question + 1} sur {stage.questions.length}

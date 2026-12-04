@@ -92,6 +92,15 @@ Points relevés lors des revues de fin de jalon, à traiter au fil de l'eau quan
 - ~~**storage**~~ : test de sauvegarde avec un mot du carnet de niveau B1 ajouté le 2026-12-04 (il passe par `parseBackup`, comme l'app)
 - **contenu** : ~~mots-clés de `zaragoza:mejor-que` et de `cordoba:quejarse`~~ (réglés le 2026-12-04 : « mejor que », « hablarles ») ; reste, accepté : mots-clés à verbe nu insensibles à la négation (sans gravité : la réponse n'est qu'« incertaine »)
 
+## Dette technique relevée en M10
+
+- **carte** : les villes réussies recouvertes par la loupe (11 cas sur le voyage, au plus 3 à l'étape 12) restent invisibles, donc impossibles à toucher pour rouvrir leur fiche ; seule la liste réservée aux lecteurs d'écran y donne accès. Piste : liste « Toutes les étapes » visible sous la carte.
+- **carte** : focus peu visible (la loupe n'a pas de contour au focus, la liste masquée est focusable au clavier) ; impact faible, app tactile.
+- **carte** : `lensTarget` lit `LENS_RADIUS` en dur alors que `lensCenter` et `lensNamePosition` prennent le rayon en paramètre ; l'étiquette de Valencia touche le coin de l'encadré des Canaries (lisible).
+- **Aujourd'hui** : en cas d'échec de lecture, la carte de session reste sur « Chargement de ta progression… » (comportement d'avant M10) ; si le stockage est aussi indisponible, l'annonce de stockage, prioritaire, masque « Réessayer ».
+- **session** : la croix d'une scène jouée en défi termine la session (bilan, scène non jouée) alors que le retour d'Android la met en pause ; passer à la scène incluse un `onQuit` qui appelle `quit()` (comportement d'avant M10).
+- **navigation** : si le navigateur borne `history.go(-n)` au rechargement, un retour suivant peut être avalé une fois (cas très rare).
+
 ## Dette technique relevée en M9
 
 - ~~**engine**~~ : test moteur de l'exclusion des temps B1 écrit le 2026-12-04 (scènes de Zaragoza et Córdoba posées en base, autres items écartés, second moteur sur la même base)

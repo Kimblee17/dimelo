@@ -38,7 +38,7 @@ describe('écran Mon carnet', () => {
   it('s’ouvre depuis l’accueil et liste les mots importés', async () => {
     const user = userEvent.setup()
     render(<App engine={await makeEngine()} />)
-    await user.click(await screen.findByRole('button', { name: 'Mon carnet' }))
+    await user.click(await screen.findByRole('button', { name: 'Carnet' }))
     expect(await screen.findByRole('heading', { name: 'Mon carnet' })).toBeInTheDocument()
     expect(await screen.findByText('la ventana')).toBeInTheDocument()
     expect(screen.getByText('1 mots, dont 0 ajouté par toi.')).toBeInTheDocument()
@@ -47,7 +47,7 @@ describe('écran Mon carnet', () => {
   it('ajoute un mot avec une phrase d’exemple, puis le modifie et le supprime', async () => {
     const user = userEvent.setup()
     const engine = await makeEngine()
-    render(<CarnetScreen engine={engine} onBack={() => {}} />)
+    render(<CarnetScreen engine={engine} />)
     await user.click(await screen.findByRole('button', { name: 'Ajouter un mot' }))
     await user.type(screen.getByLabelText('En espagnol'), 'el gato')
     await user.type(screen.getByLabelText('En français'), 'le chat')
@@ -81,7 +81,7 @@ describe('écran Mon carnet', () => {
   it('met de côté un mot importé, le retrouve dans le filtre, puis le reprend', async () => {
     const user = userEvent.setup()
     const engine = await makeEngine()
-    render(<CarnetScreen engine={engine} onBack={() => {}} />)
+    render(<CarnetScreen engine={engine} />)
     await user.click(await screen.findByRole('button', { name: 'Mettre de côté la ventana' }))
     expect(await screen.findByText('« la ventana » est mis de côté.')).toBeInTheDocument()
     expect(screen.queryByText('la ventana')).not.toBeInTheDocument()
@@ -100,7 +100,7 @@ describe('écran Mon carnet', () => {
 
   it('cherche sans tenir compte des accents, en espagnol comme en français', async () => {
     const user = userEvent.setup()
-    render(<CarnetScreen engine={await makeEngine()} onBack={() => {}} />)
+    render(<CarnetScreen engine={await makeEngine()} />)
     await screen.findByText('la ventana')
     const search = screen.getByRole('searchbox', { name: 'Chercher un mot' })
     await user.type(search, 'fenetre')

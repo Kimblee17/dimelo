@@ -182,8 +182,32 @@ describe('engine — bilan et accueil', () => {
       // « gracias », raté, revient vite ; « hola », noté Easy, dans plusieurs jours.
       dueTomorrow: 1,
       streak: 1,
+      // Aucun mot n'atteint encore le palier « bien installé » en une session : la barre ne bouge pas.
+      stage: { city: 'Madrid', order: 1, itemCount: expect.any(Number), readyAfter: 0, readyBefore: 0, sceneAvailable: false },
     })
     expect((await repo.getSession(sessionId))?.endedAt).toBe(at(120).toISOString())
+  })
+
+  it('bilan : la progression de l’étape part de celle du début de session', async () => {
+    const { engine, repo } = await setup()
+    const { sessionId } = await engine.startSession(t0)
+    // Le début de session est mémorisé ; on le simule plus bas pour vérifier qu'il est bien relu.
+    const session = (await repo.getSession(sessionId))!
+    expect(session.stageAtStart).toEqual({ stageId: 'madrid', ready: 0 })
+    await repo.putSession({ ...session, stageAtStart: { stageId: 'madrid', ready: 3 } })
+    await engine.discover('madrid:hola', at(1))
+    await engine.answer(answer({ sessionId, itemId: 'madrid:hola' }), at(10))
+    expect((await engine.finishSession(sessionId, at(60))).stage).toMatchObject({ readyBefore: 3, readyAfter: 0 })
+  })
+
+  it('bilan : sans début mémorisé sur la même étape, pas de point de départ', async () => {
+    const { engine, repo } = await setup()
+    const { sessionId } = await engine.startSession(t0)
+    const session = (await repo.getSession(sessionId))!
+    await repo.putSession({ ...session, stageAtStart: { stageId: 'toledo', ready: 3 } })
+    await engine.discover('madrid:hola', at(1))
+    await engine.answer(answer({ sessionId, itemId: 'madrid:hola' }), at(10))
+    expect((await engine.finishSession(sessionId, at(60))).stage.readyBefore).toBeUndefined()
   })
 
   it('statistiques de l’accueil', async () => {
@@ -198,6 +222,7 @@ describe('engine — bilan et accueil', () => {
       introduced: 0,
       mastered: 0,
       streak: 0,
+      week: [false, false, false, false, false, false, false],
       resumable: false,
       backupDue: false,
       targetMin: 12,
@@ -210,6 +235,9 @@ describe('engine — bilan et accueil', () => {
     })
     await engine.discover('madrid:hola', t0)
     expect(await engine.homeStats(t0)).toMatchObject({ due: 1, newAvailable: total - 1, introduced: 1 })
+    // Une session terminée le mardi 1er décembre 2026 coche le deuxième jour de la semaine.
+    await playSession(engine, t0, true)
+    expect((await engine.homeStats(t0)).week).toEqual([false, true, false, false, false, false, false])
   })
 
   it('série de jours : deux jours de suite, puis un jour manqué', async () => {

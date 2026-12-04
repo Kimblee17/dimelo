@@ -205,7 +205,19 @@ export function validateMissions(raws: unknown[]): { missions: Mission[]; errors
   return { missions, errors }
 }
 
-/** Erreurs de la liste des étapes : ordres 1, 2, 3… sans trou, saison 1 ou 2 qui ne redescend jamais. */
+/** Limites de l'Espagne, Canaries comprises : longitude puis latitude, minimum et maximum. */
+const SPAIN_BOUNDS = { lon: [-18.5, 4.5], lat: [27.5, 44] } as const
+
+const inSpain = (coords: unknown): boolean =>
+  Array.isArray(coords) &&
+  coords.length === 2 &&
+  coords.every((v) => typeof v === 'number' && Number.isFinite(v)) &&
+  coords[0] >= SPAIN_BOUNDS.lon[0] &&
+  coords[0] <= SPAIN_BOUNDS.lon[1] &&
+  coords[1] >= SPAIN_BOUNDS.lat[0] &&
+  coords[1] <= SPAIN_BOUNDS.lat[1]
+
+/** Erreurs de la liste des étapes : ordres 1, 2, 3… sans trou, saison 1 ou 2 qui ne redescend jamais, ville en Espagne. */
 export function validateStages(stages: Stage[]): string[] {
   const errors: string[] = []
   const sorted = [...stages].sort((a, b) => a.order - b.order)
@@ -213,6 +225,7 @@ export function validateStages(stages: Stage[]): string[] {
     if (stage.order !== index + 1) errors.push(`${stage.id} : ordre ${stage.order}, attendu ${index + 1}`)
     if (stage.season !== 1 && stage.season !== 2) errors.push(`${stage.id} : saison invalide`)
     else if (index > 0 && stage.season < sorted[index - 1].season) errors.push(`${stage.id} : saison 1 après la saison 2`)
+    if (!inSpain(stage.coords)) errors.push(`${stage.id} : coordonnées absentes ou hors d’Espagne`)
   })
   return errors
 }

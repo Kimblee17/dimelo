@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { fillBlank } from '../../content/fill'
 import type { Item, Verb } from '../../content/types'
 import { PERSONS, TENSE_LABELS } from '../../content/verbs'
+import { Icon } from '../components/Icon'
 
 interface Props {
   item: Item
@@ -25,40 +26,56 @@ export function DiscoverCard({ item, onDone, say, verb }: Props) {
   }, [item.id, canSay])
 
   return (
-    <section className="card stack">
-      <span className="eyebrow">{forms ? 'Nouveau verbe' : 'Nouveau'}</span>
-      <p className="prompt">{forms && verb ? verb.fr : item.fr}</p>
-      <p className="spanish" lang="es">
-        {item.es}
-      </p>
-      {forms && item.verb && (
-        <table className="conj-table">
-          <caption>{TENSE_LABELS[item.verb.tense]}</caption>
-          <tbody>
-            {forms.map((form, person) => (
-              <tr key={person}>
-                <th scope="row" lang="es">
-                  {PERSONS[person].label}
-                </th>
-                <td lang="es">{form}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-      {example && (
-        <p>
-          <span lang="es">{fillBlank(example.es, example.answer)}</span>
-          <br />
-          <span className="muted">{example.fr}</span>
-        </p>
-      )}
+    <section className="card stack exercise">
+      <div className="exercise-prompt stack">
+        <span className="eyebrow">{forms ? 'Nouveau verbe' : 'Nouveau'}</span>
+        <p className="prompt">{forms && verb ? verb.fr : item.fr}</p>
+        <div className="spanish-row">
+          <p className="spanish" lang="es">
+            {item.es}
+          </p>
+          {say && (
+            <button type="button" className="icon-btn icon-btn-accent" aria-label="Écouter" onClick={() => say(spoken)}>
+              <Icon name="volume" size={26} />
+            </button>
+          )}
+        </div>
+        {forms && item.verb && (
+          <table className="conj-table">
+            <caption>{TENSE_LABELS[item.verb.tense]}</caption>
+            <tbody>
+              {forms.map((form, person) => (
+                <tr key={person}>
+                  <th scope="row" lang="es">
+                    {PERSONS[person].label}
+                  </th>
+                  <td lang="es">{form}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {example && (
+          <div className="example-row">
+            <p>
+              <span lang="es">{fillBlank(example.es, example.answer)}</span>
+              <br />
+              <span className="muted">{example.fr}</span>
+            </p>
+            {say && (
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label="Écouter la phrase"
+                onClick={() => say(fillBlank(example.es, example.answer))}
+              >
+                <Icon name="volume" />
+              </button>
+            )}
+          </div>
+        )}
+      </div>
       <p className="muted">Dis-le à voix haute deux ou trois fois, puis continue.</p>
-      {say && (
-        <button type="button" className="btn btn-block" onClick={() => say(spoken)}>
-          Écouter
-        </button>
-      )}
       <button type="button" className="btn btn-primary btn-block" autoFocus onClick={onDone}>
         Je l’ai dit, continuer
       </button>

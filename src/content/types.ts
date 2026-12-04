@@ -72,6 +72,8 @@ export interface Stage {
   grammar: string
   /** Saison du voyage : 1 (le voyage, A1-A2) ou 2 (la nouvelle vie, B1). */
   season: 1 | 2
+  /** Position de la ville sur la carte du voyage : longitude, latitude (degrés). */
+  coords: [number, number]
 }
 
 /** Réplique d'une scène : réponse libre vérifiée par mots-clés, comme une situation (spec § 6). */

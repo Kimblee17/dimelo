@@ -7,6 +7,7 @@ import type { AiModel, TargetMin, TtsRate } from '../../storage/db'
 import { AI_ERRORS } from '../useAi'
 import { NO_SPEECH, type Speech } from '../../speech'
 import { downloadText } from '../download'
+import { ScreenHeader } from '../components/ScreenHeader'
 
 interface Props {
   engine: Engine
@@ -239,12 +240,7 @@ export function SettingsScreen({ engine, onBack, onPlacement, speech = NO_SPEECH
 
   return (
     <main className="screen">
-      <header className="home-top">
-        <h1>Réglages</h1>
-        <button type="button" className="btn btn-ghost" onClick={onBack}>
-          Retour
-        </button>
-      </header>
+      <ScreenHeader title="Réglages" onBack={onBack} />
 
       <section className="card stack">
         <h2>Durée d’une session</h2>

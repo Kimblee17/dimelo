@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createEngine, type Engine } from '../app/engine'
 import { loadContent } from '../content'
@@ -21,13 +21,15 @@ async function startFromHome(user: ReturnType<typeof userEvent.setup>, label = '
   await user.click(start)
 }
 
-const seenWords = () => screen.getByText('mots vus').previousSibling
+/** Mots vus, lus dans le moteur : l'écran Aujourd'hui ne les affiche plus (redesign § 5.1). */
+const introduced = async (engine: Engine) => (await engine.homeStats(new Date())).introduced
 
 describe('App', () => {
   it('« Quitter » met la session en pause ; « Reprendre » repart de l’étape suivante', async () => {
     const user = userEvent.setup()
-    render(<App engine={await makeEngine()} />)
-    expect(await screen.findByRole('heading', { name: 'Madrid — La llegada' })).toBeInTheDocument()
+    const engine = await makeEngine()
+    render(<App engine={engine} />)
+    expect(await screen.findByRole('button', { name: 'Voir le voyage — étape 1, Madrid' })).toBeInTheDocument()
     await startFromHome(user)
 
     // Première étape : découverte de « hola ».
@@ -37,8 +39,8 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1'))
 
     await user.click(screen.getByRole('button', { name: 'Quitter' }))
-    await waitFor(() => expect(seenWords()).toHaveTextContent('1'))
     await startFromHome(user, 'Reprendre la session')
+    expect(await introduced(engine)).toBe(1)
 
     // On reprend à la deuxième étape, pas sur « hola ».
     await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1'))
@@ -62,7 +64,8 @@ describe('App', () => {
     // La découverte est en cours d'enregistrement : elle ne doit pas être perdue.
     await user.click(screen.getByRole('button', { name: 'Quitter' }))
     release()
-    await waitFor(() => expect(seenWords()).toHaveTextContent('1'))
+    await screen.findByRole('button', { name: 'Reprendre la session' })
+    expect(await introduced(engine)).toBe(1)
   })
 
   it('session complète : découvertes, rappels, puis bilan', async () => {
@@ -85,10 +88,14 @@ describe('App', () => {
     }
 
     expect(await screen.findByText('Session terminée')).toBeInTheDocument()
-    expect(screen.getByText('À revoir')).toBeInTheDocument()
-    expect(screen.getByText('hola')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
-    expect(await screen.findByText('Série : 1 jour d’affilée')).toBeInTheDocument()
+    expect(screen.getByText('Série lancée')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Mots bien installés' })).toBeInTheDocument()
+    // Le détail est replié : on l'ouvre pour voir les mots.
+    await user.click(screen.getByText(/À revoir \(\d+\)/))
+    expect(screen.getByText('hola')).toBeVisible()
+    await user.click(screen.getByRole('button', { name: '¡Hasta mañana!' }))
+    expect(await screen.findByText('1 jour')).toBeInTheDocument()
+    expect(screen.getByRole('listitem', { name: /: fait$/ })).toBeInTheDocument()
   })
 
   it('« Quitter » sur la dernière carte, une fois répondue, affiche le bilan', async () => {
@@ -130,6 +137,11 @@ describe('App', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeEnabled())
   })
 
+  it('accueil : sans rien à réviser, la session annonce des nouveautés', async () => {
+    render(<App engine={await makeEngine()} />)
+    expect(await screen.findByText(/^≈ \d+ min · rien à réviser, place aux nouveautés$/)).toBeInTheDocument()
+  })
+
   it('réglages : la durée choisie s’affiche sur l’accueil', async () => {
     const user = userEvent.setup()
     render(<App engine={await makeEngine()} />)
@@ -137,13 +149,70 @@ describe('App', () => {
     await user.click(await screen.findByRole('button', { name: '15 min' }))
     expect(await screen.findByText('Les prochaines sessions dureront environ 15 minutes.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Retour' }))
-    expect(await screen.findByText('Ta session du jour : environ 15 minutes.')).toBeInTheDocument()
+    expect(await screen.findByText(/≈ 15 min/)).toBeInTheDocument()
   })
 
-  it('bannières : mise à jour disponible, stockage indisponible', async () => {
-    render(<App engine={await makeEngine()} persistent={false} updateAvailable onUpdate={() => {}} />)
+  it('annonces : une seule à la fois, la plus importante ; la croix masque', async () => {
+    const user = userEvent.setup()
+    const engine = await makeEngine()
+    const { unmount } = render(<App engine={engine} persistent={false} updateAvailable onUpdate={() => {}} />)
+    expect(await screen.findByRole('alert')).toHaveTextContent('ta progression ne sera pas conservée')
+    expect(screen.queryByText('Une nouvelle version est disponible.')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Masquer' })).not.toBeInTheDocument()
+    unmount()
+
+    render(<App engine={engine} updateAvailable onUpdate={() => {}} />)
     expect(await screen.findByText('Une nouvelle version est disponible.')).toBeInTheDocument()
-    expect(screen.getByRole('alert')).toHaveTextContent('ta progression ne sera pas conservée')
+    await user.click(screen.getByRole('button', { name: 'Masquer' }))
+    // Le test de positionnement, proposé au premier lancement, prend la place libérée.
+    expect(screen.queryByText('Une nouvelle version est disponible.')).not.toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Déjà un peu d’espagnol ?' })).toBeInTheDocument()
+    // La session du jour reste toujours affichée.
+    expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeInTheDocument()
+  })
+
+  it('annonces : une annonce masquée le reste après un passage par un autre onglet', async () => {
+    const user = userEvent.setup()
+    render(<App engine={await makeEngine()} updateAvailable onUpdate={() => {}} />)
+    expect(await screen.findByText('Une nouvelle version est disponible.')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Masquer' }))
+    await user.click(within(screen.getByRole('navigation', { name: 'Onglets' })).getByRole('button', { name: 'Voyage' }))
+    expect(await screen.findByRole('heading', { name: 'Voyage' })).toBeInTheDocument()
+    await user.click(within(screen.getByRole('navigation', { name: 'Onglets' })).getByRole('button', { name: 'Aujourd’hui' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeEnabled())
+    expect(screen.queryByText('Une nouvelle version est disponible.')).not.toBeInTheDocument()
+  })
+
+  it('onglets : Voyage et Carnet ; la barre disparaît en session', async () => {
+    const user = userEvent.setup()
+    render(<App engine={await makeEngine()} />)
+    const tabs = await screen.findByRole('navigation', { name: 'Onglets' })
+    expect(within(tabs).getByRole('button', { name: 'Aujourd’hui' })).toHaveAttribute('aria-current', 'page')
+    await user.click(within(tabs).getByRole('button', { name: 'Voyage' }))
+    expect(await screen.findByRole('heading', { name: 'Voyage' })).toBeInTheDocument()
+    await user.click(within(screen.getByRole('navigation', { name: 'Onglets' })).getByRole('button', { name: 'Carnet' }))
+    expect(await screen.findByRole('heading', { name: 'Mon carnet' })).toBeInTheDocument()
+    await user.click(within(screen.getByRole('navigation', { name: 'Onglets' })).getByRole('button', { name: 'Aujourd’hui' }))
+    await startFromHome(user)
+    expect(await screen.findByText('Nouveau')).toBeInTheDocument()
+    expect(screen.queryByRole('navigation', { name: 'Onglets' })).not.toBeInTheDocument()
+  })
+
+  it('bouton retour : des réglages vers l’accueil ; en session, comme « Quitter »', async () => {
+    const user = userEvent.setup()
+    const engine = await makeEngine()
+    render(<App engine={engine} />)
+    await user.click(await screen.findByRole('button', { name: 'Réglages' }))
+    expect(await screen.findByRole('heading', { name: 'Réglages' })).toBeInTheDocument()
+    window.history.back()
+    expect(await screen.findByRole('heading', { name: '¡Hola!' })).toBeInTheDocument()
+
+    await startFromHome(user)
+    await user.click(await screen.findByRole('button', { name: /continuer/ }))
+    await waitFor(() => expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1'))
+    window.history.back()
+    await startFromHome(user, 'Reprendre la session')
+    expect(await introduced(engine)).toBe(1)
   })
 
   it('session à voix haute : le mot découvert est lu, la réponse dictée est enregistrée comme telle', async () => {

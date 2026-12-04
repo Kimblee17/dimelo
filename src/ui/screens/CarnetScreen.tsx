@@ -3,10 +3,11 @@ import type { CarnetEntry, Engine } from '../../app/engine'
 import { clozeFrom, exampleOf, type UserItemInput } from '../../content/carnet'
 import { normalizeEs } from '../../content/normalize'
 import { THEME_LABELS } from '../../content/themes'
+import { ScreenHeader } from '../components/ScreenHeader'
+import { useBackLayer } from '../useNavigation'
 
 interface Props {
   engine: Engine
-  onBack: () => void
 }
 
 type Filter = 'all' | CarnetEntry['status']
@@ -52,7 +53,7 @@ function formOf(entry: CarnetEntry): FormState {
   }
 }
 
-export function CarnetScreen({ engine, onBack }: Props) {
+export function CarnetScreen({ engine }: Props) {
   const [entries, setEntries] = useState<CarnetEntry[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [query, setQuery] = useState('')
@@ -66,6 +67,12 @@ export function CarnetScreen({ engine, onBack }: Props) {
   const [undo, setUndo] = useState<CarnetEntry | null>(null)
   /** Écriture en cours : les boutons sont désactivés (double tap sur mobile). */
   const [busy, setBusy] = useState(false)
+  /** Le formulaire est une couche : le bouton retour d'Android l'annule, comme « Annuler ». */
+  const formLayer = useBackLayer(() => setForm(null))
+  const openForm = (value: FormState) => {
+    if (form === null) formLayer.open()
+    setForm(value)
+  }
 
   const reload = () =>
     engine.carnet().then(
@@ -115,7 +122,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
       if (form.editing) await engine.updateUserItem(form.editing.item.id, input)
       else await engine.addUserItem(input, new Date())
       setNotice(form.editing ? `« ${form.es.trim()} » est modifié.` : `« ${form.es.trim()} » est ajouté à ton carnet.`)
-      setForm(null)
+      formLayer.close()
       setError(null)
       await reload()
     } catch (cause) {
@@ -131,7 +138,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
     try {
       await engine.deleteUserItem(form.editing.item.id)
       setNotice(`« ${form.editing.item.es} » est supprimé.`)
-      setForm(null)
+      formLayer.close()
       await reload()
     } catch {
       setError('Suppression impossible.')
@@ -178,7 +185,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
       <main className="screen">
         <header className="home-top">
           <h1>{form.editing ? 'Modifier un mot' : 'Ajouter un mot'}</h1>
-          <button type="button" className="btn btn-ghost" onClick={() => setForm(null)}>
+          <button type="button" className="btn btn-ghost" onClick={formLayer.close}>
             Annuler
           </button>
         </header>
@@ -247,17 +254,10 @@ export function CarnetScreen({ engine, onBack }: Props) {
 
   return (
     <main className="screen">
-      <header className="home-top">
-        <div>
-          <h1>Mon carnet</h1>
-          <p className="muted">
-            {entries ? `${entries.length} mots, dont ${mine} ajouté${mine > 1 ? 's' : ''} par toi.` : 'Chargement…'}
-          </p>
-        </div>
-        <button type="button" className="btn btn-ghost" onClick={onBack}>
-          Retour
-        </button>
-      </header>
+      <ScreenHeader
+        title="Mon carnet"
+        subtitle={entries ? `${entries.length} mots, dont ${mine} ajouté${mine > 1 ? 's' : ''} par toi.` : 'Chargement…'}
+      />
 
       {failed && (
         <p className="notice notice-error" role="alert">
@@ -279,7 +279,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
         type="button"
         className="btn btn-primary btn-block"
         onClick={() => {
-          setForm(emptyForm())
+          openForm(emptyForm())
           setConfirmDelete(false)
           setError(null)
           setNotice(null)
@@ -337,7 +337,7 @@ export function CarnetScreen({ engine, onBack }: Props) {
                 className="btn"
                 aria-label={`Modifier ${entry.item.es}`}
                 onClick={() => {
-                  setForm(formOf(entry))
+                  openForm(formOf(entry))
                   setConfirmDelete(false)
                   setError(null)
                   setNotice(null)

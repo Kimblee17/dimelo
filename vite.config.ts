@@ -10,6 +10,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'prompt',
+      // La police (woff2) est mise en cache avec le reste : l'app reste lisible hors ligne.
+      workbox: { globPatterns: ['**/*.{js,css,html,woff2}'] },
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'icon.svg'],
       manifest: {
         name: 'Dímelo — espagnol parlé',
@@ -19,8 +21,8 @@ export default defineConfig({
         start_url: '.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#fbf3e4',
-        theme_color: '#c4572e',
+        background_color: '#fbf5ea',
+        theme_color: '#fbf5ea',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },

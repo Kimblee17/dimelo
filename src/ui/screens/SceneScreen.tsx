@@ -8,12 +8,15 @@ import { ExerciseCard, type ExerciseResult } from '../exercises/ExerciseCard'
 import type { AiConnector } from '../../ai/types'
 import { useAi } from '../useAi'
 import { useVoice } from '../useVoice'
+import { Icon } from '../components/Icon'
 
 interface Props {
   engine: Engine
   stageId: string
   /** Scène finie ou abandonnée : retour à l'accueil, ou bilan de la session si elle est le défi du jour. */
   onDone: () => void
+  /** Croix « Quitter » pendant la scène ; par défaut, comme `onDone`. */
+  onQuit?: () => void
   /** Texte du bouton de sortie une fois la scène jouée. */
   doneLabel?: string
   speech?: Speech
@@ -50,7 +53,7 @@ type Phase =
 
 const currentDate = () => new Date()
 
-export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour à l’accueil', speech = NO_SPEECH, now = currentDate, connectAi }: Props) {
+export function SceneScreen({ engine, stageId, onDone, onQuit = onDone, doneLabel = 'Retour à l’accueil', speech = NO_SPEECH, now = currentDate, connectAi }: Props) {
   const scene = engine.content.scenesByStage.get(stageId)
   const [phase, setPhase] = useState<Phase>({ name: 'intro' })
   const ratings = useRef<RatingValue[]>([])
@@ -123,6 +126,11 @@ export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour à l�
   return (
     <main className="screen">
       <div className="session-top">
+        {(phase.name === 'intro' || phase.name === 'line') && (
+          <button type="button" className="icon-btn" aria-label="Quitter" onClick={onQuit}>
+            <Icon name="close" />
+          </button>
+        )}
         <div
           className="progress"
           role="progressbar"
@@ -133,11 +141,6 @@ export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour à l�
         >
           <div style={{ width: `${phase.name === 'line' ? (phase.index / scene.lines.length) * 100 : phase.name === 'intro' ? 0 : 100}%` }} />
         </div>
-        {(phase.name === 'intro' || phase.name === 'line') && (
-          <button type="button" className="btn btn-ghost" onClick={onDone}>
-            Quitter
-          </button>
-        )}
       </div>
 
       {phase.name === 'intro' && (

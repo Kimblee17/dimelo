@@ -14,7 +14,7 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ## Reprendre le projet (lire ceci d'abord)
 
-**État au 2026-12-03** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android. **Saison 2 (B1)** (design `docs/superpowers/specs/2026-12-03-saison-2-design.md`) : M8 (moteur, étapes 11-12) en ligne et vérifié sur Android ; M9 (contenu des étapes 13 à 20) en ligne et vérifié sur Android : saison 2 complète. 20 étapes avec contenu, 7 temps, 80 verbes, niveau B1, 510 tests.
+**État au 2026-12-04** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android. **Saison 2 (B1)** (design `docs/superpowers/specs/2026-12-03-saison-2-design.md`) : M8 (moteur, étapes 11-12) en ligne et vérifié sur Android ; M9 (contenu des étapes 13 à 20) en ligne et vérifié sur Android : saison 2 complète. 20 étapes avec contenu, 7 temps, 80 verbes, niveau B1. **M10 (redesign)** (design `docs/superpowers/specs/2026-12-04-redesign-design.md`) fusionné sur `main`, à mettre en ligne et vérifier sur Android. 565 tests.
 
 **Quoi lire, dans l'ordre, et seulement si utile** :
 1. `A_FAIRE.md` (court) : prochaine étape et tâches ouvertes.
@@ -35,8 +35,8 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 - `storage/` : Dexie/IndexedDB (base en version 7 ; table `secrets` pour la clé API, hors sauvegarde), sauvegarde JSON. `speech/` : voix du navigateur.
 - `ai/` : client Claude (SDK chargé à la demande), prompts, lecture des sorties, coût, fausse IA (`?ia=fausse` en dev). `mission/` : déroulé des conversations et retour vers le SRS (pur). Missions dans `content/missions.json`.
 - `app/engine.ts` : orchestre logique et stockage pour l'interface ; `app/bootstrap.ts`.
-- `ui/` : `screens/` (Home, Session, Map, Scene, Placement, Settings, Done, Carnet, Conversation), `exercises/`, `challenges/`, `components/`.
-- `scripts/` (hors `src/`, Node 24) : `import-anki.ts`, `extract-pdf.ts`, `merge-curated.ts`, `add-tenses.ts` (complète `verbs.json` avec les 4 temps de la saison 2, sans jamais remplacer un temps présent ; échoue sur un verbe hors règles, à écrire à la main ; relire chaque nouveau verbe) ; sorties et lots curés dans `sources/out/` (jamais commités).
+- `ui/` : `screens/` (Today, Journey, Session, Scene, Placement, Settings, Done, Carnet, Conversation), `exercises/`, `challenges/`, `components/` (TabBar, ScreenHeader, Icon : icônes Tabler importées une à une), `map/` (`spain.ts` généré, `geometry.ts` pur, `SpainMap.tsx`), `navigation.ts` (pur) et `useNavigation.tsx` (historique du navigateur : bouton retour d'Android, couches, intercepteur), `announcements.ts`, `theme.css` (charte cal / azafrán / rojo, Nunito ; `theme.test.ts` vérifie les contrastes).
+- `scripts/` (hors `src/`, Node 24) : `import-anki.ts`, `extract-pdf.ts`, `merge-curated.ts`, `build-map.ts` (régénère `src/ui/map/spain.ts` depuis `stages.json` : à relancer si une ville change), `add-tenses.ts` (complète `verbs.json` avec les 4 temps de la saison 2, sans jamais remplacer un temps présent ; échoue sur un verbe hors règles, à écrire à la main ; relire chaque nouveau verbe) ; sorties et lots curés dans `sources/out/` (jamais commités).
 
 ### Méthode de travail par jalon
 

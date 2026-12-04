@@ -1,25 +1,37 @@
+/* Police : Nunito variable, sous-ensemble latin seulement (accents, ñ, ¿ ¡ compris), fournie avec l'app. */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url('../../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+/* Charte (spec redesign § 3) : cal 60 %, azafrán 30 %, rojo 10 %. */
 :root {
-  --paper: #fbf3e4;
-  --paper-deep: #f3e3c7;
-  --card: #fffaf1;
-  --ink: #2b2118;
-  --ink-soft: #6b5a4a;
-  --line: #e2cfae;
-  --terracotta: #c4572e;
-  --terracotta-deep: #9e4322;
-  --ochre: #d9a441;
-  --azulejo: #1f5f8b;
-  --ok: #2f7d4f;
-  --ok-soft: #e3f1e6;
-  --ko: #b3261e;
-  --ko-soft: #f8e1df;
-  --radius: 16px;
-  --shadow: 0 1px 0 rgba(43, 33, 24, 0.08), 0 10px 30px rgba(43, 33, 24, 0.08);
-  --font-title: Georgia, 'Times New Roman', serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --bg: #fbf5ea;
+  --surface: #ffffff;
+  --sand: #f3e6cc;
+  --saffron: #f4d58d;
+  --saffron-line: #d9b45a;
+  --saffron-ink: #7a4f00;
+  --accent: #c1272d;
+  --accent-deep: #9a1b20;
+  --ink: #2b1e16;
+  --ink-soft: #6e5b4b;
+  --line: #ead9b5;
+  --ok: #3e5e1f;
+  --ok-soft: #e8f0dc;
+  --close: #7a5200;
+  --close-soft: #fbebc4;
+  --ko: #7a1c17;
+  --ko-soft: #f6e0dc;
+  --radius: 14px;
+  --radius-btn: 12px;
+  --font: 'Nunito', system-ui, sans-serif;
   color: var(--ink);
-  background: var(--paper);
-  font-family: var(--font-body);
+  background: var(--bg);
+  font-family: var(--font);
   font-size: 17px;
   line-height: 1.45;
   -webkit-text-size-adjust: 100%;
@@ -29,26 +41,40 @@
   box-sizing: border-box;
 }
 
+:focus-visible {
+  outline: 3px solid var(--saffron-ink);
+  outline-offset: 2px;
+}
+
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--paper);
+  background: var(--bg);
 }
 
 #root {
   max-width: 560px;
   margin: 0 auto;
-  padding: 16px 16px 32px;
+  /* Zone sûre du bas : les actions collées en bas restent au-dessus de la barre système (bord à bord). */
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
 
 h1,
-h2 {
-  font-family: var(--font-title);
-  font-weight: 700;
+h2,
+h3 {
+  font-weight: 800;
   margin: 0;
+}
+
+h1 {
+  font-size: 1.45rem;
+}
+
+h2 {
+  font-size: 1.1rem;
 }
 
 .screen {
@@ -59,17 +85,16 @@ h2 {
 }
 
 .card {
-  background: var(--card);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 20px;
+  padding: 18px;
 }
 
 .eyebrow {
   font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--terracotta-deep);
+  font-weight: 700;
+  color: var(--ink-soft);
 }
 
 .muted {
@@ -79,14 +104,18 @@ h2 {
 .btn {
   appearance: none;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-btn);
   min-height: 48px;
   padding: 12px 18px;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  background: var(--paper-deep);
+  background: var(--sand);
   color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .btn:disabled {
@@ -95,12 +124,13 @@ h2 {
 }
 
 .btn-primary {
-  background: var(--terracotta);
+  background: var(--accent);
   color: #fff;
+  font-weight: 800;
 }
 
 .btn-primary:active {
-  background: var(--terracotta-deep);
+  background: var(--accent-deep);
 }
 
 .btn-ghost {
@@ -112,6 +142,25 @@ h2 {
   width: 100%;
 }
 
+/* Bouton d'icône seule (roue crantée, croix, haut-parleur) : zone de toucher de 48 px. */
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  width: 48px;
+  height: 48px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex: none;
+}
+
+.icon-btn:active {
+  background: var(--sand);
+}
+
 .row {
   display: flex;
   gap: 8px;
@@ -121,19 +170,7 @@ h2 {
   flex: 1;
 }
 
-/* Accueil */
-.postcard {
-  background: linear-gradient(135deg, var(--azulejo), #2d7bb0);
-  color: #fff;
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow);
-}
-
-.postcard .eyebrow {
-  color: #ffe2a8;
-}
-
+/* Chiffres */
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -141,7 +178,7 @@ h2 {
 }
 
 .stat {
-  background: var(--card);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px 8px;
@@ -151,7 +188,6 @@ h2 {
 .stat strong {
   display: block;
   font-size: 1.5rem;
-  font-family: var(--font-title);
 }
 
 .stat span {
@@ -161,7 +197,7 @@ h2 {
 
 .banner {
   background: #fff3d6;
-  border: 1px solid var(--ochre);
+  border: 1px solid var(--saffron-line);
   border-radius: 12px;
   padding: 12px;
   display: flex;
@@ -173,21 +209,15 @@ h2 {
 /* Session */
 .progress {
   height: 8px;
-  background: var(--paper-deep);
+  background: var(--sand);
   border-radius: 99px;
   overflow: hidden;
 }
 
 .progress > div {
   height: 100%;
-  background: var(--ochre);
+  background: var(--accent);
   transition: width 0.3s ease;
-}
-
-.session-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
 }
 
 .session-top .progress {
@@ -195,8 +225,8 @@ h2 {
 }
 
 .prompt {
-  font-family: var(--font-title);
   font-size: 1.6rem;
+  font-weight: 700;
   margin: 4px 0 0;
 }
 
@@ -207,7 +237,7 @@ h2 {
 .blank {
   display: inline-block;
   min-width: 3.5em;
-  border-bottom: 2px solid var(--terracotta);
+  border-bottom: 2px solid var(--accent);
 }
 
 .answer-input {
@@ -224,7 +254,7 @@ h2 {
 
 .answer-input:focus {
   outline: none;
-  border-color: var(--azulejo);
+  border-color: var(--accent-deep);
 }
 
 .accent-bar {
@@ -238,14 +268,14 @@ h2 {
   min-height: 44px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: var(--card);
+  background: var(--surface);
   font: inherit;
   font-size: 1.1rem;
   cursor: pointer;
 }
 
 .hint {
-  color: var(--azulejo);
+  color: var(--accent-deep);
   font-weight: 600;
 }
 
@@ -270,9 +300,9 @@ h2 {
 }
 
 .spanish {
-  font-family: var(--font-title);
   font-size: 2rem;
-  color: var(--terracotta-deep);
+  font-weight: 800;
+  color: var(--accent-deep);
   margin: 8px 0;
 }
 
@@ -322,7 +352,7 @@ h2 {
 }
 
 .banner-warn {
-  border-color: var(--terracotta);
+  border-color: var(--accent);
 }
 
 .notice {
@@ -368,32 +398,20 @@ label.btn {
 }
 
 /* Session : retours selon la note, indice mis en avant ; accueil : série */
-:root {
-  --warn: #7a4f00;
-  --warn-soft: #fff3d6;
-}
-
 .feedback.warn {
-  background: var(--warn-soft);
-  color: var(--warn);
+  background: var(--close-soft);
+  color: var(--close);
 }
 
 .feedback.pending {
-  background: var(--paper-deep);
+  background: var(--sand);
 }
 
 .btn-nudge {
-  border-color: var(--ochre);
-  background: var(--warn-soft);
-  color: var(--warn);
+  border-color: var(--saffron-line);
+  background: var(--close-soft);
+  color: var(--close);
   font-weight: 600;
-}
-
-.streak {
-  margin: 0;
-  text-align: center;
-  font-weight: 600;
-  color: var(--terracotta-deep);
 }
 
 /* Voix : bouton du micro, repli clavier */
@@ -406,7 +424,7 @@ label.btn {
 }
 
 .btn-listening {
-  background: var(--azulejo);
+  background: var(--accent-deep);
   color: #fff;
 }
 
@@ -414,8 +432,8 @@ label.btn {
   margin: 0;
   padding: 10px 12px;
   border-radius: 12px;
-  background: var(--warn-soft);
-  color: var(--warn);
+  background: var(--close-soft);
+  color: var(--close);
 }
 
 /* Réglages : interrupteurs */
@@ -430,7 +448,7 @@ label.btn {
 .toggle input {
   width: 22px;
   height: 22px;
-  accent-color: var(--terracotta);
+  accent-color: var(--accent);
 }
 
 .toggle:has(input:disabled) {
@@ -478,115 +496,17 @@ label.btn {
   gap: 8px;
   padding: 10px 14px;
   border-radius: 12px;
-  background: var(--paper-deep);
+  background: var(--sand);
 }
 
 /* La réplique prend la police des titres ; le bouton « Réécouter » garde celle des autres boutons. */
 .npc p {
   margin: 0;
-  font-family: var(--font-title);
   font-size: 1.2rem;
 }
 
 .prompt-instruction {
   font-size: 1.1rem;
-}
-
-/* Voyage : carte postale de l'étape en cours, carte des étapes */
-.postcard-progress {
-  margin: 8px 0 0;
-  color: #fff;
-}
-
-.btn-postcard {
-  margin-top: 12px;
-  width: 100%;
-  background: #fff;
-  color: var(--azulejo);
-}
-
-.btn-postcard-link {
-  margin-top: 4px;
-  padding-left: 0;
-  color: #fff;
-  text-decoration: underline;
-}
-
-.map {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.map-stage {
-  display: flex;
-  gap: 12px;
-  padding: 16px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.map-season {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.map-season + .map-season {
-  margin-top: 24px;
-}
-
-.map-season > h2 {
-  margin: 0;
-  font-size: 1.3rem;
-}
-
-.map-stage h3 {
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.map-stage p {
-  margin: 0;
-}
-
-.map-number {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--paper-deep);
-  font-family: var(--font-title);
-  font-weight: 700;
-}
-
-.map-open {
-  border-color: var(--terracotta);
-}
-
-.map-open .map-number {
-  background: var(--terracotta);
-  color: #fff;
-}
-
-.map-done .map-number {
-  background: var(--ok);
-  color: #fff;
-}
-
-.map-locked,
-.map-soon {
-  color: var(--ink-soft);
-}
-
-.map-grammar {
-  font-size: 0.95rem;
 }
 
 /* Défis (M5b) */
@@ -599,19 +519,17 @@ label.btn {
 }
 
 .challenge-bar strong {
-  font-family: var(--font-title);
   font-size: 1.3rem;
-  color: var(--terracotta-deep);
+  color: var(--accent-deep);
 }
 
 .challenge-clock {
-  font-family: var(--font-title);
   font-size: 1.6rem;
-  color: var(--azulejo);
+  color: var(--accent-deep);
 }
 
 .combo {
-  background: var(--ochre);
+  background: var(--saffron-line);
   color: var(--ink);
   border-radius: 99px;
   padding: 2px 10px;
@@ -620,14 +538,14 @@ label.btn {
 
 .countdown {
   height: 6px;
-  background: var(--paper-deep);
+  background: var(--sand);
   border-radius: 99px;
   overflow: hidden;
 }
 
 .countdown > div {
   height: 100%;
-  background: var(--azulejo);
+  background: var(--accent-deep);
 }
 
 .countdown-run {
@@ -707,7 +625,7 @@ label.btn {
 }
 
 .trend li.last span {
-  background: var(--terracotta);
+  background: var(--accent);
 }
 
 .trend small {
@@ -741,14 +659,14 @@ label.btn {
 
 .level-bar {
   height: 8px;
-  background: var(--paper-deep);
+  background: var(--sand);
   border-radius: 99px;
   overflow: hidden;
 }
 
 .level-bar > div {
   height: 100%;
-  background: var(--azulejo);
+  background: var(--accent);
 }
 
 .level-reached {
@@ -793,14 +711,14 @@ label.btn {
   padding: 6px 14px;
   font: inherit;
   font-size: 0.95rem;
-  background: var(--card);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
 }
 
 .chip-on {
-  background: var(--azulejo);
-  border-color: var(--azulejo);
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
   color: #fff;
 }
 
@@ -852,7 +770,7 @@ label.btn {
 }
 
 .carnet-learning {
-  color: var(--azulejo);
+  color: var(--accent-deep);
 }
 
 /* Mode IA : conversation à mission (M7) */
@@ -900,14 +818,14 @@ label.btn {
 
 .bubble-npc {
   align-self: flex-start;
-  background: var(--card);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-bottom-left-radius: 4px;
 }
 
 .bubble-me {
   align-self: flex-end;
-  background: var(--azulejo);
+  background: var(--accent-deep);
   color: #fff;
   border-bottom-right-radius: 4px;
 }
@@ -932,7 +850,7 @@ label.btn {
 .chat-input {
   position: sticky;
   bottom: 0;
-  background: var(--paper);
+  background: var(--bg);
   padding-top: 8px;
 }
 
@@ -944,4 +862,525 @@ label.btn {
 
 .correction s {
   color: var(--ko);
+}
+
+/* ——— Redesign M10 ——— */
+
+/* En-tête d'écran : titre, roue crantée ou flèche de retour */
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 48px;
+}
+
+.screen-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.screen-title p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+}
+
+.screen-header > .icon-btn:first-child {
+  margin-left: -12px;
+}
+
+.screen-header > .icon-btn:last-child {
+  margin-right: -12px;
+}
+
+/* Barre d'onglets du bas (azafrán) */
+#root:has(.tabbar) {
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+}
+
+.today {
+  gap: 12px;
+}
+
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  background: var(--saffron);
+  border-top: 1px solid var(--saffron-line);
+  padding: 4px 8px calc(4px + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+
+.tab {
+  appearance: none;
+  flex: 1;
+  min-height: 56px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.tab-on {
+  color: var(--accent-deep);
+  font-weight: 800;
+}
+
+/* Aujourd'hui */
+.streak-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.streak-flame {
+  color: var(--accent);
+}
+
+.week {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.week-day {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--sand);
+}
+
+.week-on {
+  background: var(--accent);
+  color: #fff;
+}
+
+.announce {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.announce p {
+  margin: 0;
+  flex: 1 1 200px;
+}
+
+.announce h2 + p {
+  margin-top: 4px;
+}
+
+/* Titre d'une annonce d'une ligne (saison 2) : à la taille du texte, comme les autres annonces. */
+.announce-title {
+  flex: 1 1 200px;
+  margin: 0;
+  font-size: inherit;
+}
+
+.announce-stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.announce-stack p {
+  flex: none;
+}
+
+.announce .row {
+  width: 100%;
+}
+
+.announce-warn {
+  border-color: var(--accent);
+}
+
+.announce-close {
+  margin: -8px -8px -8px 0;
+  align-self: flex-start;
+}
+
+.stage-card {
+  background: var(--saffron);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stage-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.stage-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--saffron-ink);
+}
+
+.stage-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.stage-bar {
+  position: relative;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--bg);
+}
+
+.stage-bar > div {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+/* Repère des 70 % : la scène s'ouvre ici. */
+.stage-mark {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 14px;
+  background: var(--ink-soft);
+}
+
+.stage-status {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.btn-stage {
+  background: var(--bg);
+  color: var(--accent-deep);
+}
+
+.today-spacer {
+  flex: 1;
+}
+
+.session-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+}
+
+.session-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-bottom: 10px;
+}
+
+.session-card-head p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Session : barre du haut, carte qui remplit l'écran, actions en bas */
+.session-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.session-top > .icon-btn:first-child {
+  margin-left: -12px;
+}
+
+.session-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.session .exercise {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.exercise-prompt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.spanish-row,
+.example-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.example-row p {
+  margin: 0;
+}
+
+.icon-btn-accent {
+  color: var(--accent-deep);
+  background: var(--sand);
+}
+
+.feedback-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.feedback-answer {
+  font-size: 1.2rem;
+}
+
+.btn-listen {
+  flex: 0 0 56px !important;
+}
+
+/* Bilan */
+.done-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.done-hero p {
+  margin: 0;
+}
+
+.done-flame {
+  color: var(--accent);
+}
+
+.done-streak {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.done-stage {
+  width: 100%;
+  margin-top: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.done-stage .stage-bar {
+  background: var(--sand);
+}
+
+.stage-bar-grow {
+  transition: width 0.6s ease-out;
+}
+
+.done-gain {
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+.word-details {
+  border-top: 1px solid var(--line);
+}
+
+.word-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.word-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.word-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+/* Voyage : carte de l'Espagne et loupe */
+.spain-map {
+  width: 100%;
+  height: auto;
+  max-height: 55dvh;
+  display: block;
+}
+
+.spain-map .land {
+  fill: var(--saffron);
+  stroke: var(--saffron-line);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.spain-map .inset {
+  fill: none;
+  stroke: var(--saffron-line);
+  stroke-dasharray: 3 3;
+}
+
+.spain-map .city {
+  fill: var(--bg);
+  stroke: var(--saffron-ink);
+}
+
+.spain-map .city-done {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.spain-map .lens {
+  cursor: pointer;
+  outline: none;
+}
+
+.spain-map .lens:focus-visible .lens-ring {
+  stroke: var(--ink);
+}
+
+.lens-sea {
+  fill: var(--bg);
+}
+
+.lens-ring {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.lens-link {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+
+.lens-band {
+  fill: var(--accent);
+}
+
+.lens-step,
+.lens-city {
+  text-anchor: middle;
+  fill: #fff;
+  font-family: var(--font);
+}
+
+/* Le nom de la ville ne tient pas dans le cercle : il est posé hors du cercle, sur un halo rojo qui fait pastille. */
+.lens-city {
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Unités du dessin (340 de large, ≈ 328 px sur un téléphone de 360 px) : 13 unités ≈ 12,5 px. */
+.lens-step {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.lens-city {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.current-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.current-stage p {
+  margin: 0;
+}
+
+/* Fiche d'une étape, en panneau du bas */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 30, 22, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 20;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 80dvh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 20px 20px 0 0;
+  padding: 8px 18px calc(18px + env(safe-area-inset-bottom));
+}
+
+.sheet p {
+  margin: 0;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-head .icon-btn {
+  margin-right: -12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-bar-grow,
+  .progress > div {
+    transition: none;
+  }
 }
