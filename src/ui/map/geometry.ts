@@ -3,13 +3,28 @@
 export type Point = readonly [number, number]
 
 /** Rayon de la loupe, dans le repère du dessin. */
-export const LENS_RADIUS = 58
+export const LENS_RADIUS = 42
 /** Grossissement de la carte dans la loupe. */
-export const LENS_ZOOM = 2.6
+export const LENS_ZOOM = 2
 /** Rayon de toucher autour d'une ville (22 unités ≈ 44 px à l'écran sur un téléphone). */
 export const TAP_RADIUS = 22
 /** Haut du bandeau de la loupe (« Étape N », ville), sous son centre : il cache la carte agrandie. */
-export const LENS_BAND_TOP = 14
+export const LENS_BAND_TOP = 12
+
+/** Demi-largeur réservée au nom de la ville, sous (ou sur) le cercle : le plus long nom (« San Sebastián ») y tient. */
+export const LENS_NAME_HALF_WIDTH = 52
+/** Distance verticale entre le cercle et la ligne de base du nom de la ville. */
+export const LENS_NAME_GAP = 15
+
+/**
+ * Position du nom de la ville : en dessous du cercle (il ne tient pas dans un cercle de 42 de rayon à 12,5 unités),
+ * au-dessus si le cadre manque de place ; centré sur la loupe, ramené dans le cadre.
+ */
+export function lensNamePosition(center: Point, width: number, height: number, radius = LENS_RADIUS): Point {
+  const x = Math.min(Math.max(center[0], LENS_NAME_HALF_WIDTH), width - LENS_NAME_HALF_WIDTH)
+  const below = center[1] + radius + LENS_NAME_GAP + 4 <= height
+  return [x, below ? center[1] + radius + LENS_NAME_GAP : center[1] - radius - 6]
+}
 
 /**
  * Centre de la loupe : sur la ville, mais déplacé juste assez pour que le cercle reste entier dans le cadre.

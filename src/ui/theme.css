@@ -1295,7 +1295,7 @@ label.btn {
 .lens-ring {
   fill: none;
   stroke: var(--accent);
-  stroke-width: 3;
+  stroke-width: 2.5;
 }
 
 .lens-link {
@@ -1314,14 +1314,22 @@ label.btn {
   font-family: var(--font);
 }
 
+/* Le nom de la ville ne tient pas dans le cercle : il est posé hors du cercle, sur un halo rojo qui fait pastille. */
+.lens-city {
+  stroke: var(--accent);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
 /* Unités du dessin (340 de large, ≈ 328 px sur un téléphone de 360 px) : 13 unités ≈ 12,5 px. */
 .lens-step {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
 .lens-city {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 800;
 }
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../content'
-import { LENS_BAND_TOP, LENS_RADIUS, LENS_ZOOM, lensCenter, lensTarget, lensTransform, nearestCity } from './geometry'
+import { LENS_BAND_TOP, LENS_RADIUS, LENS_ZOOM, lensCenter, lensNamePosition, lensTarget, lensTransform, nearestCity } from './geometry'
 import { CITY_POINTS, MAP_HEIGHT, MAP_WIDTH } from './spain'
 
 describe('lensCenter', () => {
@@ -65,6 +65,48 @@ describe('lensTarget', () => {
     // Pamplona agrandie est sous le bandeau : on lance la loupe.
     expect(lensTarget(CITY_POINTS, magnified('pamplona', 'donostia'), 'donostia', center)).toBeNull()
     expect(lensTarget(CITY_POINTS, [center[0] - 40, center[1] - 30], 'donostia', center)).toBeNull()
+  })
+})
+
+describe('lensNamePosition', () => {
+  it('pose le nom sous le cercle, ramené dans le cadre, ou au-dessus si le bas manque', () => {
+    expect(lensNamePosition([150, 100], 340, 300)).toEqual([150, 100 + LENS_RADIUS + 15])
+    expect(lensNamePosition([42, 100], 340, 300)[0]).toBe(52)
+    expect(lensNamePosition([150, 258], 340, 300)).toEqual([150, 258 - LENS_RADIUS - 6])
+  })
+})
+
+describe('villes réussies cachées par la loupe', () => {
+  /** Villes d'ordre inférieur sous le cercle sans y être visibles (hors de la carte agrandie ou sous le bandeau). */
+  const hidden = (radius: number, zoom: number) => {
+    const { stages } = loadContent()
+    return stages.map((current) => {
+      const city = CITY_POINTS[current.id]
+      const center = lensCenter(city, MAP_WIDTH, MAP_HEIGHT, radius)
+      let count = 0
+      for (const other of stages) {
+        if (other.order >= current.order) continue
+        const [x, y] = CITY_POINTS[other.id]
+        if (Math.hypot(x - center[0], y - center[1]) > radius) continue
+        const mx = center[0] + zoom * (x - city[0])
+        const my = center[1] + zoom * (y - city[1])
+        const visible = Math.hypot(mx - center[0], my - center[1]) <= radius && my < center[1] + LENS_BAND_TOP
+        if (!visible) count++
+      }
+      return { order: current.order, count }
+    })
+  }
+
+  it('diminue par rapport à la loupe de rayon 58 et de grossissement 2,6', () => {
+    const before = hidden(58, 2.6)
+    const after = hidden(LENS_RADIUS, LENS_ZOOM)
+    const sum = (rows: typeof before) => rows.reduce((total, row) => total + row.count, 0)
+    // Rapport : voir task-2b-report.md (nombre par étape, avant / après).
+    process.stderr.write(
+      `\nvilles cachées avant/après : ${before.map((r, i) => `${r.order}:${r.count}/${after[i].count}`).join(' ')} (total ${sum(before)}/${sum(after)})\n`,
+    )
+    expect(sum(after)).toBeLessThan(sum(before))
+    after.forEach((row, i) => expect(row.count).toBeLessThanOrEqual(before[i].count))
   })
 })
 

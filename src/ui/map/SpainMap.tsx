@@ -1,5 +1,5 @@
 import { useId, type KeyboardEvent, type MouseEvent } from 'react'
-import { LENS_BAND_TOP, LENS_RADIUS, LENS_ZOOM, lensCenter, lensTarget, lensTransform, nearestCity, type Point } from './geometry'
+import { LENS_BAND_TOP, LENS_RADIUS, LENS_ZOOM, lensCenter, lensNamePosition, lensTarget, lensTransform, nearestCity, type Point } from './geometry'
 import { CITY_POINTS, INSET_PATH, MAP_HEIGHT, MAP_WIDTH, SPAIN_PATH } from './spain'
 
 export interface MapCity {
@@ -33,6 +33,8 @@ export function SpainMap({ cities, currentId, lensLabel, onLens, onCity }: Props
   const current = currentId ? cities.find((c) => c.id === currentId) : undefined
   const city = current ? CITY_POINTS[current.id] : undefined
   const center = city ? lensCenter(city, MAP_WIDTH, MAP_HEIGHT) : undefined
+
+  const namePos = center ? lensNamePosition(center, MAP_WIDTH, MAP_HEIGHT) : [0, 0]
 
   /** Point touché, dans le repère du dessin ; `null` si le navigateur ne donne pas la géométrie. */
   const toMap = (event: MouseEvent<SVGElement>): Point | null => {
@@ -112,15 +114,15 @@ export function SpainMap({ cities, currentId, lensLabel, onLens, onCity }: Props
               <path d={SPAIN_PATH} className="land" strokeWidth={1 / LENS_ZOOM} />
               {dots(LENS_ZOOM)}
             </g>
-            <rect x={center[0] - LENS_RADIUS} y={center[1] + LENS_BAND_TOP} width={LENS_RADIUS * 2} height={44} className="lens-band" />
-            <text x={center[0]} y={center[1] + 30} className="lens-step">
+            <rect x={center[0] - LENS_RADIUS} y={center[1] + LENS_BAND_TOP} width={LENS_RADIUS * 2} height={LENS_RADIUS - LENS_BAND_TOP} className="lens-band" />
+            <text x={center[0]} y={center[1] + 26} className="lens-step">
               Étape {current.order}
-            </text>
-            <text x={center[0]} y={center[1] + 47} className="lens-city">
-              {current.city}
             </text>
           </g>
           <circle cx={center[0]} cy={center[1]} r={LENS_RADIUS} className="lens-ring" />
+          <text x={namePos[0]} y={namePos[1]} className="lens-city">
+            {current.city}
+          </text>
         </g>
       )}
     </svg>
