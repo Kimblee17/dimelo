@@ -15,7 +15,7 @@ Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Sais
 - [x] **M9 — Contenu** (en ligne, vérifié sur Android le 2026-12-04) : générateur de conjugaisons corrigé (locutions, oler, averiguar, enviar, conseguir ; échec explicite sur reír), soler écarté des verbes, étapes 13 à 20 (359 items, 8 scènes, 8 missions, 16 verbes, 22 thèmes)
 - [x] Mesurer les cartes de conjugaison B1 qui arrivent une fois Oviedo débloquée : famine, pas afflux (`docs/dette-technique.md`, section M8)
 - [x] Faire arriver les conjugaisons des verbes déjà vus : une place sur trois dans la file des nouveautés (`session/fresh.ts`)
-- [ ] Vérifier sur Android l'ordre des nouveautés, puis observer à l'usage si le rythme des étapes (environ 1,7 fois plus lent en simulation) reste acceptable
+- [ ] Vérifier sur Android l'ordre des nouveautés dès Salamanca (passé composé des verbes déjà vus) ou Málaga (indefinido) : environ une nouveauté sur trois doit être une de ces conjugaisons ; observer à l'usage si le rythme des étapes reste acceptable (environ 1,7 fois plus lent en simulation à partir d'Oviedo)
 
 ## En cours
 
