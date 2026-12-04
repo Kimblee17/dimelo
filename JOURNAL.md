@@ -16,9 +16,15 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M6 | Contenu personnel : import Anki/PDF, 959 mots importés, « Mon carnet », ajout manuel | ✅ 2026-12-01 | ci-dessous |
 | M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | ✅ 2026-12-03 | ci-dessous |
 | M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
-| M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | fusionné 2026-12-04 | ci-dessous |
+| M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | ✅ 2026-12-04 | ci-dessous |
 
 Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 500 tests au vert au dernier commit de contenu.
+
+---
+
+## 2026-12-04 — M9 vérifié sur Android
+
+- M9 mis en ligne (déploiement GitHub Pages réussi) et vérifié par l’utilisateur sur Chrome Android : tout fonctionne. La saison 2 est complète : les 20 étapes ont leur contenu.
 
 ---
 
