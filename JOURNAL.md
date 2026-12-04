@@ -22,6 +22,12 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-04 — Design du redesign (M10)
+
+- **Analyse** de l'interface en taille téléphone : bouton de session sous la ligne de flottaison, encarts empilés, navigation incohérente, retour Android qui ferme l'app, session sans compteur ni actions en bas, bilan sans sentiment d'avancée, carte en liste de fiches, deux polices.
+- **Design validé** (`docs/superpowers/specs/2026-12-04-redesign-design.md`) : écran « Aujourd'hui » centré sur la session du jour, onglets Aujourd'hui · Voyage · Carnet, roue crantée pour les réglages, bouton retour qui remonte d'un écran, session avec actions et correction en bas, bilan en deux temps, carte de l'Espagne (Canaries en encadré) avec une loupe sur l'étape en cours qui la lance, Nunito partout, couleurs cal / azafrán / rojo en 60/30/10 (contrastes vérifiés).
+- Aucun code modifié.
+
 ## 2026-12-04 — Une place sur trois pour les conjugaisons des étapes passées
 
 - **Session** : nouvelle fonction pure `orderNewItems` (`session/fresh.ts`), utilisée par le moteur. L'étape en cours reste prioritaire, mais les conjugaisons des étapes passées (celles qu'ouvre un nouveau temps) prennent une place sur trois, par temps puis dans l'ordre du voyage ; le carnet garde la sienne. Vaut aussi pour la saison 1 (passé composé à Salamanca, indefinido à Málaga).
