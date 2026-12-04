@@ -37,13 +37,13 @@ describe('SpainMap', () => {
     identityScreen()
     const onLens = vi.fn()
     const onCity = vi.fn()
-    render(<SpainMap cities={cities} currentId="donostia" lensLabel="Lancer la session" onLens={onLens} onCity={onCity} />)
+    render(<SpainMap cities={cities} currentId="pamplona" lensLabel="Lancer la session" onLens={onLens} onCity={onCity} />)
     const lens = screen.getByRole('button', { name: 'Lancer la session' })
-    const center = lensCenter(CITY_POINTS.donostia, MAP_WIDTH, MAP_HEIGHT)
-    const [bx, by] = CITY_POINTS.bilbao
-    const [dx, dy] = CITY_POINTS.donostia
+    const center = lensCenter(CITY_POINTS.pamplona, MAP_WIDTH, MAP_HEIGHT)
+    const [bx, by] = CITY_POINTS.donostia
+    const [dx, dy] = CITY_POINTS.pamplona
     fireEvent.click(lens, { clientX: center[0] + LENS_ZOOM * (bx - dx), clientY: center[1] + LENS_ZOOM * (by - dy) })
-    expect(onCity).toHaveBeenCalledWith('bilbao')
+    expect(onCity).toHaveBeenCalledWith('donostia')
     expect(onLens).not.toHaveBeenCalled()
 
     fireEvent.click(lens, { clientX: center[0], clientY: center[1] })

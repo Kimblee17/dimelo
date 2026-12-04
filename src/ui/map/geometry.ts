@@ -77,7 +77,7 @@ export function lensTarget<K extends string>(
   center: Point,
   zoom = LENS_ZOOM,
 ): K | null {
-  if (tap[1] >= center[1] + LENS_BAND_TOP) return null
+  if (tap[1] >= center[1] + LENS_BAND_TOP || Math.hypot(tap[0] - center[0], tap[1] - center[1]) > LENS_RADIUS) return null
   const city = points[current]
   const onMap: Point = [city[0] + (tap[0] - center[0]) / zoom, city[1] + (tap[1] - center[1]) / zoom]
   const id = nearestCity(points, onMap, TAP_RADIUS / zoom)

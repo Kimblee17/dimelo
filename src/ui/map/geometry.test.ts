@@ -45,12 +45,12 @@ describe('lensTarget', () => {
     return [center[0] + LENS_ZOOM * (x - cx), center[1] + LENS_ZOOM * (y - cy)] as const
   }
 
-  it('ouvre une ville voisine visible dans la loupe (Bilbao, loupe sur San Sebastián)', () => {
-    const center = lensCenter(CITY_POINTS.donostia, MAP_WIDTH, MAP_HEIGHT)
-    expect(lensTarget(CITY_POINTS, magnified('bilbao', 'donostia'), 'donostia', center)).toBe('bilbao')
-    // À quelques unités à côté, sous le doigt : toujours Bilbao.
-    const [x, y] = magnified('bilbao', 'donostia')
-    expect(lensTarget(CITY_POINTS, [x + 6, y - 4], 'donostia', center)).toBe('bilbao')
+  it('ouvre une ville voisine visible dans la loupe (San Sebastián, loupe sur Pamplona)', () => {
+    const center = lensCenter(CITY_POINTS.pamplona, MAP_WIDTH, MAP_HEIGHT)
+    expect(lensTarget(CITY_POINTS, magnified('donostia', 'pamplona'), 'pamplona', center)).toBe('donostia')
+    // À quelques unités à côté, sous le doigt : toujours San Sebastián.
+    const [x, y] = magnified('donostia', 'pamplona')
+    expect(lensTarget(CITY_POINTS, [x + 4, y - 3], 'pamplona', center)).toBe('donostia')
   })
 
   it('ouvre Madrid agrandie, loupe sur Tolède', () => {
@@ -73,6 +73,29 @@ describe('lensNamePosition', () => {
     expect(lensNamePosition([150, 100], 340, 300)).toEqual([150, 100 + LENS_RADIUS + 15])
     expect(lensNamePosition([42, 100], 340, 300)[0]).toBe(52)
     expect(lensNamePosition([150, 258], 340, 300)).toEqual([150, 258 - LENS_RADIUS - 6])
+  })
+})
+
+describe('nom de la ville de la loupe', () => {
+  it('lance l’étape quand on touche le nom posé au-dessus du cercle (Cádiz), sans ouvrir un voisin', () => {
+    const center = lensCenter(CITY_POINTS.cadiz, MAP_WIDTH, MAP_HEIGHT)
+    const [x, y] = lensNamePosition(center, MAP_WIDTH, MAP_HEIGHT)
+    expect(y).toBeLessThan(center[1] - LENS_RADIUS)
+    for (const dx of [-30, 0, 30, 40]) {
+      expect(lensTarget(CITY_POINTS, [x + dx, y - 3], 'cadiz', center)).toBeNull()
+    }
+  })
+
+  it('reste dans le cadre pour les 20 villes, halo compris', () => {
+    for (const stage of loadContent().stages) {
+      const center = lensCenter(CITY_POINTS[stage.id], MAP_WIDTH, MAP_HEIGHT)
+      const [x, y] = lensNamePosition(center, MAP_WIDTH, MAP_HEIGHT)
+      // Nom ≈ 94 de large, 12,5 de haut, halo de 3 : 50 de demi-largeur, 13 au-dessus et 5 sous la ligne de base.
+      expect(x - 50, stage.id).toBeGreaterThanOrEqual(0)
+      expect(x + 50, stage.id).toBeLessThanOrEqual(MAP_WIDTH)
+      expect(y - 13, stage.id).toBeGreaterThanOrEqual(0)
+      expect(y + 5, stage.id).toBeLessThanOrEqual(MAP_HEIGHT)
+    }
   })
 })
 
