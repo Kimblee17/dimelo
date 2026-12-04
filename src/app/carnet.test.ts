@@ -4,6 +4,7 @@ import { CARNET_ID } from '../content/carnet'
 import type { Content, Item } from '../content/types'
 import { createSrs } from '../srs/scheduler'
 import { openDb } from '../storage/db'
+import { parseBackup } from '../storage/backup'
 import { createRepo } from '../storage/repo'
 import { createEngine } from './engine'
 
@@ -129,5 +130,17 @@ describe('engine — Mon carnet (M6)', () => {
     await target.engine.importBackup(backup)
     expect(target.engine.content.itemsById.get(item.id)).toEqual(item)
     expect((await target.engine.carnet()).find((e) => e.item.id === 'anki:a2')?.status).toBe('hidden')
+  })
+
+  it('un mot du carnet de niveau B1 traverse la sauvegarde avec son niveau', async () => {
+    const source = await setup()
+    const added = await source.engine.addUserItem({ es: 'la hipoteca', fr: 'le prêt immobilier' }, t0)
+    const item = await source.engine.updateUserItem(added.id, { es: 'la hipoteca', fr: 'le prêt immobilier', level: 'B1' })
+    expect(item.level).toBe('B1')
+    // Comme dans l'app : écrit en JSON, relu et validé, puis importé.
+    const file = JSON.stringify(await source.engine.exportBackup(t0))
+    const target = await setup()
+    await target.engine.importBackup(parseBackup(file))
+    expect(target.engine.content.itemsById.get(item.id)).toMatchObject({ level: 'B1', es: 'la hipoteca' })
   })
 })

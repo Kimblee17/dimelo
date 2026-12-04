@@ -308,6 +308,19 @@ describe('contenu livré — voyage (M5a)', () => {
     expect(checkSituation('Es la 1.', one.situations![0]).outcome).not.toBe('wrong')
   })
 
+  it('Zaragoza et Córdoba : « El otro es mejor » ne suffit pas, « hablarles » compte pour « hablar »', () => {
+    const better = content.itemsById.get('zaragoza:mejor-que')!.situations![0]
+    expect(checkSituation('El otro es mejor.', better).outcome).toBe('wrong')
+    expect(checkSituation('El de Delicias es mucho mejor que el otro.', better).outcome).not.toBe('wrong')
+    const complain = content.itemsById.get('cordoba:quejarse')!.situations![0]
+    expect(checkSituation('No, prefiero hablarles antes a los vecinos.', complain).outcome).not.toBe('wrong')
+  })
+
+  it('enviar et reunirse sont irréguliers (accent du yo : envío, me reúno)', () => {
+    expect(content.verbsById.get('enviar')!.irregular).toBe(true)
+    expect(content.verbsById.get('reunirse')!.irregular).toBe(true)
+  })
+
   it('Salamanca : participes irréguliers au passé composé, réponses naturelles de la scène', () => {
     expect(content.verbsById.get('escribir')!.forms.perfecto[0]).toBe('he escrito')
     expect(content.verbsById.get('ver')!.forms.perfecto[1]).toBe('has visto')

@@ -118,6 +118,18 @@ describe('accueil — carte postale', () => {
     expect(screen.queryByText(/Étape 1/)).not.toBeInTheDocument()
   })
 
+  it('pendant la saison 1, même à Málaga : ni annonce de la saison 2, ni jauge B1', async () => {
+    const { engine } = await makeEngine()
+    for (const stage of engine.content.stages.filter((s) => s.season === 1 && s.id !== 'malaga')) {
+      await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
+    }
+    render(<App engine={engine} />)
+    expect(await screen.findByRole('heading', { name: /^Málaga — / })).toBeInTheDocument()
+    expect(screen.getByText(/^A2 : /)).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/^B1 : /)).not.toBeInTheDocument()
+  })
+
   it('Málaga réussie : la saison 2 s’annonce, Zaragoza devient l’étape en cours, la jauge B1 apparaît', async () => {
     const { engine } = await makeEngine()
     await engine.finishScene('madrid', [3, 3, 3, 3], t0)

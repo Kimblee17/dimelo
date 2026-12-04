@@ -1825,7 +1825,7 @@
     "id": "pamplona:hacer-puente",
     "kind": "phrase",
     "es": "hacer puente",
-    "fr": "faire le pont",
+    "fr": "faire le pont (entre un jour férié et le week-end)",
     "accept": [],
     "level": "B1",
     "stageId": "pamplona",

@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. Prochaine étape : à choisir (dette de M8-M9, idées hors v1).
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. La dette de M8-M9 est traitée (reste une observation à l'usage, ci-dessous). Prochaine étape : à choisir parmi les idées hors v1.
 
 ## Saison 2 (B1)
 

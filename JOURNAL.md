@@ -18,7 +18,19 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
 | M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | ✅ 2026-12-04 | ci-dessous |
 
-Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 502 tests au vert au dernier commit.
+Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 506 tests au vert au dernier commit.
+
+---
+
+## 2026-12-04 — Reste de la dette de M8-M9
+
+- **Moteur** : `tenseOfStage` range les temps par étape d'introduction, sans dépendre de l'ordre des clés de `TENSE_STAGE`.
+- **Interface** : test qui vérifie qu'à Málaga, pendant la saison 1, l'accueil n'affiche ni l'annonce de la saison 2 ni la jauge B1. Contrôlé en forçant leur affichage : le test échoue.
+- **Sauvegarde** : test d'un mot du carnet de niveau B1 qui passe par le fichier JSON, `parseBackup` puis l'import. La première version contournait `parseBackup` et ne détectait rien ; corrigée et contrôlée.
+- **Contenu** : mots-clés de `zaragoza:mejor-que` (« mejor que » : « El otro es mejor » ne suffit plus) et de `cordoba:quejarse` (« hablarles », « hablarlo ») ; enviar et reunirse marqués irréguliers (envío, me reúno) ; « hacer puente » précisé en français.
+- **Doublons import/étapes** : déjà couverts dans les deux sens (`merge-curated` et `carnet.test.ts`), point retiré de la dette.
+- Reste ouvert : observer à l'usage les cartes de conjugaison B1 après Oviedo ; mots-clés à verbe nu insensibles à la négation (accepté).
+- 506 tests, typage et build au vert.
 
 ---
 

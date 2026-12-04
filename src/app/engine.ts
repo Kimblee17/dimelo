@@ -310,8 +310,12 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
   const stageOrder = new Map(base.stages.map((stage) => [stage.id, stage.order]))
   /** Temps du point de grammaire d'une étape : le dernier introduit par elle ou avant elle (spec § 5.7). */
   const tenseOfStage = (order: number): Tense =>
-    (Object.keys(TENSE_STAGE) as Tense[]).filter((tense) => (stageOrder.get(TENSE_STAGE[tense]) ?? Infinity) <= order).at(-1) ??
-    'presente'
+    (Object.keys(TENSE_STAGE) as Tense[])
+      .map((tense) => ({ tense, at: stageOrder.get(TENSE_STAGE[tense]) ?? Infinity }))
+      .filter(({ at }) => at <= order)
+      // Rangés par étape d'introduction, pas par l'ordre des clés de TENSE_STAGE.
+      .sort((a, b) => a.at - b.at)
+      .at(-1)?.tense ?? 'presente'
 
   /**
    * Ce qui peut être proposé : les items des étapes débloquées, et les conjugaisons des temps

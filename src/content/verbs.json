@@ -611,7 +611,7 @@
       "futuro": ["me caeré", "te caerás", "se caerá", "nos caeremos", "os caeréis", "se caerán"],
       "condicional": ["me caería", "te caerías", "se caería", "nos caeríamos", "os caeríais", "se caerían"],
       "subjuntivo": ["me caiga", "te caigas", "se caiga", "nos caigamos", "os caigáis", "se caigan"] } },
-  { "id": "enviar", "infinitive": "enviar", "fr": "envoyer", "irregular": false, "level": "B1", "stageId": "valladolid", "tags": ["verbes"],
+  { "id": "enviar", "infinitive": "enviar", "fr": "envoyer", "irregular": true, "level": "B1", "stageId": "valladolid", "tags": ["verbes"],
     "forms": {
       "presente": ["envío", "envías", "envía", "enviamos", "enviáis", "envían"],
       "perfecto": ["he enviado", "has enviado", "ha enviado", "hemos enviado", "habéis enviado", "han enviado"],
@@ -620,7 +620,7 @@
       "futuro": ["enviaré", "enviarás", "enviará", "enviaremos", "enviaréis", "enviarán"],
       "condicional": ["enviaría", "enviarías", "enviaría", "enviaríamos", "enviaríais", "enviarían"],
       "subjuntivo": ["envíe", "envíes", "envíe", "enviemos", "enviéis", "envíen"] } },
-  { "id": "reunirse", "infinitive": "reunirse", "fr": "se réunir", "irregular": false, "level": "B1", "stageId": "valladolid", "tags": ["verbes"],
+  { "id": "reunirse", "infinitive": "reunirse", "fr": "se réunir", "irregular": true, "level": "B1", "stageId": "valladolid", "tags": ["verbes"],
     "forms": {
       "presente": ["me reúno", "te reúnes", "se reúne", "nos reunimos", "os reunís", "se reúnen"],
       "perfecto": ["me he reunido", "te has reunido", "se ha reunido", "nos hemos reunido", "os habéis reunido", "se han reunido"],
