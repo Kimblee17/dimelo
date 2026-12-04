@@ -53,6 +53,8 @@ export interface SessionLogRow {
   plannedMs?: number
   /** Défi joué : sert à la rotation (spec § 7) et au bilan. */
   challenge?: { kind: ChallengeKind; key: string; score: number }
+  /** Étape en cours et mots bien installés au début de la session, pour le bilan (redesign § 5.3) ; absent avant M10. */
+  stageAtStart?: { stageId: string; ready: number }
 }
 
 export type TargetMin = 10 | 12 | 15

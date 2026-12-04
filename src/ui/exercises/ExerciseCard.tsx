@@ -6,6 +6,8 @@ import type { Item, Person, Verb } from '../../content/types'
 import type { ExerciseType, HintLevel, InputMode, Outcome, RatingValue } from '../../shared/types'
 import { SpeechError, type Listening, type SpeechFailure } from '../../speech'
 import { AccentBar } from '../components/AccentBar'
+import { Icon, type IconName } from '../components/Icon'
+import { buzz } from '../haptics'
 import { MicIcon } from '../components/MicIcon'
 import { buildTask, type Prompt, type TaskVerdict } from './task'
 
@@ -99,6 +101,8 @@ function remark(result: ExerciseResult, rating: RatingValue, missing: string[], 
 }
 
 const TONE: Record<RatingValue, string> = { 4: 'ok', 3: 'ok', 2: 'warn', 1: 'ko' }
+/** L'état d'une réponse se lit aussi par l'icône, jamais par la seule couleur (spec redesign § 3.1). */
+const TONE_ICON: Record<RatingValue, IconName> = { 4: 'check', 3: 'check', 2: 'alert', 1: 'close' }
 
 const failureOf = (error: unknown): SpeechFailure => (error instanceof SpeechError ? error.reason : 'unavailable')
 
@@ -264,7 +268,13 @@ export function ExerciseCard({
     setJudging(null)
     setResult(answered)
     say?.(task.answer)
-    onCheck(answered).then(setRating, () => setSaveFailed(true))
+    onCheck(answered).then(
+      (value) => {
+        setRating(value)
+        buzz(value)
+      },
+      () => setSaveFailed(true),
+    )
   }
 
   const finishRef = useRef(finish)
@@ -437,8 +447,10 @@ export function ExerciseCard({
   )
 
   return (
-    <section className="card stack">
-      <PromptView prompt={task.prompt} say={say} />
+    <section className="card stack exercise">
+      <div className="exercise-prompt">
+        <PromptView prompt={task.prompt} say={say} />
+      </div>
 
       {answering && mode === 'voice' && listen && retry !== null && (
         <div className="stack">
@@ -549,9 +561,14 @@ export function ExerciseCard({
       )}
 
       {result !== null && (
-        <div className="stack">
+        <div className="stack exercise-result">
           <div className={`feedback ${rating ? TONE[rating] : 'pending'}`} role="status" aria-live="polite">
-            {rating && <strong>{TITLES[rating]}</strong>}
+            {rating && (
+              <strong className="feedback-title">
+                <Icon name={TONE_ICON[rating]} />
+                {TITLES[rating]}
+              </strong>
+            )}
             {rating && remark(result, rating, missing, practice) && <p>{remark(result, rating, missing, practice)}</p>}
             {aiFeedback && (
               <div className="ai-feedback">
@@ -571,13 +588,13 @@ export function ExerciseCard({
               </p>
             )}
             <p>
-              Réponse : <strong lang="es">{task.answer}</strong>
+              Réponse : <strong lang="es" className="feedback-answer">{task.answer}</strong>
             </p>
           </div>
           <div className="row">
             {say && (
-              <button type="button" className="btn" onClick={() => say(task.answer)}>
-                Écouter
+              <button type="button" className="btn btn-listen" aria-label="Écouter" onClick={() => say(task.answer)}>
+                <Icon name="volume" />
               </button>
             )}
             <button

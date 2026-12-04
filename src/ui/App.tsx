@@ -1,29 +1,20 @@
 import { useEffect, useState } from 'react'
-import type { Engine, HomeStats, SessionSummary } from '../app/engine'
+import type { Engine, HomeStats } from '../app/engine'
 import { lazyAnthropic } from '../ai/lazy'
 import type { AiConnector } from '../ai/types'
 import { NO_SPEECH, type Speech } from '../speech'
-import { ConversationScreen } from './screens/ConversationScreen'
+import { TabBar } from './components/TabBar'
+import { isTab, type Screen, type TabName } from './navigation'
 import { CarnetScreen } from './screens/CarnetScreen'
+import { ConversationScreen } from './screens/ConversationScreen'
 import { DoneScreen } from './screens/DoneScreen'
-import { Home } from './screens/Home'
-import { MapScreen } from './screens/MapScreen'
+import { JourneyScreen } from './screens/JourneyScreen'
 import { PlacementScreen } from './screens/PlacementScreen'
 import { SceneScreen } from './screens/SceneScreen'
 import { SessionScreen } from './screens/SessionScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
-
-type Screen =
-  | { name: 'home' }
-  | { name: 'session' }
-  | { name: 'done'; summary: SessionSummary }
-  | { name: 'settings' }
-  | { name: 'map' }
-  | { name: 'carnet' }
-  | { name: 'scene'; stageId: string }
-  | { name: 'conversation'; stageId: string }
-  /** `from` : écran où revenir après le test. */
-  | { name: 'placement'; from: 'home' | 'settings' }
+import { TodayScreen } from './screens/TodayScreen'
+import { BackProvider, useNavigation } from './useNavigation'
 
 interface Props {
   engine: Engine
@@ -38,7 +29,7 @@ interface Props {
 }
 
 export function App({ engine, persistent = true, updateAvailable = false, onUpdate = () => {}, speech = NO_SPEECH, connectAi = lazyAnthropic }: Props) {
-  const [screen, setScreen] = useState<Screen>({ name: 'home' })
+  const { screen, open, goHome, back, api } = useNavigation()
   const [stats, setStats] = useState<HomeStats | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
@@ -61,80 +52,91 @@ export function App({ engine, persistent = true, updateAvailable = false, onUpda
     }
   }, [engine, screen.name, attempt])
 
-  const home = () => setScreen({ name: 'home' })
+  const settings = () => open({ name: 'settings', from: screen })
+  const scene = (stageId: string) => open({ name: 'scene', stageId, from: screen })
+  const selectTab = (tab: TabName) => {
+    if (tab !== screen.name) open({ name: tab })
+  }
 
-  if (screen.name === 'session') {
-    return (
-      <SessionScreen engine={engine} speech={speech} connectAi={connectAi} onFinish={(summary) => setScreen({ name: 'done', summary })} onPause={home} />
-    )
-  }
-  if (screen.name === 'done') {
-    return <DoneScreen summary={screen.summary} onHome={home} />
-  }
-  if (screen.name === 'settings') {
-    return (
-      <SettingsScreen
-        engine={engine}
-        speech={speech}
-        connectAi={connectAi}
-        onBack={home}
-        onPlacement={() => setScreen({ name: 'placement', from: 'settings' })}
-      />
-    )
-  }
-  if (screen.name === 'placement') {
-    const back = screen.from === 'settings' ? () => setScreen({ name: 'settings' }) : home
-    const backLabel = screen.from === 'settings' ? 'Retour aux réglages' : undefined
-    return <PlacementScreen engine={engine} speech={speech} onDone={back} backLabel={backLabel} />
-  }
-  if (screen.name === 'map') {
-    return (
-      <MapScreen
-        engine={engine}
-        onBack={home}
-        onScene={(stageId) => setScreen({ name: 'scene', stageId })}
-        onConversation={(stageId) => setScreen({ name: 'conversation', stageId })}
-      />
-    )
-  }
-  if (screen.name === 'conversation') {
-    return (
-      <ConversationScreen
-        engine={engine}
-        speech={speech}
-        connectAi={connectAi}
-        stageId={screen.stageId}
-        onDone={() => setScreen({ name: 'map' })}
-      />
-    )
-  }
-  if (screen.name === 'carnet') {
-    return <CarnetScreen engine={engine} onBack={home} />
-  }
-  if (screen.name === 'scene') {
-    return <SceneScreen engine={engine} speech={speech} connectAi={connectAi} stageId={screen.stageId} onDone={home} />
-  }
   return (
-    <Home
-      stats={stats}
-      failed={failed}
-      onRetry={() => setAttempt(attempt + 1)}
-      onStart={() => setScreen({ name: 'session' })}
-      onSettings={() => setScreen({ name: 'settings' })}
-      onMap={() => setScreen({ name: 'map' })}
-      onCarnet={() => setScreen({ name: 'carnet' })}
-      onScene={() => stats && setScreen({ name: 'scene', stageId: stats.stage.stage.id })}
-      onPlacement={() => setScreen({ name: 'placement', from: 'home' })}
-      onSkipPlacement={() => {
-        // En cas d'échec, l'offre reste affichée : rien n'est perdu.
-        void engine.skipPlacement(new Date()).then(
-          () => setAttempt((n) => n + 1),
-          () => {},
-        )
-      }}
-      updateAvailable={updateAvailable}
-      onUpdate={onUpdate}
-      persistent={persistent}
-    />
+    <BackProvider api={api}>
+      {renderScreen(screen)}
+      {isTab(screen) && <TabBar current={screen.name} onSelect={selectTab} />}
+    </BackProvider>
   )
+
+  function renderScreen(current: Screen) {
+    switch (current.name) {
+      case 'session':
+        return (
+          <SessionScreen
+            engine={engine}
+            speech={speech}
+            connectAi={connectAi}
+            onFinish={(summary) => open({ name: 'done', summary }, { replace: true })}
+            onPause={goHome}
+          />
+        )
+      case 'done':
+        return <DoneScreen summary={current.summary} onHome={goHome} />
+      case 'settings':
+        return (
+          <SettingsScreen
+            engine={engine}
+            speech={speech}
+            connectAi={connectAi}
+            onBack={back}
+            onPlacement={() => open({ name: 'placement', from: current })}
+          />
+        )
+      case 'placement':
+        return (
+          <PlacementScreen
+            engine={engine}
+            speech={speech}
+            onDone={back}
+            backLabel={current.from.name === 'settings' ? 'Retour aux réglages' : undefined}
+          />
+        )
+      case 'journey':
+        return (
+          <JourneyScreen
+            engine={engine}
+            onSettings={settings}
+            onStart={() => open({ name: 'session' })}
+            onScene={scene}
+            onConversation={(stageId) => open({ name: 'conversation', stageId })}
+          />
+        )
+      case 'conversation':
+        return <ConversationScreen engine={engine} speech={speech} connectAi={connectAi} stageId={current.stageId} onDone={back} />
+      case 'carnet':
+        return <CarnetScreen engine={engine} />
+      case 'scene':
+        return <SceneScreen engine={engine} speech={speech} connectAi={connectAi} stageId={current.stageId} onDone={goHome} />
+      case 'home':
+        return (
+          <TodayScreen
+            stats={stats}
+            failed={failed}
+            onRetry={() => setAttempt(attempt + 1)}
+            onStart={() => open({ name: 'session' })}
+            onSettings={settings}
+            onJourney={() => open({ name: 'journey' })}
+            onScene={() => stats && scene(stats.stage.stage.id)}
+            onPlacement={() => open({ name: 'placement', from: current })}
+            onSkipPlacement={() => {
+              // En cas d'échec, l'offre reste affichée : rien n'est perdu.
+              void engine.skipPlacement(new Date()).then(
+                () => setAttempt((n) => n + 1),
+                () => {},
+              )
+            }}
+            updateAvailable={updateAvailable}
+            onUpdate={onUpdate}
+            persistent={persistent}
+          />
+        )
+    }
+  }
 }

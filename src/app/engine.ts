@@ -31,7 +31,7 @@ import {
 import { conversationRatings, pickWords } from '../mission/mission'
 import { levelGauge, type LevelGauge } from '../progression/level'
 import { burstThemes, conjugationOpen } from '../progression/challenges'
-import { dayStreak, localDay } from '../progression/streak'
+import { dayStreak, localDay, weekDays } from '../progression/streak'
 import { TENSE_STAGE, unlockedTenses } from '../progression/tenses'
 import { directRecallIds } from '../session/direct'
 import { orderNewItems } from '../session/fresh'
@@ -81,6 +81,19 @@ export interface SessionSummary {
   streak: number
   /** Défi joué pendant la session, s'il y en a eu un (hors scène d'étape). */
   challenge?: { kind: ChallengeKind; label: string; score: number }
+  /** Étape en cours à la fin de la session et sa progression (redesign § 5.3). */
+  stage: SummaryStage
+}
+
+/** Progression de l'étape en cours, montrée au bilan. */
+export interface SummaryStage {
+  city: string
+  order: number
+  itemCount: number
+  readyAfter: number
+  /** Mots bien installés au début de la session ; absent si l'étape a changé pendant la session. */
+  readyBefore?: number
+  sceneAvailable: boolean
 }
 
 /** Résultat d'un défi, avec le record et la tendance (spec § 7). */
@@ -99,6 +112,8 @@ export interface HomeStats {
   introduced: number
   mastered: number
   streak: number
+  /** Semaine en cours, du lundi au dimanche : au moins une session terminée ce jour-là. */
+  week: boolean[]
   /** Une session commencée aujourd'hui peut être reprise. */
   resumable: boolean
   /** Rappel de sauvegarde : jamais faite, ou plus de 7 jours (spec § 12). */
@@ -539,6 +554,7 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
         introduced: introduced.size,
         mastered: mastered.length,
         streak: dayStreak(activeDays(sessions), localDay(now)),
+        week: weekDays(activeDays(sessions), now),
         resumable: sessions.some((s) => isOpenToday(s, now)),
         backupDue: sessions.some(isFinished) && (lastBackup === undefined || now.getTime() - lastBackup > BACKUP_REMINDER_MS),
         targetMin: settings.targetMin,
@@ -642,6 +658,7 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
         steps,
         index: 0,
         plannedMs: core.reduce((total, step) => total + estimateOf(step), 0),
+        stageAtStart: { stageId: journey.current.stage.id, ready: journey.current.readyCount },
       })
       return { sessionId, steps, index: 0, nudgeHint: policy.nudgeHint }
     },
@@ -739,6 +756,14 @@ export function createEngine({ content: base, repo, srs, newId = () => crypto.ra
         toReview,
         dueTomorrow: open.filter((s) => new Date(s.card.dueAt).getTime() < endOfTomorrow).length,
         streak: dayStreak(activeDays(sessions), localDay(now)),
+        stage: {
+          city: journey.current.stage.city,
+          order: journey.current.stage.order,
+          itemCount: journey.current.itemCount,
+          readyAfter: journey.current.readyCount,
+          ...(session.stageAtStart?.stageId === journey.current.stage.id && { readyBefore: session.stageAtStart.ready }),
+          sceneAvailable: journey.current.sceneAvailable,
+        },
         ...(session.challenge && {
           challenge: {
             kind: session.challenge.kind,

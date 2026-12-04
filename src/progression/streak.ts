@@ -25,3 +25,16 @@ export function dayStreak(activeDays: Iterable<string>, today: string): number {
   }
   return streak
 }
+
+/**
+ * Semaine en cours, du lundi au dimanche : pour chaque jour, au moins une session ce jour-là.
+ * Les jours à venir sont faux.
+ */
+export function weekDays(activeDays: Iterable<string>, today: Date): boolean[] {
+  const days = new Set(activeDays)
+  // getDay : 0 pour dimanche ; la semaine commence le lundi.
+  const sinceMonday = (today.getDay() + 6) % 7
+  return Array.from({ length: 7 }, (_, i) =>
+    days.has(localDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() - sinceMonday + i))),
+  )
+}

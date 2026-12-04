@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createEngine, type Engine } from '../../app/engine'
 import { loadContent } from '../../content'
@@ -7,7 +7,7 @@ import { createSrs } from '../../srs/scheduler'
 import { openDb } from '../../storage/db'
 import { createRepo, type Repo } from '../../storage/repo'
 import { App } from '../App'
-import { MapScreen } from './MapScreen'
+import { JourneyScreen } from './JourneyScreen'
 import { SceneScreen, sceneLineItem } from './SceneScreen'
 
 /** Bouton trouvé puis actif : « Continuer » reste désactivé tant que la réponse n'est pas notée. */
@@ -16,7 +16,6 @@ async function readyButton(name: string) {
   await waitFor(() => expect(button).toBeEnabled())
   return button
 }
-
 
 let counter = 0
 async function makeEngine(): Promise<{ engine: Engine; repo: Repo }> {
@@ -34,127 +33,117 @@ async function readyMadrid(engine: Engine, repo: Repo, share: number) {
   }
 }
 
+/** Réussit toutes les scènes de la saison 1. */
+async function finishSeason1(engine: Engine) {
+  for (const stage of engine.content.stages.filter((s) => s.season === 1)) {
+    await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
+  }
+}
+
 /** Répond à la réplique affichée au clavier, puis passe à la suivante. */
 async function answerLine(user: ReturnType<typeof userEvent.setup>, text: string) {
   await user.type(await screen.findByLabelText('Ta réponse en espagnol'), `${text}{Enter}`)
   await user.click(await readyButton('Continuer'))
 }
 
-describe('MapScreen', () => {
-  it('au départ : Madrid en cours, toutes les autres étapes verrouillées', async () => {
+function renderJourney(engine: Engine) {
+  const props = { onSettings: vi.fn(), onStart: vi.fn(), onScene: vi.fn() }
+  render(<JourneyScreen engine={engine} {...props} />)
+  return props
+}
+
+describe('écran Voyage', () => {
+  it('au départ : Madrid en cours, les autres étapes verrouillées, pas de jauge B1', async () => {
     const { engine } = await makeEngine()
-    render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
-    const stages = await screen.findAllByRole('listitem')
-    const madrid = engine.content.items.filter((i) => i.stageId === 'madrid' && i.kind !== 'verb').length
-    // Saison 2 repliée tant que Málaga n'est pas réussie.
-    expect(stages).toHaveLength(10)
-    expect(screen.getByRole('heading', { name: 'Saison 1 : le voyage' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).toBeInTheDocument()
-    expect(screen.getByText('S’ouvre quand tu as réussi Málaga.')).toBeInTheDocument()
+    renderJourney(engine)
+    const list = await screen.findByRole('list', { name: 'Étapes du voyage' })
+    const stages = within(list).getAllByRole('listitem')
+    expect(stages[0]).toHaveTextContent('Madrid')
     expect(stages[0]).toHaveTextContent('En cours')
-    expect(stages[0]).toHaveTextContent(`0 mots sur ${madrid} bien installés`)
     expect(stages[0]).toHaveAttribute('aria-current', 'step')
-    expect(screen.getByRole('progressbar', { name: 'Mots bien installés' })).toHaveAttribute('aria-valuemax', String(madrid))
     expect(stages[1]).toHaveTextContent('Verrouillée')
-    expect(stages[9]).toHaveTextContent('Verrouillée')
-    expect(screen.queryByText('Bientôt')).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Jouer la scène' })).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'La llegada' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Lancer la session — étape 1, Madrid' })).toBeInTheDocument()
+    expect(screen.getByText(/^A2 : /)).toBeInTheDocument()
+    expect(screen.queryByText(/^B1 : /)).not.toBeInTheDocument()
   })
 
-  it('au départ : la carte ne défile pas, Madrid est déjà en haut', async () => {
+  it('la loupe lance la session tant que la scène n’est pas prête', async () => {
     const { engine } = await makeEngine()
-    const scroll = vi.fn()
-    Element.prototype.scrollIntoView = scroll
-    render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
-    await screen.findAllByRole('listitem')
-    expect(scroll).not.toHaveBeenCalled()
-    delete (Element.prototype as Partial<Element>).scrollIntoView
+    const props = renderJourney(engine)
+    await userEvent.click(await screen.findByRole('button', { name: 'Lancer la session — étape 1, Madrid' }))
+    expect(props.onStart).toHaveBeenCalled()
+    expect(props.onScene).not.toHaveBeenCalled()
   })
 
-  it('saison 1 réussie : la saison 2 se déplie, Zaragoza en cours', async () => {
-    const { engine } = await makeEngine()
-    for (const stage of engine.content.stages.filter((s) => s.season === 1)) {
-      await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
-    }
-    // jsdom ne fait pas défiler : on note sur quel élément la carte se place.
-    const scrolled: Element[] = []
-    const scroll = vi.fn(function (this: Element) {
-      scrolled.push(this)
-    })
-    Element.prototype.scrollIntoView = scroll
-    render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
-    const stages = await screen.findAllByRole('listitem')
-    expect(stages).toHaveLength(20)
-    expect(stages[10]).toHaveTextContent('Zaragoza')
-    expect(stages[10]).toHaveTextContent('En cours')
-    expect(stages[10]).toHaveAttribute('aria-current', 'step')
-    expect(stages[11]).toHaveTextContent('Verrouillée')
-    expect(stages[12]).toHaveTextContent('Verrouillée')
-    expect(screen.queryByText('Bientôt')).not.toBeInTheDocument()
-    expect(screen.queryByText(/S’ouvre quand/)).not.toBeInTheDocument()
-    // La carte s'ouvre sur l'étape en cours.
-    await waitFor(() => expect(scrolled).toEqual([stages[10]]))
-    expect(scroll).toHaveBeenCalledWith({ block: 'center' })
-    delete (Element.prototype as Partial<Element>).scrollIntoView
-  })
-
-  it('scène disponible : bouton « Jouer la scène »', async () => {
+  it('la loupe lance la scène dès qu’elle est prête', async () => {
     const { engine, repo } = await makeEngine()
     await readyMadrid(engine, repo, 0.7)
-    const onScene = vi.fn()
-    render(<MapScreen engine={engine} onBack={vi.fn()} onScene={onScene} />)
-    await userEvent.click(await screen.findByRole('button', { name: 'Jouer la scène' }))
-    expect(onScene).toHaveBeenCalledWith('madrid')
+    const props = renderJourney(engine)
+    await userEvent.click(await screen.findByRole('button', { name: 'Jouer la scène — étape 1, Madrid' }))
+    expect(props.onScene).toHaveBeenCalledWith('madrid')
+    expect(props.onStart).not.toHaveBeenCalled()
+  })
+
+  it('saison 1 réussie : Zaragoza en cours, la jauge B1 apparaît', async () => {
+    const { engine } = await makeEngine()
+    await finishSeason1(engine)
+    renderJourney(engine)
+    expect(await screen.findByRole('button', { name: 'Lancer la session — étape 11, Zaragoza' })).toBeInTheDocument()
+    const stages = within(screen.getByRole('list', { name: 'Étapes du voyage' })).getAllByRole('listitem')
+    expect(stages[10]).toHaveAttribute('aria-current', 'step')
+    expect(screen.getByText('B1 : 0 %')).toBeInTheDocument()
+  })
+
+  it('une étape réussie ouvre sa fiche, qui propose de rejouer la scène', async () => {
+    const user = userEvent.setup()
+    const { engine } = await makeEngine()
+    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
+    const props = renderJourney(engine)
+    const list = await screen.findByRole('list', { name: 'Étapes du voyage' })
+    await user.click(within(list).getByRole('button', { name: /^1\. Madrid/ }))
+    const sheet = screen.getByRole('dialog', { name: 'Madrid — La llegada' })
+    expect(within(sheet).getByText(/Réussie/)).toBeInTheDocument()
+    expect(within(sheet).queryByRole('button', { name: 'Jouer la scène' })).not.toBeInTheDocument()
+    await user.click(within(sheet).getByRole('button', { name: 'Rejouer la scène' }))
+    expect(props.onScene).toHaveBeenCalledWith('madrid')
+    await user.click(within(sheet).getByRole('button', { name: 'Fermer' }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 })
 
-describe('accueil — carte postale', () => {
+describe('accueil — carte de l’étape', () => {
   it('pendant le chargement : pas d’étape affichée, un état neutre', async () => {
     const { engine } = await makeEngine()
     const pending: Engine = { ...engine, homeStats: () => new Promise(() => {}) }
     render(<App engine={pending} />)
     expect(await screen.findByText('Chargement de ton voyage…')).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Madrid — La llegada' })).not.toBeInTheDocument()
     expect(screen.queryByText(/Étape 1/)).not.toBeInTheDocument()
   })
 
-  it('pendant la saison 1, même à Málaga : ni annonce de la saison 2, ni jauge B1', async () => {
+  it('pendant la saison 1, même à Málaga : pas d’annonce de la saison 2', async () => {
     const { engine } = await makeEngine()
     for (const stage of engine.content.stages.filter((s) => s.season === 1 && s.id !== 'malaga')) {
       await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
     }
     render(<App engine={engine} />)
-    expect(await screen.findByRole('heading', { name: /^Málaga — / })).toBeInTheDocument()
-    expect(screen.getByText(/^A2 : /)).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Voir le voyage — étape 10, Málaga' })).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).not.toBeInTheDocument()
-    expect(screen.queryByText(/^B1 : /)).not.toBeInTheDocument()
   })
 
-  it('Málaga réussie : la saison 2 s’annonce, Zaragoza devient l’étape en cours, la jauge B1 apparaît', async () => {
+  it('Málaga réussie : la saison 2 s’annonce, Zaragoza devient l’étape en cours', async () => {
     const { engine } = await makeEngine()
-    await engine.finishScene('madrid', [3, 3, 3, 3], t0)
-    await engine.finishScene('toledo', [3, 3, 3, 3], t0)
-    await engine.finishScene('valencia', [3, 3, 3, 3], t0)
-    await engine.finishScene('barcelona', [3, 3, 3, 3], t0)
-    await engine.finishScene('bilbao', [3, 3, 3, 3, 3], t0)
-    await engine.finishScene('santiago', [3, 3, 3, 3, 3], t0)
-    await engine.finishScene('salamanca', [3, 3, 3, 3, 3], t0)
-    await engine.finishScene('sevilla', [3, 3, 3, 3, 3, 3], t0)
-    await engine.finishScene('granada', [3, 3, 3, 3, 3, 3], t0)
-    expect((await engine.homeStats(t0)).journeyDone).toBe(false)
-    await engine.finishScene('malaga', [3, 3, 3, 3, 3, 3], t0)
+    await finishSeason1(engine)
+    await engine.skipPlacement(t0) // Sinon l’offre du test, prioritaire, passe devant.
     render(<App engine={engine} />)
     expect(await screen.findByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Zaragoza — Buscar piso' })).toBeInTheDocument()
-    expect(screen.getByText('B1 : 0 %')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Voir le voyage — étape 11, Zaragoza' })).toBeInTheDocument()
     expect((await engine.homeStats(t0)).journeyDone).toBe(false)
   })
 
   it('l’annonce disparaît dès qu’un mot de Zaragoza a été vu', async () => {
     const { engine } = await makeEngine()
-    for (const stage of engine.content.stages.filter((s) => s.season === 1)) {
-      await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
-    }
+    await finishSeason1(engine)
     expect((await engine.homeStats(t0)).season2Announce).toBe(true)
     const first = engine.content.items.find((i) => i.stageId === 'zaragoza' && i.kind !== 'verb')!
     await engine.discover(first.id, t0)
@@ -175,14 +164,14 @@ describe('scène d’une étape', () => {
     const { engine, repo } = await makeEngine()
     await readyMadrid(engine, repo, 0.7)
     render(<App engine={engine} />)
-    await user.click(await screen.findByRole('button', { name: 'Jouer la scène de l’étape' }))
+    await user.click(await screen.findByRole('button', { name: 'Jouer la scène' }))
     expect(await screen.findByRole('heading', { name: 'Llegada al hotel' })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Commencer' }))
     for (const line of engine.content.scenesByStage.get('madrid')!.lines) await answerLine(user, line.modelEs)
     expect(await screen.findByRole('heading', { name: '¡Enhorabuena!' })).toBeInTheDocument()
     expect(screen.getByText(/l’étape 2, Toledo, est ouverte/)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
-    expect(await screen.findByRole('heading', { name: 'Toledo — La familia' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Voir le voyage — étape 2, Toledo' })).toBeInTheDocument()
   })
 
   it('deux répliques ratées : scène à rejouer, Madrid reste l’étape en cours', async () => {
@@ -190,7 +179,7 @@ describe('scène d’une étape', () => {
     const { engine, repo } = await makeEngine()
     await readyMadrid(engine, repo, 0.7)
     render(<App engine={engine} />)
-    await user.click(await screen.findByRole('button', { name: 'Jouer la scène de l’étape' }))
+    await user.click(await screen.findByRole('button', { name: 'Jouer la scène' }))
     await user.click(await screen.findByRole('button', { name: 'Commencer' }))
     const lines = engine.content.scenesByStage.get('madrid')!.lines
     await answerLine(user, 'no sé')

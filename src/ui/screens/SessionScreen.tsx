@@ -7,7 +7,9 @@ import { DiscoverCard } from '../exercises/DiscoverCard'
 import { ExerciseCard, type CardExercise, type ExerciseResult } from '../exercises/ExerciseCard'
 import { playableExercise } from '../exercises/task'
 import type { AiConnector } from '../../ai/types'
+import { Icon } from '../components/Icon'
 import { useAi } from '../useAi'
+import { useBackInterceptor } from '../useNavigation'
 import { useVoice } from '../useVoice'
 import { SceneScreen } from './SceneScreen'
 
@@ -48,6 +50,10 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   const reinserted = useRef(new Set<string>())
   const voice = useVoice(engine, speech)
   const { ai } = useAi(engine, connectAi)
+  /** « Quitter », tel que défini une fois la session chargée ; avant, le retour revient simplement à l'accueil. */
+  const quitRef = useRef<() => void>(onPause)
+  // Le bouton retour d'Android fait comme « Quitter » : la session est mise en pause (redesign § 4.3).
+  useBackInterceptor(() => quitRef.current())
 
   useEffect(() => {
     if (started.current) return
@@ -112,6 +118,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
       onPause()
     }
   }
+  quitRef.current = () => void quit()
 
   /**
    * Mémorise la suite de la session : après une interruption, on reprendra à l'étape suivante.
@@ -180,18 +187,21 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
 
   const progressBar = (
     <div className="session-top">
-      <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
+      <button type="button" className="icon-btn" aria-label="Quitter" onClick={() => void quit()}>
+        <Icon name="close" />
+      </button>
+      <div className="progress" role="progressbar" aria-label="Avancement de la session" aria-valuemin={0} aria-valuemax={total} aria-valuenow={index}>
         <div style={{ width: `${(index / total) * 100}%` }} />
       </div>
-      <button type="button" className="btn btn-ghost" onClick={() => void quit()}>
-        Quitter
-      </button>
+      <span className="session-count" aria-hidden="true">
+        {index + 1} / {total}
+      </span>
     </div>
   )
 
   if (challenge) {
     return (
-      <main className="screen">
+      <main className="screen session">
         {progressBar}
         <ChallengeStep
           key={index}
@@ -246,7 +256,7 @@ export function SessionScreen({ engine, onFinish, onPause, speech = NO_SPEECH, n
   const exercise: CardExercise = step.kind === 'exercise' ? playableExercise(item, step.exercise, verb) : 'word'
 
   return (
-    <main className="screen">
+    <main className="screen session">
       {progressBar}
       {step.kind === 'discover' ? (
         <DiscoverCard key={index} item={item} onDone={onDiscovered} say={voice.say} verb={verb} />

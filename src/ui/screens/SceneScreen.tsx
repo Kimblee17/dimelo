@@ -8,6 +8,7 @@ import { ExerciseCard, type ExerciseResult } from '../exercises/ExerciseCard'
 import type { AiConnector } from '../../ai/types'
 import { useAi } from '../useAi'
 import { useVoice } from '../useVoice'
+import { Icon } from '../components/Icon'
 
 interface Props {
   engine: Engine
@@ -123,6 +124,11 @@ export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour Ã  lâ
   return (
     <main className="screen">
       <div className="session-top">
+        {(phase.name === 'intro' || phase.name === 'line') && (
+          <button type="button" className="icon-btn" aria-label="Quitter" onClick={onDone}>
+            <Icon name="close" />
+          </button>
+        )}
         <div
           className="progress"
           role="progressbar"
@@ -133,11 +139,6 @@ export function SceneScreen({ engine, stageId, onDone, doneLabel = 'Retour Ã  lâ
         >
           <div style={{ width: `${phase.name === 'line' ? (phase.index / scene.lines.length) * 100 : phase.name === 'intro' ? 0 : 100}%` }} />
         </div>
-        {(phase.name === 'intro' || phase.name === 'line') && (
-          <button type="button" className="btn btn-ghost" onClick={onDone}>
-            Quitter
-          </button>
-        )}
       </div>
 
       {phase.name === 'intro' && (

@@ -42,16 +42,15 @@ async function answer(user: ReturnType<typeof userEvent.setup>, text: string) {
 }
 
 describe('accueil — premier lancement', () => {
-  it('propose le test ; « Non merci » le retire, la jauge reste affichée', async () => {
+  it('propose le test ; « Non merci » le retire, la session reste proposée', async () => {
     const user = userEvent.setup()
     const { engine } = await makeEngine()
     render(<App engine={engine} />)
-    expect(await screen.findByRole('heading', { name: 'Tu connais déjà un peu d’espagnol ?' })).toBeInTheDocument()
-    expect(screen.getByText('A1 : 0 %')).toBeInTheDocument()
-    expect(screen.getByRole('progressbar', { name: 'Niveau A2 maîtrisé' })).toHaveAttribute('aria-valuenow', '0')
+    expect(await screen.findByRole('heading', { name: 'Déjà un peu d’espagnol ?' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Non merci, je commence à Madrid' }))
-    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Tu connais déjà un peu d’espagnol ?' })).not.toBeInTheDocument())
-    expect(screen.getByText('A1 : 0 %')).toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByRole('heading', { name: 'Déjà un peu d’espagnol ?' })).not.toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Commencer la session' })).toBeInTheDocument()
   })
 })
 
@@ -72,8 +71,8 @@ describe('test de positionnement', () => {
     await user.click(screen.getByRole('button', { name: 'Retour à l’accueil' }))
     // Le test valide toute la saison 1 : la saison 2 s'ouvre et s'annonce.
     expect(await screen.findByRole('heading', { name: 'Saison 2 : la nouvelle vie' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Zaragoza — Buscar piso' })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Tu connais déjà un peu d’espagnol ?' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Voir le voyage — étape 11, Zaragoza' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Déjà un peu d’espagnol ?' })).not.toBeInTheDocument()
     // 60 questions au clavier : plus long que la limite par défaut de 5 s.
   }, 120_000)
 

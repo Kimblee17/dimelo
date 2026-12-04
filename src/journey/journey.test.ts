@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Stage } from '../content/types'
 import { journeyOf, sceneLineRating, scenePassed, type StageInput } from './journey'
 
-const stage = (id: string, order: number): Stage => ({ id, order, city: id, title: id, theme: '', grammar: '', season: 1 })
+const stage = (id: string, order: number): Stage => ({ id, order, city: id, title: id, theme: '', grammar: '', season: 1, coords: [-3.7, 40.4] })
 const items = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => `${prefix}:${i}`)
 
 const inputs: StageInput[] = [

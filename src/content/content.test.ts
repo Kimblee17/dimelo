@@ -217,11 +217,15 @@ describe('contenu livré — voyage (M5a)', () => {
   })
 
   it('validateStages : ordres sans trou, saison qui ne redescend pas', () => {
-    const s = (id: string, order: number, season: 1 | 2): Stage => ({ id, order, city: id, title: id, theme: '', grammar: '', season })
+    const s = (id: string, order: number, season: 1 | 2): Stage => ({ id, order, city: id, title: id, theme: '', grammar: '', season, coords: [-3.7, 40.4] })
     expect(validateStages([s('a', 1, 1), s('b', 2, 2)])).toEqual([])
     expect(validateStages([s('a', 1, 1), s('b', 3, 1)])).toEqual(['b : ordre 3, attendu 2'])
     expect(validateStages([s('a', 1, 2), s('b', 2, 1)])).toEqual(['b : saison 1 après la saison 2'])
     expect(validateStages([{ ...s('a', 1, 1), season: 3 as 1 }])).toEqual(['a : saison invalide'])
+    expect(validateStages([{ ...s('a', 1, 1), coords: [2.35, 48.85] }])).toEqual(['a : coordonnées absentes ou hors d’Espagne'])
+    expect(validateStages([{ ...s('a', 1, 1), coords: undefined as unknown as [number, number] }])).toEqual([
+      'a : coordonnées absentes ou hors d’Espagne',
+    ])
   })
 
   it('Tolède : au moins 40 items avec phrase à trous et phrase, 6 verbes', () => {

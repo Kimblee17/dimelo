@@ -265,8 +265,13 @@ describe('bilan', () => {
       dueTomorrow: 3,
       streak: 2,
       challenge: { kind: 'burst', label: 'Rafale · La famille', score: 7 },
+      stage: { city: 'Toledo', order: 2, itemCount: 40, readyBefore: 10, readyAfter: 13, sceneAvailable: false },
     }
     render(<DoneScreen summary={summary} onHome={vi.fn()} />)
     expect(screen.getByText('Défi du jour : Rafale · La famille — 7 mots')).toBeInTheDocument()
+    // Ce qui a avancé : la série et les mots installés pendant la session.
+    expect(screen.getByText('2 jours d’affilée')).toBeInTheDocument()
+    expect(screen.getByText('+3 mots bien installés')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Mots bien installés' })).toHaveAttribute('aria-valuenow', '13')
   })
 })
