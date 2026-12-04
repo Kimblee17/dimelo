@@ -22,6 +22,15 @@ Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome An
 
 ---
 
+## 2026-12-04 — Mesure des conjugaisons B1 après Oviedo
+
+- Simulation (test jetable, non commité) de la file des nouveautés avec le vrai contenu, en supposant les étapes 1 à 12 faites.
+- Oviedo ouvre 51 items à elle (dont 8 conjugaisons de ses 2 verbes) et 64 cartes d'imparfait de verbes d'étapes passées. Celles-ci passent après les items de l'étape en cours : à 6 nouveautés par session, première carte à la 13e session, puis 4 par session.
+- En simulant un passage d'étape dès que la scène est disponible (70 % des items au palier 2), elles n'arrivent presque jamais : environ 300 cartes B1 restent à introduire après Tenerife, quel que soit le quota (3, 6 ou 8).
+- Conclusion : pas d'afflux, mais une famine. Décision à prendre (`A_FAIRE.md`). Aucun code modifié.
+
+---
+
 ## 2026-12-04 — Reste de la dette de M8-M9
 
 - **Moteur** : `tenseOfStage` range les temps par étape d'introduction, sans dépendre de l'ordre des clés de `TENSE_STAGE`.
