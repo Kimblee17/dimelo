@@ -18,7 +18,16 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
 | M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | ✅ 2026-12-04 | ci-dessous |
 
-Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 500 tests au vert au dernier commit de contenu.
+Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 502 tests au vert au dernier commit.
+
+---
+
+## 2026-12-04 — Dette de M8-M9 : test du rappel direct B1, carte, npm audit
+
+- **Moteur** : test qui valide le test de positionnement, réussit Zaragoza et Córdoba (Oviedo ouvre l'imparfait), puis vérifie que les conjugaisons à l'imparfait des étapes validées arrivent par la découverte, jamais en rappel direct. Contrôlé en retirant l'exclusion de `src/session/direct.ts` : le test échoue.
+- **Carte** : elle s'ouvre centrée sur l'étape en cours (sauf à Madrid, déjà en haut) ; deux tests d'interface. Vérifié dans le navigateur intégré en taille téléphone, étape 17.
+- **npm audit** : les 4 vulnérabilités modérées (`glob` 11 et `minimatch` 10 sous `workbox-build`) sont réglées par un `overrides` qui impose `glob` 14.0.7 à workbox-build, sans toucher à vite-plugin-pwa 2.0.0 ; `npm audit` ne signale plus rien, la build génère toujours le service worker.
+- 502 tests, typage et build au vert.
 
 ---
 

@@ -86,14 +86,14 @@ Points relevés lors des revues de fin de jalon, à traiter au fil de l'eau quan
 
 - ~~**scripts/tenses**~~ : réglé en M9 (locutions, oler, averiguar, accent du yo, -guir gérés ; infinitif accentué et yo inattendu refusés ; test qui redonne les formes relues des 80 verbes)
 - ~~**content/validate**~~ : réglé en M9 en écartant les verbes défectifs (soler devient une expression)
-- **engine** : l'exclusion des temps B1 du rappel direct (`src/session/direct.ts`) n'a qu'un test unitaire ; écrire le test moteur quand Oviedo aura du contenu (l'imparfait se débloquera)
+- ~~**engine**~~ : test moteur de l'exclusion des temps B1 du rappel direct écrit le 2026-12-04
 - **engine** : `tenseOfStage` dépend de l'ordre des clés de `TENSE_STAGE` ; observer, une fois Oviedo débloquée, combien de cartes de conjugaison B1 (240 pour les verbes de la saison 1) arrivent dans les sessions
-- **ui** : la carte ne fait pas défiler jusqu'à l'étape en cours (20 étapes) ; aucun test d'interface ne vérifie l'absence de la jauge B1 et de l'annonce pendant la saison 1 (le moteur, lui, est testé)
+- **ui** : ~~la carte ne fait pas défiler jusqu'à l'étape en cours~~ (réglé le 2026-12-04) ; aucun test d'interface ne vérifie l'absence de la jauge B1 et de l'annonce pendant la saison 1 (le moteur, lui, est testé)
 - **storage** : pas de test de sauvegarde avec un mot du carnet de niveau B1
 - **contenu** : mots-clés de `zaragoza:mejor-que` (« mejor » seul laisse passer « El otro es mejor ») et de `cordoba:quejarse` (« hablarles ») ; mots-clés à verbe nu insensibles à la négation (sans gravité : la réponse n'est qu'« incertaine »)
 
 ## Dette technique relevée en M9
 
-- **engine** : le test moteur de l'exclusion des temps B1 du rappel direct reste à écrire ; il faut simuler des réponses sur plusieurs sessions pour que les cartes d'imparfait des étapes validées apparaissent (essai abandonné : une session sans réponses ne les fait jamais venir)
+- ~~**engine**~~ : test moteur de l'exclusion des temps B1 écrit le 2026-12-04 (scènes de Zaragoza et Córdoba posées en base, autres items écartés, second moteur sur la même base)
 - **contenu** : homonymes entre étapes, acceptés à dessein mais ambigus en es → fr : « hacer puente » (Pamplona) face à « el puente » (Barcelona) ; enviar et reunirse marqués `irregular: false` malgré l'accent du yo (envío, reúno)
 - **contenu** : une trentaine de mots prévus pour les étapes 13 à 20 existaient déjà dans le carnet importé et ont été retirés ; un test interdit désormais qu'un mot de la saison 2 double un autre mot du socle, mais rien n'empêche encore un futur import (merge-curated) de doubler un mot d'étape sans le signaler à l'écriture du contenu

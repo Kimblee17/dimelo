@@ -17,7 +17,7 @@ Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Sais
 
 ## En cours
 
-- [ ] Traiter les 4 vulnérabilités modérées de `npm audit` (`glob` transitif via `workbox-build`, dépendance de build de vite-plugin-pwa) ; `npm audit fix --force` ferait régresser vite-plugin-pwa en 1.1.0, à éviter
+- [ ] Retirer l'`overrides` de `glob` dans `package.json` quand workbox-build dépendra lui-même d'une version corrigée
 
 ## Jalons v1
 

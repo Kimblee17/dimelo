@@ -631,6 +631,27 @@ describe('engine — test de positionnement et jauge (M5c)', () => {
     expect(discovered.some((stageId) => validated.has(stageId))).toBe(false)
   })
 
+  it('étapes validées : leurs conjugaisons à l’imparfait passent par la découverte, jamais en rappel direct', async () => {
+    const { engine, repo } = await setup(() => 0.4)
+    const plan = await engine.placementPlan()
+    const result = await engine.finishPlacement(plan, allKnown(plan), t0)
+    const validated = new Set(result.validatedStages)
+    // Zaragoza et Córdoba réussies : Oviedo s'ouvre et débloque l'imparfait.
+    for (const stageId of ['zaragoza', 'cordoba']) await repo.putStageProgress({ stageId, sceneDoneAt: t0.toISOString() })
+    expect((await engine.journey()).current.stage.id).toBe('oviedo')
+    // Seules restent visibles les conjugaisons à l'imparfait des étapes validées. Les mots écartés
+    // ne sont lus qu'une fois par moteur : un second moteur sur la même base les prend en compte.
+    const isTarget = (item: (typeof engine.content.items)[number]) => validated.has(item.stageId) && item.verb?.tense === 'imperfecto'
+    const targets = engine.content.items.filter(isTarget)
+    expect(targets.length).toBeGreaterThan(0)
+    for (const item of engine.content.items) if (!isTarget(item)) await repo.putHiddenItem({ itemId: item.id, hiddenAt: t0.toISOString() })
+    const engine2 = createEngine({ content: loadContent(), repo, srs: await createSrs(), newId: () => 'session-b1' })
+    const { steps } = await engine2.startSession(at(60))
+    const fresh = steps.filter((s) => 'itemId' in s && targets.some((t) => t.id === s.itemId))
+    expect(fresh.some((s) => s.kind === 'discover')).toBe(true)
+    expect(fresh.some((s) => s.kind === 'exercise' && s.direct === true)).toBe(false)
+  })
+
   it('Zaragoza, étape en cours, fournit les premières nouveautés, découvertes comme d’habitude', async () => {
     const { engine } = await setup(() => 0.4)
     const plan = await engine.placementPlan()

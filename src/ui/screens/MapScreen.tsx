@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type Ref } from 'react'
 import type { Engine, MissionView } from '../../app/engine'
 import type { Journey, StageView } from '../../journey/journey'
 
@@ -77,6 +77,12 @@ export function MapScreen({ engine, onBack, onScene, onConversation }: Props) {
     }
   }, [engine])
 
+  // Vingt étapes : la carte s'ouvre sur l'étape en cours plutôt qu'en haut de la saison 1.
+  const currentRef = useRef<HTMLLIElement>(null)
+  useEffect(() => {
+    if (journey && journey.current.stage.order > 1) currentRef.current?.scrollIntoView?.({ block: 'center' })
+  }, [journey])
+
   return (
     <main className="screen">
       <header className="home-top">
@@ -108,6 +114,7 @@ export function MapScreen({ engine, onBack, onScene, onConversation }: Props) {
                     <StageCard
                       key={view.stage.id}
                       view={view}
+                      ref={view === journey.current ? currentRef : undefined}
                       current={view === journey.current}
                       mission={onConversation ? missions.get(view.stage.id) : undefined}
                       onScene={onScene}
@@ -127,6 +134,8 @@ export function MapScreen({ engine, onBack, onScene, onConversation }: Props) {
 
 interface StageCardProps {
   view: StageView
+  /** Posé sur l'étape en cours, pour y faire défiler la carte. */
+  ref?: Ref<HTMLLIElement>
   current: boolean
   mission: MissionView | undefined
   onScene: (stageId: string) => void
@@ -134,9 +143,9 @@ interface StageCardProps {
 }
 
 /** Une étape de la carte : état, thème, grammaire, progression, scène et conversation. */
-function StageCard({ view, current, mission, onScene, onConversation }: StageCardProps) {
+function StageCard({ view, current, mission, onScene, onConversation, ref }: StageCardProps) {
   return (
-    <li className={`map-stage map-${view.state}`} aria-current={current ? 'step' : undefined}>
+    <li ref={ref} className={`map-stage map-${view.state}`} aria-current={current ? 'step' : undefined}>
       <span className="map-number" aria-hidden="true">
         {view.stage.order}
       </span>

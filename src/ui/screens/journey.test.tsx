@@ -61,11 +61,27 @@ describe('MapScreen', () => {
     expect(screen.queryByRole('button', { name: 'Jouer la scène' })).not.toBeInTheDocument()
   })
 
+  it('au départ : la carte ne défile pas, Madrid est déjà en haut', async () => {
+    const { engine } = await makeEngine()
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
+    await screen.findAllByRole('listitem')
+    expect(scroll).not.toHaveBeenCalled()
+    delete (Element.prototype as Partial<Element>).scrollIntoView
+  })
+
   it('saison 1 réussie : la saison 2 se déplie, Zaragoza en cours', async () => {
     const { engine } = await makeEngine()
     for (const stage of engine.content.stages.filter((s) => s.season === 1)) {
       await engine.finishScene(stage.id, engine.content.scenesByStage.get(stage.id)!.lines.map(() => 3), t0)
     }
+    // jsdom ne fait pas défiler : on note sur quel élément la carte se place.
+    const scrolled: Element[] = []
+    const scroll = vi.fn(function (this: Element) {
+      scrolled.push(this)
+    })
+    Element.prototype.scrollIntoView = scroll
     render(<MapScreen engine={engine} onBack={vi.fn()} onScene={vi.fn()} />)
     const stages = await screen.findAllByRole('listitem')
     expect(stages).toHaveLength(20)
@@ -76,6 +92,10 @@ describe('MapScreen', () => {
     expect(stages[12]).toHaveTextContent('Verrouillée')
     expect(screen.queryByText('Bientôt')).not.toBeInTheDocument()
     expect(screen.queryByText(/S’ouvre quand/)).not.toBeInTheDocument()
+    // La carte s'ouvre sur l'étape en cours.
+    await waitFor(() => expect(scrolled).toEqual([stages[10]]))
+    expect(scroll).toHaveBeenCalledWith({ block: 'center' })
+    delete (Element.prototype as Partial<Element>).scrollIntoView
   })
 
   it('scène disponible : bouton « Jouer la scène »', async () => {
