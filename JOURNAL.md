@@ -17,11 +17,15 @@ Les entrées plus anciennes sont archivées dans `docs/journal/` ; ne les lire q
 | M7 | Mode IA : clé et dépense, conversations à mission, correction fine, retour vers le SRS | ✅ 2026-12-03 | ci-dessous |
 | M8 | Saison 2 : saisons, B1, 4 nouveaux temps, carte en deux saisons, Zaragoza et Córdoba | ✅ 2026-12-04 | ci-dessous |
 | M9 | Contenu des étapes 13 à 20 (Oviedo à Tenerife), générateur de conjugaisons fiabilisé | ✅ 2026-12-04 | ci-dessous |
-| M10 | Redesign : charte cal / azafrán / rojo, Nunito, onglets, retour Android, carte de l'Espagne avec loupe, bilan en deux temps | fusionné, à vérifier sur Android | ci-dessous |
+| M10 | Redesign : charte cal / azafrán / rojo, Nunito, onglets, retour Android, carte de l'Espagne avec loupe, bilan en deux temps | ✅ 2026-12-05 | ci-dessous |
 
 Chaque jalon a été mis en ligne puis vérifié par l'utilisateur sur Chrome Android. 565 tests au vert au dernier commit.
 
 ---
+
+## 2026-12-05 — M10 vérifié sur Android
+
+- Mis en ligne le 2026-12-05 (déploiement GitHub Pages réussi) et vérifié par l'utilisateur sur Chrome Android : tout fonctionne (bouton retour, clavier, vibration, police hors ligne, carte et loupe, progression conservée).
 
 ## 2026-12-04 — Fusion de M10 (redesign)
 

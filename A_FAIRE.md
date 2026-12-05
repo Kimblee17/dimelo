@@ -6,7 +6,7 @@ La dette technique relevée en revue est dans `docs/dette-technique.md` (à lire
 
 ## Prochaine étape
 
-Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. La dette de M8-M9 est traitée ; les conjugaisons des verbes déjà vus ont désormais une place sur trois parmi les nouveautés (à vérifier sur Android). Prochaine étape : **M10, redesign « un rituel en un geste »** (design `docs/superpowers/specs/2026-12-04-redesign-design.md`), revu, corrigé et fusionné sur `main` ; à mettre en ligne (sur accord) puis à vérifier sur Android.
+Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Saison 2 (B1) en cours : design validé (`docs/superpowers/specs/2026-12-03-saison-2-design.md`). M8 en ligne et vérifié sur Android. M9 (étapes 13 à 20) en ligne et vérifié sur Android : la saison 2 est complète. La dette de M8-M9 est traitée ; les conjugaisons des verbes déjà vus ont désormais une place sur trois parmi les nouveautés (à vérifier sur Android). Prochaine étape : **M10, redesign « un rituel en un geste »** (design `docs/superpowers/specs/2026-12-04-redesign-design.md`), en ligne et vérifié sur Android le 2026-12-05.
 
 ## Redesign (M10)
 
@@ -15,7 +15,7 @@ Tous les jalons de la v1 (M1 à M7) sont livrés et vérifiés sur Android. Sais
 - [x] Prototype dans un worktree (`proto-m10`), puis plan `docs/superpowers/plans/2026-12-04-m10-redesign.md`
 - [x] Revue du prototype et vague de correctifs (loupe réduite à la demande de l'utilisateur)
 - [x] Fusion sur `main`
-- [ ] Vérification en taille téléphone, mise en ligne (sur accord), vérification Android (retour, clavier, vibration, police hors ligne, loupe et étiquette de ville au nord et au sud)
+- [x] Vérification en taille téléphone, mise en ligne, vérification Android (2026-12-05)
 - [ ] Rendre visibles les villes réussies cachées sous la loupe (11 cas, voir dette M10) : piste, une liste « Toutes les étapes » visible sous la carte
 - [ ] Plus tard : la durée choisie dans les réglages s'affiche en rojo (deuxième surface rouge de l'écran), à passer en azafrán
 

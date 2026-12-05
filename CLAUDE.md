@@ -14,7 +14,7 @@ App PWA (React + TypeScript) d'entraînement à la production orale et écrite e
 
 ## Reprendre le projet (lire ceci d'abord)
 
-**État au 2026-12-04** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android. **Saison 2 (B1)** (design `docs/superpowers/specs/2026-12-03-saison-2-design.md`) : M8 (moteur, étapes 11-12) en ligne et vérifié sur Android ; M9 (contenu des étapes 13 à 20) en ligne et vérifié sur Android : saison 2 complète. 20 étapes avec contenu, 7 temps, 80 verbes, niveau B1. **M10 (redesign)** (design `docs/superpowers/specs/2026-12-04-redesign-design.md`) fusionné sur `main`, à mettre en ligne et vérifier sur Android. 565 tests.
+**État au 2026-12-05** : jalons M1 à M6 terminés, en ligne et vérifiés sur Android (10 étapes de voyage, 60 verbes, 959 mots importés). M7 (mode IA ; design `docs/superpowers/specs/2026-12-01-m7-mode-ia-design.md`) en ligne et vérifié sur Android. **Saison 2 (B1)** (design `docs/superpowers/specs/2026-12-03-saison-2-design.md`) : M8 (moteur, étapes 11-12) en ligne et vérifié sur Android ; M9 (contenu des étapes 13 à 20) en ligne et vérifié sur Android : saison 2 complète. 20 étapes avec contenu, 7 temps, 80 verbes, niveau B1. **M10 (redesign)** (design `docs/superpowers/specs/2026-12-04-redesign-design.md`) en ligne et vérifié sur Android. 565 tests.
 
 **Quoi lire, dans l'ordre, et seulement si utile** :
 1. `A_FAIRE.md` (court) : prochaine étape et tâches ouvertes.
